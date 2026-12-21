@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import time
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -34,10 +35,11 @@ def write_json(path: Path, value: Any) -> None:
 class Job:
     """`proof=False` is the crew without the proof gate; the A/B test uses it."""
 
-    def __init__(self, project: Project, run: Path, target: str, *, proof: bool = True, rewrites: int = REWRITES, proofs: int = PROOFS) -> None:
+    def __init__(self, project: Project, run: Path, target: str, *, proof: bool = True, rewrites: int = REWRITES, proofs: int = PROOFS, style: str = "rewrite") -> None:
         self.project = project
         self.target = target
         self.language = project.targets[target]["language"]
+        run = run.resolve()
         self.folder = run / "functions" / target
         self.work = run / ".work" / target
         self.folder.mkdir(parents=True, exist_ok=True)
@@ -47,7 +49,7 @@ class Job:
             self.state = json.loads(self.file.read_text())
         else:
             self.state = {"target": target, "language": self.language, "origin": project.targets[target].get("origin", ""),
-                          "stage": "scout", "outcome": None, "proof_gate": proof, "limits": {"rewrite": rewrites, "proof": proofs}, "attempts": []}  # fmt: skip
+                          "stage": "scout", "outcome": None, "proof_gate": proof, "style": style, "limits": {"rewrite": rewrites, "proof": proofs}, "attempts": []}  # fmt: skip
             self.save()
 
     def save(self) -> None:
@@ -109,7 +111,7 @@ class Job:
         name = f"{number:02d}-{kind}{'.lean' if kind == 'proof' else SUFFIX[self.language]}"
         (self.folder / name).write_text(text.rstrip() + "\n")
         start = time.monotonic()
-        entry: dict[str, Any] = {"number": number, "kind": kind, "by": by, "answer_seconds": seconds, "file": name}
+        entry: dict[str, Any] = {"number": number, "kind": kind, "by": by, "answer_seconds": seconds, "file": name, "at": datetime.now(UTC).isoformat(timespec="seconds")}
         entry |= self.judge_proof(text) if kind == "proof" else self.judge_rewrite(text, number)
         entry["check_seconds"] = round(time.monotonic() - start, 2)
         self.state["attempts"].append(entry)
@@ -196,7 +198,7 @@ class Job:
         sources = self.project.sources(self.target)
         context = "\n\n".join(f"`{s['name']}`:\n\n```{self.language}\n{s['text'].rstrip()}\n```" for s in sources)
         ms = self.state.get("scout", {}).get("ms")
-        return (HERE / "prompts" / "rewrite.md").read_text().format(
+        return (HERE / "prompts" / f"{self.state['style']}.md").read_text().format(
             language={"python": "Python", "typescript": "TypeScript"}[self.language], fence=self.language, target=self.target,
             file=self.project.targets[self.target]["file"], source=self.project.original(self.target), context=context,
             aliases="" if self.language == "python" else ", except type aliases", profile=f"The original takes {ms} ms on those inputs.\n" if ms else "",

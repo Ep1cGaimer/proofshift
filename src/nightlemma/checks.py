@@ -74,6 +74,7 @@ def translation(runner: Runner, target: str, text: str, cases: list[list[Any]], 
     except Unsupported as error:
         return Check(False, "translation", str(error))
     write_statement(work, statement)
+    runner.load("new", text)
     for slot, space, chosen in (("old", "Old", runner.module), ("new", "New", module)):
         problems, runs, texts = compare(runner, slot, chosen, cases)
         if not problems:
