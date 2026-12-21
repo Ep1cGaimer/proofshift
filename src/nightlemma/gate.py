@@ -74,6 +74,15 @@ def compile_module(work: Path, module: str, timeout: float) -> tuple[bool, str]:
     return run.returncode == 0, (run.stdout + run.stderr).strip()
 
 
+def useful(output: str, limit: int = 12000) -> str:
+    """Lean's errors and traces without its style warnings and hints."""
+    blocks = re.split(r"(?m)^(?=\w+\.lean:\d+:\d+: )", output)
+    kept = [b.rstrip() for b in blocks if b.strip() and not re.match(r"\w+\.lean:\d+:\d+: warning", b)]
+    kept = [re.sub(r"(?ms)^(Hint|Note):.*", "", b).rstrip() for b in kept]
+    text = "\n".join(kept)
+    return text if len(text) <= limit else text[:limit] + "\n... (cut)"
+
+
 def write_statement(work: Path, statement: str, timeout: float = 120) -> None:
     """Compile the fixed statement. A failure here is a bug in this project, not in the rewrite."""
     work.mkdir(parents=True, exist_ok=True)
@@ -120,7 +129,7 @@ def judge(work: Path, proof: str, timeout: float = 180) -> Verdict:
     (work / "Proof.lean").write_text(f"import Stmt\nopen NL Prog\nnamespace Proof\n\n{proof}\n\nend Proof\n")
     ok, output = compile_module(work, "Proof", timeout)
     if not ok:
-        return done(False, "proof", output)
+        return done(False, "proof", useful(output))
     (work / "Check.lean").write_text(
         "import Proof\n\ntheorem Check.main : Prog.Statement := Proof.main\n\n#print axioms Check.main\n"
     )

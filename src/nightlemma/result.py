@@ -1,0 +1,100 @@
+"""Puts the kept rewrites together and writes the patch and the morning report."""
+
+from __future__ import annotations
+
+import difflib
+import json
+import shutil
+from pathlib import Path
+from typing import Any
+
+from . import checks
+from .job import Job, write_json
+from .project import Project, Runner
+from .sonar import check as sonar_check
+
+KEPT = {"proven", "accepted without proof"}
+
+
+def jobs(project: Project, run: Path) -> list[Job]:
+    return [Job(project, run, t) for t in project.targets if (run / "functions" / t / "state.json").exists()]
+
+
+def combine(project: Project, run: Path) -> dict[str, Any]:
+    """Apply every kept rewrite to a copy of the project, then test all targets on the final code."""
+    kept = [j for j in jobs(project, run) if j.state["outcome"] in KEPT]
+    out = run / ".work" / "final"
+    shutil.rmtree(out, ignore_errors=True)
+    shutil.copytree(project.root, out, symlinks=True, ignore=shutil.ignore_patterns("node_modules", "__pycache__"))
+    for language in project.config["languages"].values():
+        modules = project.root / language["root"] / "node_modules"
+        if modules.exists():
+            (out / language["root"] / "node_modules").symlink_to(modules)
+    final = Project(out)
+    for job in kept:
+        text = final.splice(job.target, job.accepted())
+        (out / final.language(job.target)["root"] / final.targets[job.target]["file"]).write_text(text)
+    results = {}
+    for target in project.targets:
+        text = next(s["text"] for s in final.sources(target) if s["name"] == final.targets[target]["file"])
+        with Runner(project, target, run / ".work" / target) as runner:
+            cases = [runner.encode(c) for c in project.cases().golden(target)]
+            results[target] = checks.tests(runner, text, cases).ok
+    patch = []
+    for language in project.config["languages"].values():
+        for name in language["files"]:
+            old, new = (r / language["root"] / name for r in (project.root, out))
+            path = f"{language['root']}/{name}"
+            patch += difflib.unified_diff(old.read_text().splitlines(True), new.read_text().splitlines(True), f"a/{path}", f"b/{path}")
+    (run / "night.patch").write_text("".join(patch))
+    result = {"kept": [j.target for j in kept], "tests_on_final_code": results, "all_pass": all(results.values())}
+    write_json(run / "final.json", result)
+    return result
+
+
+def report(project: Project, run: Path) -> str:
+    """The morning report. Every number in it comes from the run's own files."""
+    done = jobs(project, run)
+    final = json.loads((run / "final.json").read_text()) if (run / "final.json").exists() else None
+    sonar = json.loads((run / "sonar.json").read_text()) if (run / "sonar.json").exists() else None
+    sources = sorted({a["by"] for j in done for a in j.state["attempts"]})
+    kept = [j for j in done if j.state["outcome"] in KEPT]
+    lines = [f"# Morning report: {project.config['name']}", ""]
+    if kept:
+        lines += [f"{len(kept)} of {len(done)} functions are faster. The changes are in `night.patch`; nothing was merged.", ""]
+    else:
+        lines += [f"None of the {len(done)} functions changed.", ""]
+    lines += [f"Rewrites and proofs came from: {', '.join(sources) or 'nobody yet'}.", ""]
+    lines += ["| Function | Result | Speed | Tries (rewrite, proof) | What the check says |", "| --- | --- | --- | --- | --- |"]
+    for job in done:
+        s = job.state
+        speed, why = "", s.get("why", "")
+        if s["outcome"] in KEPT:
+            t = s["attempts"][s["rewrite"] - 1]["timing"]
+            speed = f"{t['speedup']:.2f}x ({t['low']:.2f} to {t['high']:.2f})"
+            last = s["attempts"][-1]
+            why = f"Lean kernel and nanoda agree; axioms: {', '.join(last['axioms']) or 'none'}" if s["outcome"] == "proven" else "tests and timing only, NOT proven"
+        elif s["attempts"]:
+            last = s["attempts"][-1]
+            if not last["ok"]:
+                why = f"{why}{'; ' if why else ''}last refusal: {last['stage']}, {(last['message'].splitlines() or [''])[0][:120]}"
+        cells = [f"`{job.target}`", s["outcome"] or f"unfinished ({s['stage']})", speed, f"{job.used('rewrite')}, {job.used('proof')}", why.replace("|", "\\|")]
+        lines.append("| " + " | ".join(cells) + " |")
+    lines += ["", "## Checks on the final code", ""]
+    lines.append("Not run." if final is None else "All regression tests pass with every kept change applied." if final["all_pass"] else f"FAILING: {[t for t, ok in final['tests_on_final_code'].items() if not ok]}")
+    lines += ["", f"SonarQube: {sonar['message'] if sonar else 'not run'}.", ""]
+    lines += [
+        "## What a proof here covers", "",
+        "- The Lean statement says the new function gives the same result or the same kind of error for every input, and every behaviour of the outside functions.",
+        "- It rests on the translation from source to Lean, which is tested against the real code, not proven.",
+        "- It does not cover running time, memory, the text of error messages, or inputs that break the type hints.", "",
+    ]  # fmt: skip
+    text = "\n".join(lines)
+    (run / "REPORT.md").write_text(text)
+    return text
+
+
+def sonar(run: Path, root: Path) -> dict[str, Any]:
+    result = sonar_check(root)
+    write_json(run / "sonar.json", result)
+    return result
