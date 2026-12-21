@@ -1,0 +1,22 @@
+{
+  "name": "pathfinder-offline",
+  "about": "The parts of PathFinder worth speeding up, with invented data and no outside services",
+  "cases": "data/cases.py",
+  "languages": {
+    "python": {"root": "backend", "files": ["models.py", "routing.py", "offline_db.py"]},
+    "typescript": {"root": "mobile", "files": ["src/types.ts", "src/theme.ts", "src/features.ts"], "link": ["node_modules", "package.json"]}
+  },
+  "targets": [
+    {"name": "route_pieces", "language": "python", "file": "routing.py", "origin": "pathfinder"},
+    {"name": "merge_segments", "language": "python", "file": "routing.py", "origin": "pathfinder"},
+    {"name": "summarize_quality", "language": "python", "file": "routing.py", "origin": "pathfinder"},
+    {"name": "route_chunks", "language": "python", "file": "routing.py", "origin": "pathfinder"},
+    {"name": "latency_summary", "language": "python", "file": "routing.py", "origin": "pathfinder"},
+    {"name": "score_by_proximity", "language": "python", "file": "offline_db.py", "origin": "added"},
+    {"name": "score_by_road", "language": "python", "file": "offline_db.py", "origin": "added"},
+    {"name": "match_roads", "language": "python", "file": "offline_db.py", "origin": "added"},
+    {"name": "nearbyFeatures", "language": "typescript", "file": "src/features.ts", "origin": "pathfinder"},
+    {"name": "routeFeatures", "language": "typescript", "file": "src/features.ts", "origin": "pathfinder"},
+    {"name": "selectedBounds", "language": "typescript", "file": "src/features.ts", "origin": "pathfinder"}
+  ]
+}

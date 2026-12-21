@@ -921,10 +921,39 @@ class Function_ {
   }
 }
 
+// Puts a rewrite into a file: the target is replaced where it stands and new helpers go before it.
+function splice(file, target, rewrite, taken) {
+  const parse = (name, text) => {
+    const parsed = ts.createSourceFile(name, text, ts.ScriptTarget.Latest, true);
+    if (parsed.parseDiagnostics.length) throw new Unsupported(`syntax error in the rewrite: ${ts.flattenDiagnosticMessageText(parsed.parseDiagnostics[0].messageText, " ")}`);
+    return parsed;
+  };
+  const added = parse("rewrite.ts", rewrite);
+  for (const s of added.statements) {
+    if (!ts.isFunctionDeclaration(s) && !ts.isTypeAliasDeclaration(s)) throw no(s, "a rewrite may only contain functions and type aliases");
+    if (s.name.text !== target && taken.includes(s.name.text)) throw no(s, `${s.name.text} already exists; pick another name for a helper`);
+  }
+  const now = added.statements.filter((s) => ts.isFunctionDeclaration(s) && s.name.text === target);
+  if (now.length !== 1) throw new Unsupported(`the rewrite must define ${target} exactly once`);
+  const before = parse(file.name, file.text).statements.find((s) => ts.isFunctionDeclaration(s) && s.name.text === target);
+  const head = (f) => [f.parameters.map((x) => x.getText()).join(","), f.type?.getText() ?? "", (f.modifiers ?? []).map((m) => m.getText()).join(" ")].join("|").replace(/\s+/g, "");
+  if (head(before) !== head(now[0])) throw no(now[0].name, "keep the first line of the function exactly as it was: export, parameters and types");
+  return file.text.slice(0, before.getStart()) + rewrite.trim() + file.text.slice(before.getEnd());
+}
+
+function functionText(file, target) {
+  const parsed = ts.createSourceFile(file.name, file.text, ts.ScriptTarget.Latest, true);
+  return parsed.statements.find((s) => ts.isFunctionDeclaration(s) && s.name.text === target).getText();
+}
+
 const request = JSON.parse(readFileSync(0, "utf8"));
 let answer;
 try {
-  answer = { ok: new Program(request.sources, request.externs).translate(request.target) };
+  if (request.rewrite !== undefined) {
+    const taken = new Program(request.sources, []);
+    answer = { ok: splice(request.file, request.target, request.rewrite, [...taken.functions.keys(), ...taken.aliases.keys(), ...taken.constants.keys()]) };
+  } else if (request.file) answer = { ok: functionText(request.file, request.target) };
+  else answer = { ok: new Program(request.sources, request.externs).translate(request.target) };
 } catch (error) {
   if (!(error instanceof Unsupported)) throw error;
   answer = { unsupported: error.message };

@@ -1,4 +1,5 @@
 {
+  "imports": {"python": {"math": "math", "hashlib": "hashlib", "polyline": "polyline"}, "typescript": {"polyline": "@mapbox/polyline"}},
   "python": [
     {"name": "polyline_encode", "pattern": "polyline.encode($1, 5)", "args": [["list", ["tuple", "float", "float"]]], "ret": "str", "raises": true},
     {"name": "polyline_decode", "pattern": "polyline.decode($1)", "args": ["str"], "ret": ["list", ["tuple", "float", "float"]], "raises": true},

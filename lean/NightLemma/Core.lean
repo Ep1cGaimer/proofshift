@@ -23,6 +23,11 @@ inductive Err where
 
 abbrev Res := Except Err
 
+/-- An outside JavaScript function can throw, but a throw is not a read past the end of an array. -/
+def thrown {α : Type} : Res α → Res α
+  | .error .undef => .error .value
+  | r => r
+
 /--
 64-bit floats. On purpose there are **no laws**: a proof may only use that equal inputs give equal
 outputs. Float addition is not associative, so a rewrite that changes the order of additions can't

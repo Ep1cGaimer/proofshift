@@ -1105,7 +1105,7 @@ class Aliasing:
                 if read & touched:
                     raise Unsupported(f"{function.name}: {sorted(str(x) for x in read & touched)[0]} is changed while the loop reads it")
         for targets, value, t in self.assigned.values():
-            if self.mutable(t) and not self.fresh(value, t) and (targets & roots or self.reads(value) & roots):
+            if self.mutable(t) and not self.fresh(value, t) and (targets & roots or not self.finished(value, self.reads(value) & roots)):
                 raise fail(value, "this gives a second name to a list or dictionary that is changed in place; use list(...) or go through the full path")
         nested = any(isinstance(c, ast.Subscript | ast.Attribute) and isinstance(c.value, ast.Subscript | ast.Attribute) for c in changed) or any(
             isinstance(c, ast.Subscript) for c in changed
@@ -1118,6 +1118,12 @@ class Aliasing:
                     raise Unsupported(f"{function.name}: {value.id} is stored and also changed in place; finish changing it, then store it, in the block that creates it")
             elif nested:
                 raise fail(value, "a function that changes nested values must store copies, such as list(...)")
+
+    def finished(self, value: ast.expr, names: set[str | None]) -> bool:
+        """Whether every change to these containers comes in an earlier top-level statement."""
+        body = self.function.body
+        here = next(i for i, s in enumerate(body) if any(x is value for x in ast.walk(s)))
+        return not any(root_name(c) in names for s in body[here:] for c in mutations(s))
 
     @staticmethod
     def reads(node: ast.expr) -> set[str]:

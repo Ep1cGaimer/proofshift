@@ -338,7 +338,9 @@ class FunctionEmitter:
 
     def k_ext(self, e: Expr, binds: list[str]) -> str:
         text = f"E.{ident(e['n'])} " + " ".join(self.term(a, binds) for a in e["as"])
-        return self.bind(text, binds) if self.module["externs"][e["n"]]["raises"] else f"({text})"
+        if not self.module["externs"][e["n"]]["raises"]:
+            return f"({text})"
+        return self.bind(f"NL.thrown ({text})" if self.module["lang"] == "typescript" else text, binds)
 
     def named(self, e: Expr, binds: list[str], method: str) -> str:
         args = ", ".join(self.term(a, binds) for a in e["as"])
@@ -374,6 +376,10 @@ class FunctionEmitter:
         return self.choice(f"if {self.prop(e['c'], binds)}", [("then", e["a"]), ("else", e["b"])], binds, e["t"])
 
     def k_match(self, e: Expr, binds: list[str]) -> str:
+        if e["some"].get("k") == "var" and e["some"]["n"] == e["v"]:
+            partial, fallback = self.scoped(e["none"])
+            if not partial:
+                return f"(({self.term(e['e'], binds)}).getD {fallback})"
         head = f"match {self.term(e['e'], binds)} with"
         return self.choice(head, [(f"| some {ident(e['v'])} =>", e["some"]), ("| none =>", e["none"])], binds, e["t"])
 
