@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.coverage
+coverage.xml
+
+# Node
+node_modules/
+*.tsbuildinfo
+
+# Agent state and scanner output (run logs in runs/ are kept on purpose)
+.omega/
+.tirion/
+.scannerwork/
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Editors and systems
+.vscode/
+.idea/
+.DS_Store
