@@ -1,6 +1,6 @@
 # Proofshift
 
-An overnight crew that speeds up slow Python functions and opens a pull request only when it can prove the new version gives the same result as the old one.
+An overnight crew that speeds up slow functions and opens a pull request only when it can prove the new version gives the same result as the old one.
 
 **No proof, no pull request.** Tests can miss a rare input. A proof covers every input the claim describes, so a rewrite that can't be proven is dropped, even if all its tests pass.
 
@@ -12,7 +12,7 @@ Early setup. The project skeleton and CI are in place, and the architecture is b
 
 ## Set up
 
-You need Python 3.11 or later.
+You need Python 3.11 or later for the package that holds the solver. That is separate from the languages Proofshift will work on, which are still being decided.
 
 ```sh
 python -m venv .venv

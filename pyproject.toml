@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "proofshift"
 version = "0.0.1"
-description = "Overnight crew that speeds up slow Python functions and keeps only rewrites it can prove equivalent."
+description = "Overnight crew that speeds up slow functions and keeps only rewrites it can prove equivalent."
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"

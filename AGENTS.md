@@ -1,6 +1,6 @@
 # Instructions for coding agents
 
-Proofshift speeds up slow Python functions overnight and keeps a rewrite only when it is proven equivalent to the original.
+Proofshift speeds up slow functions overnight and keeps a rewrite only when it is proven equivalent to the original.
 
 ## Status
 
