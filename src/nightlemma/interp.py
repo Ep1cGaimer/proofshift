@@ -1,0 +1,299 @@
+"""Runs the shared form directly, with Python's own numbers.
+
+This is the middle link of the translation test: the real function, this interpreter and the
+Lean definitions must all agree. Calls the proofs treat as unknown are sent to an oracle, which
+asks the real language, and are recorded so that Lean can replay them.
+"""
+
+from __future__ import annotations
+
+from typing import Any
+
+from .ir import Expr, Stmt, bits_float
+from .values import Failed, ser
+
+FLOAT = "float"
+
+
+class Stop(Exception):
+    """The program failed in a way the model knows about."""
+
+    def __init__(self, kind: str) -> None:
+        super().__init__(kind)
+        self.kind = kind
+
+
+class Return(Exception):
+    def __init__(self, value: Any) -> None:
+        super().__init__()
+        self.value = value
+
+
+class Continue(Exception):
+    pass
+
+
+class Break(Exception):
+    pass
+
+
+class Interpreter:
+    def __init__(self, module: dict[str, Any], oracle: Any) -> None:
+        self.module = module
+        self.structs = module["structs"]
+        self.oracle = oracle
+        self.fns = {f["name"]: f for f in module["fns"]}
+        # table name -> {call text: (answer, type)}
+        self.tables: dict[str, dict[str, Any]] = {n: {} for n in ("fs", "is", "ss", "ls", "fr")}
+        self.externs: dict[str, dict[str, Any]] = {}
+
+    def run(self, args: list[Any]) -> Any:
+        try:
+            return self.call(self.module["target"], args)
+        except Stop as stop:
+            return Failed(stop.kind)
+
+    def call(self, name: str, args: list[Any]) -> Any:
+        fn = self.fns[name]
+        scope = {n: a for (n, _), a in zip(fn["params"], args, strict=True)}
+        try:
+            self.block(fn["body"], scope)
+        except Return as result:
+            return result.value
+        raise AssertionError("a function ended without return")
+
+    def block(self, body: list[Stmt], scope: dict[str, Any]) -> None:
+        for s in body:
+            kind = s["s"]
+            if kind == "let":
+                scope[s["n"]] = self.ev(s["e"], scope)
+            elif kind == "if":
+                self.block(s["a"] if self.ev(s["c"], scope) else s["b"], scope)
+            elif kind == "match":
+                value = self.ev(s["e"], scope)
+                if value is None:
+                    self.block(s["b"], scope)
+                else:
+                    scope[s["v"]] = value
+                    self.block(s["a"], scope)
+            elif kind == "for":
+                try:
+                    for item in list(self.ev(s["src"], scope)):
+                        scope[s["x"]] = item
+                        try:
+                            self.block(s["body"], scope)
+                        except Continue:
+                            continue
+                except Break:
+                    pass
+            elif kind == "ret":
+                raise Return(self.ev(s["e"], scope))
+            elif kind == "cont":
+                raise Continue
+            else:
+                raise Break
+
+    def ev(self, e: Expr, scope: dict[str, Any]) -> Any:
+        return getattr(self, f"k_{e['k']}")(e, scope)
+
+    def ask(self, table: str, name: str, values: list[Any], types: list[Any], kind: str) -> Any:
+        """Ask the real language, and record the question and the answer."""
+        key = name + ("[" + ",".join(ser(v, t, self.structs) for v, t in zip(values, types, strict=True)) + "]" if kind == "named" else "".join(ser(v, t, self.structs) for v, t in zip(values, types, strict=True)))
+        answer = self.oracle(name, values)
+        self.tables[table][key] = answer
+        if isinstance(answer, Failed):
+            raise Stop(answer.kind)
+        return answer
+
+    def k_lit(self, e: Expr, scope: dict[str, Any]) -> Any:
+        return bits_float(e["v"]) if e["t"] == FLOAT else e["v"]
+
+    def k_none(self, e: Expr, scope: dict[str, Any]) -> Any:
+        return None
+
+    def k_some(self, e: Expr, scope: dict[str, Any]) -> Any:
+        return self.ev(e["e"], scope)
+
+    def k_var(self, e: Expr, scope: dict[str, Any]) -> Any:
+        return scope[e["n"]]
+
+    def k_field(self, e: Expr, scope: dict[str, Any]) -> Any:
+        return self.ev(e["e"], scope)[e["f"]]
+
+    def k_rec(self, e: Expr, scope: dict[str, Any]) -> Any:
+        return {f: self.ev(v, scope) for f, v in e["fs"].items()}
+
+    def k_upd(self, e: Expr, scope: dict[str, Any]) -> Any:
+        base = self.ev(e["e"], scope)
+        return {**base, e["f"]: self.ev(e["v"], scope)}
+
+    def k_tup(self, e: Expr, scope: dict[str, Any]) -> Any:
+        return tuple(self.ev(x, scope) for x in e["es"])
+
+    def k_proj(self, e: Expr, scope: dict[str, Any]) -> Any:
+        return self.ev(e["e"], scope)[e["i"]]
+
+    def k_list(self, e: Expr, scope: dict[str, Any]) -> Any:
+        return [self.ev(x, scope) for x in e["es"]]
+
+    def k_if(self, e: Expr, scope: dict[str, Any]) -> Any:
+        return self.ev(e["a"] if self.ev(e["c"], scope) else e["b"], scope)
+
+    def k_match(self, e: Expr, scope: dict[str, Any]) -> Any:
+        value = self.ev(e["e"], scope)
+        return self.ev(e["none"], scope) if value is None else self.ev(e["some"], {**scope, e["v"]: value})
+
+    def k_let(self, e: Expr, scope: dict[str, Any]) -> Any:
+        return self.ev(e["b"], {**scope, e["n"]: self.ev(e["e"], scope)})
+
+    def k_map(self, e: Expr, scope: dict[str, Any]) -> Any:
+        return [self.ev(e["body"], {**scope, e["x"]: v}) for v in self.ev(e["src"], scope)]
+
+    def k_filter(self, e: Expr, scope: dict[str, Any]) -> Any:
+        return [v for v in self.ev(e["src"], scope) if self.ev(e["body"], {**scope, e["x"]: v})]
+
+    def k_flat(self, e: Expr, scope: dict[str, Any]) -> Any:
+        return [w for v in self.ev(e["src"], scope) for w in self.ev(e["body"], {**scope, e["x"]: v})]
+
+    def k_todict(self, e: Expr, scope: dict[str, Any]) -> Any:
+        return list(dict(self.ev(e["e"], scope)).items())
+
+    def k_modify(self, e: Expr, scope: dict[str, Any]) -> Any:
+        items = list(self.ev(e["e"], scope))
+        i = self.ev(e["i"], scope)
+        if not -len(items) <= i < len(items):
+            raise Stop("index")
+        items[i] = self.ev(e["body"], {**scope, e["x"]: items[i]})
+        return items
+
+    def k_dictmodify(self, e: Expr, scope: dict[str, Any]) -> Any:
+        items = dict(self.ev(e["e"], scope))
+        key = self.ev(e["i"], scope)
+        if key not in items:
+            raise Stop("key")
+        items[key] = self.ev(e["body"], {**scope, e["x"]: items[key]})
+        return list(items.items())
+
+    def k_ext(self, e: Expr, scope: dict[str, Any]) -> Any:
+        values = [self.ev(a, scope) for a in e["as"]]
+        key = "".join(ser(v, a["t"], self.structs) for v, a in zip(values, e["as"], strict=True))
+        answer = self.oracle(e["n"], values)
+        self.externs.setdefault(e["n"], {})[key] = answer
+        if isinstance(answer, Failed):
+            raise Stop(answer.kind)
+        return answer
+
+    def named(self, e: Expr, scope: dict[str, Any], table: str) -> Any:
+        return self.ask(table, e["n"], [self.ev(a, scope) for a in e["as"]], [a["t"] for a in e["as"]], "named")
+
+    def k_fn(self, e: Expr, scope: dict[str, Any]) -> Any:
+        return self.named(e, scope, "fs")
+
+    def k_jsfold(self, e: Expr, scope: dict[str, Any]) -> Any:
+        smallest = e["n"] == "Math.min"
+        result = float("inf") if smallest else float("-inf")
+        for x in self.ev(e["e"], scope):
+            result = _js_pick(result, x, smallest)
+        return result
+
+    def k_fnr(self, e: Expr, scope: dict[str, Any]) -> Any:
+        return self.named(e, scope, "fr")
+
+    def k_toint(self, e: Expr, scope: dict[str, Any]) -> Any:
+        return self.named(e, scope, "is")
+
+    def k_fmt(self, e: Expr, scope: dict[str, Any]) -> Any:
+        return self.ask("ss", e["n"], [self.ev(e["as"][0], scope)], [FLOAT], "plain")
+
+    def k_call(self, e: Expr, scope: dict[str, Any]) -> Any:
+        return self.call(e["n"], [self.ev(a, scope) for a in e["as"]])
+
+    def k_op(self, e: Expr, scope: dict[str, Any]) -> Any:
+        name = e["op"]
+        if name == "and":
+            return self.ev(e["as"][0], scope) and self.ev(e["as"][1], scope)
+        if name == "or":
+            return self.ev(e["as"][0], scope) or self.ev(e["as"][1], scope)
+        args = [self.ev(a, scope) for a in e["as"]]
+        asked = {
+            "itruediv": ("fs", "intDiv", ["int", "int"]),
+            "fround": ("fs", "round", ["float", "int"]),
+            "fsum": ("fs", "sum", [["list", "float"]]),
+            "fsorted": ("ls", "sorted", [["list", "float"]]),
+        }
+        if name in ("itruediv", "pydiv", "ifloordiv", "imod") and args[1] == 0:
+            raise Stop("zeroDiv")
+        if name in asked:
+            table, text, types = asked[name]
+            return self.ask(table, text, args, types, "plain")
+        return PURE[name](*args)
+
+
+def _js_pick(a: float, b: float, smallest: bool) -> float:
+    """Math.min or Math.max of two numbers, with JavaScript's rules for NaN and -0."""
+    import math
+
+    if a != a or b != b:
+        return float("nan")
+    if a == b:
+        return min((a, b), key=lambda x: math.copysign(1, x)) if smallest else max((a, b), key=lambda x: math.copysign(1, x))
+    return min(a, b) if smallest else max(a, b)
+
+
+def _get(xs: list[Any], i: int, kind: str) -> Any:
+    if not (-len(xs) if kind == "index" else 0) <= i < len(xs):
+        raise Stop(kind)
+    return xs[i]
+
+
+def _set(d: list[Any], k: Any, v: Any) -> list[Any]:
+    return list({**dict(d), k: v}.items())
+
+
+def _lookup(d: list[Any], k: Any) -> Any:
+    if k not in dict(d):
+        raise Stop("key")
+    return dict(d)[k]
+
+
+def _extreme(which: Any, xs: list[int]) -> int:
+    if not xs:
+        raise Stop("value")
+    return which(xs)
+
+
+def _range(a: int, b: int, step: int) -> list[int]:
+    if step == 0:
+        raise Stop("value")
+    return list(range(a, b, step))
+
+
+def _div(a: float, b: float) -> float:
+    """IEEE division, as JavaScript does it."""
+    try:
+        return a / b
+    except ZeroDivisionError:
+        if a == 0 or a != a:
+            return float("nan")
+        import math
+
+        return math.copysign(float("inf"), math.copysign(1, a) * math.copysign(1, b))
+
+
+PURE: dict[str, Any] = {
+    "iadd": lambda a, b: a + b, "isub": lambda a, b: a - b, "imul": lambda a, b: a * b, "ineg": lambda a: -a, "iabs": abs,
+    "imax": max, "imin": min, "ifloordiv": lambda a, b: a // b, "imod": lambda a, b: a % b,
+    "ieq": lambda a, b: a == b, "ilt": lambda a, b: a < b, "ile": lambda a, b: a <= b, "ofint": float,
+    "fadd": lambda a, b: a + b, "fsub": lambda a, b: a - b, "fmul": lambda a, b: a * b, "fdiv": _div, "pydiv": lambda a, b: a / b,
+    "fneg": lambda a: -a, "fabs": abs, "pyfmax": max, "pyfmin": min,
+    "feq": lambda a, b: a == b, "flt": lambda a, b: a < b, "fle": lambda a, b: a <= b,
+    "isum": sum, "maxints": lambda xs: _extreme(max, xs), "minints": lambda xs: _extreme(min, xs),
+    "seq": lambda a, b: a == b, "beq": lambda a, b: a == b, "concat": lambda a, b: a + b, "intstr": str,
+    "join": lambda s, xs: s.join(xs), "sortedstr": sorted, "not": lambda a: not a, "len": len, "append": lambda a, b: a + b,
+    "reverse": lambda xs: xs[::-1], "pyget": lambda xs, i: _get(xs, i, "index"), "jsget": lambda xs, i: _get(xs, i, "undef"),
+    "slice": lambda xs, a, b: xs[a:b], "range": lambda a, b: list(range(a, b)), "rangestep": _range,
+    "enum": lambda xs: list(enumerate(xs)), "zip": lambda a, b: list(zip(a, b, strict=False)),
+    "dictget?": lambda d, k: dict(d).get(k), "dictget": _lookup, "dicthas": lambda d, k: k in dict(d), "dictset": _set,
+    "dictsetdefault": lambda d, k, v: d if k in dict(d) else _set(d, k, v),
+    "dictitems": list, "dictkeys": lambda d: [k for k, _ in d], "dictvalues": lambda d: [v for _, v in d], "dictlen": len,
+}  # fmt: skip

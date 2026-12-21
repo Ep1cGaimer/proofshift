@@ -1,0 +1,18 @@
+{
+  "python": [
+    {"name": "polyline_encode", "pattern": "polyline.encode($1, 5)", "args": [["list", ["tuple", "float", "float"]]], "ret": "str", "raises": true},
+    {"name": "polyline_decode", "pattern": "polyline.decode($1)", "args": ["str"], "ret": ["list", ["tuple", "float", "float"]], "raises": true},
+    {"name": "sha256_hex", "pattern": "hashlib.sha256($1.encode()).hexdigest()", "args": ["str"], "ret": "str", "raises": false},
+    {"name": "math.radians", "pattern": "math.radians($1)", "args": ["float"], "ret": "float", "raises": false, "math": true},
+    {"name": "math.cos", "pattern": "math.cos($1)", "args": ["float"], "ret": "float", "raises": true, "math": true},
+    {"name": "math.sin", "pattern": "math.sin($1)", "args": ["float"], "ret": "float", "raises": true, "math": true},
+    {"name": "math.sqrt", "pattern": "math.sqrt($1)", "args": ["float"], "ret": "float", "raises": true, "math": true},
+    {"name": "math.exp", "pattern": "math.exp($1)", "args": ["float"], "ret": "float", "raises": true, "math": true},
+    {"name": "math.hypot", "pattern": "math.hypot($1, $2)", "args": ["float", "float"], "ret": "float", "raises": false, "math": true},
+    {"name": "math.ceil", "pattern": "math.ceil($1)", "args": ["float"], "ret": "int", "raises": true, "math": true},
+    {"name": "math.floor", "pattern": "math.floor($1)", "args": ["float"], "ret": "int", "raises": true, "math": true}
+  ],
+  "typescript": [
+    {"name": "polyline_decode", "pattern": "polyline.decode($1)", "args": ["str"], "ret": ["list", ["tuple", "float", "float"]], "raises": true}
+  ]
+}

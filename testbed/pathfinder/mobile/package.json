@@ -1,0 +1,9 @@
+{
+  "name": "pathfinder-offline-mobile",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "dependencies": {
+    "@mapbox/polyline": "1.2.1"
+  }
+}

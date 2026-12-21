@@ -1,0 +1,6 @@
+name = "NightLemma"
+version = "0.1.0"
+defaultTargets = ["NightLemma"]
+
+[[lean_lib]]
+name = "NightLemma"
