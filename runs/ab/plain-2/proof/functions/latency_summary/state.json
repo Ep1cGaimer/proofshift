@@ -1,0 +1,81 @@
+{
+ "target": "latency_summary",
+ "language": "python",
+ "origin": "pathfinder",
+ "stage": "done",
+ "outcome": "proven",
+ "proof_gate": true,
+ "style": "rewrite_plain",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [
+  {
+   "number": 1,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "01-rewrite.py",
+   "at": "2026-12-21T22:04:05+00:00",
+   "ok": true,
+   "stage": "timing",
+   "message": "1.98 times as fast (95% range 1.71 to 2.08)",
+   "timing": {
+    "old_ms": 0.04573,
+    "new_ms": 0.02584,
+    "speedup": 1.984,
+    "low": 1.709,
+    "high": 2.079,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 0.61
+  },
+  {
+   "number": 2,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "02-rewrite.py",
+   "at": "2026-12-21T22:11:19+00:00",
+   "ok": true,
+   "stage": "translation",
+   "message": "real code, shared form and Lean agree",
+   "timing": {
+    "old_ms": 0.04641,
+    "new_ms": 0.02644,
+    "speedup": 1.702,
+    "low": 1.628,
+    "high": 2.048,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 2.75
+  },
+  {
+   "number": 3,
+   "kind": "proof",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "03-proof.lean",
+   "at": "2026-12-21T22:11:26+00:00",
+   "ok": true,
+   "stage": "proven",
+   "message": "",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "second_kernel": true,
+   "check_seconds": 1.43
+  }
+ ],
+ "scout": {
+  "ms": 0.04511,
+  "tests": 27
+ },
+ "rewrite": 2,
+ "why": ""
+}

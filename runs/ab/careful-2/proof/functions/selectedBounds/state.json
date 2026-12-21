@@ -1,0 +1,60 @@
+{
+ "target": "selectedBounds",
+ "language": "typescript",
+ "origin": "pathfinder",
+ "stage": "done",
+ "outcome": "proven",
+ "proof_gate": true,
+ "style": "rewrite",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [
+  {
+   "number": 1,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "01-rewrite.ts",
+   "at": "2026-12-21T22:06:06+00:00",
+   "ok": true,
+   "stage": "timing",
+   "message": "2.71 times as fast (95% range 2.65 to 3.04)",
+   "timing": {
+    "old_ms": 0.22436,
+    "new_ms": 0.08225,
+    "speedup": 2.715,
+    "low": 2.652,
+    "high": 3.043,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 1.49
+  },
+  {
+   "number": 2,
+   "kind": "proof",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "02-proof.lean",
+   "at": "2026-12-21T22:09:42+00:00",
+   "ok": true,
+   "stage": "proven",
+   "message": "",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "second_kernel": true,
+   "check_seconds": 1.02
+  }
+ ],
+ "scout": {
+  "ms": 0.14822,
+  "tests": 26
+ },
+ "rewrite": 1,
+ "why": ""
+}

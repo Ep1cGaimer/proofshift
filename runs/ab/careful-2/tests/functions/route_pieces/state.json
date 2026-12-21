@@ -1,0 +1,42 @@
+{
+ "target": "route_pieces",
+ "language": "python",
+ "origin": "pathfinder",
+ "stage": "done",
+ "outcome": "accepted without proof",
+ "proof_gate": false,
+ "style": "rewrite",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [
+  {
+   "number": 1,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "01-rewrite.py",
+   "at": "2026-12-21T22:05:54+00:00",
+   "ok": true,
+   "stage": "timing",
+   "message": "1.57 times as fast (95% range 1.55 to 1.58)",
+   "timing": {
+    "old_ms": 13.47352,
+    "new_ms": 8.57946,
+    "speedup": 1.573,
+    "low": 1.555,
+    "high": 1.582,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 1.3
+  }
+ ],
+ "scout": {
+  "ms": 13.27984,
+  "tests": 26
+ },
+ "rewrite": 1,
+ "why": ""
+}

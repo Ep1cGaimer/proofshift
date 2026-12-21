@@ -1,0 +1,102 @@
+{
+ "target": "route_pieces",
+ "language": "python",
+ "origin": "pathfinder",
+ "stage": "done",
+ "outcome": "proven",
+ "proof_gate": true,
+ "style": "rewrite_plain",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [
+  {
+   "number": 1,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "01-rewrite.py",
+   "at": "2026-12-21T22:04:01+00:00",
+   "ok": false,
+   "stage": "translation",
+   "message": "every parameter and return value needs a type hint",
+   "timing": {
+    "old_ms": 13.73413,
+    "new_ms": 7.6531,
+    "speedup": 1.799,
+    "low": 1.761,
+    "high": 1.813,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 1.28
+  },
+  {
+   "number": 2,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "02-rewrite.py",
+   "at": "2026-12-21T22:09:19+00:00",
+   "ok": false,
+   "stage": "translation",
+   "message": "line 48: can't combine str and str [first_key <= second_key]",
+   "timing": {
+    "old_ms": 13.49818,
+    "new_ms": 11.59237,
+    "speedup": 1.165,
+    "low": 1.14,
+    "high": 1.18,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 1.48
+  },
+  {
+   "number": 3,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "03-rewrite.py",
+   "at": "2026-12-21T22:09:34+00:00",
+   "ok": true,
+   "stage": "translation",
+   "message": "real code, shared form and Lean agree",
+   "timing": {
+    "old_ms": 13.3818,
+    "new_ms": 11.76647,
+    "speedup": 1.148,
+    "low": 1.129,
+    "high": 1.159,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 6.58
+  },
+  {
+   "number": 4,
+   "kind": "proof",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "04-proof.lean",
+   "at": "2026-12-21T22:11:22+00:00",
+   "ok": true,
+   "stage": "proven",
+   "message": "",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "second_kernel": true,
+   "check_seconds": 2.38
+  }
+ ],
+ "scout": {
+  "ms": 13.03157,
+  "tests": 26
+ },
+ "why": "",
+ "rewrite": 3
+}

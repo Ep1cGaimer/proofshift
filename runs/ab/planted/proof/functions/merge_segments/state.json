@@ -1,0 +1,69 @@
+{
+ "target": "merge_segments",
+ "language": "python",
+ "origin": "pathfinder",
+ "stage": "done",
+ "outcome": "not proven",
+ "proof_gate": true,
+ "style": "rewrite",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [
+  {
+   "number": 1,
+   "kind": "rewrite",
+   "by": "planted",
+   "file": "01-rewrite.py",
+   "ok": true,
+   "stage": "tests",
+   "message": "27 tests pass",
+   "timing": null
+  },
+  {
+   "number": 2,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "02-rewrite.py",
+   "at": "2026-12-21T22:09:25+00:00",
+   "ok": false,
+   "stage": "timing",
+   "message": "1.02 times as fast (95% range 1.01 to 1.03); the low end must reach 1.10",
+   "timing": {
+    "old_ms": 3.77552,
+    "new_ms": 3.73274,
+    "speedup": 1.018,
+    "low": 1.009,
+    "high": 1.026,
+    "rounds": 21,
+    "faster": false
+   },
+   "check_seconds": 0.98
+  },
+  {
+   "number": 3,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "03-rewrite.py",
+   "at": "2026-12-21T22:11:26+00:00",
+   "ok": false,
+   "stage": "timing",
+   "message": "1.03 times as fast (95% range 1.02 to 1.04); the low end must reach 1.10",
+   "timing": {
+    "old_ms": 3.83987,
+    "new_ms": 3.72103,
+    "speedup": 1.032,
+    "low": 1.024,
+    "high": 1.042,
+    "rounds": 21,
+    "faster": false
+   },
+   "check_seconds": 1.27
+  }
+ ],
+ "rewrite": 1,
+ "why": "the model stopped: The rewrite is wrong: it takes score_rows by list position instead of by row.ordinal (differs for unsorted, sparse or duplicate ordinals and negative piece ordinals), and keeps -0.0 where the original gives 0.0. Two corrected versions passed translation but were only 1.02 and 1.03 times as fast; the remaining cost looks like polyline encoding, which can't be avoided."
+}

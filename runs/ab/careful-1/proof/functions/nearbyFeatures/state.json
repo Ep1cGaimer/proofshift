@@ -1,0 +1,109 @@
+{
+ "target": "nearbyFeatures",
+ "language": "typescript",
+ "origin": "pathfinder",
+ "stage": "done",
+ "outcome": "proven",
+ "proof_gate": true,
+ "style": "rewrite",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [
+  {
+   "number": 1,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "01-rewrite.ts",
+   "at": "2026-12-21T22:04:19+00:00",
+   "ok": false,
+   "stage": "translation",
+   "message": "line 34: changing part of a value in place is not supported; build a new one [point[0] = point[1]]",
+   "timing": {
+    "old_ms": 0.427,
+    "new_ms": 0.18621,
+    "speedup": 2.261,
+    "low": 2.137,
+    "high": 2.338,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 1.69
+  },
+  {
+   "number": 2,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "02-rewrite.ts",
+   "at": "2026-12-21T22:10:25+00:00",
+   "ok": true,
+   "stage": "translation",
+   "message": "real code, shared form and Lean agree",
+   "timing": {
+    "old_ms": 0.35503,
+    "new_ms": 0.24383,
+    "speedup": 1.455,
+    "low": 1.419,
+    "high": 1.475,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 3.15
+  },
+  {
+   "number": 3,
+   "kind": "proof",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "03-proof.lean",
+   "at": "2026-12-21T22:11:03+00:00",
+   "ok": false,
+   "stage": "proof",
+   "message": "Proof.lean:10:4: error: Type mismatch\n  bind_ne_undef (mapM_ne_undef ?m.26 fun s x => ?m.29) fun x x_1 => ok_ne_error (?m.39 x) Err.undef\nhas type\n  (do\n      let x \u2190 List.mapM ?m.25 ?m.26\n      Except.ok (?m.39 x)) \u2260\n    Except.error Err.undef\nbut is expected to have type\n  List.mapM (fun segment => Old.feature E segment none none) segs \u2260 Except.error Err.undef",
+   "axioms": [],
+   "second_kernel": false,
+   "check_seconds": 0.16
+  },
+  {
+   "number": 4,
+   "kind": "proof",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "04-proof.lean",
+   "at": "2026-12-21T22:11:38+00:00",
+   "ok": false,
+   "stage": "proof",
+   "message": "Proof.lean:10:4: error: `simp` made no progress",
+   "axioms": [],
+   "second_kernel": false,
+   "check_seconds": 0.14
+  },
+  {
+   "number": 5,
+   "kind": "proof",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "05-proof.lean",
+   "at": "2026-12-21T22:11:41+00:00",
+   "ok": true,
+   "stage": "proven",
+   "message": "",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "second_kernel": true,
+   "check_seconds": 0.83
+  }
+ ],
+ "scout": {
+  "ms": 0.26652,
+  "tests": 26
+ },
+ "why": "",
+ "rewrite": 2
+}

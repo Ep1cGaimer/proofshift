@@ -1,0 +1,108 @@
+{
+ "target": "score_by_road",
+ "language": "python",
+ "origin": "added",
+ "stage": "done",
+ "outcome": "proven",
+ "proof_gate": true,
+ "style": "rewrite_plain",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [
+  {
+   "number": 1,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "01-rewrite.py",
+   "at": "2026-12-21T22:04:07+00:00",
+   "ok": false,
+   "stage": "translation",
+   "message": "line 55: give an empty dictionary a type, or match one TypedDict exactly [{}]",
+   "timing": {
+    "old_ms": 9.79091,
+    "new_ms": 0.52724,
+    "speedup": 18.491,
+    "low": 18.086,
+    "high": 18.962,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 0.91
+  },
+  {
+   "number": 2,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "02-rewrite.py",
+   "at": "2026-12-21T22:09:23+00:00",
+   "ok": true,
+   "stage": "translation",
+   "message": "real code, shared form and Lean agree",
+   "timing": {
+    "old_ms": 9.63753,
+    "new_ms": 0.61071,
+    "speedup": 15.78,
+    "low": 14.859,
+    "high": 16.82,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 1.74
+  },
+  {
+   "number": 3,
+   "kind": "proof",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "03-proof.lean",
+   "at": "2026-12-21T22:11:27+00:00",
+   "ok": false,
+   "stage": "proof",
+   "message": "Proof.lean:10:2: error: `simp` made no progress",
+   "axioms": [],
+   "second_kernel": false,
+   "check_seconds": 0.16
+  },
+  {
+   "number": 4,
+   "kind": "proof",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "04-proof.lean",
+   "at": "2026-12-21T22:11:32+00:00",
+   "ok": false,
+   "stage": "proof",
+   "message": "Proof.lean:10:7: error: unknown tactic\nProof.lean:5:33: error: unsolved goals\nF : Type\ninst\u271d : Flt F\nE : Ext F\nroad_ids : List String\nreports : List (Report F)\nout : Dict String (List (Report F))\nrun :\n  List.foldlM\n      (fun d x =>\n        dictModify (dictSetDefault d x.road_segment_id []) x.road_segment_id fun old => Except.ok (old ++ [x]))\n      [] reports =\n    Except.ok out\nsame :\n  \u2200 (k : String),\n    (dictGet? out k).getD [] = List.map (fun r => r) (List.filter (fun x => decide (x.road_segment_id = k)) reports)\n\u22a2 (do\n      let st'2 \u2190\n        List.foldlM\n            (fun st'1 report =>\n              dictModify (dictSetDefault st'1 report.road_segment_id []) report.road_segment_id fun cell'1 =>\n                Except.ok (cell'1 ++ [report]))\n            [] reports\n      let st'5 \u2190\n        List.foldlM\n            (fun st'4 road_id => do\n              let u'9 \u2190\n                if\n                      \u00acFlt.eq\n                            (List.foldl\n                                (fun st'6 report =>\n                                  (Flt.add st'6.fst (Flt.mul report.road_quality report.confidence),\n                                    Flt.add st'6.snd report.confidence))\n                                (Flt.lit 0, Flt.lit 0) ((dictGet? st'2 road_id).getD [])).snd\n                            (Flt.lit 0) =\n                          true then\n                    do\n                    let u'8 \u2190\n                      pyDiv\n                          (List.foldl\n                              (fun st'6 report =>\n                                (Flt.add st'6.fst (Flt.mul report.road_quality report.confidence),\n                                  Flt.add st'6.snd report.confidence))\n                              (Flt.lit 0, Flt.lit 0) ((dictGet? st'2 road_id).getD [])).fst\n                          (List.foldl\n                              (fun st'6 report =>\n                                (Flt.add st'6.fst (Flt.mul report.road_quality report.confidence),\n                                  Flt.add st'6.snd report.confidence))\n                              (Flt.lit 0, Flt.lit 0) ((dictGet? st'2 road_id).getD [])).snd\n                    Except.ok (some u'8)\n                  else Except.ok none\n              let u'11 \u2190\n                if 0 < len ((dictGet? st'2 road_id).getD []) then do\n                    let u'8 \u2190\n                      pyDiv\n                          (List.foldl\n                              (fun st'6 report =>\n                                (Flt.add st'6.fst (Flt.mul report.road_quality report.confidence),\n                                  Flt.add st'6.snd report.confidence))\n                              (Flt.lit 0, Flt.lit 0) ((dictGet? st'2 road_id).getD [])).snd\n                          (Flt.ofInt (len ((dictGet? st'2 road_id).getD [])))\n                    Except.ok (some u'8)\n                  else Except.ok none\n              Except.ok\n                  (st'4.fst ++\n                      [{ ordinal := st'4.snd, road_quality := u'9,\n                          observation_count := len ((dictGet? st'2 road_id).getD []), confidence := u'11 }],\n                    st'4.snd + 1))\n            ([], 0) road_ids\n      Except.ok st'5.fst) =\n    do\n    let st'5 \u2190\n      List.foldlM\n          (fun st'1 road_id => do\n            let u'6 \u2190\n              if\n                    \u00acFlt.eq\n                          (List.foldl\n                              (fun st'6 report =>\n                                (Flt.add st'6.fst (Flt.mul report.road_quality report.confidence),\n                                  Flt.add st'6.snd report.confidence))\n                              (Flt.lit 0, Flt.lit 0)\n                              (List.map (fun report => report)\n                                (List.filter (fun report => decide (report.road_segment_id = road_id)) reports))).snd\n                          (Flt.lit 0) =\n                        true then\n                  do\n                  let u'8 \u2190\n                    pyDiv\n                        (List.foldl\n                            (fun st'6 report =>\n                              (Flt.add st'6.fst (Flt.mul report.road_quality report.confidence),\n                                Flt.add st'6.snd report.confidence))\n                            (Flt.lit 0, Flt.lit 0)\n                            (List.map (fun report => report)\n                              (List.filter (fun report => decide (report.road_segment_id = road_id)) reports))).fst\n                        (List.foldl\n                            (fun st'6 report =>\n                              (Flt.add st'6.fst (Flt.mul report.road_quality report.confidence),\n                                Flt.add st'6.snd report.confidence))\n                            (Flt.lit 0, Flt.lit 0)\n                            (List.map (fun report => report)\n                              (List.filter (fun report => decide (report.road_segment_id = road_id)) reports))).snd\n                  Except.ok (some u'8)\n                else Except.ok none\n            let u'8 \u2190\n              if\n                    0 <\n                      len\n                        (List.map (fun report => report)\n                          (List.filter (fun report => decide (report.road_segment_id = road_id)) reports)) then\n                  do\n                  let u'8 \u2190\n                    pyDiv\n                        (List.foldl\n                            (fun st'6 report =>\n                              (Flt.add st'6.fst (Flt.mul report.road_quality report.confidence),\n                                Flt.add st'6.snd report.confidence))\n                            (Flt.lit 0, Flt.lit 0)\n                            (List.map (fun report => report)\n                              (List.filter (fun report => decide (report.road_segment_id = road_id)) reports))).snd\n                        (Flt.ofInt\n                          (len\n                            (List.map (fun report => report)\n                              (List.filter (fun report => decide (report.road_segment_id = road_id)) reports))))\n                  Except.ok (some u'8)\n                else Except.ok none\n            Except.ok\n                (st'1.fst ++\n                    [{ ordinal := st'1.snd, road_quality := u'6,\n                        observation_count :=\n                          len\n                            (List.map (fun report => report)\n                              (List.filter (fun report => decide (report.road_segment_id = road_id)) reports)),\n                        confidence := u'8 }],\n                  st'1.snd + 1))\n          ([], 0) road_ids\n    Except.ok st'5.fst",
+   "axioms": [],
+   "second_kernel": false,
+   "check_seconds": 0.18
+  },
+  {
+   "number": 5,
+   "kind": "proof",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "05-proof.lean",
+   "at": "2026-12-21T22:11:34+00:00",
+   "ok": true,
+   "stage": "proven",
+   "message": "",
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "second_kernel": true,
+   "check_seconds": 0.99
+  }
+ ],
+ "scout": {
+  "ms": 9.60132,
+  "tests": 27
+ },
+ "why": "",
+ "rewrite": 2
+}

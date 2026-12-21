@@ -1,0 +1,95 @@
+{
+ "target": "summarize_quality",
+ "language": "python",
+ "origin": "pathfinder",
+ "stage": "done",
+ "outcome": "proven",
+ "proof_gate": true,
+ "style": "rewrite",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [
+  {
+   "number": 1,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "01-rewrite.py",
+   "at": "2026-12-21T22:05:57+00:00",
+   "ok": false,
+   "stage": "translation",
+   "message": "line 116: NamedExpr expressions are not supported [(n := row.observation_count)]",
+   "timing": {
+    "old_ms": 0.0488,
+    "new_ms": 0.03849,
+    "speedup": 1.269,
+    "low": 1.257,
+    "high": 1.272,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 0.63
+  },
+  {
+   "number": 2,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "02-rewrite.py",
+   "at": "2026-12-21T22:10:23+00:00",
+   "ok": true,
+   "stage": "translation",
+   "message": "real code, shared form and Lean agree",
+   "timing": {
+    "old_ms": 0.04866,
+    "new_ms": 0.04174,
+    "speedup": 1.166,
+    "low": 1.156,
+    "high": 1.175,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 2.07
+  },
+  {
+   "number": 3,
+   "kind": "proof",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "03-proof.lean",
+   "at": "2026-12-21T22:12:29+00:00",
+   "ok": false,
+   "stage": "proof",
+   "message": "Proof.lean:38:2: error: unsolved goals\nF : Type\ninst\u271d : Flt F\nE : Ext F\npieces : List (Piece F)\nrows : List (ScoreRow F)\nqs : List (RoadQualitySegment F)\nh1 : \u2200 (xs : List (ScoreRow F)), sumInt (List.map (fun x => 1) xs) = len (List.map (fun x => 1) xs)\ncov : F\na\u271d :\n  pyIntDiv\n      (len\n        (List.map (fun row => 1)\n          (List.filter (fun row => decide (0 < if \u00acrow.observation_count = 0 then row.observation_count else 0)) rows)))\n      (len pieces) =\n    Except.ok cov\nhb :\n  List.foldl\n      (fun st x =>\n        if x.status = \"observed\" then\n          (st.fst ++ [max x.observation_count 1],\n            st.snd ++\n              [Flt.mul\n                  (match x.road_quality with\n                  | some g => if \u00acFlt.eq g (Flt.lit 0) = true then g else Flt.lit 0\n                  | none => Flt.lit 0)\n                  (Flt.ofInt (max x.observation_count 1))])\n        else st)\n      ([], []) qs =\n    (List.map (fun s => max s.observation_count 1) (List.filter (fun x => decide (x.status = \"observed\")) qs),\n      List.map\n        (fun s =>\n          Flt.mul\n            (match s.road_quality with\n            | some g => if \u00acFlt.eq g (Flt.lit 0) = true then g else Flt.lit 0\n            | none => Flt.lit 0)\n            (Flt.ofInt (max s.observation_count 1)))\n        (List.filter (fun x => decide (x.status = \"observed\")) qs))\nhs :\n  \u2200 (f g : List Int \u00d7 List F \u2192 RoadQualitySegment F \u2192 List Int \u00d7 List F) (s : List Int \u00d7 List F),\n    (\u2200 (s : List Int \u00d7 List F) (x : RoadQualitySegment F), f s x = g s x) \u2192 List.foldl f s qs = List.foldl g s qs\n\u22a2 (do\n      let u'7 \u2190\n        if \u00aclen (List.filter (fun x => decide (x.status = \"observed\")) qs) = 0 then\n            pyDiv\n              (Flt.sum\n                (List.map\n                  (fun s =>\n                    Flt.mul\n                      (match s.road_quality with\n                      | some g => if \u00acFlt.eq g (Flt.lit 0) = true then g else Flt.lit 0\n                      | none => Flt.lit 0)\n                      (Flt.ofInt (max s.observation_count 1)))\n                  (List.filter (fun x => decide (x.status = \"observed\")) qs)))\n              (Flt.ofInt\n                (sumInt\n                  (List.map (fun s => max s.observation_count 1)\n                    (List.filter (fun x => decide (x.status = \"observed\")) qs))))\n          else pure (Flt.lit 4632233691727265792)\n      pure { quality := u'7, coverage := cov }) =\n    do\n    let u'7 \u2190\n      if \u00aclen (List.filter (fun segment => decide (segment.status = \"observed\")) qs) = 0 then\n          pyDiv\n            (Flt.sum\n              (List.map\n                (fun segment =>\n                  Flt.mul\n                    (match segment.road_quality with\n                    | some got'1 => if \u00acFlt.eq got'1 (Flt.lit 0) = true then got'1 else Flt.lit 0\n                    | none => Flt.lit 0)\n                    (Flt.ofInt (max segment.observation_count 1)))\n                (List.filter (fun segment => decide (segment.status = \"observed\")) qs)))\n            (Flt.ofInt\n              (sumInt\n                (List.map (fun segment => max segment.observation_count 1)\n                  (List.filter (fun segment => decide (segment.status = \"observed\")) qs))))\n        else pure (Flt.lit 4632233691727265792)\n    pure { quality := u'7, coverage := cov }\nProof.lean:39:2: error: unsolved goals\ncase pos\nF : Type\ninst\u271d : Flt F\nE : Ext F\npieces : List (Piece F)\nrows : List (ScoreRow F)\nqs : List (RoadQualitySegment F)\nh1 : \u2200 (xs : List (ScoreRow F)), sumInt (List.map (fun x => 1) xs) = len (List.map (fun x => 1) xs)\ncov : F\na\u271d :\n  pyIntDiv\n      (len\n        (List.map (fun row => 1)\n          (List.filter (fun row => decide (0 < if \u00acrow.observation_count = 0 then row.observation_count else 0)) rows)))\n      (len pieces) =\n    Except.ok cov\nhb :\n  List.foldl\n      (fun st x =>\n        if x.status = \"observed\" then\n          (st.fst ++ [max x.observation_count 1],\n            st.snd ++\n              [Flt.mul\n                  (match x.road_quality with\n                  | some g => if \u00acFlt.eq g (Flt.lit 0) = true then g else Flt.lit 0\n                  | none => Flt.lit 0)\n                  (Flt.ofInt (max x.observation_count 1))])\n        else st)\n      ([], []) qs =\n    (List.map (fun s => max s.observation_count 1) (List.filter (fun x => decide (x.status = \"observed\")) qs),\n      List.map\n        (fun s =>\n          Flt.mul\n            (match s.road_quality with\n            | some g => if \u00acFlt.eq g (Flt.lit 0) = true then g else Flt.lit 0\n            | none => Flt.lit 0)\n            (Flt.ofInt (max s.observation_count 1)))\n        (List.filter (fun x => decide (x.status = \"observed\")) qs))\nhs :\n  \u2200 (f g : List Int \u00d7 List F \u2192 RoadQualitySegment F \u2192 List Int \u00d7 List F) (s : List Int \u00d7 List F),\n    (\u2200 (s : List Int \u00d7 List F) (x : RoadQualitySegment F), f s x = g s x) \u2192 List.foldl f s qs = List.foldl g s qs\ns : List Int \u00d7 List F\nx : RoadQualitySegment F\nh : x.status = \"observed\"\n\u22a2 Flt.mul\n      (match x.road_quality with\n      | some got'1 => if Flt.eq got'1 (Flt.lit 0) = false then got'1 else Flt.lit 0\n      | none => Flt.lit 0)\n      (Flt.ofInt (max x.observation_count 1)) =\n    Flt.mul\n      (match x.road_quality with\n      | some got'1 => if Flt.eq got'1 (Flt.lit 0) = false then got'1 else Flt.lit 0\n      | none => Flt.lit 0)\n      (Flt.ofInt (max x.observation_count 1))",
+   "axioms": [],
+   "second_kernel": false,
+   "check_seconds": 0.24
+  },
+  {
+   "number": 4,
+   "kind": "proof",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "04-proof.lean",
+   "at": "2026-12-21T22:13:21+00:00",
+   "ok": true,
+   "stage": "proven",
+   "message": "",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "second_kernel": true,
+   "check_seconds": 1.14
+  }
+ ],
+ "scout": {
+  "ms": 0.04847,
+  "tests": 27
+ },
+ "why": "",
+ "rewrite": 2
+}

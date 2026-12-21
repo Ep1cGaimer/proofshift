@@ -1,0 +1,80 @@
+{
+ "target": "summarize_quality",
+ "language": "python",
+ "origin": "pathfinder",
+ "stage": "done",
+ "outcome": "proven",
+ "proof_gate": true,
+ "style": "rewrite",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [
+  {
+   "number": 1,
+   "kind": "rewrite",
+   "by": "planted",
+   "file": "01-rewrite.py",
+   "ok": true,
+   "stage": "tests",
+   "message": "27 tests pass",
+   "timing": null
+  },
+  {
+   "number": 2,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "02-rewrite.py",
+   "at": "2026-12-21T22:09:38+00:00",
+   "ok": true,
+   "stage": "translation",
+   "message": "real code, shared form and Lean agree",
+   "timing": {
+    "old_ms": 0.04849,
+    "new_ms": 0.0367,
+    "speedup": 1.322,
+    "low": 1.307,
+    "high": 1.331,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 1.8
+  },
+  {
+   "number": 3,
+   "kind": "proof",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "03-proof.lean",
+   "at": "2026-12-21T22:10:39+00:00",
+   "ok": false,
+   "stage": "proof",
+   "message": "Proof.lean:64:2: error: unsolved goals\ncase neg\nF : Type\ninst\u271d : Flt F\nE : Ext F\npieces : List (Piece F)\nrows : List (ScoreRow F)\nqs : List (RoadQualitySegment F)\nhw : \u2200 (n : Int), (if 1 < n then n else 1) = max n 1\nhc :\n  List.foldl (fun n row => if 0 < row.observation_count then n + 1 else n) 0 rows =\n    0 +\n      sumInt\n        (List.map (fun row => 1)\n          (List.filter (fun row => decide (0 < if \u00acrow.observation_count = 0 then row.observation_count else 0)) rows))\nhs :\n  List.foldl\n      (fun st s =>\n        if s.status = \"observed\" then\n          (st.fst ++\n              [Flt.mul\n                  (match s.road_quality with\n                  | some got'2 => if \u00acFlt.eq got'2 (Flt.lit 0) = true then got'2 else Flt.lit 0\n                  | none => Flt.lit 0)\n                  (Flt.ofInt (max s.observation_count 1))],\n            st.snd + max s.observation_count 1)\n        else st)\n      ([], 0) qs =\n    ([] ++\n        List.map\n          (fun segment =>\n            Flt.mul\n              (match segment.road_quality with\n              | some got'2 => if \u00acFlt.eq got'2 (Flt.lit 0) = true then got'2 else Flt.lit 0\n              | none => Flt.lit 0)\n              (Flt.ofInt (max segment.observation_count 1)))\n          (List.filter (fun s => decide (s.status = \"observed\")) qs),\n      0 +\n        sumInt\n          (List.map (fun segment => max segment.observation_count 1)\n            (List.filter (fun s => decide (s.status = \"observed\")) qs)))\nhp :\n  len (List.filter (fun s => decide (s.status = \"observed\")) qs) \u2264\n    sumInt\n      (List.map (fun segment => max segment.observation_count 1)\n        (List.filter (fun s => decide (s.status = \"observed\")) qs))\nhn : 0 \u2264 len (List.filter (fun s => decide (s.status = \"observed\")) qs)\nite_pair :\n  \u2200 (c : Prop) [inst : Decidable c] (a b : List F \u00d7 Int),\n    ((if c then a else b).fst, (if c then a else b).snd) = if c then a else b\nh : \u00aclen (List.filter (fun s => decide (s.status = \"observed\")) qs) = 0\nh2 :\n  0 <\n    sumInt\n      (List.map (fun segment => max segment.observation_count 1)\n        (List.filter (fun s => decide (s.status = \"observed\")) qs))\n\u22a2 (do\n      let u'4 \u2190\n        pyIntDiv\n            (sumInt\n              (List.map (fun row => 1)\n                (List.filter (fun row => decide (0 < if \u00acrow.observation_count = 0 then row.observation_count else 0))\n                  rows)))\n            (len pieces)\n      let u'9 \u2190\n        pyDiv\n            (Flt.sum\n              (List.map\n                (fun segment =>\n                  Flt.mul\n                    (match segment.road_quality with\n                    | some got'2 => if \u00acFlt.eq got'2 (Flt.lit 0) = true then got'2 else Flt.lit 0\n                    | none => Flt.lit 0)\n                    (Flt.ofInt (max segment.observation_count 1)))\n                (List.filter (fun s => decide (s.status = \"observed\")) qs)))\n            (Flt.ofInt\n              (sumInt\n                (List.map (fun segment => max segment.observation_count 1)\n                  (List.filter (fun s => decide (s.status = \"observed\")) qs))))\n      Except.ok { quality := u'9, coverage := u'4 }) =\n    do\n    let u'1 \u2190\n      pyIntDiv\n          (sumInt\n            (List.map (fun row => 1)\n              (List.filter (fun row => decide (0 < if \u00acrow.observation_count = 0 then row.observation_count else 0))\n                rows)))\n          (len pieces)\n    let u'3 \u2190\n      pyDiv\n          (Flt.sum\n            (List.map\n              (fun segment =>\n                Flt.mul\n                  (match segment.road_quality with\n                  | some got'2 => if \u00acFlt.eq got'2 (Flt.lit 0) = true then got'2 else Flt.lit 0\n                  | none => Flt.lit 0)\n                  (Flt.ofInt (max segment.observation_count 1)))\n              (List.filter (fun s => decide (s.status = \"observed\")) qs)))\n          (Flt.ofInt\n            (sumInt\n              (List.map (fun segment => max segment.observation_count 1)\n                (List.filter (fun s => decide (s.status = \"observed\")) qs))))\n    Except.ok { quality := u'3, coverage := u'1 }\nF : Type\ninst\u271d : Flt F\nE : Ext F\npieces : List (Piece F)\nrows : List (ScoreRow F)\nqs : List (RoadQualitySegment F)\nhw : \u2200 (n : Int), (if 1 < n then n else 1) = max n 1\nhc :\n  List.foldl (fun n row => if 0 < row.observation_count then n + 1 else n) 0 rows =\n    0 +\n      sumInt\n        (List.map (fun row => 1)\n          (List.filter (fun row => decide (0 < if \u00acrow.observation_count = 0 then row.observation_count else 0)) rows))\nhs :\n  List.foldl\n      (fun st s =>\n        if s.status = \"observed\" then\n          (st.fst ++\n              [Flt.mul\n                  (match s.road_quality with\n                  | some got'2 => if \u00acFlt.eq got'2 (Flt.lit 0) = true then got'2 else Flt.lit 0\n                  | none => Flt.lit 0)\n                  (Flt.ofInt (max s.observation_count 1))],\n            st.snd + max s.observation_count 1)\n        else st)\n      ([], 0) qs =\n    ([] ++\n        List.map\n          (fun segment =>\n            Flt.mul\n              (match segment.road_quality with\n              | some got'2 => if \u00acFlt.eq got'2 (Flt.lit 0) = true then got'2 else Flt.lit 0\n              | none => Flt.lit 0)\n              (Flt.ofInt (max segment.observation_count 1)))\n          (List.filter (fun s => decide (s.status = \"observed\")) qs),\n      0 +\n        sumInt\n          (List.map (fun segment => max segment.observation_count 1)\n            (List.filter (fun s => decide (s.status = \"observed\")) qs)))\nhp :\n  len (List.filter (fun s => decide (s.status = \"observed\")) qs) \u2264\n    sumInt\n      (List.map (fun segment => max segment.observation_count 1)\n        (List.filter (fun s => decide (s.status = \"observed\")) qs))\nhn : 0 \u2264 len (List.filter (fun s => decide (s.status = \"observed\")) qs)\nite_pair :\n  \u2200 (c : Prop) [inst : Decidable c] (a b : List F \u00d7 Int),\n    ((if c then a else b).fst, (if c then a else b).snd) = if c then a else b\n\u22a2 (do\n      let u'4 \u2190\n        pyIntDiv\n            (0 +\n              sumInt\n                (List.map (fun row => 1)\n                  (List.filter (fun row => decide (0 < if \u00acrow.observation_count = 0 then row.observation_count else 0))\n                    rows)))\n            (len pieces)\n      let u'9 \u2190\n        if\n              0 <\n                (List.foldl\n                    (fun st'5 segment =>\n                      if segment.status = \"observed\" then\n                        (st'5.fst ++\n                            [Flt.mul\n                                (match segment.road_quality with\n                                | some got'1 => if \u00acFlt.eq got'1 (Flt.lit 0) = true then got'1 else Flt.lit 0\n                                | none => Flt.lit 0)\n                                (Flt.ofInt (max segment.observation_count 1))],\n                          st'5.snd + max segment.observation_count 1)\n                      else (st'5.fst, st'5.snd))\n                    ([], 0) qs).snd then\n            pyDiv\n              (Flt.sum\n                (List.foldl\n                    (fun st'5 segment =>\n                      if segment.status = \"observed\" then\n                        (st'5.fst ++\n                            [Flt.mul\n                                (match segment.road_quality with\n                                | some got'1 => if \u00acFlt.eq got'1 (Flt.lit 0) = true then got'1 else Flt.lit 0\n                                | none => Flt.lit 0)\n                                (Flt.ofInt (max segment.observation_count 1))],\n                          st'5.snd + max segment.observation_count 1)\n                      else (st'5.fst, st'5.snd))\n                    ([], 0) qs).fst)\n              (Flt.ofInt\n                (List.foldl\n                    (fun st'5 segment =>\n                      if segment.status = \"observed\" then\n                        (st'5.fst ++\n                            [Flt.mul\n                                (match segment.road_quality with\n                                | some got'1 => if \u00acFlt.eq got'1 (Flt.lit 0) = true then got'1 else Flt.lit 0\n                                | none => Flt.lit 0)\n                                (Flt.ofInt (max segment.observation_count 1))],\n                          st'5.snd + max segment.observation_count 1)\n                      else (st'5.fst, st'5.snd))\n                    ([], 0) qs).snd)\n          else Except.ok (Flt.lit 4632233691727265792)\n      Except.ok { quality := u'9, coverage := u'4 }) =\n    do\n    let u'1 \u2190\n      pyIntDiv\n          (sumInt\n            (List.map (fun row => 1)\n              (List.filter (fun row => decide (0 < if \u00acrow.observation_count = 0 then row.observation_count else 0))\n                rows)))\n          (len pieces)\n    let u'3 \u2190\n      if \u00aclen (List.filter (fun segment => decide (segment.status = \"observed\")) qs) = 0 then\n          pyDiv\n            (Flt.sum\n              (List.map\n                (fun segment =>\n                  Flt.mul\n                    (match segment.road_quality with\n                    | some got'1 => if \u00acFlt.eq got'1 (Flt.lit 0) = true then got'1 else Flt.lit 0\n                    | none => Flt.lit 0)\n                    (Flt.ofInt (max segment.observation_count 1)))\n                (List.filter (fun segment => decide (segment.status = \"observed\")) qs)))\n            (Flt.ofInt\n              (sumInt\n                (List.map (fun segment => max segment.observation_count 1)\n                  (List.filter (fun segment => decide (segment.status = \"observed\")) qs))))\n        else Except.ok (Flt.lit 4632233691727265792)\n    Except.ok { quality := u'3, coverage := u'1 }",
+   "axioms": [],
+   "second_kernel": false,
+   "check_seconds": 0.26
+  },
+  {
+   "number": 4,
+   "kind": "proof",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "04-proof.lean",
+   "at": "2026-12-21T22:10:57+00:00",
+   "ok": true,
+   "stage": "proven",
+   "message": "",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "second_kernel": true,
+   "check_seconds": 1.3
+  }
+ ],
+ "rewrite": 2,
+ "why": ""
+}

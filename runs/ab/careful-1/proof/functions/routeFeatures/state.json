@@ -1,0 +1,102 @@
+{
+ "target": "routeFeatures",
+ "language": "typescript",
+ "origin": "pathfinder",
+ "stage": "done",
+ "outcome": "proven",
+ "proof_gate": true,
+ "style": "rewrite",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [
+  {
+   "number": 1,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "01-rewrite.ts",
+   "at": "2026-12-21T22:04:26+00:00",
+   "ok": false,
+   "stage": "translation",
+   "message": "line 38: changing part of a value in place is not supported; build a new one [point[0] = point[1]]",
+   "timing": {
+    "old_ms": 0.34556,
+    "new_ms": 0.13972,
+    "speedup": 2.585,
+    "low": 2.465,
+    "high": 2.64,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 1.63
+  },
+  {
+   "number": 2,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "02-rewrite.ts",
+   "at": "2026-12-21T22:12:40+00:00",
+   "ok": true,
+   "stage": "translation",
+   "message": "real code, shared form and Lean agree",
+   "timing": {
+    "old_ms": 0.55899,
+    "new_ms": 0.23437,
+    "speedup": 2.273,
+    "low": 2.138,
+    "high": 2.464,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 3.97
+  },
+  {
+   "number": 3,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "03-rewrite.ts",
+   "at": "2026-12-21T22:12:59+00:00",
+   "ok": true,
+   "stage": "translation",
+   "message": "real code, shared form and Lean agree",
+   "timing": {
+    "old_ms": 0.34034,
+    "new_ms": 0.17425,
+    "speedup": 1.959,
+    "low": 1.919,
+    "high": 2.0,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 4.58
+  },
+  {
+   "number": 4,
+   "kind": "proof",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "04-proof.lean",
+   "at": "2026-12-21T22:13:29+00:00",
+   "ok": true,
+   "stage": "proven",
+   "message": "",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "second_kernel": true,
+   "check_seconds": 0.84
+  }
+ ],
+ "scout": {
+  "ms": 0.24574,
+  "tests": 27
+ },
+ "why": "",
+ "rewrite": 3
+}

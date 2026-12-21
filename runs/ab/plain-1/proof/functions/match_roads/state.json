@@ -1,0 +1,102 @@
+{
+ "target": "match_roads",
+ "language": "python",
+ "origin": "added",
+ "stage": "done",
+ "outcome": "proven",
+ "proof_gate": true,
+ "style": "rewrite_plain",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [
+  {
+   "number": 1,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "01-rewrite.py",
+   "at": "2026-12-21T22:04:35+00:00",
+   "ok": false,
+   "stage": "translation",
+   "message": "line 91: can't combine list[str] and int [[''] * len(pieces)]",
+   "timing": {
+    "old_ms": 8.39994,
+    "new_ms": 0.79302,
+    "speedup": 10.674,
+    "low": 10.551,
+    "high": 10.807,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 0.73
+  },
+  {
+   "number": 2,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "02-rewrite.py",
+   "at": "2026-12-21T22:10:54+00:00",
+   "ok": true,
+   "stage": "translation",
+   "message": "real code, shared form and Lean agree",
+   "timing": {
+    "old_ms": 8.82072,
+    "new_ms": 3.88384,
+    "speedup": 2.271,
+    "low": 2.229,
+    "high": 2.294,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 4.68
+  },
+  {
+   "number": 3,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "03-rewrite.py",
+   "at": "2026-12-21T22:11:23+00:00",
+   "ok": true,
+   "stage": "translation",
+   "message": "real code, shared form and Lean agree",
+   "timing": {
+    "old_ms": 8.86127,
+    "new_ms": 4.05935,
+    "speedup": 2.243,
+    "low": 2.094,
+    "high": 2.269,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 6.35
+  },
+  {
+   "number": 4,
+   "kind": "proof",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "04-proof.lean",
+   "at": "2026-12-21T22:11:36+00:00",
+   "ok": true,
+   "stage": "proven",
+   "message": "",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "second_kernel": true,
+   "check_seconds": 1.09
+  }
+ ],
+ "scout": {
+  "ms": 8.3254,
+  "tests": 27
+ },
+ "why": "",
+ "rewrite": 3
+}

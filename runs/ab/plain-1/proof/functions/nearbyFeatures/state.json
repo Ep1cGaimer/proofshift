@@ -1,0 +1,102 @@
+{
+ "target": "nearbyFeatures",
+ "language": "typescript",
+ "origin": "pathfinder",
+ "stage": "done",
+ "outcome": "proven",
+ "proof_gate": true,
+ "style": "rewrite_plain",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [
+  {
+   "number": 1,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "01-rewrite.ts",
+   "at": "2026-12-21T22:04:36+00:00",
+   "ok": false,
+   "stage": "translation",
+   "message": "line 30: str has no field length [text.length]",
+   "timing": {
+    "old_ms": 0.39984,
+    "new_ms": 0.14534,
+    "speedup": 2.673,
+    "low": 2.552,
+    "high": 2.875,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 1.63
+  },
+  {
+   "number": 2,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "02-rewrite.ts",
+   "at": "2026-12-21T22:11:20+00:00",
+   "ok": false,
+   "stage": "translation",
+   "message": "line 29: an arrow function may hold const lines and one return; use a for loop for more [(segment) => { const coordinates: Position[] = []; for (const point of polyline.]",
+   "timing": {
+    "old_ms": 0.47766,
+    "new_ms": 0.31919,
+    "speedup": 1.487,
+    "low": 1.451,
+    "high": 1.588,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 3.16
+  },
+  {
+   "number": 3,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "03-rewrite.ts",
+   "at": "2026-12-21T22:12:21+00:00",
+   "ok": true,
+   "stage": "translation",
+   "message": "real code, shared form and Lean agree",
+   "timing": {
+    "old_ms": 0.46252,
+    "new_ms": 0.33652,
+    "speedup": 1.389,
+    "low": 1.338,
+    "high": 1.451,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 5.12
+  },
+  {
+   "number": 4,
+   "kind": "proof",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "04-proof.lean",
+   "at": "2026-12-21T22:13:38+00:00",
+   "ok": true,
+   "stage": "proven",
+   "message": "",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "second_kernel": true,
+   "check_seconds": 0.83
+  }
+ ],
+ "scout": {
+  "ms": 0.2573,
+  "tests": 26
+ },
+ "why": "",
+ "rewrite": 3
+}

@@ -1,0 +1,42 @@
+{
+ "target": "selectedBounds",
+ "language": "typescript",
+ "origin": "pathfinder",
+ "stage": "done",
+ "outcome": "accepted without proof",
+ "proof_gate": false,
+ "style": "rewrite_plain",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [
+  {
+   "number": 1,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "01-rewrite.ts",
+   "at": "2026-12-21T22:04:39+00:00",
+   "ok": true,
+   "stage": "timing",
+   "message": "4.73 times as fast (95% range 4.61 to 4.89)",
+   "timing": {
+    "old_ms": 0.1396,
+    "new_ms": 0.02967,
+    "speedup": 4.727,
+    "low": 4.605,
+    "high": 4.886,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 1.44
+  }
+ ],
+ "scout": {
+  "ms": 0.15058,
+  "tests": 26
+ },
+ "rewrite": 1,
+ "why": ""
+}

@@ -1,0 +1,81 @@
+{
+ "target": "summarize_quality",
+ "language": "python",
+ "origin": "pathfinder",
+ "stage": "done",
+ "outcome": "proven",
+ "proof_gate": true,
+ "style": "rewrite_plain",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [
+  {
+   "number": 1,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "01-rewrite.py",
+   "at": "2026-12-21T22:04:03+00:00",
+   "ok": false,
+   "stage": "translation",
+   "message": "line 118: give an empty list a type, such as `rows: list[int] = []` [[]]",
+   "timing": {
+    "old_ms": 0.04869,
+    "new_ms": 0.04091,
+    "speedup": 1.204,
+    "low": 1.19,
+    "high": 1.209,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 0.91
+  },
+  {
+   "number": 2,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "02-rewrite.py",
+   "at": "2026-12-21T22:09:20+00:00",
+   "ok": true,
+   "stage": "translation",
+   "message": "real code, shared form and Lean agree",
+   "timing": {
+    "old_ms": 0.04888,
+    "new_ms": 0.03557,
+    "speedup": 1.371,
+    "low": 1.36,
+    "high": 1.385,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 2.45
+  },
+  {
+   "number": 3,
+   "kind": "proof",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "03-proof.lean",
+   "at": "2026-12-21T22:11:24+00:00",
+   "ok": true,
+   "stage": "proven",
+   "message": "",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "second_kernel": true,
+   "check_seconds": 1.19
+  }
+ ],
+ "scout": {
+  "ms": 0.04845,
+  "tests": 27
+ },
+ "why": "",
+ "rewrite": 2
+}

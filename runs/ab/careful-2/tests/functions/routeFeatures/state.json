@@ -1,0 +1,42 @@
+{
+ "target": "routeFeatures",
+ "language": "typescript",
+ "origin": "pathfinder",
+ "stage": "done",
+ "outcome": "accepted without proof",
+ "proof_gate": false,
+ "style": "rewrite",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [
+  {
+   "number": 1,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "01-rewrite.ts",
+   "at": "2026-12-21T22:06:04+00:00",
+   "ok": true,
+   "stage": "timing",
+   "message": "2.66 times as fast (95% range 2.61 to 2.80)",
+   "timing": {
+    "old_ms": 0.5128,
+    "new_ms": 0.19062,
+    "speedup": 2.66,
+    "low": 2.609,
+    "high": 2.796,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 1.77
+  }
+ ],
+ "scout": {
+  "ms": 0.23831,
+  "tests": 27
+ },
+ "rewrite": 1,
+ "why": ""
+}

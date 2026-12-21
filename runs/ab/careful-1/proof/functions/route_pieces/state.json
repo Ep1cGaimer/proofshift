@@ -1,0 +1,102 @@
+{
+ "target": "route_pieces",
+ "language": "python",
+ "origin": "pathfinder",
+ "stage": "done",
+ "outcome": "proven",
+ "proof_gate": true,
+ "style": "rewrite",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [
+  {
+   "number": 1,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "01-rewrite.py",
+   "at": "2026-12-21T22:02:25+00:00",
+   "ok": false,
+   "stage": "translation",
+   "message": "line 26: polyline is not defined on every path to here [polyline]",
+   "timing": {
+    "old_ms": 13.12039,
+    "new_ms": 11.09412,
+    "speedup": 1.179,
+    "low": 1.175,
+    "high": 1.191,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 1.35
+  },
+  {
+   "number": 2,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "02-rewrite.py",
+   "at": "2026-12-21T22:10:20+00:00",
+   "ok": false,
+   "stage": "translation",
+   "message": "line 42: can't combine str and str [second_key < first_key]",
+   "timing": {
+    "old_ms": 14.22641,
+    "new_ms": 12.10482,
+    "speedup": 1.173,
+    "low": 1.151,
+    "high": 1.182,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 2.08
+  },
+  {
+   "number": 3,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "03-rewrite.py",
+   "at": "2026-12-21T22:10:56+00:00",
+   "ok": true,
+   "stage": "translation",
+   "message": "real code, shared form and Lean agree",
+   "timing": {
+    "old_ms": 13.50854,
+    "new_ms": 11.90723,
+    "speedup": 1.145,
+    "low": 1.129,
+    "high": 1.159,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 7.2
+  },
+  {
+   "number": 4,
+   "kind": "proof",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "04-proof.lean",
+   "at": "2026-12-21T22:11:38+00:00",
+   "ok": true,
+   "stage": "proven",
+   "message": "",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "second_kernel": true,
+   "check_seconds": 1.33
+  }
+ ],
+ "scout": {
+  "ms": 13.17447,
+  "tests": 26
+ },
+ "why": "",
+ "rewrite": 3
+}

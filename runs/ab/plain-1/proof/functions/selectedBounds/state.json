@@ -1,0 +1,81 @@
+{
+ "target": "selectedBounds",
+ "language": "typescript",
+ "origin": "pathfinder",
+ "stage": "done",
+ "outcome": "proven",
+ "proof_gate": true,
+ "style": "rewrite_plain",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [
+  {
+   "number": 1,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "01-rewrite.ts",
+   "at": "2026-12-21T22:04:39+00:00",
+   "ok": false,
+   "stage": "translation",
+   "message": "line 50: str has no field length [text.length]",
+   "timing": {
+    "old_ms": 0.1396,
+    "new_ms": 0.02967,
+    "speedup": 4.727,
+    "low": 4.605,
+    "high": 4.886,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 1.44
+  },
+  {
+   "number": 2,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "02-rewrite.ts",
+   "at": "2026-12-21T22:10:41+00:00",
+   "ok": true,
+   "stage": "translation",
+   "message": "real code, shared form and Lean agree",
+   "timing": {
+    "old_ms": 0.19649,
+    "new_ms": 0.0802,
+    "speedup": 2.349,
+    "low": 2.285,
+    "high": 2.419,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 2.7
+  },
+  {
+   "number": 3,
+   "kind": "proof",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "03-proof.lean",
+   "at": "2026-12-21T22:12:26+00:00",
+   "ok": true,
+   "stage": "proven",
+   "message": "",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "second_kernel": true,
+   "check_seconds": 1.04
+  }
+ ],
+ "scout": {
+  "ms": 0.15058,
+  "tests": 26
+ },
+ "why": "",
+ "rewrite": 2
+}

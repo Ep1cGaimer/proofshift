@@ -1,0 +1,42 @@
+{
+ "target": "score_by_road",
+ "language": "python",
+ "origin": "added",
+ "stage": "done",
+ "outcome": "accepted without proof",
+ "proof_gate": false,
+ "style": "rewrite_plain",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [
+  {
+   "number": 1,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "01-rewrite.py",
+   "at": "2026-12-21T22:04:34+00:00",
+   "ok": true,
+   "stage": "timing",
+   "message": "18.59 times as fast (95% range 18.17 to 19.22)",
+   "timing": {
+    "old_ms": 9.7364,
+    "new_ms": 0.52724,
+    "speedup": 18.587,
+    "low": 18.173,
+    "high": 19.219,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 0.79
+  }
+ ],
+ "scout": {
+  "ms": 9.60113,
+  "tests": 27
+ },
+ "rewrite": 1,
+ "why": ""
+}

@@ -1,0 +1,8 @@
+{
+ "note": "Reported by the tool that ran each model session. Tokens include everything a session read again on every turn, not only what it wrote. Seconds are from the session's start to its report, with four or nine sessions at once on one 4-core machine.",
+ "careful-1": {"rewriter": {"tokens": 193583, "seconds": 144}, "prover-a": {"tokens": 230551, "seconds": 187}, "prover-b": {"tokens": 259065, "seconds": 438}},
+ "careful-2": {"rewriter": {"tokens": 211717, "seconds": 243}, "prover-a": {"tokens": 241028, "seconds": 290}, "prover-b": {"tokens": 284059, "seconds": 865}},
+ "plain-1": {"rewriter": {"tokens": 200159, "seconds": 155}, "prover-a": {"tokens": 248930, "seconds": 310}, "prover-b": {"tokens": 254186, "seconds": 510}},
+ "plain-2": {"rewriter": {"tokens": 196531, "seconds": 130}, "prover-a": {"tokens": 227571, "seconds": 184}, "prover-b": {"tokens": 261129, "seconds": 653}},
+ "planted": {"prover": {"tokens": 250789, "seconds": 336}}
+}

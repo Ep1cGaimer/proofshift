@@ -1,0 +1,42 @@
+{
+ "target": "nearbyFeatures",
+ "language": "typescript",
+ "origin": "pathfinder",
+ "stage": "done",
+ "outcome": "accepted without proof",
+ "proof_gate": false,
+ "style": "rewrite",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [
+  {
+   "number": 1,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "01-rewrite.ts",
+   "at": "2026-12-21T22:06:02+00:00",
+   "ok": true,
+   "stage": "timing",
+   "message": "2.01 times as fast (95% range 1.92 to 2.11)",
+   "timing": {
+    "old_ms": 0.49234,
+    "new_ms": 0.24722,
+    "speedup": 2.007,
+    "low": 1.924,
+    "high": 2.11,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 1.9
+  }
+ ],
+ "scout": {
+  "ms": 0.26257,
+  "tests": 26
+ },
+ "rewrite": 1,
+ "why": ""
+}

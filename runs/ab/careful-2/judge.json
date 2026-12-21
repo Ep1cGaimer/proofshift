@@ -1,0 +1,367 @@
+{
+ "tests/latency_summary": {
+  "outcome": "accepted without proof",
+  "attempt": 1,
+  "verdict": "same",
+  "ordinary": {
+   "cases": 4027,
+   "different": 0,
+   "original_fails": 741,
+   "first": null
+  },
+  "exotic": {
+   "cases": 2000,
+   "different": 0,
+   "original_fails": 374,
+   "first": null
+  }
+ },
+ "tests/match_roads": {
+  "outcome": "accepted without proof",
+  "attempt": 1,
+  "verdict": "same",
+  "ordinary": {
+   "cases": 4027,
+   "different": 0,
+   "original_fails": 110,
+   "first": null
+  },
+  "exotic": {
+   "cases": 2000,
+   "different": 0,
+   "original_fails": 411,
+   "first": null
+  }
+ },
+ "tests/merge_segments": {
+  "outcome": "accepted without proof",
+  "attempt": 1,
+  "verdict": "wrong",
+  "ordinary": {
+   "cases": 4027,
+   "different": 38,
+   "original_fails": 76,
+   "first": {
+    "input": "[[{'ordinal': -1, 'points': [(10.0, 20.001)], 'wkt': 'route-2', 'encoded_polyline': 'izc|@sacyB', 'segment_hash': ''}, {'ordinal': 2, 'points': [(10.0, 20.001), (10.001, 20.0)], 'wkt': '\u00e9', 'encoded_polyline': '', 'segment_hash': 'route-1'}, {'ordinal': 1, 'points': [], 'wkt': '\u00e9', 'encoded_polyline': '~hlhE_esx[', 'segment_hash': 'route-1'}, {'ordinal': -1, 'points': [(-33.0, 151.0), (0.0, 0.0), (10.0, 20.0), (10.0, 20.001), (-33.0, 151.0), (-33.0, 151.0), (10.0005, 20.0005), (0.0, 0.0), (10.0005, 20.0005), (1000000.0, 50.0), (-33.0, 151.0), (-33.0, 151.0)], 'wkt': '\u00e9', 'encoded_polyline': 'iwb|@{eayBhsAkFcBbBbBcBhFxw@', 'segment_hash': 'route-2'}, {'ordinal': 0, 'points': [(10.0, 20.001), (10.0, 20.0)], 'wkt': 'route-2', 'encoded_polyline': 'cf`|@cjayBchAvj@fkA{m@', 'segment_hash': '\u00e9'}], [{'ordinal': 1, 'road_quality': -0.35, 'observation_count': 0, 'confidence': -4.0}, {'ordinal': 3, 'road_quality': 0.7, 'observation_count': 2, 'confidence': None}]]",
+    "old": "{'ok': [['_c`|@gmayBgEfE', None, 0, '0000000000000000', 'unknown'], ['', ['bfd3333333333333'], 0, 'c010000000000000', 'observed'], ['~hlhE_esx[_ilhE~dsx[_c`|@_gayB?gE~lmeGwvp~W??cpmeGzyp~Wbf`|@bjayBcf`|@cjayB{wq}kgyD{gbvD~h`dtgyD_qmgR??_mmeG~|p~W', None, 0, '0000000000000000', 'unknown']]}",
+    "new": "{'err': 'index'}"
+   }
+  },
+  "exotic": {
+   "cases": 2000,
+   "different": 18,
+   "original_fails": 560,
+   "first": {
+    "input": "[[{'ordinal': 0, 'points': [], 'wkt': 'route-0', 'encoded_polyline': 'cf`|@cjayB', 'segment_hash': 'route-1'}], [{'ordinal': 2, 'road_quality': 9007199254740992.0, 'observation_count': 0, 'confidence': 3.0}, {'ordinal': 5, 'road_quality': 95.74, 'observation_count': 40, 'confidence': -inf}, {'ordinal': 5, 'road_quality': 95.74, 'observation_count': 40, 'confidence': -inf}, {'ordinal': 2, 'road_quality': 9007199254740992.0, 'observation_count': 0, 'confidence': 3.0}]]",
+    "old": "{'ok': [['', None, 0, '0000000000000000', 'unknown']]}",
+    "new": "{'err': 'index'}"
+   }
+  }
+ },
+ "tests/nearbyFeatures": {
+  "outcome": "accepted without proof",
+  "attempt": 1,
+  "verdict": "same",
+  "ordinary": {
+   "cases": 4026,
+   "different": 0,
+   "original_fails": 0,
+   "first": null
+  },
+  "exotic": {
+   "cases": 2000,
+   "different": 0,
+   "original_fails": 0,
+   "first": null
+  }
+ },
+ "tests/routeFeatures": {
+  "outcome": "accepted without proof",
+  "attempt": 1,
+  "verdict": "same",
+  "ordinary": {
+   "cases": 4027,
+   "different": 0,
+   "original_fails": 0,
+   "first": null
+  },
+  "exotic": {
+   "cases": 2000,
+   "different": 0,
+   "original_fails": 0,
+   "first": null
+  }
+ },
+ "tests/route_chunks": {
+  "outcome": "accepted without proof",
+  "attempt": 1,
+  "verdict": "same",
+  "ordinary": {
+   "cases": 4026,
+   "different": 0,
+   "original_fails": 883,
+   "first": null
+  },
+  "exotic": {
+   "cases": 2000,
+   "different": 0,
+   "original_fails": 500,
+   "first": null
+  }
+ },
+ "tests/route_pieces": {
+  "outcome": "accepted without proof",
+  "attempt": 1,
+  "verdict": "same",
+  "ordinary": {
+   "cases": 4026,
+   "different": 0,
+   "original_fails": 522,
+   "first": null
+  },
+  "exotic": {
+   "cases": 2000,
+   "different": 0,
+   "original_fails": 358,
+   "first": null
+  }
+ },
+ "tests/score_by_proximity": {
+  "outcome": "accepted without proof",
+  "attempt": 1,
+  "verdict": "same",
+  "ordinary": {
+   "cases": 4027,
+   "different": 0,
+   "original_fails": 115,
+   "first": null
+  },
+  "exotic": {
+   "cases": 2000,
+   "different": 0,
+   "original_fails": 443,
+   "first": null
+  }
+ },
+ "tests/score_by_road": {
+  "outcome": "accepted without proof",
+  "attempt": 1,
+  "verdict": "same",
+  "ordinary": {
+   "cases": 4027,
+   "different": 0,
+   "original_fails": 0,
+   "first": null
+  },
+  "exotic": {
+   "cases": 2000,
+   "different": 0,
+   "original_fails": 0,
+   "first": null
+  }
+ },
+ "tests/selectedBounds": {
+  "outcome": "accepted without proof",
+  "attempt": 1,
+  "verdict": "same",
+  "ordinary": {
+   "cases": 4026,
+   "different": 0,
+   "original_fails": 0,
+   "first": null
+  },
+  "exotic": {
+   "cases": 2000,
+   "different": 0,
+   "original_fails": 0,
+   "first": null
+  }
+ },
+ "tests/summarize_quality": {
+  "outcome": "accepted without proof",
+  "attempt": 1,
+  "verdict": "same",
+  "ordinary": {
+   "cases": 4027,
+   "different": 0,
+   "original_fails": 743,
+   "first": null
+  },
+  "exotic": {
+   "cases": 2000,
+   "different": 0,
+   "original_fails": 381,
+   "first": null
+  }
+ },
+ "proof/latency_summary": {
+  "outcome": "proven",
+  "attempt": 1,
+  "verdict": "same",
+  "ordinary": {
+   "cases": 4027,
+   "different": 0,
+   "original_fails": 741,
+   "first": null
+  },
+  "exotic": {
+   "cases": 2000,
+   "different": 0,
+   "original_fails": 374,
+   "first": null
+  }
+ },
+ "proof/match_roads": {
+  "outcome": "proven",
+  "attempt": 2,
+  "verdict": "same",
+  "ordinary": {
+   "cases": 4027,
+   "different": 0,
+   "original_fails": 110,
+   "first": null
+  },
+  "exotic": {
+   "cases": 2000,
+   "different": 0,
+   "original_fails": 411,
+   "first": null
+  }
+ },
+ "proof/nearbyFeatures": {
+  "outcome": "proven",
+  "attempt": 2,
+  "verdict": "same",
+  "ordinary": {
+   "cases": 4026,
+   "different": 0,
+   "original_fails": 0,
+   "first": null
+  },
+  "exotic": {
+   "cases": 2000,
+   "different": 0,
+   "original_fails": 0,
+   "first": null
+  }
+ },
+ "proof/routeFeatures": {
+  "outcome": "proven",
+  "attempt": 3,
+  "verdict": "same",
+  "ordinary": {
+   "cases": 4027,
+   "different": 0,
+   "original_fails": 0,
+   "first": null
+  },
+  "exotic": {
+   "cases": 2000,
+   "different": 0,
+   "original_fails": 0,
+   "first": null
+  }
+ },
+ "proof/route_chunks": {
+  "outcome": "proven",
+  "attempt": 3,
+  "verdict": "same",
+  "ordinary": {
+   "cases": 4026,
+   "different": 0,
+   "original_fails": 883,
+   "first": null
+  },
+  "exotic": {
+   "cases": 2000,
+   "different": 0,
+   "original_fails": 500,
+   "first": null
+  }
+ },
+ "proof/route_pieces": {
+  "outcome": "proven",
+  "attempt": 4,
+  "verdict": "same",
+  "ordinary": {
+   "cases": 4026,
+   "different": 0,
+   "original_fails": 522,
+   "first": null
+  },
+  "exotic": {
+   "cases": 2000,
+   "different": 0,
+   "original_fails": 358,
+   "first": null
+  }
+ },
+ "proof/score_by_proximity": {
+  "outcome": "proven",
+  "attempt": 2,
+  "verdict": "same",
+  "ordinary": {
+   "cases": 4027,
+   "different": 0,
+   "original_fails": 115,
+   "first": null
+  },
+  "exotic": {
+   "cases": 2000,
+   "different": 0,
+   "original_fails": 443,
+   "first": null
+  }
+ },
+ "proof/score_by_road": {
+  "outcome": "proven",
+  "attempt": 1,
+  "verdict": "same",
+  "ordinary": {
+   "cases": 4027,
+   "different": 0,
+   "original_fails": 0,
+   "first": null
+  },
+  "exotic": {
+   "cases": 2000,
+   "different": 0,
+   "original_fails": 0,
+   "first": null
+  }
+ },
+ "proof/selectedBounds": {
+  "outcome": "proven",
+  "attempt": 1,
+  "verdict": "same",
+  "ordinary": {
+   "cases": 4026,
+   "different": 0,
+   "original_fails": 0,
+   "first": null
+  },
+  "exotic": {
+   "cases": 2000,
+   "different": 0,
+   "original_fails": 0,
+   "first": null
+  }
+ },
+ "proof/summarize_quality": {
+  "outcome": "proven",
+  "attempt": 2,
+  "verdict": "same",
+  "ordinary": {
+   "cases": 4027,
+   "different": 0,
+   "original_fails": 743,
+   "first": null
+  },
+  "exotic": {
+   "cases": 2000,
+   "different": 0,
+   "original_fails": 381,
+   "first": null
+  }
+ }
+}

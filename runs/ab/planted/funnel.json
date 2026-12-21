@@ -1,0 +1,42 @@
+{
+ "latency_summary": {
+  "tests": false,
+  "timing": null,
+  "speedup": null
+ },
+ "match_roads": {
+  "tests": true,
+  "timing": true,
+  "speedup": 1.597
+ },
+ "merge_segments": {
+  "tests": true,
+  "timing": false,
+  "speedup": 1.027
+ },
+ "routeFeatures": {
+  "tests": true,
+  "timing": false,
+  "speedup": 0.895
+ },
+ "route_pieces": {
+  "tests": true,
+  "timing": false,
+  "speedup": 1.072
+ },
+ "score_by_proximity": {
+  "tests": true,
+  "timing": true,
+  "speedup": 1.339
+ },
+ "score_by_road": {
+  "tests": true,
+  "timing": true,
+  "speedup": 14.834
+ },
+ "summarize_quality": {
+  "tests": true,
+  "timing": true,
+  "speedup": 1.517
+ }
+}

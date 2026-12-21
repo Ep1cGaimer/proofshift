@@ -1,0 +1,81 @@
+{
+ "target": "score_by_proximity",
+ "language": "python",
+ "origin": "added",
+ "stage": "done",
+ "outcome": "proven",
+ "proof_gate": true,
+ "style": "rewrite_plain",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [
+  {
+   "number": 1,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "01-rewrite.py",
+   "at": "2026-12-21T22:04:06+00:00",
+   "ok": false,
+   "stage": "translation",
+   "message": "line 24: math is not defined on every path to here [math]",
+   "timing": {
+    "old_ms": 6.8718,
+    "new_ms": 1.93951,
+    "speedup": 3.547,
+    "low": 3.532,
+    "high": 3.557,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 0.91
+  },
+  {
+   "number": 2,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "02-rewrite.py",
+   "at": "2026-12-21T22:09:44+00:00",
+   "ok": true,
+   "stage": "translation",
+   "message": "real code, shared form and Lean agree",
+   "timing": {
+    "old_ms": 6.81605,
+    "new_ms": 5.03745,
+    "speedup": 1.355,
+    "low": 1.341,
+    "high": 1.369,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 9.78
+  },
+  {
+   "number": 3,
+   "kind": "proof",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "03-proof.lean",
+   "at": "2026-12-21T22:09:58+00:00",
+   "ok": true,
+   "stage": "proven",
+   "message": "",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "second_kernel": true,
+   "check_seconds": 0.8
+  }
+ ],
+ "scout": {
+  "ms": 6.8263,
+  "tests": 27
+ },
+ "why": "",
+ "rewrite": 2
+}

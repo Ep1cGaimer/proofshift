@@ -1,0 +1,102 @@
+{
+ "target": "score_by_proximity",
+ "language": "python",
+ "origin": "added",
+ "stage": "done",
+ "outcome": "proven",
+ "proof_gate": true,
+ "style": "rewrite",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [
+  {
+   "number": 1,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "01-rewrite.py",
+   "at": "2026-12-21T22:04:16+00:00",
+   "ok": false,
+   "stage": "translation",
+   "message": "line 25: math is not defined on every path to here [math]",
+   "timing": {
+    "old_ms": 6.7843,
+    "new_ms": 3.15773,
+    "speedup": 2.155,
+    "low": 2.133,
+    "high": 2.179,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 0.94
+  },
+  {
+   "number": 2,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "02-rewrite.py",
+   "at": "2026-12-21T22:11:32+00:00",
+   "ok": true,
+   "stage": "translation",
+   "message": "real code, shared form and Lean agree",
+   "timing": {
+    "old_ms": 6.88465,
+    "new_ms": 5.05165,
+    "speedup": 1.365,
+    "low": 1.352,
+    "high": 1.378,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 10.32
+  },
+  {
+   "number": 3,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "03-rewrite.py",
+   "at": "2026-12-21T22:11:56+00:00",
+   "ok": true,
+   "stage": "translation",
+   "message": "real code, shared form and Lean agree",
+   "timing": {
+    "old_ms": 6.96452,
+    "new_ms": 5.25882,
+    "speedup": 1.315,
+    "low": 1.307,
+    "high": 1.331,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 13.15
+  },
+  {
+   "number": 4,
+   "kind": "proof",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "04-proof.lean",
+   "at": "2026-12-21T22:12:23+00:00",
+   "ok": true,
+   "stage": "proven",
+   "message": "",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "second_kernel": true,
+   "check_seconds": 0.9
+  }
+ ],
+ "scout": {
+  "ms": 6.78547,
+  "tests": 27
+ },
+ "why": "",
+ "rewrite": 3
+}

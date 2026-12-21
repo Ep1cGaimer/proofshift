@@ -1,0 +1,15 @@
+{
+ "target": "latency_summary",
+ "language": "python",
+ "origin": "pathfinder",
+ "stage": "done",
+ "outcome": "stopped by the tests",
+ "proof_gate": true,
+ "style": "rewrite",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [],
+ "why": "test 19 fails: the original gives {'ok': ['4060d50624dd2f1b', '40668f2b020c49ba']} and the rewrite gives {'ok': ['406142d0e5604189', '40668f2b020c49ba']}"
+}

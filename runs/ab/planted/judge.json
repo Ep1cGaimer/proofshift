@@ -1,0 +1,137 @@
+{
+ "proof/match_roads": {
+  "outcome": "proven",
+  "attempt": 2,
+  "verdict": "same",
+  "ordinary": {
+   "cases": 4027,
+   "different": 0,
+   "original_fails": 110,
+   "first": null
+  },
+  "exotic": {
+   "cases": 2000,
+   "different": 0,
+   "original_fails": 411,
+   "first": null
+  }
+ },
+ "proof/merge_segments": {
+  "outcome": "not proven",
+  "attempt": 1,
+  "verdict": "wrong",
+  "ordinary": {
+   "cases": 4027,
+   "different": 1064,
+   "original_fails": 76,
+   "first": {
+    "input": "[[{'ordinal': 0, 'points': [(10.0, 20.001), (10.0, 20.0), (-33.0, 151.0), (10.001, 20.0), (10.0, 20.0), (10.0005, 20.0005), (84.99999999999999, 39.807)], 'wkt': '', 'encoded_polyline': 'sn~{@}u`yBmvBel@`poeG{`p~WyymeGdzr~W_z@ieD~YvlBnbBaoBsdAfc@|MdfAkr@jZjva|@rk`yBez_|@ke`yB', 'segment_hash': '\u00e9'}], [{'ordinal': 4, 'road_quality': 0.0, 'observation_count': 1, 'confidence': 55.6}, {'ordinal': 1, 'road_quality': 12345.678, 'observation_count': 3, 'confidence': None}, {'ordinal': 5, 'road_quality': 0.2, 'observation_count': 40, 'confidence': 93.3416}, {'ordinal': 3, 'road_quality': 60.0, 'observation_count': 40, 'confidence': None}, {'ordinal': 4, 'road_quality': 0.0, 'observation_count': 1, 'confidence': 55.6}, {'ordinal': 5, 'road_quality': 0.2, 'observation_count': 40, 'confidence': 93.3416}]]",
+    "old": "{'ok': [['_c`|@gmayB?fE~lmeG_}p~WgsmeG~|p~WfE?cBcB{iwhMsm{wB', None, 0, '0000000000000000', 'unknown']]}",
+    "new": "{'ok': [['_c`|@gmayB?fE~lmeG_}p~WgsmeG~|p~WfE?cBcB{iwhMsm{wB', ['0000000000000000'], 1, '404bcccccccccccd', 'observed']]}"
+   }
+  },
+  "exotic": {
+   "cases": 2000,
+   "different": 368,
+   "original_fails": 560,
+   "first": {
+    "input": "[[{'ordinal': 5, 'points': [(1e+16, 38.279)], 'wkt': 'route-0', 'encoded_polyline': 'i~_|@k_byBh~_|@j_byBwqc|@_cayBh_AudAilApKzmCa_@cRdtA', 'segment_hash': 'route-2'}, {'ordinal': 1, 'points': [(10.0, 20.001), (10.0, 20.001)], 'wkt': 'route-1', 'encoded_polyline': 'q}_|@c_dyBuJbwA??jS{}A|SmB', 'segment_hash': 'route-0'}, {'ordinal': 1, 'points': [(10.0, 20.001), (10.0, 20.001)], 'wkt': 'route-1', 'encoded_polyline': 'q}_|@c_dyBuJbwA??jS{}A|SmB', 'segment_hash': 'route-0'}, {'ordinal': 5, 'points': [(1e+16, 38.279)], 'wkt': 'route-0', 'encoded_polyline': 'i~_|@k_byBh~_|@j_byBwqc|@_cayBh_AudAilApKzmCa_@cRdtA', 'segment_hash': 'route-2'}], [{'ordinal': 4, 'road_quality': None, 'observation_count': 4, 'confidence': None}, {'ordinal': 0, 'road_quality': nan, 'observation_count': 2, 'confidence': None}]]",
+    "old": "{'ok': [['____s}mpzycveu@wjshF~z}aq}mpzycveu@n|pnB??_{}aq}mpzycveu@o|pnB', None, 0, '0000000000000000', 'unknown']]}",
+    "new": "{'ok': [['____s}mpzycveu@wjshF', None, 0, '0000000000000000', 'unknown'], ['_c`|@gmayB????', ['nan'], 4, '0000000000000000', 'observed'], ['____s}mpzycveu@wjshF', None, 0, '0000000000000000', 'unknown']]}"
+   }
+  }
+ },
+ "proof/routeFeatures": {
+  "outcome": "proven",
+  "attempt": 3,
+  "verdict": "same",
+  "ordinary": {
+   "cases": 4027,
+   "different": 0,
+   "original_fails": 0,
+   "first": null
+  },
+  "exotic": {
+   "cases": 2000,
+   "different": 0,
+   "original_fails": 0,
+   "first": null
+  }
+ },
+ "proof/route_pieces": {
+  "outcome": "not proven",
+  "attempt": 1,
+  "verdict": "wrong",
+  "ordinary": {
+   "cases": 4026,
+   "different": 1269,
+   "original_fails": 522,
+   "first": {
+    "input": "['_c`|@_gayB{hBxl@xpCwt@', 30.0]",
+    "old": "{'ok': [[0, [['4024000000000000', '4034000000000000'], ['402400202ddb3030', '4033fff909b9883d']], 'SRID=4326;LINESTRING(20.0 10.0,19.999893768115943 10.000245507246376)', '_c`|@_gayBq@T', '401cf333aa02c4a1d0c9118a42b958122df48535d95cd7a1d9f2e8d2b6c9f7ae'], [1, [['402400202ddb3030', '4033fff909b9883d'], ['402400405bb66061', '4033fff21373107a']], 'SRID=4326;LINESTRING(19.999893768115943 10.000245507",
+    "new": "{'ok': [[0, [['4024000000000000', '4034000000000000'], ['402400202ddb3030', '4033fff909b9883d']], 'SRID=4326;LINESTRING(20.0 10.0,19.999893768115943 10.000245507246376)', '_c`|@_gayBq@T', '401cf333aa02c4a1d0c9118a42b958122df48535d95cd7a1d9f2e8d2b6c9f7ae'], [1, [['402400202ddb3030', '4033fff909b9883d'], ['402400405bb66061', '4033fff21373107a']], 'SRID=4326;LINESTRING(19.999893768115943 10.000245507"
+   }
+  },
+  "exotic": {
+   "cases": 2000,
+   "different": 569,
+   "original_fails": 358,
+   "first": {
+    "input": "['on~{@cxbyBalAbXpW~V', 1.7976931348623157e+308]",
+    "old": "{'ok': [[0, [['4023fbb2fec56d5d', '403402031ceaf252'], ['402402031ceaf252', '403400fba8826aa9']], 'SRID=4326;LINESTRING(20.00786 9.9916,20.00384 10.00393)', 'on~{@cxbyBalAbX', '5684a0b89349cae9c1f5479331aa7909b39757f33e062355085f29248cac0a6a'], [1, [['402402031ceaf252', '403400fba8826aa9'], ['4024000000000000', '4034000000000000']], 'SRID=4326;LINESTRING(20.00384 10.00393,20.0 10.0)', 'q{`|@__byBp",
+    "new": "{'ok': [[0, [['4023fbb2fec56d5d', '403402031ceaf252'], ['402402031ceaf252', '403400fba8826aa9']], 'SRID=4326;LINESTRING(20.00786 9.9916,20.00384 10.00393)', 'on~{@cxbyBalAbX', '489dc1945fc8d7ea0ef16f79388f8c3be9b43323d210e01029f0c5f84d834ea1'], [1, [['402402031ceaf252', '403400fba8826aa9'], ['4024000000000000', '4034000000000000']], 'SRID=4326;LINESTRING(20.00384 10.00393,20.0 10.0)', 'q{`|@__byBp"
+   }
+  }
+ },
+ "proof/score_by_proximity": {
+  "outcome": "proven",
+  "attempt": 2,
+  "verdict": "same",
+  "ordinary": {
+   "cases": 4027,
+   "different": 0,
+   "original_fails": 115,
+   "first": null
+  },
+  "exotic": {
+   "cases": 2000,
+   "different": 0,
+   "original_fails": 443,
+   "first": null
+  }
+ },
+ "proof/score_by_road": {
+  "outcome": "proven",
+  "attempt": 2,
+  "verdict": "same",
+  "ordinary": {
+   "cases": 4027,
+   "different": 0,
+   "original_fails": 0,
+   "first": null
+  },
+  "exotic": {
+   "cases": 2000,
+   "different": 0,
+   "original_fails": 0,
+   "first": null
+  }
+ },
+ "proof/summarize_quality": {
+  "outcome": "proven",
+  "attempt": 2,
+  "verdict": "same",
+  "ordinary": {
+   "cases": 4027,
+   "different": 0,
+   "original_fails": 743,
+   "first": null
+  },
+  "exotic": {
+   "cases": 2000,
+   "different": 0,
+   "original_fails": 381,
+   "first": null
+  }
+ }
+}

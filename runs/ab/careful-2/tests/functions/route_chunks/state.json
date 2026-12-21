@@ -1,0 +1,42 @@
+{
+ "target": "route_chunks",
+ "language": "python",
+ "origin": "pathfinder",
+ "stage": "done",
+ "outcome": "accepted without proof",
+ "proof_gate": false,
+ "style": "rewrite",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [
+  {
+   "number": 1,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "01-rewrite.py",
+   "at": "2026-12-21T22:05:57+00:00",
+   "ok": true,
+   "stage": "timing",
+   "message": "1.55 times as fast (95% range 1.52 to 1.59)",
+   "timing": {
+    "old_ms": 12.25383,
+    "new_ms": 7.60171,
+    "speedup": 1.552,
+    "low": 1.521,
+    "high": 1.594,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 0.89
+  }
+ ],
+ "scout": {
+  "ms": 11.5846,
+  "tests": 26
+ },
+ "rewrite": 1,
+ "why": ""
+}
