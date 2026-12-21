@@ -1,0 +1,123 @@
+{
+ "target": "route_chunks",
+ "language": "python",
+ "origin": "pathfinder",
+ "stage": "done",
+ "outcome": "proven",
+ "proof_gate": true,
+ "style": "rewrite",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [
+  {
+   "number": 1,
+   "kind": "rewrite",
+   "by": "replay",
+   "answer_seconds": 1.0,
+   "file": "01-rewrite.py",
+   "at": "2026-12-21T22:32:27+00:00",
+   "ok": false,
+   "stage": "translation",
+   "message": "line 144: math is not defined on every path to here [math]",
+   "timing": {
+    "old_ms": 11.78309,
+    "new_ms": 8.98284,
+    "speedup": 1.314,
+    "low": 1.292,
+    "high": 1.318,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 1.22
+  },
+  {
+   "number": 2,
+   "kind": "rewrite",
+   "by": "replay",
+   "answer_seconds": 1.0,
+   "file": "02-rewrite.py",
+   "at": "2026-12-21T22:32:29+00:00",
+   "ok": false,
+   "stage": "timing",
+   "message": "1.11 times as fast (95% range 1.10 to 1.12); the low end must reach 1.10",
+   "timing": {
+    "old_ms": 11.54799,
+    "new_ms": 10.44329,
+    "speedup": 1.106,
+    "low": 1.098,
+    "high": 1.116,
+    "rounds": 21,
+    "faster": false
+   },
+   "check_seconds": 1.27
+  },
+  {
+   "number": 3,
+   "kind": "rewrite",
+   "by": "replay",
+   "answer_seconds": 1.0,
+   "file": "03-rewrite.py",
+   "at": "2026-12-21T22:32:33+00:00",
+   "ok": true,
+   "stage": "translation",
+   "message": "real code, shared form and Lean agree",
+   "timing": {
+    "old_ms": 11.8104,
+    "new_ms": 10.36318,
+    "speedup": 1.136,
+    "low": 1.125,
+    "high": 1.147,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 2.74
+  },
+  {
+   "number": 4,
+   "kind": "rewrite",
+   "by": "replay",
+   "answer_seconds": 1.0,
+   "file": "04-rewrite.py",
+   "at": "2026-12-21T22:32:37+00:00",
+   "ok": true,
+   "stage": "translation",
+   "message": "real code, shared form and Lean agree",
+   "timing": {
+    "old_ms": 11.95776,
+    "new_ms": 10.20528,
+    "speedup": 1.177,
+    "low": 1.143,
+    "high": 1.181,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 2.95
+  },
+  {
+   "number": 5,
+   "kind": "proof",
+   "by": "replay",
+   "answer_seconds": 1.0,
+   "file": "05-proof.lean",
+   "at": "2026-12-21T22:32:41+00:00",
+   "ok": true,
+   "stage": "proven",
+   "message": "",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "second_kernel": true,
+   "check_seconds": 1.31
+  }
+ ],
+ "scout": {
+  "ms": 11.68039,
+  "tests": 26
+ },
+ "rewrite": 4,
+ "why": ""
+}

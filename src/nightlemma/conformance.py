@@ -22,7 +22,10 @@ from .values import Failed, concrete_type, lean_value, ser
 def real_text(answer: dict[str, Any], runner: Runner) -> str:
     if "crash" in answer:
         return f"crash {answer['crash']}"
-    value = Failed(answer["err"]) if "err" in answer else decode(answer["ok"], runner.ret, runner.structs)
+    try:
+        value = Failed(answer["err"]) if "err" in answer else decode(answer["ok"], runner.ret, runner.structs)
+    except TypeError as error:  # such as sum([]), which is the integer 0 where the type says float
+        return f"a value that breaks its type: {error}"
     return ser(value, runner.ret, runner.structs)
 
 

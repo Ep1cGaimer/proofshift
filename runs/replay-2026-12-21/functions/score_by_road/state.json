@@ -1,0 +1,101 @@
+{
+ "target": "score_by_road",
+ "language": "python",
+ "origin": "added",
+ "stage": "done",
+ "outcome": "proven",
+ "proof_gate": true,
+ "style": "rewrite",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [
+  {
+   "number": 1,
+   "kind": "rewrite",
+   "by": "replay",
+   "answer_seconds": 1.0,
+   "file": "01-rewrite.py",
+   "at": "2026-12-21T22:32:44+00:00",
+   "ok": true,
+   "stage": "translation",
+   "message": "real code, shared form and Lean agree",
+   "timing": {
+    "old_ms": 9.59868,
+    "new_ms": 0.54831,
+    "speedup": 17.544,
+    "low": 16.193,
+    "high": 17.645,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 1.72
+  },
+  {
+   "number": 2,
+   "kind": "proof",
+   "by": "replay",
+   "answer_seconds": 1.0,
+   "file": "02-proof.lean",
+   "at": "2026-12-21T22:32:47+00:00",
+   "ok": false,
+   "stage": "proof",
+   "message": "Proof.lean:98:90: error: Type mismatch\n  rfl\nhas type\n  ?m.55 = ?m.55\nbut is expected to have type\n  New.score_by_road E ids reports = do\n    let g \u2190 List.foldlM groupStep ([], []) reports\n    let st \u2190 List.foldlM (newStep g.snd) ([], [], 0) ids\n    Except.ok st.snd.fst",
+   "axioms": [],
+   "second_kernel": false,
+   "check_seconds": 0.29
+  },
+  {
+   "number": 3,
+   "kind": "proof",
+   "by": "replay",
+   "answer_seconds": 1.0,
+   "file": "03-proof.lean",
+   "at": "2026-12-21T22:32:49+00:00",
+   "ok": false,
+   "stage": "proof",
+   "message": "Proof.lean:100:17: error: Application type mismatch: The argument\n  congrArg ?m.68 ?m.69\nhas type\n  ?m.68 ?m.66 = ?m.68 ?m.67\nbut is expected to have type\n  (Except.map.match_1 (fun ma => Except Err (List (ScoreRow F)))\n      (List.foldlM\n        (fun st'1 report =>\n          have by_road := st'1.fst;\n          have by_road := st'1.snd;\n          have road_id := report.road_segment_id;\n          do\n          let st'4 \u2190\n            if dictHas by_road road_id = true then do\n                let u'3 \u2190 dictModify by_road road_id fun cell'1 => pure (cell'1 ++ [report])\n                have by_road : Dict String (List (Report F)) := u'3\n                pure by_road\n              else\n                have by_road := dictSet by_road road_id [report];\n                pure by_road\n          have by_road : Dict String (List (Report F)) := st'4\n          pure (by_road, by_road))\n        ([], []) reports)\n      fun err => Except.error err) =\n    bind (List.foldlM groupStep ([], []) reports)\nin the application\n  congr (congrArg ?m.68 ?m.69)",
+   "axioms": [],
+   "second_kernel": false,
+   "check_seconds": 0.32
+  },
+  {
+   "number": 4,
+   "kind": "proof",
+   "by": "replay",
+   "answer_seconds": 1.0,
+   "file": "04-proof.lean",
+   "at": "2026-12-21T22:32:50+00:00",
+   "ok": false,
+   "stage": "proof",
+   "message": "Proof.lean:106:52: error: Tactic `rfl` failed: The left-hand side\n  have by_road := st.fst;\n  have by_road := st.snd;\n  have road_id := r.road_segment_id;\n  do\n  let st'4 \u2190\n    if dictHas by_road road_id = true then do\n        let u'3 \u2190 dictModify by_road road_id fun cell'1 => pure (cell'1 ++ [r])\n        have by_road : Dict String (List (Report F)) := u'3\n        pure by_road\n      else\n        have by_road := dictSet by_road road_id [r];\n        pure by_road\n  have by_road : Dict String (List (Report F)) := st'4\n  pure (by_road, by_road)\nis not definitionally equal to the right-hand side\n  do\n    let d \u2190\n      if dictHas st.snd r.road_segment_id = true then dictModify st.snd r.road_segment_id fun c => pure (c ++ [r])\n        else pure (dictSet st.snd r.road_segment_id [r])\n    pure (d, d)\n\ncase refine_1\nF : Type\ninst\u271d : Flt F\nE : Ext F\nids : List String\nreports : List (Report F)\nst : Dict String (List (Report F)) \u00d7 Dict String (List (Report F))\nr : Report F\n\u22a2 (have by_road := st.fst;\n    have by_road := st.snd;\n    have road_id := r.road_segment_id;\n    do\n    let st'4 \u2190\n      if dictHas by_road road_id = true then do\n          let u'3 \u2190 dictModify by_road road_id fun cell'1 => pure (cell'1 ++ [r])\n          have by_road : Dict String (List (Report F)) := u'3\n          pure by_road\n        else\n          have by_road := dictSet by_road road_id [r];\n          pure by_road\n    have by_road : Dict String (List (Report F)) := st'4\n    pure (by_road, by_road)) =\n    do\n    let d \u2190\n      if dictHas st.snd r.road_segment_id = true then dictModify st.snd r.road_segment_id fun c => pure (c ++ [r])\n        else pure (dictSet st.snd r.road_segment_id [r])\n    pure (d, d)\ncase refine_1\nF : Type\ninst\u271d : Flt F\nE : Ext F\nids : List String\nreports : List (Report F)\nst : Dict String (List (Report F)) \u00d7 Dict String (List (Report F))\nr : Report F\n\u22a2 (have by_road := st.fst;\n    have by_road := st.snd;\n    have road_id := r.road_segment_id;\n    do\n    let st'4 \u2190\n      if dictHas by_road road_id = true then do\n          let u'3 \u2190 dictModify by_road road_id fun cell'1 => pure (cell'1 ++ [r])\n          have by_road : Dict String (List (Report F)) := u'3\n          pure by_road\n        else\n          have by_road := dictSet by_road road_id [r];\n          pure by_road\n    have by_road : Dict String (List (Report F)) := st'4\n    pure (by_road, by_road)) =\n    groupStep st r",
+   "axioms": [],
+   "second_kernel": false,
+   "check_seconds": 0.34
+  },
+  {
+   "number": 5,
+   "kind": "proof",
+   "by": "replay",
+   "answer_seconds": 1.0,
+   "file": "05-proof.lean",
+   "at": "2026-12-21T22:32:52+00:00",
+   "ok": true,
+   "stage": "proven",
+   "message": "",
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "second_kernel": true,
+   "check_seconds": 1.03
+  }
+ ],
+ "scout": {
+  "ms": 9.66093,
+  "tests": 27
+ },
+ "rewrite": 1,
+ "why": ""
+}

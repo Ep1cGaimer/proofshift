@@ -35,9 +35,8 @@ def code_of(answer: str, kind: str) -> tuple[str, str]:
     if not blocks:
         return kind, answer.strip()
     fence, code = blocks[-1]
-    if kind == "proof" and fence.lower() in ("python", "py", "typescript", "ts"):
-        return "rewrite", code.strip()
-    return kind, code.strip()
+    said = {"lean": "proof", "lean4": "proof", "python": "rewrite", "py": "rewrite", "typescript": "rewrite", "ts": "rewrite"}
+    return said.get(fence.lower(), kind), code.strip()
 
 
 class Tirion:

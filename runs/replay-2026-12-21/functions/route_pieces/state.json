@@ -1,0 +1,102 @@
+{
+ "target": "route_pieces",
+ "language": "python",
+ "origin": "pathfinder",
+ "stage": "done",
+ "outcome": "proven",
+ "proof_gate": true,
+ "style": "rewrite",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [
+  {
+   "number": 1,
+   "kind": "rewrite",
+   "by": "replay",
+   "answer_seconds": 1.0,
+   "file": "01-rewrite.py",
+   "at": "2026-12-21T22:32:10+00:00",
+   "ok": false,
+   "stage": "translation",
+   "message": "line 26: polyline is not defined on every path to here [polyline]",
+   "timing": {
+    "old_ms": 13.29656,
+    "new_ms": 11.28969,
+    "speedup": 1.184,
+    "low": 1.172,
+    "high": 1.187,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 1.44
+  },
+  {
+   "number": 2,
+   "kind": "rewrite",
+   "by": "replay",
+   "answer_seconds": 1.0,
+   "file": "02-rewrite.py",
+   "at": "2026-12-21T22:32:13+00:00",
+   "ok": false,
+   "stage": "translation",
+   "message": "line 42: can't combine str and str [second_key < first_key]",
+   "timing": {
+    "old_ms": 13.42505,
+    "new_ms": 11.55364,
+    "speedup": 1.169,
+    "low": 1.152,
+    "high": 1.18,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 1.46
+  },
+  {
+   "number": 3,
+   "kind": "rewrite",
+   "by": "replay",
+   "answer_seconds": 1.0,
+   "file": "03-rewrite.py",
+   "at": "2026-12-21T22:32:16+00:00",
+   "ok": true,
+   "stage": "translation",
+   "message": "real code, shared form and Lean agree",
+   "timing": {
+    "old_ms": 13.66798,
+    "new_ms": 11.86767,
+    "speedup": 1.15,
+    "low": 1.136,
+    "high": 1.157,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 8.11
+  },
+  {
+   "number": 4,
+   "kind": "proof",
+   "by": "replay",
+   "answer_seconds": 1.0,
+   "file": "04-proof.lean",
+   "at": "2026-12-21T22:32:25+00:00",
+   "ok": true,
+   "stage": "proven",
+   "message": "",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "second_kernel": true,
+   "check_seconds": 1.41
+  }
+ ],
+ "scout": {
+  "ms": 13.12641,
+  "tests": 26
+ },
+ "rewrite": 3,
+ "why": ""
+}

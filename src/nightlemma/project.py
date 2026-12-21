@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import ast
+import contextlib
 import importlib.util
 import json
 import os
@@ -22,6 +23,10 @@ HERE = Path(__file__).resolve().parent
 TS_ADAPTER = HERE / "adapters" / "typescript.mjs"
 
 
+# The last three only matter when the tests measure coverage.
+KEEP = ("PATH", "HOME", "LANG", "TMPDIR", "NODE_V8_COVERAGE", "COVERAGE_PROCESS_START", "COVERAGE_PROCESS_CONFIG")
+
+
 class WorkerError(Exception):
     """A worker broke, or ran out of time."""
 
@@ -31,7 +36,7 @@ class Worker:
 
     def __init__(self, language: str, cwd: Path) -> None:
         script = ["node", str(HERE / "workers" / "worker.mjs")] if language == "typescript" else [sys.executable, "-m", "nightlemma.workers.worker"]
-        env = {k: v for k, v in os.environ.items() if k in ("PATH", "HOME", "LANG", "TMPDIR")}
+        env = {k: v for k, v in os.environ.items() if k in KEEP}
         env |= {"PYTHONPATH": str(HERE.parent), "PYTHONHASHSEED": "0", "PYTHONDONTWRITEBYTECODE": "1", "NODE_NO_WARNINGS": "1"}
         self.process = subprocess.Popen(script, cwd=cwd, env=env, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)  # noqa: S603
         self.buffer = b""
@@ -60,11 +65,16 @@ class Worker:
         return reply["answer"]
 
     def close(self) -> None:
-        self.process.kill()
-        self.process.wait()
+        """Let an idle worker end by itself; stop one that is stuck."""
         for pipe in (self.process.stdin, self.process.stdout):
             if pipe:
-                pipe.close()
+                with contextlib.suppress(BrokenPipeError):
+                    pipe.close()
+        try:
+            self.process.wait(timeout=2)
+        except subprocess.TimeoutExpired:
+            self.process.kill()
+            self.process.wait()
 
 
 class Project:

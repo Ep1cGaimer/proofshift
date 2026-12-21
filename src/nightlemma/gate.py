@@ -61,7 +61,9 @@ def screen(proof: str) -> str | None:
 
 
 def lean_env(work: Path) -> dict[str, str]:
+    """A small environment with no secrets. A Lean that scripts/setup.sh installed comes first."""
     keep = {k: v for k, v in os.environ.items() if k in ("PATH", "HOME", "LANG", "TMPDIR")}
+    keep["PATH"] = os.pathsep.join([*map(str, ROOT.glob(".tools/lean-*/bin")), keep.get("PATH", "")])
     return {**keep, "LEAN_PATH": f"{LIBRARY}:{work}"}
 
 

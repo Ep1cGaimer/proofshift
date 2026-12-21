@@ -1,0 +1,60 @@
+{
+ "target": "summarize_quality",
+ "language": "python",
+ "origin": "pathfinder",
+ "stage": "done",
+ "outcome": "proven",
+ "proof_gate": true,
+ "style": "rewrite",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [
+  {
+   "number": 1,
+   "kind": "rewrite",
+   "by": "replay",
+   "answer_seconds": 1.0,
+   "file": "01-rewrite.py",
+   "at": "2026-12-21T22:32:20+00:00",
+   "ok": true,
+   "stage": "translation",
+   "message": "real code, shared form and Lean agree",
+   "timing": {
+    "old_ms": 0.04815,
+    "new_ms": 0.03995,
+    "speedup": 1.212,
+    "low": 1.203,
+    "high": 1.217,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 1.95
+  },
+  {
+   "number": 2,
+   "kind": "proof",
+   "by": "replay",
+   "answer_seconds": 1.0,
+   "file": "02-proof.lean",
+   "at": "2026-12-21T22:32:23+00:00",
+   "ok": true,
+   "stage": "proven",
+   "message": "",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "second_kernel": true,
+   "check_seconds": 1.49
+  }
+ ],
+ "scout": {
+  "ms": 0.04856,
+  "tests": 27
+ },
+ "rewrite": 1,
+ "why": ""
+}

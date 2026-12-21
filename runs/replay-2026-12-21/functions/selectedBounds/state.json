@@ -1,0 +1,74 @@
+{
+ "target": "selectedBounds",
+ "language": "typescript",
+ "origin": "pathfinder",
+ "stage": "done",
+ "outcome": "proven",
+ "proof_gate": true,
+ "style": "rewrite",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [
+  {
+   "number": 1,
+   "kind": "rewrite",
+   "by": "replay",
+   "answer_seconds": 1.36,
+   "file": "01-rewrite.ts",
+   "at": "2026-12-21T22:33:20+00:00",
+   "ok": true,
+   "stage": "translation",
+   "message": "real code, shared form and Lean agree",
+   "timing": {
+    "old_ms": 0.18021,
+    "new_ms": 0.061,
+    "speedup": 2.911,
+    "low": 2.876,
+    "high": 3.046,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 2.71
+  },
+  {
+   "number": 2,
+   "kind": "proof",
+   "by": "replay",
+   "answer_seconds": 1.0,
+   "file": "02-proof.lean",
+   "at": "2026-12-21T22:33:24+00:00",
+   "ok": false,
+   "stage": "proof",
+   "message": "Proof.lean:46:5: error: unknown tactic\nProof.lean:40:63: error: Application type mismatch: The argument\n  hh\nhas type\n  (do\n      let u'1 \u2190 Except.error e\n      have points : List (F \u00d7 F) := u'1\n      have lngs : List F :=\n        List.map\n          (fun item'1 =>\n            have tup'2 := item'1;\n            have lng := tup'2.snd;\n            lng)\n          points\n      have lats : List F :=\n        List.map\n          (fun item'3 =>\n            have tup'4 := item'3;\n            have lat := tup'4.fst;\n            lat)\n          points\n      pure (jsMin lngs, jsMin lats, jsMax lngs, jsMax lats)) =\n    Except.error Err.undef\nbut is expected to have type\n  Except.error e = Except.error Err.undef\nin the application\n  Eq.trans h hh\nProof.lean:41:14: error: unsolved goals\ncase ok\nF : Type\ninst\u271d\u00b2 : Flt F\ninst\u271d\u00b9 : JsNum F\ninst\u271d : JsLaws F\nE : Ext F\nencoded : String\npoints : List (F \u00d7 F)\nh : thrown (E.polyline_decode encoded) = Except.ok points\nh1 :\n  List.foldlM\n      (fun s i => do\n        let x \u2190 jsGet points i\n        Except.ok\n            (JsNum.min2 s.fst x.snd, JsNum.min2 s.snd.fst x.fst, JsNum.max2 s.snd.snd.fst x.snd,\n              JsNum.max2 s.snd.snd.snd x.fst))\n      (Flt.lit 9218868437227405312, Flt.lit 9218868437227405312, Flt.lit 18442240474082181120,\n        Flt.lit 18442240474082181120)\n      (pyRange 0 (len points)) =\n    Except.ok\n      (List.foldl JsNum.min2 (Flt.lit 9218868437227405312) (List.map (fun x => x.snd) points),\n        List.foldl JsNum.min2 (Flt.lit 9218868437227405312) (List.map (fun x => x.fst) points),\n        List.foldl JsNum.max2 (Flt.lit 18442240474082181120) (List.map (fun x => x.snd) points),\n        List.foldl JsNum.max2 (Flt.lit 18442240474082181120) (List.map (fun x => x.fst) points))\n\u22a2 (do\n      let st'3 \u2190\n        List.foldlM\n            (fun st'2 index => do\n              let u'4 \u2190 jsGet points index\n              Except.ok\n                  (JsNum.min2 st'2.fst u'4.snd, JsNum.min2 st'2.snd.fst u'4.fst, JsNum.max2 st'2.snd.snd.fst u'4.snd,\n                    JsNum.max2 st'2.snd.snd.snd u'4.fst))\n            (Flt.lit 9218868437227405312, Flt.lit 9218868437227405312, Flt.lit 18442240474082181120,\n              Flt.lit 18442240474082181120)\n            (pyRange 0 (len points))\n      Except.ok (st'3.fst, st'3.snd.fst, st'3.snd.snd.fst, st'3.snd.snd.snd)) =\n    Except.ok\n      (jsMin (List.map (fun item'1 => item'1.snd) points), jsMin (List.map (fun item'3 => item'3.fst) points),\n        jsMax (List.map (fun item'1 => item'1.snd) points), jsMax (List.map (fun item'3 => item'3.fst) points))",
+   "axioms": [],
+   "second_kernel": false,
+   "check_seconds": 0.23
+  },
+  {
+   "number": 3,
+   "kind": "proof",
+   "by": "replay",
+   "answer_seconds": 1.0,
+   "file": "03-proof.lean",
+   "at": "2026-12-21T22:33:26+00:00",
+   "ok": true,
+   "stage": "proven",
+   "message": "",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "second_kernel": true,
+   "check_seconds": 1.15
+  }
+ ],
+ "scout": {
+  "ms": 0.18124,
+  "tests": 26
+ },
+ "rewrite": 1,
+ "why": ""
+}

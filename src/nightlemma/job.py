@@ -228,6 +228,9 @@ class Job:
         except ProposerError as error:
             self.finish("stopped", str(error))
             return {"number": number, "kind": wanted, "error": str(error)}
+        if kind == "proof" and wanted == "rewrite":
+            self.finish("stopped", "a proof came back where a rewrite was asked for")
+            return {"number": number, "kind": kind, "error": self.state["why"]}
         kept = {"number": number, "kind": kind, "text": text, "by": proposer.name, "seconds": round(time.monotonic() - start, 2)}
         write_json(file, kept)
         return kept

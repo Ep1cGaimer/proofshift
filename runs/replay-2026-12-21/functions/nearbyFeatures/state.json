@@ -1,0 +1,109 @@
+{
+ "target": "nearbyFeatures",
+ "language": "typescript",
+ "origin": "pathfinder",
+ "stage": "done",
+ "outcome": "proven",
+ "proof_gate": true,
+ "style": "rewrite",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [
+  {
+   "number": 1,
+   "kind": "rewrite",
+   "by": "replay",
+   "answer_seconds": 1.36,
+   "file": "01-rewrite.ts",
+   "at": "2026-12-21T22:33:04+00:00",
+   "ok": false,
+   "stage": "translation",
+   "message": "line 34: changing part of a value in place is not supported; build a new one [point[0] = point[1]]",
+   "timing": {
+    "old_ms": 0.38103,
+    "new_ms": 0.16881,
+    "speedup": 2.302,
+    "low": 2.224,
+    "high": 2.356,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 2.03
+  },
+  {
+   "number": 2,
+   "kind": "rewrite",
+   "by": "replay",
+   "answer_seconds": 1.34,
+   "file": "02-rewrite.ts",
+   "at": "2026-12-21T22:33:08+00:00",
+   "ok": true,
+   "stage": "translation",
+   "message": "real code, shared form and Lean agree",
+   "timing": {
+    "old_ms": 0.4248,
+    "new_ms": 0.28804,
+    "speedup": 1.413,
+    "low": 1.379,
+    "high": 1.487,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 4.21
+  },
+  {
+   "number": 3,
+   "kind": "proof",
+   "by": "replay",
+   "answer_seconds": 1.0,
+   "file": "03-proof.lean",
+   "at": "2026-12-21T22:33:13+00:00",
+   "ok": false,
+   "stage": "proof",
+   "message": "Proof.lean:10:4: error: Type mismatch\n  bind_ne_undef (mapM_ne_undef ?m.26 fun s x => ?m.29) fun x x_1 => ok_ne_error (?m.39 x) Err.undef\nhas type\n  (do\n      let x \u2190 List.mapM ?m.25 ?m.26\n      Except.ok (?m.39 x)) \u2260\n    Except.error Err.undef\nbut is expected to have type\n  List.mapM (fun segment => Old.feature E segment none none) segs \u2260 Except.error Err.undef",
+   "axioms": [],
+   "second_kernel": false,
+   "check_seconds": 0.17
+  },
+  {
+   "number": 4,
+   "kind": "proof",
+   "by": "replay",
+   "answer_seconds": 1.0,
+   "file": "04-proof.lean",
+   "at": "2026-12-21T22:33:15+00:00",
+   "ok": false,
+   "stage": "proof",
+   "message": "Proof.lean:10:4: error: `simp` made no progress",
+   "axioms": [],
+   "second_kernel": false,
+   "check_seconds": 0.15
+  },
+  {
+   "number": 5,
+   "kind": "proof",
+   "by": "replay",
+   "answer_seconds": 1.0,
+   "file": "05-proof.lean",
+   "at": "2026-12-21T22:33:16+00:00",
+   "ok": true,
+   "stage": "proven",
+   "message": "",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "second_kernel": true,
+   "check_seconds": 1.34
+  }
+ ],
+ "scout": {
+  "ms": 0.40953,
+  "tests": 26
+ },
+ "rewrite": 2,
+ "why": ""
+}

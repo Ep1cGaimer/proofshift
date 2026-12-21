@@ -36,3 +36,8 @@ node_modules/
 
 # Scratch of a run
 .work/
+
+# Tools installed by scripts/setup.sh
+.tools/
+coverage/
+.v8/

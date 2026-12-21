@@ -6,7 +6,7 @@
 // running when the process died runs again; the Python side keeps answers on disk, so a model is not
 // asked twice for the same attempt.
 import { spawn } from "node:child_process";
-import { appendFileSync, existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import { appendFileSync, existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
@@ -30,6 +30,25 @@ if (!positionals[0]) {
 const run = resolve(positionals[0]);
 const saves = join(run, "omega");
 mkdirSync(saves, { recursive: true });
+
+// Two crews in one run folder would judge each other's answers, so the second one is turned away.
+// A lock left by a process that died is taken over.
+const lock = join(run, "omega", "crew.pid");
+const alive = (pid) => {
+  try {
+    process.kill(pid, 0);
+    return true;
+  } catch (error) {
+    return error.code === "EPERM";
+  }
+};
+const holder = existsSync(lock) ? Number(readFileSync(lock, "utf8")) : 0;
+if (holder && holder !== process.pid && alive(holder)) {
+  console.error(`another crew (process ${holder}) is working in ${run}`);
+  process.exit(3);
+}
+writeFileSync(lock, String(process.pid));
+process.on("exit", () => rmSync(lock, { force: true }));
 
 const log = (entry) => {
   const line = { at: new Date().toISOString(), pid: process.pid, ...entry };

@@ -1,0 +1,4 @@
+{
+ "ran": false,
+ "message": "not connected, no SONAR_TOKEN was set, so no gate was read"
+}

@@ -15,7 +15,7 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     env:
       # Without this secret the scan is skipped, so CI works before SonarQube Cloud is connected.
       SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
@@ -27,10 +27,17 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.13"
-      - name: Install
-        run: python -m pip install -e ".[dev]"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+      - name: Set up Lean, the Python package and the Node packages
+        run: sh scripts/setup.sh
       - name: Test
-        run: python -m pytest --cov --cov-report=xml --cov-report=term
+        run: .venv/bin/python -m pytest --cov --cov-report=xml --cov-report=term
+        env:
+          NODE_V8_COVERAGE: ${{ github.workspace }}/.v8
+      - name: JavaScript coverage
+        run: crew/node_modules/.bin/c8 report --temp-directory .v8 --include 'src/**/*.mjs' --include 'crew/*.mjs' --reporter lcovonly --reporter text
       - name: SonarQube scan and quality gate
         if: env.SONAR_TOKEN != ''
         uses: SonarSource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16 # v8.5.1

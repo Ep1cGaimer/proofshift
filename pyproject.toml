@@ -3,26 +3,35 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "proofshift"
-version = "0.0.1"
-description = "Overnight crew that speeds up slow functions and keeps only rewrites it can prove equivalent."
+name = "nightlemma"
+version = "0.1.0"
+description = "An overnight crew that speeds up slow functions and keeps only rewrites with a checked Lean proof."
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
 license-files = ["LICENSE"]
-dependencies = ["z3-solver>=5.5,<6"]
+dependencies = []
 
 [project.optional-dependencies]
-dev = ["pytest>=9,<10", "pytest-cov>=7"]
+# polyline and pydantic are what the PathFinder test bed itself uses.
+dev = ["pytest>=9,<10", "pytest-cov>=7", "polyline>=2,<3", "pydantic>=2,<3"]
+
+[project.scripts]
+nightlemma = "nightlemma.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.setuptools.package-data]
+nightlemma = ["prompts/*.md", "adapters/*.mjs", "adapters/package*.json", "workers/*.mjs"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "--strict-markers"
+pythonpath = ["src", "tests"]
 
 [tool.coverage.run]
-source = ["proofshift"]
+source = ["nightlemma"]
+patch = ["subprocess"]
 branch = true
 relative_files = true

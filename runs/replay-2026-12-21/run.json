@@ -1,0 +1,17 @@
+{
+ "proposer": "replay:runs/ab/careful-1/proof/functions:1",
+ "targets": [
+  "route_pieces",
+  "merge_segments",
+  "summarize_quality",
+  "route_chunks",
+  "latency_summary",
+  "score_by_proximity",
+  "score_by_road",
+  "match_roads",
+  "nearbyFeatures",
+  "routeFeatures",
+  "selectedBounds"
+ ],
+ "proof_gate": true
+}
