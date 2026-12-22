@@ -1,0 +1,188 @@
+{
+ "3.10.20": {
+  "random": [
+   20000,
+   0
+  ],
+  "real": [
+   775,
+   []
+  ],
+  "odd": [
+   55,
+   {
+    "large, bits=6": [
+     "bytes 6b9db89dfd1037f93bda5f50 8000 []",
+     "bytes 04ec26568311ddb80c9b6161 8000 []"
+    ],
+    "large, bits=7": [
+     "bytes 0bc18b6b1c1bbeb28bfdfaf1 8000 []",
+     "bytes 079a303b1f5666b57a4e5e41 8000 []"
+    ],
+    "large, bits=9": [
+     "ValueError: negative shift count []",
+     "bytes 668946bab9868b28489bb906 8000 []"
+    ],
+    "large, bits=16": [
+     "ValueError: negative shift count []",
+     "bytes 668946bab9868b28489bb906 8000 []"
+    ]
+   }
+  ]
+ },
+ "3.11.18": {
+  "random": [
+   20000,
+   0
+  ],
+  "real": [
+   775,
+   []
+  ],
+  "odd": [
+   55,
+   {
+    "large, bits=6": [
+     "bytes 6b9db89dfd1037f93bda5f50 8000 []",
+     "bytes 04ec26568311ddb80c9b6161 8000 []"
+    ],
+    "large, bits=7": [
+     "bytes 0bc18b6b1c1bbeb28bfdfaf1 8000 []",
+     "bytes 079a303b1f5666b57a4e5e41 8000 []"
+    ],
+    "large, bits=9": [
+     "ValueError: negative shift count []",
+     "bytes 668946bab9868b28489bb906 8000 []"
+    ],
+    "large, bits=16": [
+     "ValueError: negative shift count []",
+     "bytes 668946bab9868b28489bb906 8000 []"
+    ]
+   }
+  ]
+ },
+ "3.12.3": {
+  "random": [
+   20000,
+   0
+  ],
+  "real": [
+   775,
+   []
+  ],
+  "odd": [
+   55,
+   {
+    "large, bits=6": [
+     "bytes 6b9db89dfd1037f93bda5f50 8000 []",
+     "bytes 04ec26568311ddb80c9b6161 8000 []"
+    ],
+    "large, bits=7": [
+     "bytes 0bc18b6b1c1bbeb28bfdfaf1 8000 []",
+     "bytes 079a303b1f5666b57a4e5e41 8000 []"
+    ],
+    "large, bits=9": [
+     "ValueError: negative shift count []",
+     "bytes 668946bab9868b28489bb906 8000 []"
+    ],
+    "large, bits=16": [
+     "ValueError: negative shift count []",
+     "bytes 668946bab9868b28489bb906 8000 []"
+    ]
+   }
+  ]
+ },
+ "3.13.18": {
+  "random": [
+   20000,
+   0
+  ],
+  "real": [
+   775,
+   []
+  ],
+  "odd": [
+   55,
+   {
+    "large, bits=6": [
+     "bytes 6b9db89dfd1037f93bda5f50 8000 []",
+     "bytes 04ec26568311ddb80c9b6161 8000 []"
+    ],
+    "large, bits=7": [
+     "bytes 0bc18b6b1c1bbeb28bfdfaf1 8000 []",
+     "bytes 079a303b1f5666b57a4e5e41 8000 []"
+    ],
+    "large, bits=9": [
+     "ValueError: negative shift count []",
+     "bytes 668946bab9868b28489bb906 8000 []"
+    ],
+    "large, bits=16": [
+     "ValueError: negative shift count []",
+     "bytes 668946bab9868b28489bb906 8000 []"
+    ]
+   }
+  ]
+ },
+ "3.14.6": {
+  "random": [
+   20000,
+   0
+  ],
+  "real": [
+   775,
+   []
+  ],
+  "odd": [
+   55,
+   {
+    "large, bits=6": [
+     "bytes 6b9db89dfd1037f93bda5f50 8000 []",
+     "bytes 04ec26568311ddb80c9b6161 8000 []"
+    ],
+    "large, bits=7": [
+     "bytes 0bc18b6b1c1bbeb28bfdfaf1 8000 []",
+     "bytes 079a303b1f5666b57a4e5e41 8000 []"
+    ],
+    "large, bits=9": [
+     "ValueError: negative shift count []",
+     "bytes 668946bab9868b28489bb906 8000 []"
+    ],
+    "large, bits=16": [
+     "ValueError: negative shift count []",
+     "bytes 668946bab9868b28489bb906 8000 []"
+    ]
+   }
+  ]
+ },
+ "3.15.0b4": {
+  "random": [
+   20000,
+   0
+  ],
+  "real": [
+   775,
+   []
+  ],
+  "odd": [
+   55,
+   {
+    "large, bits=6": [
+     "bytes 6b9db89dfd1037f93bda5f50 8000 []",
+     "bytes 04ec26568311ddb80c9b6161 8000 []"
+    ],
+    "large, bits=7": [
+     "bytes 0bc18b6b1c1bbeb28bfdfaf1 8000 []",
+     "bytes 079a303b1f5666b57a4e5e41 8000 []"
+    ],
+    "large, bits=9": [
+     "ValueError: negative shift count []",
+     "bytes 668946bab9868b28489bb906 8000 []"
+    ],
+    "large, bits=16": [
+     "ValueError: negative shift count []",
+     "bytes 668946bab9868b28489bb906 8000 []"
+    ]
+   }
+  ]
+ }
+}

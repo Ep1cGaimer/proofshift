@@ -1,0 +1,7842 @@
+[
+ {
+  "order": "small first",
+  "width, height, bits, colors": [
+   4,
+   4,
+   2,
+   1
+  ],
+  "old us": 0.521,
+  "old again us": 0.522,
+  "new us": 0.523,
+  "old again": 1.002,
+  "new": 1.004
+ },
+ {
+  "order": "small first",
+  "width, height, bits, colors": [
+   4,
+   4,
+   4,
+   1
+  ],
+  "old us": 0.468,
+  "old again us": 0.475,
+  "new us": 0.469,
+  "old again": 1.015,
+  "new": 1.003
+ },
+ {
+  "order": "small first",
+  "width, height, bits, colors": [
+   4,
+   4,
+   1,
+   1
+  ],
+  "old us": 0.529,
+  "old again us": 0.529,
+  "new us": 0.541,
+  "old again": 1.0,
+  "new": 1.022
+ },
+ {
+  "order": "small first",
+  "width, height, bits, colors": [
+   4,
+   4,
+   8,
+   1
+  ],
+  "old us": 0.398,
+  "old again us": 0.398,
+  "new us": 0.405,
+  "old again": 0.999,
+  "new": 1.018
+ },
+ {
+  "order": "small first",
+  "width, height, bits, colors": [
+   4,
+   4,
+   4,
+   3
+  ],
+  "old us": 0.621,
+  "old again us": 0.635,
+  "new us": 0.617,
+  "old again": 1.023,
+  "new": 0.994
+ },
+ {
+  "order": "small first",
+  "width, height, bits, colors": [
+   33,
+   7,
+   2,
+   1
+  ],
+  "old us": 1.491,
+  "old again us": 1.506,
+  "new us": 1.481,
+  "old again": 1.01,
+  "new": 0.993
+ },
+ {
+  "order": "small first",
+  "width, height, bits, colors": [
+   33,
+   7,
+   4,
+   1
+  ],
+  "old us": 1.293,
+  "old again us": 1.324,
+  "new us": 1.299,
+  "old again": 1.023,
+  "new": 1.005
+ },
+ {
+  "order": "small first",
+  "width, height, bits, colors": [
+   33,
+   7,
+   1,
+   1
+  ],
+  "old us": 1.681,
+  "old again us": 1.705,
+  "new us": 1.693,
+  "old again": 1.015,
+  "new": 1.007
+ },
+ {
+  "order": "small first",
+  "width, height, bits, colors": [
+   33,
+   7,
+   8,
+   1
+  ],
+  "old us": 1.034,
+  "old again us": 1.047,
+  "new us": 1.017,
+  "old again": 1.012,
+  "new": 0.984
+ },
+ {
+  "order": "small first",
+  "width, height, bits, colors": [
+   20,
+   20,
+   2,
+   1
+  ],
+  "old us": 2.638,
+  "old again us": 2.652,
+  "new us": 2.625,
+  "old again": 1.005,
+  "new": 0.995
+ },
+ {
+  "order": "small first",
+  "width, height, bits, colors": [
+   20,
+   20,
+   4,
+   1
+  ],
+  "old us": 2.212,
+  "old again us": 2.23,
+  "new us": 2.224,
+  "old again": 1.008,
+  "new": 1.006
+ },
+ {
+  "order": "small first",
+  "width, height, bits, colors": [
+   20,
+   20,
+   1,
+   1
+  ],
+  "old us": 3.169,
+  "old again us": 3.184,
+  "new us": 3.197,
+  "old again": 1.005,
+  "new": 1.009
+ },
+ {
+  "order": "small first",
+  "width, height, bits, colors": [
+   20,
+   20,
+   8,
+   1
+  ],
+  "old us": 1.839,
+  "old again us": 1.85,
+  "new us": 1.806,
+  "old again": 1.006,
+  "new": 0.982
+ },
+ {
+  "order": "small first",
+  "width, height, bits, colors": [
+   33,
+   7,
+   4,
+   3
+  ],
+  "old us": 3.243,
+  "old again us": 3.278,
+  "new us": 3.232,
+  "old again": 1.011,
+  "new": 0.997
+ },
+ {
+  "order": "small first",
+  "width, height, bits, colors": [
+   20,
+   20,
+   4,
+   3
+  ],
+  "old us": 5.485,
+  "old again us": 5.572,
+  "new us": 5.59,
+  "old again": 1.016,
+  "new": 1.019
+ },
+ {
+  "order": "small first",
+  "width, height, bits, colors": [
+   1,
+   2000,
+   2,
+   1
+  ],
+  "old us": 51.062,
+  "old again us": 52.201,
+  "new us": 55.619,
+  "old again": 1.022,
+  "new": 1.089
+ },
+ {
+  "order": "small first",
+  "width, height, bits, colors": [
+   1,
+   2000,
+   4,
+   1
+  ],
+  "old us": 51.301,
+  "old again us": 52.94,
+  "new us": 54.158,
+  "old again": 1.032,
+  "new": 1.056
+ },
+ {
+  "order": "small first",
+  "width, height, bits, colors": [
+   1,
+   2000,
+   1,
+   1
+  ],
+  "old us": 51.112,
+  "old again us": 51.663,
+  "new us": 55.544,
+  "old again": 1.011,
+  "new": 1.087
+ },
+ {
+  "order": "small first",
+  "width, height, bits, colors": [
+   1,
+   2000,
+   8,
+   1
+  ],
+  "old us": 48.931,
+  "old again us": 49.041,
+  "new us": 50.432,
+  "old again": 1.002,
+  "new": 1.031
+ },
+ {
+  "order": "small first",
+  "width, height, bits, colors": [
+   64,
+   64,
+   2,
+   1
+  ],
+  "old us": 21.928,
+  "old again us": 21.612,
+  "new us": 21.764,
+  "old again": 0.986,
+  "new": 0.993
+ },
+ {
+  "order": "small first",
+  "width, height, bits, colors": [
+   64,
+   64,
+   4,
+   1
+  ],
+  "old us": 18.148,
+  "old again us": 18.272,
+  "new us": 18.354,
+  "old again": 1.007,
+  "new": 1.011
+ },
+ {
+  "order": "small first",
+  "width, height, bits, colors": [
+   64,
+   64,
+   1,
+   1
+  ],
+  "old us": 24.265,
+  "old again us": 24.349,
+  "new us": 24.008,
+  "old again": 1.003,
+  "new": 0.989
+ },
+ {
+  "order": "small first",
+  "width, height, bits, colors": [
+   64,
+   64,
+   8,
+   1
+  ],
+  "old us": 13.294,
+  "old again us": 13.338,
+  "new us": 9.852,
+  "old again": 1.003,
+  "new": 0.741
+ },
+ {
+  "order": "small first",
+  "width, height, bits, colors": [
+   32,
+   128,
+   2,
+   1
+  ],
+  "old us": 23.419,
+  "old again us": 23.146,
+  "new us": 23.124,
+  "old again": 0.988,
+  "new": 0.987
+ },
+ {
+  "order": "small first",
+  "width, height, bits, colors": [
+   32,
+   128,
+   4,
+   1
+  ],
+  "old us": 19.58,
+  "old again us": 19.45,
+  "new us": 19.432,
+  "old again": 0.993,
+  "new": 0.992
+ },
+ {
+  "order": "small first",
+  "width, height, bits, colors": [
+   32,
+   128,
+   1,
+   1
+  ],
+  "old us": 27.817,
+  "old again us": 27.359,
+  "new us": 27.597,
+  "old again": 0.984,
+  "new": 0.992
+ },
+ {
+  "order": "small first",
+  "width, height, bits, colors": [
+   32,
+   128,
+   8,
+   1
+  ],
+  "old us": 14.799,
+  "old again us": 14.922,
+  "new us": 15.179,
+  "old again": 1.008,
+  "new": 1.026
+ },
+ {
+  "order": "small first",
+  "width, height, bits, colors": [
+   1,
+   2000,
+   4,
+   3
+  ],
+  "old us": 64.781,
+  "old again us": 66.715,
+  "new us": 72.198,
+  "old again": 1.03,
+  "new": 1.114
+ },
+ {
+  "order": "small first",
+  "width, height, bits, colors": [
+   128,
+   64,
+   2,
+   1
+  ],
+  "old us": 41.838,
+  "old again us": 41.752,
+  "new us": 41.591,
+  "old again": 0.998,
+  "new": 0.994
+ },
+ {
+  "order": "small first",
+  "width, height, bits, colors": [
+   128,
+   64,
+   4,
+   1
+  ],
+  "old us": 34.813,
+  "old again us": 35.28,
+  "new us": 19.712,
+  "old again": 1.013,
+  "new": 0.566
+ },
+ {
+  "order": "small first",
+  "width, height, bits, colors": [
+   128,
+   64,
+   1,
+   1
+  ],
+  "old us": 45.134,
+  "old again us": 45.671,
+  "new us": 47.288,
+  "old again": 1.012,
+  "new": 1.048
+ },
+ {
+  "order": "small first",
+  "width, height, bits, colors": [
+   128,
+   64,
+   8,
+   1
+  ],
+  "old us": 25.172,
+  "old again us": 25.07,
+  "new us": 18.211,
+  "old again": 0.996,
+  "new": 0.723
+ },
+ {
+  "order": "small first",
+  "width, height, bits, colors": [
+   64,
+   64,
+   4,
+   3
+  ],
+  "old us": 52.599,
+  "old again us": 53.339,
+  "new us": 25.922,
+  "old again": 1.014,
+  "new": 0.493
+ },
+ {
+  "order": "small first",
+  "width, height, bits, colors": [
+   32,
+   128,
+   4,
+   3
+  ],
+  "old us": 54.024,
+  "old again us": 55.809,
+  "new us": 56.163,
+  "old again": 1.033,
+  "new": 1.04
+ },
+ {
+  "order": "small first",
+  "width, height, bits, colors": [
+   256,
+   64,
+   2,
+   1
+  ],
+  "old us": 79.848,
+  "old again us": 83.01,
+  "new us": 38.144,
+  "old again": 1.04,
+  "new": 0.478
+ },
+ {
+  "order": "small first",
+  "width, height, bits, colors": [
+   256,
+   64,
+   4,
+   1
+  ],
+  "old us": 69.085,
+  "old again us": 69.395,
+  "new us": 28.183,
+  "old again": 1.004,
+  "new": 0.408
+ },
+ {
+  "order": "small first",
+  "width, height, bits, colors": [
+   256,
+   64,
+   1,
+   1
+  ],
+  "old us": 87.071,
+  "old again us": 88.555,
+  "new us": 88.342,
+  "old again": 1.017,
+  "new": 1.015
+ },
+ {
+  "order": "small first",
+  "width, height, bits, colors": [
+   256,
+   64,
+   8,
+   1
+  ],
+  "old us": 48.114,
+  "old again us": 48.453,
+  "new us": 25.399,
+  "old again": 1.007,
+  "new": 0.528
+ },
+ {
+  "order": "small first",
+  "width, height, bits, colors": [
+   133,
+   133,
+   2,
+   1
+  ],
+  "old us": 90.64,
+  "old again us": 90.417,
+  "new us": 91.515,
+  "old again": 0.998,
+  "new": 1.01
+ },
+ {
+  "order": "small first",
+  "width, height, bits, colors": [
+   133,
+   133,
+   4,
+   1
+  ],
+  "old us": 76.564,
+  "old again us": 77.538,
+  "new us": 39.593,
+  "old again": 1.013,
+  "new": 0.517
+ },
+ {
+  "order": "small first",
+  "width, height, bits, colors": [
+   133,
+   133,
+   1,
+   1
+  ],
+  "old us": 97.768,
+  "old again us": 98.57,
+  "new us": 100.377,
+  "old again": 1.008,
+  "new": 1.027
+ },
+ {
+  "order": "small first",
+  "width, height, bits, colors": [
+   133,
+   133,
+   8,
+   1
+  ],
+  "old us": 53.464,
+  "old again us": 53.809,
+  "new us": 31.991,
+  "old again": 1.006,
+  "new": 0.598
+ },
+ {
+  "order": "small first",
+  "width, height, bits, colors": [
+   128,
+   64,
+   4,
+   3
+  ],
+  "old us": 102.779,
+  "old again us": 103.01,
+  "new us": 41.186,
+  "old again": 1.002,
+  "new": 0.401
+ },
+ {
+  "order": "small first",
+  "width, height, bits, colors": [
+   512,
+   64,
+   2,
+   1
+  ],
+  "old us": 159.43,
+  "old again us": 159.417,
+  "new us": 57.791,
+  "old again": 1.0,
+  "new": 0.362
+ },
+ {
+  "order": "small first",
+  "width, height, bits, colors": [
+   512,
+   64,
+   4,
+   1
+  ],
+  "old us": 136.514,
+  "old again us": 137.196,
+  "new us": 49.057,
+  "old again": 1.005,
+  "new": 0.359
+ },
+ {
+  "order": "small first",
+  "width, height, bits, colors": [
+   512,
+   64,
+   1,
+   1
+  ],
+  "old us": 171.166,
+  "old again us": 171.924,
+  "new us": 75.336,
+  "old again": 1.004,
+  "new": 0.44
+ },
+ {
+  "order": "small first",
+  "width, height, bits, colors": [
+   512,
+   64,
+   8,
+   1
+  ],
+  "old us": 96.803,
+  "old again us": 97.671,
+  "new us": 46.795,
+  "old again": 1.009,
+  "new": 0.483
+ },
+ {
+  "order": "small first",
+  "width, height, bits, colors": [
+   4096,
+   8,
+   2,
+   1
+  ],
+  "old us": 156.206,
+  "old again us": 155.439,
+  "new us": 48.332,
+  "old again": 0.995,
+  "new": 0.309
+ },
+ {
+  "order": "small first",
+  "width, height, bits, colors": [
+   4096,
+   8,
+   4,
+   1
+  ],
+  "old us": 134.562,
+  "old again us": 132.554,
+  "new us": 50.29,
+  "old again": 0.985,
+  "new": 0.374
+ },
+ {
+  "order": "small first",
+  "width, height, bits, colors": [
+   4096,
+   8,
+   1,
+   1
+  ],
+  "old us": 168.569,
+  "old again us": 168.871,
+  "new us": 54.105,
+  "old again": 1.002,
+  "new": 0.321
+ },
+ {
+  "order": "small first",
+  "width, height, bits, colors": [
+   4096,
+   8,
+   8,
+   1
+  ],
+  "old us": 95.017,
+  "old again us": 96.368,
+  "new us": 50.267,
+  "old again": 1.014,
+  "new": 0.529
+ },
+ {
+  "order": "small first",
+  "width, height, bits, colors": [
+   256,
+   64,
+   4,
+   3
+  ],
+  "old us": 201.843,
+  "old again us": 201.979,
+  "new us": 71.811,
+  "old again": 1.001,
+  "new": 0.356
+ },
+ {
+  "order": "small first",
+  "width, height, bits, colors": [
+   133,
+   133,
+   4,
+   3
+  ],
+  "old us": 220.895,
+  "old again us": 221.283,
+  "new us": 79.345,
+  "old again": 1.002,
+  "new": 0.359
+ },
+ {
+  "order": "small first",
+  "width, height, bits, colors": [
+   256,
+   250,
+   2,
+   1
+  ],
+  "old us": 314.174,
+  "old again us": 314.043,
+  "new us": 137.633,
+  "old again": 1.0,
+  "new": 0.438
+ },
+ {
+  "order": "small first",
+  "width, height, bits, colors": [
+   256,
+   250,
+   4,
+   1
+  ],
+  "old us": 268.153,
+  "old again us": 273.267,
+  "new us": 105.013,
+  "old again": 1.019,
+  "new": 0.392
+ },
+ {
+  "order": "small first",
+  "width, height, bits, colors": [
+   256,
+   250,
+   1,
+   1
+  ],
+  "old us": 339.515,
+  "old again us": 343.449,
+  "new us": 341.699,
+  "old again": 1.012,
+  "new": 1.006
+ },
+ {
+  "order": "small first",
+  "width, height, bits, colors": [
+   256,
+   250,
+   8,
+   1
+  ],
+  "old us": 189.855,
+  "old again us": 194.025,
+  "new us": 91.572,
+  "old again": 1.022,
+  "new": 0.482
+ },
+ {
+  "order": "small first",
+  "width, height, bits, colors": [
+   512,
+   64,
+   4,
+   3
+  ],
+  "old us": 408.276,
+  "old again us": 409.716,
+  "new us": 140.493,
+  "old again": 1.004,
+  "new": 0.344
+ },
+ {
+  "order": "small first",
+  "width, height, bits, colors": [
+   4096,
+   8,
+   4,
+   3
+  ],
+  "old us": 406.74,
+  "old again us": 404.696,
+  "new us": 149.347,
+  "old again": 0.995,
+  "new": 0.367
+ },
+ {
+  "order": "small first",
+  "width, height, bits, colors": [
+   256,
+   250,
+   4,
+   3
+  ],
+  "old us": 1023.168,
+  "old again us": 1017.822,
+  "new us": 484.236,
+  "old again": 0.995,
+  "new": 0.473
+ },
+ {
+  "order": "small first",
+  "width, height, bits, colors": [
+   640,
+   440,
+   2,
+   1
+  ],
+  "old us": 1704.829,
+  "old again us": 1691.163,
+  "new us": 754.016,
+  "old again": 0.992,
+  "new": 0.442
+ },
+ {
+  "order": "small first",
+  "width, height, bits, colors": [
+   640,
+   440,
+   4,
+   1
+  ],
+  "old us": 1479.164,
+  "old again us": 1493.99,
+  "new us": 707.38,
+  "old again": 1.01,
+  "new": 0.478
+ },
+ {
+  "order": "small first",
+  "width, height, bits, colors": [
+   640,
+   440,
+   1,
+   1
+  ],
+  "old us": 1777.738,
+  "old again us": 1784.862,
+  "new us": 844.706,
+  "old again": 1.004,
+  "new": 0.475
+ },
+ {
+  "order": "small first",
+  "width, height, bits, colors": [
+   640,
+   440,
+   8,
+   1
+  ],
+  "old us": 1136.866,
+  "old again us": 1147.801,
+  "new us": 699.269,
+  "old again": 1.01,
+  "new": 0.615
+ },
+ {
+  "order": "small first",
+  "width, height, bits, colors": [
+   640,
+   440,
+   4,
+   3
+  ],
+  "old us": 4560.238,
+  "old again us": 4430.374,
+  "new us": 1266.147,
+  "old again": 0.972,
+  "new": 0.278
+ },
+ {
+  "order": "small first",
+  "width, height, bits, colors": [
+   1000,
+   1000,
+   2,
+   1
+  ],
+  "old us": 6147.47,
+  "old again us": 6064.037,
+  "new us": 2630.473,
+  "old again": 0.986,
+  "new": 0.428
+ },
+ {
+  "order": "small first",
+  "width, height, bits, colors": [
+   1000,
+   1000,
+   4,
+   1
+  ],
+  "old us": 5257.207,
+  "old again us": 5268.421,
+  "new us": 2580.816,
+  "old again": 1.002,
+  "new": 0.491
+ },
+ {
+  "order": "small first",
+  "width, height, bits, colors": [
+   1000,
+   1000,
+   1,
+   1
+  ],
+  "old us": 6312.325,
+  "old again us": 6339.333,
+  "new us": 2870.879,
+  "old again": 1.004,
+  "new": 0.455
+ },
+ {
+  "order": "small first",
+  "width, height, bits, colors": [
+   1000,
+   1000,
+   8,
+   1
+  ],
+  "old us": 4107.011,
+  "old again us": 4072.915,
+  "new us": 1496.677,
+  "old again": 0.992,
+  "new": 0.364
+ },
+ {
+  "order": "small first",
+  "width, height, bits, colors": [
+   1000,
+   1000,
+   4,
+   3
+  ],
+  "old us": 15878.659,
+  "old again us": 15992.62,
+  "new us": 5573.12,
+  "old again": 1.007,
+  "new": 0.351
+ },
+ {
+  "order": "large first",
+  "width, height, bits, colors": [
+   1000,
+   1000,
+   4,
+   3
+  ],
+  "old us": 17431.162,
+  "old again us": 17666.305,
+  "new us": 10460.694,
+  "old again": 1.013,
+  "new": 0.6
+ },
+ {
+  "order": "large first",
+  "width, height, bits, colors": [
+   1000,
+   1000,
+   8,
+   1
+  ],
+  "old us": 6679.334,
+  "old again us": 6732.07,
+  "new us": 2591.968,
+  "old again": 1.008,
+  "new": 0.388
+ },
+ {
+  "order": "large first",
+  "width, height, bits, colors": [
+   1000,
+   1000,
+   1,
+   1
+  ],
+  "old us": 3236.569,
+  "old again us": 3251.293,
+  "new us": 2979.586,
+  "old again": 1.005,
+  "new": 0.921
+ },
+ {
+  "order": "large first",
+  "width, height, bits, colors": [
+   1000,
+   1000,
+   4,
+   1
+  ],
+  "old us": 5582.32,
+  "old again us": 5464.701,
+  "new us": 1584.687,
+  "old again": 0.979,
+  "new": 0.284
+ },
+ {
+  "order": "large first",
+  "width, height, bits, colors": [
+   1000,
+   1000,
+   2,
+   1
+  ],
+  "old us": 3663.325,
+  "old again us": 3662.188,
+  "new us": 1689.338,
+  "old again": 1.0,
+  "new": 0.461
+ },
+ {
+  "order": "large first",
+  "width, height, bits, colors": [
+   640,
+   440,
+   4,
+   3
+  ],
+  "old us": 4153.439,
+  "old again us": 4087.154,
+  "new us": 1269.513,
+  "old again": 0.984,
+  "new": 0.306
+ },
+ {
+  "order": "large first",
+  "width, height, bits, colors": [
+   640,
+   440,
+   8,
+   1
+  ],
+  "old us": 1905.603,
+  "old again us": 1872.139,
+  "new us": 461.612,
+  "old again": 0.982,
+  "new": 0.242
+ },
+ {
+  "order": "large first",
+  "width, height, bits, colors": [
+   640,
+   440,
+   1,
+   1
+  ],
+  "old us": 917.763,
+  "old again us": 930.375,
+  "new us": 586.586,
+  "old again": 1.014,
+  "new": 0.639
+ },
+ {
+  "order": "large first",
+  "width, height, bits, colors": [
+   640,
+   440,
+   4,
+   1
+  ],
+  "old us": 1373.134,
+  "old again us": 1442.633,
+  "new us": 468.527,
+  "old again": 1.051,
+  "new": 0.341
+ },
+ {
+  "order": "large first",
+  "width, height, bits, colors": [
+   640,
+   440,
+   2,
+   1
+  ],
+  "old us": 1073.378,
+  "old again us": 1055.08,
+  "new us": 816.817,
+  "old again": 0.983,
+  "new": 0.761
+ },
+ {
+  "order": "large first",
+  "width, height, bits, colors": [
+   256,
+   250,
+   4,
+   3
+  ],
+  "old us": 951.555,
+  "old again us": 963.689,
+  "new us": 519.984,
+  "old again": 1.013,
+  "new": 0.546
+ },
+ {
+  "order": "large first",
+  "width, height, bits, colors": [
+   4096,
+   8,
+   4,
+   3
+  ],
+  "old us": 499.426,
+  "old again us": 490.999,
+  "new us": 162.072,
+  "old again": 0.983,
+  "new": 0.325
+ },
+ {
+  "order": "large first",
+  "width, height, bits, colors": [
+   512,
+   64,
+   4,
+   3
+  ],
+  "old us": 477.556,
+  "old again us": 477.64,
+  "new us": 144.321,
+  "old again": 1.0,
+  "new": 0.302
+ },
+ {
+  "order": "large first",
+  "width, height, bits, colors": [
+   256,
+   250,
+   8,
+   1
+  ],
+  "old us": 428.698,
+  "old again us": 437.53,
+  "new us": 101.828,
+  "old again": 1.021,
+  "new": 0.238
+ },
+ {
+  "order": "large first",
+  "width, height, bits, colors": [
+   256,
+   250,
+   1,
+   1
+  ],
+  "old us": 211.888,
+  "old again us": 216.107,
+  "new us": 210.846,
+  "old again": 1.02,
+  "new": 0.995
+ },
+ {
+  "order": "large first",
+  "width, height, bits, colors": [
+   256,
+   250,
+   4,
+   1
+  ],
+  "old us": 341.421,
+  "old again us": 339.53,
+  "new us": 114.307,
+  "old again": 0.994,
+  "new": 0.335
+ },
+ {
+  "order": "large first",
+  "width, height, bits, colors": [
+   256,
+   250,
+   2,
+   1
+  ],
+  "old us": 246.557,
+  "old again us": 246.533,
+  "new us": 147.455,
+  "old again": 1.0,
+  "new": 0.598
+ },
+ {
+  "order": "large first",
+  "width, height, bits, colors": [
+   133,
+   133,
+   4,
+   3
+  ],
+  "old us": 264.041,
+  "old again us": 263.053,
+  "new us": 88.04,
+  "old again": 0.996,
+  "new": 0.333
+ },
+ {
+  "order": "large first",
+  "width, height, bits, colors": [
+   256,
+   64,
+   4,
+   3
+  ],
+  "old us": 243.422,
+  "old again us": 244.944,
+  "new us": 80.179,
+  "old again": 1.006,
+  "new": 0.329
+ },
+ {
+  "order": "large first",
+  "width, height, bits, colors": [
+   4096,
+   8,
+   8,
+   1
+  ],
+  "old us": 213.642,
+  "old again us": 216.185,
+  "new us": 55.709,
+  "old again": 1.012,
+  "new": 0.261
+ },
+ {
+  "order": "large first",
+  "width, height, bits, colors": [
+   4096,
+   8,
+   1,
+   1
+  ],
+  "old us": 104.238,
+  "old again us": 103.787,
+  "new us": 55.877,
+  "old again": 0.996,
+  "new": 0.536
+ },
+ {
+  "order": "large first",
+  "width, height, bits, colors": [
+   4096,
+   8,
+   4,
+   1
+  ],
+  "old us": 159.78,
+  "old again us": 161.071,
+  "new us": 54.319,
+  "old again": 1.008,
+  "new": 0.34
+ },
+ {
+  "order": "large first",
+  "width, height, bits, colors": [
+   4096,
+   8,
+   2,
+   1
+  ],
+  "old us": 120.278,
+  "old again us": 122.531,
+  "new us": 51.731,
+  "old again": 1.019,
+  "new": 0.43
+ },
+ {
+  "order": "large first",
+  "width, height, bits, colors": [
+   512,
+   64,
+   8,
+   1
+  ],
+  "old us": 218.513,
+  "old again us": 223.487,
+  "new us": 58.05,
+  "old again": 1.023,
+  "new": 0.266
+ },
+ {
+  "order": "large first",
+  "width, height, bits, colors": [
+   512,
+   64,
+   1,
+   1
+  ],
+  "old us": 108.059,
+  "old again us": 106.344,
+  "new us": 79.449,
+  "old again": 0.984,
+  "new": 0.735
+ },
+ {
+  "order": "large first",
+  "width, height, bits, colors": [
+   512,
+   64,
+   4,
+   1
+  ],
+  "old us": 159.134,
+  "old again us": 161.182,
+  "new us": 52.209,
+  "old again": 1.013,
+  "new": 0.328
+ },
+ {
+  "order": "large first",
+  "width, height, bits, colors": [
+   512,
+   64,
+   2,
+   1
+  ],
+  "old us": 126.303,
+  "old again us": 129.053,
+  "new us": 60.03,
+  "old again": 1.022,
+  "new": 0.475
+ },
+ {
+  "order": "large first",
+  "width, height, bits, colors": [
+   128,
+   64,
+   4,
+   3
+  ],
+  "old us": 119.219,
+  "old again us": 124.942,
+  "new us": 40.965,
+  "old again": 1.048,
+  "new": 0.344
+ },
+ {
+  "order": "large first",
+  "width, height, bits, colors": [
+   133,
+   133,
+   8,
+   1
+  ],
+  "old us": 133.208,
+  "old again us": 131.186,
+  "new us": 35.076,
+  "old again": 0.985,
+  "new": 0.263
+ },
+ {
+  "order": "large first",
+  "width, height, bits, colors": [
+   133,
+   133,
+   1,
+   1
+  ],
+  "old us": 59.582,
+  "old again us": 59.593,
+  "new us": 63.836,
+  "old again": 1.0,
+  "new": 1.071
+ },
+ {
+  "order": "large first",
+  "width, height, bits, colors": [
+   133,
+   133,
+   4,
+   1
+  ],
+  "old us": 85.635,
+  "old again us": 87.558,
+  "new us": 40.296,
+  "old again": 1.022,
+  "new": 0.471
+ },
+ {
+  "order": "large first",
+  "width, height, bits, colors": [
+   133,
+   133,
+   2,
+   1
+  ],
+  "old us": 66.714,
+  "old again us": 66.234,
+  "new us": 71.52,
+  "old again": 0.993,
+  "new": 1.072
+ },
+ {
+  "order": "large first",
+  "width, height, bits, colors": [
+   256,
+   64,
+   8,
+   1
+  ],
+  "old us": 110.077,
+  "old again us": 111.231,
+  "new us": 31.386,
+  "old again": 1.01,
+  "new": 0.285
+ },
+ {
+  "order": "large first",
+  "width, height, bits, colors": [
+   256,
+   64,
+   1,
+   1
+  ],
+  "old us": 52.564,
+  "old again us": 52.595,
+  "new us": 56.5,
+  "old again": 1.001,
+  "new": 1.075
+ },
+ {
+  "order": "large first",
+  "width, height, bits, colors": [
+   256,
+   64,
+   4,
+   1
+  ],
+  "old us": 82.625,
+  "old again us": 86.072,
+  "new us": 29.805,
+  "old again": 1.042,
+  "new": 0.361
+ },
+ {
+  "order": "large first",
+  "width, height, bits, colors": [
+   256,
+   64,
+   2,
+   1
+  ],
+  "old us": 61.477,
+  "old again us": 61.853,
+  "new us": 38.176,
+  "old again": 1.006,
+  "new": 0.621
+ },
+ {
+  "order": "large first",
+  "width, height, bits, colors": [
+   32,
+   128,
+   4,
+   3
+  ],
+  "old us": 61.699,
+  "old again us": 60.765,
+  "new us": 60.956,
+  "old again": 0.985,
+  "new": 0.988
+ },
+ {
+  "order": "large first",
+  "width, height, bits, colors": [
+   64,
+   64,
+   4,
+   3
+  ],
+  "old us": 65.622,
+  "old again us": 65.069,
+  "new us": 25.295,
+  "old again": 0.992,
+  "new": 0.385
+ },
+ {
+  "order": "large first",
+  "width, height, bits, colors": [
+   128,
+   64,
+   8,
+   1
+  ],
+  "old us": 61.359,
+  "old again us": 59.043,
+  "new us": 14.874,
+  "old again": 0.962,
+  "new": 0.242
+ },
+ {
+  "order": "large first",
+  "width, height, bits, colors": [
+   128,
+   64,
+   1,
+   1
+  ],
+  "old us": 27.033,
+  "old again us": 26.855,
+  "new us": 27.429,
+  "old again": 0.993,
+  "new": 1.015
+ },
+ {
+  "order": "large first",
+  "width, height, bits, colors": [
+   128,
+   64,
+   4,
+   1
+  ],
+  "old us": 40.001,
+  "old again us": 41.068,
+  "new us": 19.37,
+  "old again": 1.027,
+  "new": 0.484
+ },
+ {
+  "order": "large first",
+  "width, height, bits, colors": [
+   128,
+   64,
+   2,
+   1
+  ],
+  "old us": 30.422,
+  "old again us": 31.091,
+  "new us": 30.645,
+  "old again": 1.022,
+  "new": 1.007
+ },
+ {
+  "order": "large first",
+  "width, height, bits, colors": [
+   1,
+   2000,
+   4,
+   3
+  ],
+  "old us": 62.154,
+  "old again us": 63.111,
+  "new us": 63.62,
+  "old again": 1.015,
+  "new": 1.024
+ },
+ {
+  "order": "large first",
+  "width, height, bits, colors": [
+   32,
+   128,
+   8,
+   1
+  ],
+  "old us": 29.154,
+  "old again us": 30.011,
+  "new us": 28.96,
+  "old again": 1.029,
+  "new": 0.993
+ },
+ {
+  "order": "large first",
+  "width, height, bits, colors": [
+   32,
+   128,
+   1,
+   1
+  ],
+  "old us": 14.823,
+  "old again us": 14.786,
+  "new us": 15.146,
+  "old again": 0.998,
+  "new": 1.022
+ },
+ {
+  "order": "large first",
+  "width, height, bits, colors": [
+   32,
+   128,
+   4,
+   1
+  ],
+  "old us": 20.763,
+  "old again us": 20.984,
+  "new us": 20.46,
+  "old again": 1.011,
+  "new": 0.985
+ },
+ {
+  "order": "large first",
+  "width, height, bits, colors": [
+   32,
+   128,
+   2,
+   1
+  ],
+  "old us": 16.508,
+  "old again us": 16.812,
+  "new us": 16.514,
+  "old again": 1.018,
+  "new": 1.0
+ },
+ {
+  "order": "large first",
+  "width, height, bits, colors": [
+   64,
+   64,
+   8,
+   1
+  ],
+  "old us": 28.488,
+  "old again us": 28.979,
+  "new us": 9.279,
+  "old again": 1.017,
+  "new": 0.326
+ },
+ {
+  "order": "large first",
+  "width, height, bits, colors": [
+   64,
+   64,
+   1,
+   1
+  ],
+  "old us": 13.808,
+  "old again us": 14.149,
+  "new us": 14.059,
+  "old again": 1.025,
+  "new": 1.018
+ },
+ {
+  "order": "large first",
+  "width, height, bits, colors": [
+   64,
+   64,
+   4,
+   1
+  ],
+  "old us": 19.861,
+  "old again us": 19.86,
+  "new us": 19.642,
+  "old again": 1.0,
+  "new": 0.989
+ },
+ {
+  "order": "large first",
+  "width, height, bits, colors": [
+   64,
+   64,
+   2,
+   1
+  ],
+  "old us": 16.031,
+  "old again us": 16.081,
+  "new us": 15.799,
+  "old again": 1.003,
+  "new": 0.986
+ },
+ {
+  "order": "large first",
+  "width, height, bits, colors": [
+   1,
+   2000,
+   8,
+   1
+  ],
+  "old us": 47.695,
+  "old again us": 45.752,
+  "new us": 48.166,
+  "old again": 0.959,
+  "new": 1.01
+ },
+ {
+  "order": "large first",
+  "width, height, bits, colors": [
+   1,
+   2000,
+   1,
+   1
+  ],
+  "old us": 44.996,
+  "old again us": 48.923,
+  "new us": 45.405,
+  "old again": 1.087,
+  "new": 1.009
+ },
+ {
+  "order": "large first",
+  "width, height, bits, colors": [
+   1,
+   2000,
+   4,
+   1
+  ],
+  "old us": 45.645,
+  "old again us": 47.586,
+  "new us": 45.27,
+  "old again": 1.043,
+  "new": 0.992
+ },
+ {
+  "order": "large first",
+  "width, height, bits, colors": [
+   1,
+   2000,
+   2,
+   1
+  ],
+  "old us": 45.615,
+  "old again us": 47.378,
+  "new us": 45.703,
+  "old again": 1.039,
+  "new": 1.002
+ },
+ {
+  "order": "large first",
+  "width, height, bits, colors": [
+   20,
+   20,
+   4,
+   3
+  ],
+  "old us": 5.979,
+  "old again us": 5.937,
+  "new us": 5.949,
+  "old again": 0.993,
+  "new": 0.995
+ },
+ {
+  "order": "large first",
+  "width, height, bits, colors": [
+   33,
+   7,
+   4,
+   3
+  ],
+  "old us": 3.511,
+  "old again us": 3.568,
+  "new us": 3.498,
+  "old again": 1.016,
+  "new": 0.997
+ },
+ {
+  "order": "large first",
+  "width, height, bits, colors": [
+   20,
+   20,
+   8,
+   1
+  ],
+  "old us": 3.282,
+  "old again us": 3.271,
+  "new us": 3.186,
+  "old again": 0.997,
+  "new": 0.971
+ },
+ {
+  "order": "large first",
+  "width, height, bits, colors": [
+   20,
+   20,
+   1,
+   1
+  ],
+  "old us": 1.715,
+  "old again us": 1.776,
+  "new us": 1.75,
+  "old again": 1.035,
+  "new": 1.02
+ },
+ {
+  "order": "large first",
+  "width, height, bits, colors": [
+   20,
+   20,
+   4,
+   1
+  ],
+  "old us": 2.351,
+  "old again us": 2.38,
+  "new us": 2.316,
+  "old again": 1.013,
+  "new": 0.985
+ },
+ {
+  "order": "large first",
+  "width, height, bits, colors": [
+   20,
+   20,
+   2,
+   1
+  ],
+  "old us": 1.93,
+  "old again us": 1.96,
+  "new us": 1.929,
+  "old again": 1.016,
+  "new": 1.0
+ },
+ {
+  "order": "large first",
+  "width, height, bits, colors": [
+   33,
+   7,
+   8,
+   1
+  ],
+  "old us": 1.825,
+  "old again us": 1.856,
+  "new us": 1.767,
+  "old again": 1.017,
+  "new": 0.969
+ },
+ {
+  "order": "large first",
+  "width, height, bits, colors": [
+   33,
+   7,
+   1,
+   1
+  ],
+  "old us": 0.991,
+  "old again us": 1.048,
+  "new us": 1.014,
+  "old again": 1.057,
+  "new": 1.023
+ },
+ {
+  "order": "large first",
+  "width, height, bits, colors": [
+   33,
+   7,
+   4,
+   1
+  ],
+  "old us": 1.34,
+  "old again us": 1.375,
+  "new us": 1.343,
+  "old again": 1.026,
+  "new": 1.002
+ },
+ {
+  "order": "large first",
+  "width, height, bits, colors": [
+   33,
+   7,
+   2,
+   1
+  ],
+  "old us": 1.111,
+  "old again us": 1.134,
+  "new us": 1.125,
+  "old again": 1.021,
+  "new": 1.013
+ },
+ {
+  "order": "large first",
+  "width, height, bits, colors": [
+   4,
+   4,
+   4,
+   3
+  ],
+  "old us": 0.581,
+  "old again us": 0.622,
+  "new us": 0.584,
+  "old again": 1.07,
+  "new": 1.005
+ },
+ {
+  "order": "large first",
+  "width, height, bits, colors": [
+   4,
+   4,
+   8,
+   1
+  ],
+  "old us": 0.472,
+  "old again us": 0.493,
+  "new us": 0.477,
+  "old again": 1.043,
+  "new": 1.009
+ },
+ {
+  "order": "large first",
+  "width, height, bits, colors": [
+   4,
+   4,
+   1,
+   1
+  ],
+  "old us": 0.393,
+  "old again us": 0.413,
+  "new us": 0.397,
+  "old again": 1.052,
+  "new": 1.011
+ },
+ {
+  "order": "large first",
+  "width, height, bits, colors": [
+   4,
+   4,
+   4,
+   1
+  ],
+  "old us": 0.416,
+  "old again us": 0.423,
+  "new us": 0.399,
+  "old again": 1.016,
+  "new": 0.959
+ },
+ {
+  "order": "large first",
+  "width, height, bits, colors": [
+   4,
+   4,
+   2,
+   1
+  ],
+  "old us": 0.37,
+  "old again us": 0.39,
+  "new us": 0.384,
+  "old again": 1.054,
+  "new": 1.037
+ },
+ {
+  "order": "random 1",
+  "width, height, bits, colors": [
+   1,
+   2000,
+   4,
+   1
+  ],
+  "old us": 41.234,
+  "old again us": 41.857,
+  "new us": 40.197,
+  "old again": 1.015,
+  "new": 0.975
+ },
+ {
+  "order": "random 1",
+  "width, height, bits, colors": [
+   1,
+   2000,
+   2,
+   1
+  ],
+  "old us": 19.541,
+  "old again us": 19.886,
+  "new us": 22.547,
+  "old again": 1.018,
+  "new": 1.154
+ },
+ {
+  "order": "random 1",
+  "width, height, bits, colors": [
+   20,
+   20,
+   4,
+   3
+  ],
+  "old us": 13.629,
+  "old again us": 15.16,
+  "new us": 13.684,
+  "old again": 1.112,
+  "new": 1.004
+ },
+ {
+  "order": "random 1",
+  "width, height, bits, colors": [
+   32,
+   128,
+   8,
+   1
+  ],
+  "old us": 45.437,
+  "old again us": 48.305,
+  "new us": 45.204,
+  "old again": 1.063,
+  "new": 0.995
+ },
+ {
+  "order": "random 1",
+  "width, height, bits, colors": [
+   512,
+   64,
+   2,
+   1
+  ],
+  "old us": 401.509,
+  "old again us": 428.155,
+  "new us": 77.17,
+  "old again": 1.066,
+  "new": 0.192
+ },
+ {
+  "order": "random 1",
+  "width, height, bits, colors": [
+   1000,
+   1000,
+   8,
+   1
+  ],
+  "old us": 11731.41,
+  "old again us": 11895.123,
+  "new us": 2590.262,
+  "old again": 1.014,
+  "new": 0.221
+ },
+ {
+  "order": "random 1",
+  "width, height, bits, colors": [
+   4096,
+   8,
+   8,
+   1
+  ],
+  "old us": 325.331,
+  "old again us": 327.623,
+  "new us": 57.0,
+  "old again": 1.007,
+  "new": 0.175
+ },
+ {
+  "order": "random 1",
+  "width, height, bits, colors": [
+   256,
+   64,
+   4,
+   1
+  ],
+  "old us": 201.152,
+  "old again us": 206.358,
+  "new us": 34.741,
+  "old again": 1.026,
+  "new": 0.173
+ },
+ {
+  "order": "random 1",
+  "width, height, bits, colors": [
+   1,
+   2000,
+   8,
+   1
+  ],
+  "old us": 46.491,
+  "old again us": 47.92,
+  "new us": 48.917,
+  "old again": 1.031,
+  "new": 1.052
+ },
+ {
+  "order": "random 1",
+  "width, height, bits, colors": [
+   133,
+   133,
+   4,
+   1
+  ],
+  "old us": 195.189,
+  "old again us": 197.478,
+  "new us": 43.096,
+  "old again": 1.012,
+  "new": 0.221
+ },
+ {
+  "order": "random 1",
+  "width, height, bits, colors": [
+   256,
+   64,
+   4,
+   3
+  ],
+  "old us": 631.96,
+  "old again us": 623.404,
+  "new us": 80.586,
+  "old again": 0.986,
+  "new": 0.128
+ },
+ {
+  "order": "random 1",
+  "width, height, bits, colors": [
+   133,
+   133,
+   1,
+   1
+  ],
+  "old us": 172.119,
+  "old again us": 170.539,
+  "new us": 173.168,
+  "old again": 0.991,
+  "new": 1.006
+ },
+ {
+  "order": "random 1",
+  "width, height, bits, colors": [
+   32,
+   128,
+   2,
+   1
+  ],
+  "old us": 39.929,
+  "old again us": 41.408,
+  "new us": 41.524,
+  "old again": 1.037,
+  "new": 1.04
+ },
+ {
+  "order": "random 1",
+  "width, height, bits, colors": [
+   512,
+   64,
+   4,
+   3
+  ],
+  "old us": 1213.16,
+  "old again us": 1243.02,
+  "new us": 148.657,
+  "old again": 1.025,
+  "new": 0.123
+ },
+ {
+  "order": "random 1",
+  "width, height, bits, colors": [
+   4096,
+   8,
+   4,
+   3
+  ],
+  "old us": 1161.314,
+  "old again us": 1201.415,
+  "new us": 159.094,
+  "old again": 1.035,
+  "new": 0.137
+ },
+ {
+  "order": "random 1",
+  "width, height, bits, colors": [
+   4,
+   4,
+   1,
+   1
+  ],
+  "old us": 0.491,
+  "old again us": 0.51,
+  "new us": 0.492,
+  "old again": 1.038,
+  "new": 1.003
+ },
+ {
+  "order": "random 1",
+  "width, height, bits, colors": [
+   20,
+   20,
+   2,
+   1
+  ],
+  "old us": 4.36,
+  "old again us": 4.395,
+  "new us": 4.323,
+  "old again": 1.008,
+  "new": 0.992
+ },
+ {
+  "order": "random 1",
+  "width, height, bits, colors": [
+   256,
+   250,
+   4,
+   3
+  ],
+  "old us": 2493.787,
+  "old again us": 2469.151,
+  "new us": 310.654,
+  "old again": 0.99,
+  "new": 0.125
+ },
+ {
+  "order": "random 1",
+  "width, height, bits, colors": [
+   256,
+   250,
+   1,
+   1
+  ],
+  "old us": 641.318,
+  "old again us": 637.869,
+  "new us": 629.773,
+  "old again": 0.995,
+  "new": 0.982
+ },
+ {
+  "order": "random 1",
+  "width, height, bits, colors": [
+   4,
+   4,
+   8,
+   1
+  ],
+  "old us": 0.542,
+  "old again us": 0.535,
+  "new us": 0.54,
+  "old again": 0.986,
+  "new": 0.995
+ },
+ {
+  "order": "random 1",
+  "width, height, bits, colors": [
+   640,
+   440,
+   8,
+   1
+  ],
+  "old us": 3621.156,
+  "old again us": 3763.486,
+  "new us": 458.579,
+  "old again": 1.039,
+  "new": 0.127
+ },
+ {
+  "order": "random 1",
+  "width, height, bits, colors": [
+   20,
+   20,
+   1,
+   1
+  ],
+  "old us": 4.106,
+  "old again us": 4.095,
+  "new us": 4.124,
+  "old again": 0.997,
+  "new": 1.004
+ },
+ {
+  "order": "random 1",
+  "width, height, bits, colors": [
+   32,
+   128,
+   4,
+   1
+  ],
+  "old us": 41.503,
+  "old again us": 42.393,
+  "new us": 42.811,
+  "old again": 1.021,
+  "new": 1.032
+ },
+ {
+  "order": "random 1",
+  "width, height, bits, colors": [
+   256,
+   250,
+   8,
+   1
+  ],
+  "old us": 901.727,
+  "old again us": 907.648,
+  "new us": 100.801,
+  "old again": 1.007,
+  "new": 0.112
+ },
+ {
+  "order": "random 1",
+  "width, height, bits, colors": [
+   256,
+   64,
+   1,
+   1
+  ],
+  "old us": 162.248,
+  "old again us": 165.765,
+  "new us": 163.743,
+  "old again": 1.022,
+  "new": 1.009
+ },
+ {
+  "order": "random 1",
+  "width, height, bits, colors": [
+   640,
+   440,
+   4,
+   3
+  ],
+  "old us": 10305.078,
+  "old again us": 10373.454,
+  "new us": 1286.494,
+  "old again": 1.007,
+  "new": 0.125
+ },
+ {
+  "order": "random 1",
+  "width, height, bits, colors": [
+   256,
+   64,
+   8,
+   1
+  ],
+  "old us": 234.467,
+  "old again us": 236.483,
+  "new us": 27.11,
+  "old again": 1.009,
+  "new": 0.116
+ },
+ {
+  "order": "random 1",
+  "width, height, bits, colors": [
+   1000,
+   1000,
+   2,
+   1
+  ],
+  "old us": 12361.154,
+  "old again us": 12031.374,
+  "new us": 1606.012,
+  "old again": 0.973,
+  "new": 0.13
+ },
+ {
+  "order": "random 1",
+  "width, height, bits, colors": [
+   128,
+   64,
+   4,
+   3
+  ],
+  "old us": 309.573,
+  "old again us": 305.354,
+  "new us": 38.229,
+  "old again": 0.986,
+  "new": 0.123
+ },
+ {
+  "order": "random 1",
+  "width, height, bits, colors": [
+   4096,
+   8,
+   2,
+   1
+  ],
+  "old us": 365.569,
+  "old again us": 355.5,
+  "new us": 48.745,
+  "old again": 0.972,
+  "new": 0.133
+ },
+ {
+  "order": "random 1",
+  "width, height, bits, colors": [
+   4,
+   4,
+   2,
+   1
+  ],
+  "old us": 0.504,
+  "old again us": 0.508,
+  "new us": 0.526,
+  "old again": 1.008,
+  "new": 1.043
+ },
+ {
+  "order": "random 1",
+  "width, height, bits, colors": [
+   133,
+   133,
+   4,
+   3
+  ],
+  "old us": 638.058,
+  "old again us": 636.482,
+  "new us": 79.494,
+  "old again": 0.998,
+  "new": 0.125
+ },
+ {
+  "order": "random 1",
+  "width, height, bits, colors": [
+   32,
+   128,
+   4,
+   3
+  ],
+  "old us": 124.691,
+  "old again us": 124.522,
+  "new us": 130.673,
+  "old again": 0.999,
+  "new": 1.048
+ },
+ {
+  "order": "random 1",
+  "width, height, bits, colors": [
+   20,
+   20,
+   8,
+   1
+  ],
+  "old us": 4.825,
+  "old again us": 4.887,
+  "new us": 4.763,
+  "old again": 1.013,
+  "new": 0.987
+ },
+ {
+  "order": "random 1",
+  "width, height, bits, colors": [
+   20,
+   20,
+   4,
+   1
+  ],
+  "old us": 4.513,
+  "old again us": 4.508,
+  "new us": 4.594,
+  "old again": 0.999,
+  "new": 1.018
+ },
+ {
+  "order": "random 1",
+  "width, height, bits, colors": [
+   256,
+   250,
+   4,
+   1
+  ],
+  "old us": 774.17,
+  "old again us": 770.92,
+  "new us": 104.376,
+  "old again": 0.996,
+  "new": 0.135
+ },
+ {
+  "order": "random 1",
+  "width, height, bits, colors": [
+   1000,
+   1000,
+   4,
+   3
+  ],
+  "old us": 36700.413,
+  "old again us": 36840.502,
+  "new us": 5035.07,
+  "old again": 1.004,
+  "new": 0.137
+ },
+ {
+  "order": "random 1",
+  "width, height, bits, colors": [
+   133,
+   133,
+   8,
+   1
+  ],
+  "old us": 229.603,
+  "old again us": 225.923,
+  "new us": 29.594,
+  "old again": 0.984,
+  "new": 0.129
+ },
+ {
+  "order": "random 1",
+  "width, height, bits, colors": [
+   33,
+   7,
+   2,
+   1
+  ],
+  "old us": 2.684,
+  "old again us": 2.644,
+  "new us": 2.69,
+  "old again": 0.985,
+  "new": 1.002
+ },
+ {
+  "order": "random 1",
+  "width, height, bits, colors": [
+   512,
+   64,
+   1,
+   1
+  ],
+  "old us": 317.578,
+  "old again us": 314.228,
+  "new us": 75.039,
+  "old again": 0.989,
+  "new": 0.236
+ },
+ {
+  "order": "random 1",
+  "width, height, bits, colors": [
+   64,
+   64,
+   4,
+   3
+  ],
+  "old us": 146.335,
+  "old again us": 146.44,
+  "new us": 24.007,
+  "old again": 1.001,
+  "new": 0.164
+ },
+ {
+  "order": "random 1",
+  "width, height, bits, colors": [
+   1000,
+   1000,
+   4,
+   1
+  ],
+  "old us": 12568.893,
+  "old again us": 12500.115,
+  "new us": 1532.316,
+  "old again": 0.995,
+  "new": 0.122
+ },
+ {
+  "order": "random 1",
+  "width, height, bits, colors": [
+   4096,
+   8,
+   1,
+   1
+  ],
+  "old us": 296.716,
+  "old again us": 294.226,
+  "new us": 54.869,
+  "old again": 0.992,
+  "new": 0.185
+ },
+ {
+  "order": "random 1",
+  "width, height, bits, colors": [
+   4,
+   4,
+   4,
+   3
+  ],
+  "old us": 0.757,
+  "old again us": 0.756,
+  "new us": 0.767,
+  "old again": 0.999,
+  "new": 1.013
+ },
+ {
+  "order": "random 1",
+  "width, height, bits, colors": [
+   256,
+   250,
+   2,
+   1
+  ],
+  "old us": 742.376,
+  "old again us": 740.635,
+  "new us": 139.929,
+  "old again": 0.998,
+  "new": 0.188
+ },
+ {
+  "order": "random 1",
+  "width, height, bits, colors": [
+   4,
+   4,
+   4,
+   1
+  ],
+  "old us": 0.516,
+  "old again us": 0.497,
+  "new us": 0.532,
+  "old again": 0.963,
+  "new": 1.032
+ },
+ {
+  "order": "random 1",
+  "width, height, bits, colors": [
+   1000,
+   1000,
+   1,
+   1
+  ],
+  "old us": 9216.42,
+  "old again us": 9102.36,
+  "new us": 1783.005,
+  "old again": 0.988,
+  "new": 0.193
+ },
+ {
+  "order": "random 1",
+  "width, height, bits, colors": [
+   640,
+   440,
+   1,
+   1
+  ],
+  "old us": 2624.049,
+  "old again us": 2646.053,
+  "new us": 554.564,
+  "old again": 1.008,
+  "new": 0.211
+ },
+ {
+  "order": "random 1",
+  "width, height, bits, colors": [
+   32,
+   128,
+   1,
+   1
+  ],
+  "old us": 40.896,
+  "old again us": 41.896,
+  "new us": 40.97,
+  "old again": 1.024,
+  "new": 1.002
+ },
+ {
+  "order": "random 1",
+  "width, height, bits, colors": [
+   64,
+   64,
+   2,
+   1
+  ],
+  "old us": 43.492,
+  "old again us": 43.208,
+  "new us": 43.633,
+  "old again": 0.993,
+  "new": 1.003
+ },
+ {
+  "order": "random 1",
+  "width, height, bits, colors": [
+   33,
+   7,
+   8,
+   1
+  ],
+  "old us": 3.348,
+  "old again us": 3.325,
+  "new us": 3.369,
+  "old again": 0.993,
+  "new": 1.006
+ },
+ {
+  "order": "random 1",
+  "width, height, bits, colors": [
+   256,
+   64,
+   2,
+   1
+  ],
+  "old us": 196.078,
+  "old again us": 193.394,
+  "new us": 35.617,
+  "old again": 0.986,
+  "new": 0.182
+ },
+ {
+  "order": "random 1",
+  "width, height, bits, colors": [
+   64,
+   64,
+   8,
+   1
+  ],
+  "old us": 42.487,
+  "old again us": 42.461,
+  "new us": 9.523,
+  "old again": 0.999,
+  "new": 0.224
+ },
+ {
+  "order": "random 1",
+  "width, height, bits, colors": [
+   1,
+   2000,
+   4,
+   3
+  ],
+  "old us": 65.807,
+  "old again us": 65.235,
+  "new us": 69.334,
+  "old again": 0.991,
+  "new": 1.054
+ },
+ {
+  "order": "random 1",
+  "width, height, bits, colors": [
+   128,
+   64,
+   2,
+   1
+  ],
+  "old us": 83.847,
+  "old again us": 83.941,
+  "new us": 83.878,
+  "old again": 1.001,
+  "new": 1.0
+ },
+ {
+  "order": "random 1",
+  "width, height, bits, colors": [
+   640,
+   440,
+   2,
+   1
+  ],
+  "old us": 3471.378,
+  "old again us": 3447.923,
+  "new us": 475.576,
+  "old again": 0.993,
+  "new": 0.137
+ },
+ {
+  "order": "random 1",
+  "width, height, bits, colors": [
+   64,
+   64,
+   1,
+   1
+  ],
+  "old us": 44.387,
+  "old again us": 43.613,
+  "new us": 43.802,
+  "old again": 0.983,
+  "new": 0.987
+ },
+ {
+  "order": "random 1",
+  "width, height, bits, colors": [
+   640,
+   440,
+   4,
+   1
+  ],
+  "old us": 3448.835,
+  "old again us": 3512.88,
+  "new us": 429.698,
+  "old again": 1.019,
+  "new": 0.125
+ },
+ {
+  "order": "random 1",
+  "width, height, bits, colors": [
+   128,
+   64,
+   1,
+   1
+  ],
+  "old us": 80.449,
+  "old again us": 79.357,
+  "new us": 80.744,
+  "old again": 0.986,
+  "new": 1.004
+ },
+ {
+  "order": "random 1",
+  "width, height, bits, colors": [
+   133,
+   133,
+   2,
+   1
+  ],
+  "old us": 182.908,
+  "old again us": 175.781,
+  "new us": 184.581,
+  "old again": 0.961,
+  "new": 1.009
+ },
+ {
+  "order": "random 1",
+  "width, height, bits, colors": [
+   33,
+   7,
+   4,
+   1
+  ],
+  "old us": 2.797,
+  "old again us": 2.757,
+  "new us": 2.789,
+  "old again": 0.986,
+  "new": 0.997
+ },
+ {
+  "order": "random 1",
+  "width, height, bits, colors": [
+   128,
+   64,
+   8,
+   1
+  ],
+  "old us": 104.53,
+  "old again us": 102.528,
+  "new us": 14.596,
+  "old again": 0.981,
+  "new": 0.14
+ },
+ {
+  "order": "random 1",
+  "width, height, bits, colors": [
+   512,
+   64,
+   8,
+   1
+  ],
+  "old us": 417.774,
+  "old again us": 408.721,
+  "new us": 47.464,
+  "old again": 0.978,
+  "new": 0.114
+ },
+ {
+  "order": "random 1",
+  "width, height, bits, colors": [
+   4096,
+   8,
+   4,
+   1
+  ],
+  "old us": 394.212,
+  "old again us": 382.211,
+  "new us": 51.777,
+  "old again": 0.97,
+  "new": 0.131
+ },
+ {
+  "order": "random 1",
+  "width, height, bits, colors": [
+   1,
+   2000,
+   1,
+   1
+  ],
+  "old us": 19.548,
+  "old again us": 19.653,
+  "new us": 22.479,
+  "old again": 1.005,
+  "new": 1.15
+ },
+ {
+  "order": "random 1",
+  "width, height, bits, colors": [
+   512,
+   64,
+   4,
+   1
+  ],
+  "old us": 406.861,
+  "old again us": 404.282,
+  "new us": 48.179,
+  "old again": 0.994,
+  "new": 0.118
+ },
+ {
+  "order": "random 1",
+  "width, height, bits, colors": [
+   128,
+   64,
+   4,
+   1
+  ],
+  "old us": 88.323,
+  "old again us": 88.771,
+  "new us": 18.597,
+  "old again": 1.005,
+  "new": 0.211
+ },
+ {
+  "order": "random 1",
+  "width, height, bits, colors": [
+   33,
+   7,
+   4,
+   3
+  ],
+  "old us": 6.907,
+  "old again us": 6.851,
+  "new us": 7.012,
+  "old again": 0.992,
+  "new": 1.015
+ },
+ {
+  "order": "random 1",
+  "width, height, bits, colors": [
+   33,
+   7,
+   1,
+   1
+  ],
+  "old us": 2.546,
+  "old again us": 2.527,
+  "new us": 2.584,
+  "old again": 0.993,
+  "new": 1.015
+ },
+ {
+  "order": "random 1",
+  "width, height, bits, colors": [
+   64,
+   64,
+   4,
+   1
+  ],
+  "old us": 42.404,
+  "old again us": 44.163,
+  "new us": 45.665,
+  "old again": 1.041,
+  "new": 1.077
+ },
+ {
+  "order": "random 2",
+  "width, height, bits, colors": [
+   512,
+   64,
+   4,
+   1
+  ],
+  "old us": 257.08,
+  "old again us": 268.512,
+  "new us": 124.243,
+  "old again": 1.044,
+  "new": 0.483
+ },
+ {
+  "order": "random 2",
+  "width, height, bits, colors": [
+   4096,
+   8,
+   8,
+   1
+  ],
+  "old us": 461.798,
+  "old again us": 388.336,
+  "new us": 117.801,
+  "old again": 0.841,
+  "new": 0.255
+ },
+ {
+  "order": "random 2",
+  "width, height, bits, colors": [
+   256,
+   64,
+   2,
+   1
+  ],
+  "old us": 66.972,
+  "old again us": 67.212,
+  "new us": 78.757,
+  "old again": 1.004,
+  "new": 1.176
+ },
+ {
+  "order": "random 2",
+  "width, height, bits, colors": [
+   32,
+   128,
+   2,
+   1
+  ],
+  "old us": 17.648,
+  "old again us": 17.575,
+  "new us": 29.515,
+  "old again": 0.996,
+  "new": 1.672
+ },
+ {
+  "order": "random 2",
+  "width, height, bits, colors": [
+   4,
+   4,
+   4,
+   3
+  ],
+  "old us": 0.623,
+  "old again us": 0.627,
+  "new us": 0.614,
+  "old again": 1.006,
+  "new": 0.985
+ },
+ {
+  "order": "random 2",
+  "width, height, bits, colors": [
+   128,
+   64,
+   2,
+   1
+  ],
+  "old us": 31.426,
+  "old again us": 31.932,
+  "new us": 33.115,
+  "old again": 1.016,
+  "new": 1.054
+ },
+ {
+  "order": "random 2",
+  "width, height, bits, colors": [
+   33,
+   7,
+   8,
+   1
+  ],
+  "old us": 1.9,
+  "old again us": 1.88,
+  "new us": 1.827,
+  "old again": 0.99,
+  "new": 0.962
+ },
+ {
+  "order": "random 2",
+  "width, height, bits, colors": [
+   20,
+   20,
+   8,
+   1
+  ],
+  "old us": 3.369,
+  "old again us": 3.331,
+  "new us": 3.303,
+  "old again": 0.989,
+  "new": 0.98
+ },
+ {
+  "order": "random 2",
+  "width, height, bits, colors": [
+   133,
+   133,
+   4,
+   3
+  ],
+  "old us": 270.864,
+  "old again us": 259.325,
+  "new us": 87.949,
+  "old again": 0.957,
+  "new": 0.325
+ },
+ {
+  "order": "random 2",
+  "width, height, bits, colors": [
+   32,
+   128,
+   1,
+   1
+  ],
+  "old us": 15.69,
+  "old again us": 15.554,
+  "new us": 16.099,
+  "old again": 0.991,
+  "new": 1.026
+ },
+ {
+  "order": "random 2",
+  "width, height, bits, colors": [
+   256,
+   64,
+   1,
+   1
+  ],
+  "old us": 54.253,
+  "old again us": 53.413,
+  "new us": 56.057,
+  "old again": 0.985,
+  "new": 1.033
+ },
+ {
+  "order": "random 2",
+  "width, height, bits, colors": [
+   256,
+   250,
+   2,
+   1
+  ],
+  "old us": 247.457,
+  "old again us": 244.991,
+  "new us": 141.247,
+  "old again": 0.99,
+  "new": 0.571
+ },
+ {
+  "order": "random 2",
+  "width, height, bits, colors": [
+   1000,
+   1000,
+   4,
+   1
+  ],
+  "old us": 5991.199,
+  "old again us": 5977.7,
+  "new us": 2588.24,
+  "old again": 0.998,
+  "new": 0.432
+ },
+ {
+  "order": "random 2",
+  "width, height, bits, colors": [
+   4096,
+   8,
+   4,
+   1
+  ],
+  "old us": 158.502,
+  "old again us": 161.905,
+  "new us": 57.187,
+  "old again": 1.021,
+  "new": 0.361
+ },
+ {
+  "order": "random 2",
+  "width, height, bits, colors": [
+   256,
+   64,
+   4,
+   1
+  ],
+  "old us": 84.302,
+  "old again us": 86.98,
+  "new us": 30.67,
+  "old again": 1.032,
+  "new": 0.364
+ },
+ {
+  "order": "random 2",
+  "width, height, bits, colors": [
+   133,
+   133,
+   8,
+   1
+  ],
+  "old us": 129.368,
+  "old again us": 130.865,
+  "new us": 37.151,
+  "old again": 1.012,
+  "new": 0.287
+ },
+ {
+  "order": "random 2",
+  "width, height, bits, colors": [
+   20,
+   20,
+   4,
+   1
+  ],
+  "old us": 2.382,
+  "old again us": 2.383,
+  "new us": 2.512,
+  "old again": 1.0,
+  "new": 1.055
+ },
+ {
+  "order": "random 2",
+  "width, height, bits, colors": [
+   20,
+   20,
+   4,
+   3
+  ],
+  "old us": 6.394,
+  "old again us": 6.035,
+  "new us": 6.288,
+  "old again": 0.944,
+  "new": 0.983
+ },
+ {
+  "order": "random 2",
+  "width, height, bits, colors": [
+   4096,
+   8,
+   4,
+   3
+  ],
+  "old us": 466.413,
+  "old again us": 461.787,
+  "new us": 159.225,
+  "old again": 0.99,
+  "new": 0.341
+ },
+ {
+  "order": "random 2",
+  "width, height, bits, colors": [
+   128,
+   64,
+   8,
+   1
+  ],
+  "old us": 59.092,
+  "old again us": 61.013,
+  "new us": 14.789,
+  "old again": 1.033,
+  "new": 0.25
+ },
+ {
+  "order": "random 2",
+  "width, height, bits, colors": [
+   32,
+   128,
+   4,
+   1
+  ],
+  "old us": 20.881,
+  "old again us": 21.284,
+  "new us": 21.545,
+  "old again": 1.019,
+  "new": 1.032
+ },
+ {
+  "order": "random 2",
+  "width, height, bits, colors": [
+   256,
+   250,
+   8,
+   1
+  ],
+  "old us": 418.083,
+  "old again us": 423.237,
+  "new us": 95.517,
+  "old again": 1.012,
+  "new": 0.228
+ },
+ {
+  "order": "random 2",
+  "width, height, bits, colors": [
+   4,
+   4,
+   2,
+   1
+  ],
+  "old us": 0.4,
+  "old again us": 0.395,
+  "new us": 0.36,
+  "old again": 0.989,
+  "new": 0.901
+ },
+ {
+  "order": "random 2",
+  "width, height, bits, colors": [
+   64,
+   64,
+   4,
+   3
+  ],
+  "old us": 64.889,
+  "old again us": 64.481,
+  "new us": 24.17,
+  "old again": 0.994,
+  "new": 0.372
+ },
+ {
+  "order": "random 2",
+  "width, height, bits, colors": [
+   256,
+   250,
+   4,
+   3
+  ],
+  "old us": 1158.775,
+  "old again us": 1146.966,
+  "new us": 514.103,
+  "old again": 0.99,
+  "new": 0.444
+ },
+ {
+  "order": "random 2",
+  "width, height, bits, colors": [
+   1000,
+   1000,
+   8,
+   1
+  ],
+  "old us": 7036.547,
+  "old again us": 6877.67,
+  "new us": 2544.002,
+  "old again": 0.977,
+  "new": 0.362
+ },
+ {
+  "order": "random 2",
+  "width, height, bits, colors": [
+   1000,
+   1000,
+   2,
+   1
+  ],
+  "old us": 3789.29,
+  "old again us": 3794.221,
+  "new us": 2654.41,
+  "old again": 1.001,
+  "new": 0.701
+ },
+ {
+  "order": "random 2",
+  "width, height, bits, colors": [
+   64,
+   64,
+   2,
+   1
+  ],
+  "old us": 16.236,
+  "old again us": 16.337,
+  "new us": 16.702,
+  "old again": 1.006,
+  "new": 1.029
+ },
+ {
+  "order": "random 2",
+  "width, height, bits, colors": [
+   640,
+   440,
+   4,
+   1
+  ],
+  "old us": 1398.88,
+  "old again us": 1378.959,
+  "new us": 727.828,
+  "old again": 0.986,
+  "new": 0.52
+ },
+ {
+  "order": "random 2",
+  "width, height, bits, colors": [
+   133,
+   133,
+   2,
+   1
+  ],
+  "old us": 67.67,
+  "old again us": 68.73,
+  "new us": 72.732,
+  "old again": 1.016,
+  "new": 1.075
+ },
+ {
+  "order": "random 2",
+  "width, height, bits, colors": [
+   512,
+   64,
+   2,
+   1
+  ],
+  "old us": 126.446,
+  "old again us": 128.607,
+  "new us": 57.292,
+  "old again": 1.017,
+  "new": 0.453
+ },
+ {
+  "order": "random 2",
+  "width, height, bits, colors": [
+   33,
+   7,
+   1,
+   1
+  ],
+  "old us": 1.054,
+  "old again us": 1.038,
+  "new us": 1.046,
+  "old again": 0.985,
+  "new": 0.993
+ },
+ {
+  "order": "random 2",
+  "width, height, bits, colors": [
+   33,
+   7,
+   4,
+   3
+  ],
+  "old us": 3.544,
+  "old again us": 3.604,
+  "new us": 3.615,
+  "old again": 1.017,
+  "new": 1.02
+ },
+ {
+  "order": "random 2",
+  "width, height, bits, colors": [
+   256,
+   250,
+   1,
+   1
+  ],
+  "old us": 210.778,
+  "old again us": 215.736,
+  "new us": 222.551,
+  "old again": 1.024,
+  "new": 1.056
+ },
+ {
+  "order": "random 2",
+  "width, height, bits, colors": [
+   1,
+   2000,
+   8,
+   1
+  ],
+  "old us": 49.239,
+  "old again us": 47.274,
+  "new us": 48.048,
+  "old again": 0.96,
+  "new": 0.976
+ },
+ {
+  "order": "random 2",
+  "width, height, bits, colors": [
+   256,
+   64,
+   4,
+   3
+  ],
+  "old us": 239.262,
+  "old again us": 233.55,
+  "new us": 69.817,
+  "old again": 0.976,
+  "new": 0.292
+ },
+ {
+  "order": "random 2",
+  "width, height, bits, colors": [
+   128,
+   64,
+   1,
+   1
+  ],
+  "old us": 27.28,
+  "old again us": 27.012,
+  "new us": 28.253,
+  "old again": 0.99,
+  "new": 1.036
+ },
+ {
+  "order": "random 2",
+  "width, height, bits, colors": [
+   1000,
+   1000,
+   4,
+   3
+  ],
+  "old us": 15127.037,
+  "old again us": 14962.687,
+  "new us": 7942.153,
+  "old again": 0.989,
+  "new": 0.525
+ },
+ {
+  "order": "random 2",
+  "width, height, bits, colors": [
+   4,
+   4,
+   4,
+   1
+  ],
+  "old us": 0.42,
+  "old again us": 0.417,
+  "new us": 0.4,
+  "old again": 0.993,
+  "new": 0.952
+ },
+ {
+  "order": "random 2",
+  "width, height, bits, colors": [
+   640,
+   440,
+   2,
+   1
+  ],
+  "old us": 1101.689,
+  "old again us": 1090.77,
+  "new us": 454.983,
+  "old again": 0.99,
+  "new": 0.413
+ },
+ {
+  "order": "random 2",
+  "width, height, bits, colors": [
+   640,
+   440,
+   8,
+   1
+  ],
+  "old us": 1908.053,
+  "old again us": 1914.694,
+  "new us": 699.719,
+  "old again": 1.003,
+  "new": 0.367
+ },
+ {
+  "order": "random 2",
+  "width, height, bits, colors": [
+   20,
+   20,
+   1,
+   1
+  ],
+  "old us": 1.749,
+  "old again us": 1.77,
+  "new us": 1.808,
+  "old again": 1.012,
+  "new": 1.034
+ },
+ {
+  "order": "random 2",
+  "width, height, bits, colors": [
+   4,
+   4,
+   1,
+   1
+  ],
+  "old us": 0.4,
+  "old again us": 0.407,
+  "new us": 0.39,
+  "old again": 1.018,
+  "new": 0.977
+ },
+ {
+  "order": "random 2",
+  "width, height, bits, colors": [
+   640,
+   440,
+   1,
+   1
+  ],
+  "old us": 957.565,
+  "old again us": 935.456,
+  "new us": 572.641,
+  "old again": 0.977,
+  "new": 0.598
+ },
+ {
+  "order": "random 2",
+  "width, height, bits, colors": [
+   640,
+   440,
+   4,
+   3
+  ],
+  "old us": 4168.545,
+  "old again us": 4119.71,
+  "new us": 2096.555,
+  "old again": 0.988,
+  "new": 0.503
+ },
+ {
+  "order": "random 2",
+  "width, height, bits, colors": [
+   256,
+   64,
+   8,
+   1
+  ],
+  "old us": 109.45,
+  "old again us": 109.297,
+  "new us": 34.607,
+  "old again": 0.999,
+  "new": 0.316
+ },
+ {
+  "order": "random 2",
+  "width, height, bits, colors": [
+   1,
+   2000,
+   2,
+   1
+  ],
+  "old us": 57.155,
+  "old again us": 47.736,
+  "new us": 47.234,
+  "old again": 0.835,
+  "new": 0.826
+ },
+ {
+  "order": "random 2",
+  "width, height, bits, colors": [
+   133,
+   133,
+   1,
+   1
+  ],
+  "old us": 60.039,
+  "old again us": 59.896,
+  "new us": 60.709,
+  "old again": 0.998,
+  "new": 1.011
+ },
+ {
+  "order": "random 2",
+  "width, height, bits, colors": [
+   33,
+   7,
+   4,
+   1
+  ],
+  "old us": 1.388,
+  "old again us": 1.364,
+  "new us": 1.406,
+  "old again": 0.983,
+  "new": 1.013
+ },
+ {
+  "order": "random 2",
+  "width, height, bits, colors": [
+   133,
+   133,
+   4,
+   1
+  ],
+  "old us": 87.968,
+  "old again us": 87.566,
+  "new us": 36.924,
+  "old again": 0.995,
+  "new": 0.42
+ },
+ {
+  "order": "random 2",
+  "width, height, bits, colors": [
+   256,
+   250,
+   4,
+   1
+  ],
+  "old us": 333.753,
+  "old again us": 335.791,
+  "new us": 104.307,
+  "old again": 1.006,
+  "new": 0.313
+ },
+ {
+  "order": "random 2",
+  "width, height, bits, colors": [
+   64,
+   64,
+   8,
+   1
+  ],
+  "old us": 29.262,
+  "old again us": 29.075,
+  "new us": 9.192,
+  "old again": 0.994,
+  "new": 0.314
+ },
+ {
+  "order": "random 2",
+  "width, height, bits, colors": [
+   33,
+   7,
+   2,
+   1
+  ],
+  "old us": 1.218,
+  "old again us": 1.134,
+  "new us": 1.162,
+  "old again": 0.931,
+  "new": 0.954
+ },
+ {
+  "order": "random 2",
+  "width, height, bits, colors": [
+   1,
+   2000,
+   4,
+   3
+  ],
+  "old us": 65.559,
+  "old again us": 64.843,
+  "new us": 60.842,
+  "old again": 0.989,
+  "new": 0.928
+ },
+ {
+  "order": "random 2",
+  "width, height, bits, colors": [
+   512,
+   64,
+   4,
+   3
+  ],
+  "old us": 470.799,
+  "old again us": 472.968,
+  "new us": 142.114,
+  "old again": 1.005,
+  "new": 0.302
+ },
+ {
+  "order": "random 2",
+  "width, height, bits, colors": [
+   64,
+   64,
+   4,
+   1
+  ],
+  "old us": 20.45,
+  "old again us": 20.46,
+  "new us": 21.155,
+  "old again": 1.0,
+  "new": 1.034
+ },
+ {
+  "order": "random 2",
+  "width, height, bits, colors": [
+   512,
+   64,
+   8,
+   1
+  ],
+  "old us": 216.292,
+  "old again us": 212.809,
+  "new us": 47.74,
+  "old again": 0.984,
+  "new": 0.221
+ },
+ {
+  "order": "random 2",
+  "width, height, bits, colors": [
+   4096,
+   8,
+   2,
+   1
+  ],
+  "old us": 118.702,
+  "old again us": 120.28,
+  "new us": 49.494,
+  "old again": 1.013,
+  "new": 0.417
+ },
+ {
+  "order": "random 2",
+  "width, height, bits, colors": [
+   20,
+   20,
+   2,
+   1
+  ],
+  "old us": 1.972,
+  "old again us": 2.0,
+  "new us": 1.969,
+  "old again": 1.014,
+  "new": 0.999
+ },
+ {
+  "order": "random 2",
+  "width, height, bits, colors": [
+   4096,
+   8,
+   1,
+   1
+  ],
+  "old us": 103.404,
+  "old again us": 105.221,
+  "new us": 52.544,
+  "old again": 1.018,
+  "new": 0.508
+ },
+ {
+  "order": "random 2",
+  "width, height, bits, colors": [
+   128,
+   64,
+   4,
+   1
+  ],
+  "old us": 41.62,
+  "old again us": 40.528,
+  "new us": 18.346,
+  "old again": 0.974,
+  "new": 0.441
+ },
+ {
+  "order": "random 2",
+  "width, height, bits, colors": [
+   4,
+   4,
+   8,
+   1
+  ],
+  "old us": 0.485,
+  "old again us": 0.49,
+  "new us": 0.454,
+  "old again": 1.012,
+  "new": 0.937
+ },
+ {
+  "order": "random 2",
+  "width, height, bits, colors": [
+   128,
+   64,
+   4,
+   3
+  ],
+  "old us": 123.601,
+  "old again us": 124.094,
+  "new us": 39.141,
+  "old again": 1.004,
+  "new": 0.317
+ },
+ {
+  "order": "random 2",
+  "width, height, bits, colors": [
+   1,
+   2000,
+   1,
+   1
+  ],
+  "old us": 48.572,
+  "old again us": 49.38,
+  "new us": 46.747,
+  "old again": 1.017,
+  "new": 0.962
+ },
+ {
+  "order": "random 2",
+  "width, height, bits, colors": [
+   32,
+   128,
+   4,
+   3
+  ],
+  "old us": 61.132,
+  "old again us": 64.574,
+  "new us": 62.28,
+  "old again": 1.056,
+  "new": 1.019
+ },
+ {
+  "order": "random 2",
+  "width, height, bits, colors": [
+   1000,
+   1000,
+   1,
+   1
+  ],
+  "old us": 3314.285,
+  "old again us": 5426.992,
+  "new us": 2767.235,
+  "old again": 1.637,
+  "new": 0.835
+ },
+ {
+  "order": "random 2",
+  "width, height, bits, colors": [
+   1,
+   2000,
+   4,
+   1
+  ],
+  "old us": 51.633,
+  "old again us": 47.888,
+  "new us": 47.967,
+  "old again": 0.927,
+  "new": 0.929
+ },
+ {
+  "order": "random 2",
+  "width, height, bits, colors": [
+   64,
+   64,
+   1,
+   1
+  ],
+  "old us": 14.163,
+  "old again us": 14.178,
+  "new us": 14.489,
+  "old again": 1.001,
+  "new": 1.023
+ },
+ {
+  "order": "random 2",
+  "width, height, bits, colors": [
+   32,
+   128,
+   8,
+   1
+  ],
+  "old us": 29.711,
+  "old again us": 30.094,
+  "new us": 29.512,
+  "old again": 1.013,
+  "new": 0.993
+ },
+ {
+  "order": "random 2",
+  "width, height, bits, colors": [
+   512,
+   64,
+   1,
+   1
+  ],
+  "old us": 108.87,
+  "old again us": 109.95,
+  "new us": 75.738,
+  "old again": 1.01,
+  "new": 0.696
+ },
+ {
+  "order": "random 3",
+  "width, height, bits, colors": [
+   20,
+   20,
+   8,
+   1
+  ],
+  "old us": 5.23,
+  "old again us": 5.16,
+  "new us": 7.069,
+  "old again": 0.987,
+  "new": 1.352
+ },
+ {
+  "order": "random 3",
+  "width, height, bits, colors": [
+   512,
+   64,
+   1,
+   1
+  ],
+  "old us": 330.498,
+  "old again us": 333.551,
+  "new us": 89.517,
+  "old again": 1.009,
+  "new": 0.271
+ },
+ {
+  "order": "random 3",
+  "width, height, bits, colors": [
+   640,
+   440,
+   8,
+   1
+  ],
+  "old us": 3529.044,
+  "old again us": 3655.0,
+  "new us": 754.604,
+  "old again": 1.036,
+  "new": 0.214
+ },
+ {
+  "order": "random 3",
+  "width, height, bits, colors": [
+   640,
+   440,
+   2,
+   1
+  ],
+  "old us": 3753.286,
+  "old again us": 3777.662,
+  "new us": 802.824,
+  "old again": 1.006,
+  "new": 0.214
+ },
+ {
+  "order": "random 3",
+  "width, height, bits, colors": [
+   1,
+   2000,
+   8,
+   1
+  ],
+  "old us": 18.103,
+  "old again us": 18.466,
+  "new us": 18.739,
+  "old again": 1.02,
+  "new": 1.035
+ },
+ {
+  "order": "random 3",
+  "width, height, bits, colors": [
+   640,
+   440,
+   4,
+   1
+  ],
+  "old us": 3674.303,
+  "old again us": 3720.888,
+  "new us": 758.893,
+  "old again": 1.013,
+  "new": 0.207
+ },
+ {
+  "order": "random 3",
+  "width, height, bits, colors": [
+   256,
+   250,
+   2,
+   1
+  ],
+  "old us": 801.388,
+  "old again us": 814.2,
+  "new us": 156.5,
+  "old again": 1.016,
+  "new": 0.195
+ },
+ {
+  "order": "random 3",
+  "width, height, bits, colors": [
+   133,
+   133,
+   1,
+   1
+  ],
+  "old us": 184.367,
+  "old again us": 190.528,
+  "new us": 188.685,
+  "old again": 1.033,
+  "new": 1.023
+ },
+ {
+  "order": "random 3",
+  "width, height, bits, colors": [
+   64,
+   64,
+   4,
+   3
+  ],
+  "old us": 156.477,
+  "old again us": 159.575,
+  "new us": 29.027,
+  "old again": 1.02,
+  "new": 0.186
+ },
+ {
+  "order": "random 3",
+  "width, height, bits, colors": [
+   4096,
+   8,
+   2,
+   1
+  ],
+  "old us": 386.758,
+  "old again us": 407.587,
+  "new us": 56.727,
+  "old again": 1.054,
+  "new": 0.147
+ },
+ {
+  "order": "random 3",
+  "width, height, bits, colors": [
+   1000,
+   1000,
+   4,
+   1
+  ],
+  "old us": 13608.996,
+  "old again us": 13566.8,
+  "new us": 2713.788,
+  "old again": 0.997,
+  "new": 0.199
+ },
+ {
+  "order": "random 3",
+  "width, height, bits, colors": [
+   256,
+   250,
+   8,
+   1
+  ],
+  "old us": 1042.685,
+  "old again us": 1026.515,
+  "new us": 99.111,
+  "old again": 0.984,
+  "new": 0.095
+ },
+ {
+  "order": "random 3",
+  "width, height, bits, colors": [
+   1,
+   2000,
+   4,
+   1
+  ],
+  "old us": 56.392,
+  "old again us": 56.883,
+  "new us": 60.394,
+  "old again": 1.009,
+  "new": 1.071
+ },
+ {
+  "order": "random 3",
+  "width, height, bits, colors": [
+   1000,
+   1000,
+   8,
+   1
+  ],
+  "old us": 12271.499,
+  "old again us": 11327.371,
+  "new us": 2617.74,
+  "old again": 0.923,
+  "new": 0.213
+ },
+ {
+  "order": "random 3",
+  "width, height, bits, colors": [
+   4096,
+   8,
+   4,
+   3
+  ],
+  "old us": 1166.352,
+  "old again us": 1215.23,
+  "new us": 164.823,
+  "old again": 1.042,
+  "new": 0.141
+ },
+ {
+  "order": "random 3",
+  "width, height, bits, colors": [
+   128,
+   64,
+   4,
+   1
+  ],
+  "old us": 92.256,
+  "old again us": 91.628,
+  "new us": 19.015,
+  "old again": 0.993,
+  "new": 0.206
+ },
+ {
+  "order": "random 3",
+  "width, height, bits, colors": [
+   133,
+   133,
+   4,
+   3
+  ],
+  "old us": 686.246,
+  "old again us": 671.757,
+  "new us": 86.063,
+  "old again": 0.979,
+  "new": 0.125
+ },
+ {
+  "order": "random 3",
+  "width, height, bits, colors": [
+   1,
+   2000,
+   4,
+   3
+  ],
+  "old us": 88.529,
+  "old again us": 87.453,
+  "new us": 91.025,
+  "old again": 0.988,
+  "new": 1.028
+ },
+ {
+  "order": "random 3",
+  "width, height, bits, colors": [
+   32,
+   128,
+   8,
+   1
+  ],
+  "old us": 46.301,
+  "old again us": 45.422,
+  "new us": 46.331,
+  "old again": 0.981,
+  "new": 1.001
+ },
+ {
+  "order": "random 3",
+  "width, height, bits, colors": [
+   4,
+   4,
+   8,
+   1
+  ],
+  "old us": 0.509,
+  "old again us": 0.515,
+  "new us": 0.56,
+  "old again": 1.011,
+  "new": 1.101
+ },
+ {
+  "order": "random 3",
+  "width, height, bits, colors": [
+   33,
+   7,
+   2,
+   1
+  ],
+  "old us": 2.842,
+  "old again us": 2.851,
+  "new us": 2.927,
+  "old again": 1.003,
+  "new": 1.03
+ },
+ {
+  "order": "random 3",
+  "width, height, bits, colors": [
+   33,
+   7,
+   1,
+   1
+  ],
+  "old us": 2.677,
+  "old again us": 2.745,
+  "new us": 2.815,
+  "old again": 1.026,
+  "new": 1.052
+ },
+ {
+  "order": "random 3",
+  "width, height, bits, colors": [
+   128,
+   64,
+   1,
+   1
+  ],
+  "old us": 83.026,
+  "old again us": 81.514,
+  "new us": 85.818,
+  "old again": 0.982,
+  "new": 1.034
+ },
+ {
+  "order": "random 3",
+  "width, height, bits, colors": [
+   256,
+   64,
+   1,
+   1
+  ],
+  "old us": 163.043,
+  "old again us": 163.537,
+  "new us": 175.496,
+  "old again": 1.003,
+  "new": 1.076
+ },
+ {
+  "order": "random 3",
+  "width, height, bits, colors": [
+   33,
+   7,
+   8,
+   1
+  ],
+  "old us": 3.309,
+  "old again us": 3.385,
+  "new us": 3.477,
+  "old again": 1.023,
+  "new": 1.051
+ },
+ {
+  "order": "random 3",
+  "width, height, bits, colors": [
+   4096,
+   8,
+   1,
+   1
+  ],
+  "old us": 313.721,
+  "old again us": 309.92,
+  "new us": 54.722,
+  "old again": 0.988,
+  "new": 0.174
+ },
+ {
+  "order": "random 3",
+  "width, height, bits, colors": [
+   4,
+   4,
+   2,
+   1
+  ],
+  "old us": 0.674,
+  "old again us": 0.511,
+  "new us": 0.555,
+  "old again": 0.758,
+  "new": 0.823
+ },
+ {
+  "order": "random 3",
+  "width, height, bits, colors": [
+   1000,
+   1000,
+   2,
+   1
+  ],
+  "old us": 17650.868,
+  "old again us": 12146.405,
+  "new us": 2598.409,
+  "old again": 0.688,
+  "new": 0.147
+ },
+ {
+  "order": "random 3",
+  "width, height, bits, colors": [
+   4,
+   4,
+   4,
+   1
+  ],
+  "old us": 0.646,
+  "old again us": 0.513,
+  "new us": 0.556,
+  "old again": 0.794,
+  "new": 0.861
+ },
+ {
+  "order": "random 3",
+  "width, height, bits, colors": [
+   256,
+   64,
+   2,
+   1
+  ],
+  "old us": 206.097,
+  "old again us": 197.536,
+  "new us": 38.574,
+  "old again": 0.958,
+  "new": 0.187
+ },
+ {
+  "order": "random 3",
+  "width, height, bits, colors": [
+   20,
+   20,
+   4,
+   1
+  ],
+  "old us": 4.61,
+  "old again us": 4.502,
+  "new us": 4.557,
+  "old again": 0.977,
+  "new": 0.989
+ },
+ {
+  "order": "random 3",
+  "width, height, bits, colors": [
+   256,
+   64,
+   4,
+   1
+  ],
+  "old us": 208.365,
+  "old again us": 202.453,
+  "new us": 29.463,
+  "old again": 0.972,
+  "new": 0.141
+ },
+ {
+  "order": "random 3",
+  "width, height, bits, colors": [
+   32,
+   128,
+   4,
+   3
+  ],
+  "old us": 136.482,
+  "old again us": 130.214,
+  "new us": 141.876,
+  "old again": 0.954,
+  "new": 1.04
+ },
+ {
+  "order": "random 3",
+  "width, height, bits, colors": [
+   256,
+   64,
+   4,
+   3
+  ],
+  "old us": 675.108,
+  "old again us": 656.784,
+  "new us": 74.651,
+  "old again": 0.973,
+  "new": 0.111
+ },
+ {
+  "order": "random 3",
+  "width, height, bits, colors": [
+   1000,
+   1000,
+   1,
+   1
+  ],
+  "old us": 10576.357,
+  "old again us": 10006.393,
+  "new us": 2853.035,
+  "old again": 0.946,
+  "new": 0.27
+ },
+ {
+  "order": "random 3",
+  "width, height, bits, colors": [
+   133,
+   133,
+   8,
+   1
+  ],
+  "old us": 234.645,
+  "old again us": 225.298,
+  "new us": 38.025,
+  "old again": 0.96,
+  "new": 0.162
+ },
+ {
+  "order": "random 3",
+  "width, height, bits, colors": [
+   32,
+   128,
+   1,
+   1
+  ],
+  "old us": 45.327,
+  "old again us": 42.593,
+  "new us": 66.361,
+  "old again": 0.94,
+  "new": 1.464
+ },
+ {
+  "order": "random 3",
+  "width, height, bits, colors": [
+   1,
+   2000,
+   2,
+   1
+  ],
+  "old us": 52.329,
+  "old again us": 53.769,
+  "new us": 55.069,
+  "old again": 1.028,
+  "new": 1.052
+ },
+ {
+  "order": "random 3",
+  "width, height, bits, colors": [
+   128,
+   64,
+   4,
+   3
+  ],
+  "old us": 310.369,
+  "old again us": 308.348,
+  "new us": 43.85,
+  "old again": 0.993,
+  "new": 0.141
+ },
+ {
+  "order": "random 3",
+  "width, height, bits, colors": [
+   256,
+   250,
+   4,
+   1
+  ],
+  "old us": 793.874,
+  "old again us": 791.136,
+  "new us": 114.014,
+  "old again": 0.997,
+  "new": 0.144
+ },
+ {
+  "order": "random 3",
+  "width, height, bits, colors": [
+   512,
+   64,
+   4,
+   3
+  ],
+  "old us": 1276.363,
+  "old again us": 1271.115,
+  "new us": 148.262,
+  "old again": 0.996,
+  "new": 0.116
+ },
+ {
+  "order": "random 3",
+  "width, height, bits, colors": [
+   4,
+   4,
+   4,
+   3
+  ],
+  "old us": 0.806,
+  "old again us": 0.805,
+  "new us": 1.079,
+  "old again": 0.999,
+  "new": 1.34
+ },
+ {
+  "order": "random 3",
+  "width, height, bits, colors": [
+   20,
+   20,
+   4,
+   3
+  ],
+  "old us": 14.315,
+  "old again us": 15.02,
+  "new us": 20.452,
+  "old again": 1.049,
+  "new": 1.429
+ },
+ {
+  "order": "random 3",
+  "width, height, bits, colors": [
+   128,
+   64,
+   2,
+   1
+  ],
+  "old us": 83.64,
+  "old again us": 86.943,
+  "new us": 123.926,
+  "old again": 1.039,
+  "new": 1.482
+ },
+ {
+  "order": "random 3",
+  "width, height, bits, colors": [
+   1,
+   2000,
+   1,
+   1
+  ],
+  "old us": 51.49,
+  "old again us": 53.32,
+  "new us": 73.776,
+  "old again": 1.036,
+  "new": 1.433
+ },
+ {
+  "order": "random 3",
+  "width, height, bits, colors": [
+   33,
+   7,
+   4,
+   1
+  ],
+  "old us": 2.951,
+  "old again us": 2.903,
+  "new us": 4.03,
+  "old again": 0.984,
+  "new": 1.366
+ },
+ {
+  "order": "random 3",
+  "width, height, bits, colors": [
+   256,
+   250,
+   4,
+   3
+  ],
+  "old us": 2482.228,
+  "old again us": 2356.885,
+  "new us": 436.144,
+  "old again": 0.95,
+  "new": 0.176
+ },
+ {
+  "order": "random 3",
+  "width, height, bits, colors": [
+   512,
+   64,
+   8,
+   1
+  ],
+  "old us": 432.527,
+  "old again us": 394.208,
+  "new us": 78.184,
+  "old again": 0.911,
+  "new": 0.181
+ },
+ {
+  "order": "random 3",
+  "width, height, bits, colors": [
+   4096,
+   8,
+   8,
+   1
+  ],
+  "old us": 600.618,
+  "old again us": 333.876,
+  "new us": 78.358,
+  "old again": 0.556,
+  "new": 0.13
+ },
+ {
+  "order": "random 3",
+  "width, height, bits, colors": [
+   32,
+   128,
+   2,
+   1
+  ],
+  "old us": 63.043,
+  "old again us": 41.295,
+  "new us": 62.216,
+  "old again": 0.655,
+  "new": 0.987
+ },
+ {
+  "order": "random 3",
+  "width, height, bits, colors": [
+   512,
+   64,
+   2,
+   1
+  ],
+  "old us": 594.314,
+  "old again us": 404.975,
+  "new us": 85.307,
+  "old again": 0.681,
+  "new": 0.144
+ },
+ {
+  "order": "random 3",
+  "width, height, bits, colors": [
+   20,
+   20,
+   1,
+   1
+  ],
+  "old us": 6.384,
+  "old again us": 4.362,
+  "new us": 6.692,
+  "old again": 0.683,
+  "new": 1.048
+ },
+ {
+  "order": "random 3",
+  "width, height, bits, colors": [
+   256,
+   250,
+   1,
+   1
+  ],
+  "old us": 912.92,
+  "old again us": 642.483,
+  "new us": 944.089,
+  "old again": 0.704,
+  "new": 1.034
+ },
+ {
+  "order": "random 3",
+  "width, height, bits, colors": [
+   20,
+   20,
+   2,
+   1
+  ],
+  "old us": 6.144,
+  "old again us": 4.269,
+  "new us": 6.28,
+  "old again": 0.695,
+  "new": 1.022
+ },
+ {
+  "order": "random 3",
+  "width, height, bits, colors": [
+   4,
+   4,
+   1,
+   1
+  ],
+  "old us": 0.721,
+  "old again us": 0.545,
+  "new us": 0.634,
+  "old again": 0.756,
+  "new": 0.88
+ },
+ {
+  "order": "random 3",
+  "width, height, bits, colors": [
+   640,
+   440,
+   4,
+   3
+  ],
+  "old us": 16161.325,
+  "old again us": 10716.601,
+  "new us": 3058.448,
+  "old again": 0.663,
+  "new": 0.189
+ },
+ {
+  "order": "random 3",
+  "width, height, bits, colors": [
+   33,
+   7,
+   4,
+   3
+  ],
+  "old us": 10.709,
+  "old again us": 7.32,
+  "new us": 10.278,
+  "old again": 0.684,
+  "new": 0.96
+ },
+ {
+  "order": "random 3",
+  "width, height, bits, colors": [
+   4096,
+   8,
+   4,
+   1
+  ],
+  "old us": 586.469,
+  "old again us": 543.597,
+  "new us": 75.506,
+  "old again": 0.927,
+  "new": 0.129
+ },
+ {
+  "order": "random 3",
+  "width, height, bits, colors": [
+   256,
+   64,
+   8,
+   1
+  ],
+  "old us": 230.787,
+  "old again us": 258.444,
+  "new us": 38.751,
+  "old again": 1.12,
+  "new": 0.168
+ },
+ {
+  "order": "random 3",
+  "width, height, bits, colors": [
+   1000,
+   1000,
+   4,
+   3
+  ],
+  "old us": 49610.818,
+  "old again us": 38469.322,
+  "new us": 11278.356,
+  "old again": 0.775,
+  "new": 0.227
+ },
+ {
+  "order": "random 3",
+  "width, height, bits, colors": [
+   133,
+   133,
+   2,
+   1
+  ],
+  "old us": 243.675,
+  "old again us": 191.042,
+  "new us": 278.301,
+  "old again": 0.784,
+  "new": 1.142
+ },
+ {
+  "order": "random 3",
+  "width, height, bits, colors": [
+   133,
+   133,
+   4,
+   1
+  ],
+  "old us": 204.142,
+  "old again us": 205.221,
+  "new us": 55.223,
+  "old again": 1.005,
+  "new": 0.271
+ },
+ {
+  "order": "random 3",
+  "width, height, bits, colors": [
+   128,
+   64,
+   8,
+   1
+  ],
+  "old us": 107.121,
+  "old again us": 103.249,
+  "new us": 21.501,
+  "old again": 0.964,
+  "new": 0.201
+ },
+ {
+  "order": "random 3",
+  "width, height, bits, colors": [
+   640,
+   440,
+   1,
+   1
+  ],
+  "old us": 3896.126,
+  "old again us": 2694.523,
+  "new us": 810.198,
+  "old again": 0.692,
+  "new": 0.208
+ },
+ {
+  "order": "random 3",
+  "width, height, bits, colors": [
+   512,
+   64,
+   4,
+   1
+  ],
+  "old us": 629.862,
+  "old again us": 422.327,
+  "new us": 75.087,
+  "old again": 0.671,
+  "new": 0.119
+ },
+ {
+  "order": "random 3",
+  "width, height, bits, colors": [
+   64,
+   64,
+   1,
+   1
+  ],
+  "old us": 46.703,
+  "old again us": 45.084,
+  "new us": 69.38,
+  "old again": 0.965,
+  "new": 1.486
+ },
+ {
+  "order": "random 3",
+  "width, height, bits, colors": [
+   64,
+   64,
+   8,
+   1
+  ],
+  "old us": 49.55,
+  "old again us": 44.955,
+  "new us": 13.455,
+  "old again": 0.907,
+  "new": 0.272
+ },
+ {
+  "order": "random 3",
+  "width, height, bits, colors": [
+   64,
+   64,
+   4,
+   1
+  ],
+  "old us": 50.206,
+  "old again us": 49.816,
+  "new us": 49.249,
+  "old again": 0.992,
+  "new": 0.981
+ },
+ {
+  "order": "random 3",
+  "width, height, bits, colors": [
+   64,
+   64,
+   2,
+   1
+  ],
+  "old us": 50.559,
+  "old again us": 49.231,
+  "new us": 48.299,
+  "old again": 0.974,
+  "new": 0.955
+ },
+ {
+  "order": "random 3",
+  "width, height, bits, colors": [
+   32,
+   128,
+   4,
+   1
+  ],
+  "old us": 46.196,
+  "old again us": 44.636,
+  "new us": 44.625,
+  "old again": 0.966,
+  "new": 0.966
+ },
+ {
+  "order": "random 4",
+  "width, height, bits, colors": [
+   256,
+   250,
+   2,
+   1
+  ],
+  "old us": 597.359,
+  "old again us": 569.188,
+  "new us": 427.9,
+  "old again": 0.953,
+  "new": 0.716
+ },
+ {
+  "order": "random 4",
+  "width, height, bits, colors": [
+   32,
+   128,
+   1,
+   1
+  ],
+  "old us": 41.621,
+  "old again us": 42.83,
+  "new us": 41.662,
+  "old again": 1.029,
+  "new": 1.001
+ },
+ {
+  "order": "random 4",
+  "width, height, bits, colors": [
+   133,
+   133,
+   8,
+   1
+  ],
+  "old us": 317.759,
+  "old again us": 305.537,
+  "new us": 101.264,
+  "old again": 0.962,
+  "new": 0.319
+ },
+ {
+  "order": "random 4",
+  "width, height, bits, colors": [
+   256,
+   64,
+   8,
+   1
+  ],
+  "old us": 178.527,
+  "old again us": 182.91,
+  "new us": 78.899,
+  "old again": 1.025,
+  "new": 0.442
+ },
+ {
+  "order": "random 4",
+  "width, height, bits, colors": [
+   128,
+   64,
+   4,
+   1
+  ],
+  "old us": 67.018,
+  "old again us": 65.428,
+  "new us": 31.126,
+  "old again": 0.976,
+  "new": 0.464
+ },
+ {
+  "order": "random 4",
+  "width, height, bits, colors": [
+   1,
+   2000,
+   4,
+   1
+  ],
+  "old us": 68.075,
+  "old again us": 66.172,
+  "new us": 66.429,
+  "old again": 0.972,
+  "new": 0.976
+ },
+ {
+  "order": "random 4",
+  "width, height, bits, colors": [
+   32,
+   128,
+   4,
+   3
+  ],
+  "old us": 101.548,
+  "old again us": 99.345,
+  "new us": 100.122,
+  "old again": 0.978,
+  "new": 0.986
+ },
+ {
+  "order": "random 4",
+  "width, height, bits, colors": [
+   20,
+   20,
+   4,
+   1
+  ],
+  "old us": 3.894,
+  "old again us": 3.751,
+  "new us": 3.718,
+  "old again": 0.963,
+  "new": 0.955
+ },
+ {
+  "order": "random 4",
+  "width, height, bits, colors": [
+   128,
+   64,
+   2,
+   1
+  ],
+  "old us": 52.87,
+  "old again us": 51.297,
+  "new us": 50.405,
+  "old again": 0.97,
+  "new": 0.953
+ },
+ {
+  "order": "random 4",
+  "width, height, bits, colors": [
+   32,
+   128,
+   4,
+   1
+  ],
+  "old us": 35.993,
+  "old again us": 34.811,
+  "new us": 33.509,
+  "old again": 0.967,
+  "new": 0.931
+ },
+ {
+  "order": "random 4",
+  "width, height, bits, colors": [
+   640,
+   440,
+   4,
+   1
+  ],
+  "old us": 2637.077,
+  "old again us": 2562.76,
+  "new us": 971.913,
+  "old again": 0.972,
+  "new": 0.369
+ },
+ {
+  "order": "random 4",
+  "width, height, bits, colors": [
+   1000,
+   1000,
+   8,
+   1
+  ],
+  "old us": 12613.305,
+  "old again us": 12545.067,
+  "new us": 3528.538,
+  "old again": 0.995,
+  "new": 0.28
+ },
+ {
+  "order": "random 4",
+  "width, height, bits, colors": [
+   133,
+   133,
+   1,
+   1
+  ],
+  "old us": 98.036,
+  "old again us": 100.638,
+  "new us": 95.626,
+  "old again": 1.027,
+  "new": 0.975
+ },
+ {
+  "order": "random 4",
+  "width, height, bits, colors": [
+   256,
+   250,
+   4,
+   1
+  ],
+  "old us": 532.157,
+  "old again us": 520.868,
+  "new us": 163.521,
+  "old again": 0.979,
+  "new": 0.307
+ },
+ {
+  "order": "random 4",
+  "width, height, bits, colors": [
+   512,
+   64,
+   4,
+   3
+  ],
+  "old us": 793.036,
+  "old again us": 788.516,
+  "new us": 199.536,
+  "old again": 0.994,
+  "new": 0.252
+ },
+ {
+  "order": "random 4",
+  "width, height, bits, colors": [
+   133,
+   133,
+   4,
+   1
+  ],
+  "old us": 146.603,
+  "old again us": 147.61,
+  "new us": 54.808,
+  "old again": 1.007,
+  "new": 0.374
+ },
+ {
+  "order": "random 4",
+  "width, height, bits, colors": [
+   4,
+   4,
+   2,
+   1
+  ],
+  "old us": 0.514,
+  "old again us": 0.499,
+  "new us": 0.468,
+  "old again": 0.97,
+  "new": 0.91
+ },
+ {
+  "order": "random 4",
+  "width, height, bits, colors": [
+   256,
+   250,
+   1,
+   1
+  ],
+  "old us": 340.345,
+  "old again us": 344.196,
+  "new us": 351.867,
+  "old again": 1.011,
+  "new": 1.034
+ },
+ {
+  "order": "random 4",
+  "width, height, bits, colors": [
+   33,
+   7,
+   4,
+   1
+  ],
+  "old us": 2.198,
+  "old again us": 2.143,
+  "new us": 2.173,
+  "old again": 0.975,
+  "new": 0.989
+ },
+ {
+  "order": "random 4",
+  "width, height, bits, colors": [
+   512,
+   64,
+   1,
+   1
+  ],
+  "old us": 174.687,
+  "old again us": 175.083,
+  "new us": 105.033,
+  "old again": 1.002,
+  "new": 0.601
+ },
+ {
+  "order": "random 4",
+  "width, height, bits, colors": [
+   256,
+   64,
+   4,
+   1
+  ],
+  "old us": 136.837,
+  "old again us": 136.768,
+  "new us": 40.81,
+  "old again": 0.999,
+  "new": 0.298
+ },
+ {
+  "order": "random 4",
+  "width, height, bits, colors": [
+   20,
+   20,
+   8,
+   1
+  ],
+  "old us": 5.014,
+  "old again us": 5.116,
+  "new us": 5.036,
+  "old again": 1.02,
+  "new": 1.004
+ },
+ {
+  "order": "random 4",
+  "width, height, bits, colors": [
+   133,
+   133,
+   4,
+   3
+  ],
+  "old us": 418.967,
+  "old again us": 414.81,
+  "new us": 118.762,
+  "old again": 0.99,
+  "new": 0.283
+ },
+ {
+  "order": "random 4",
+  "width, height, bits, colors": [
+   256,
+   64,
+   2,
+   1
+  ],
+  "old us": 103.528,
+  "old again us": 101.719,
+  "new us": 52.911,
+  "old again": 0.983,
+  "new": 0.511
+ },
+ {
+  "order": "random 4",
+  "width, height, bits, colors": [
+   133,
+   133,
+   2,
+   1
+  ],
+  "old us": 108.37,
+  "old again us": 112.428,
+  "new us": 111.013,
+  "old again": 1.037,
+  "new": 1.024
+ },
+ {
+  "order": "random 4",
+  "width, height, bits, colors": [
+   4,
+   4,
+   8,
+   1
+  ],
+  "old us": 0.636,
+  "old again us": 0.678,
+  "new us": 0.652,
+  "old again": 1.065,
+  "new": 1.025
+ },
+ {
+  "order": "random 4",
+  "width, height, bits, colors": [
+   20,
+   20,
+   4,
+   3
+  ],
+  "old us": 10.156,
+  "old again us": 9.83,
+  "new us": 9.533,
+  "old again": 0.968,
+  "new": 0.939
+ },
+ {
+  "order": "random 4",
+  "width, height, bits, colors": [
+   4096,
+   8,
+   2,
+   1
+  ],
+  "old us": 200.435,
+  "old again us": 196.09,
+  "new us": 66.691,
+  "old again": 0.978,
+  "new": 0.333
+ },
+ {
+  "order": "random 4",
+  "width, height, bits, colors": [
+   64,
+   64,
+   8,
+   1
+  ],
+  "old us": 46.065,
+  "old again us": 46.427,
+  "new us": 13.667,
+  "old again": 1.008,
+  "new": 0.297
+ },
+ {
+  "order": "random 4",
+  "width, height, bits, colors": [
+   512,
+   64,
+   8,
+   1
+  ],
+  "old us": 356.577,
+  "old again us": 359.105,
+  "new us": 71.347,
+  "old again": 1.007,
+  "new": 0.2
+ },
+ {
+  "order": "random 4",
+  "width, height, bits, colors": [
+   512,
+   64,
+   2,
+   1
+  ],
+  "old us": 202.107,
+  "old again us": 201.163,
+  "new us": 80.988,
+  "old again": 0.995,
+  "new": 0.401
+ },
+ {
+  "order": "random 4",
+  "width, height, bits, colors": [
+   64,
+   64,
+   2,
+   1
+  ],
+  "old us": 25.945,
+  "old again us": 26.163,
+  "new us": 26.587,
+  "old again": 1.008,
+  "new": 1.025
+ },
+ {
+  "order": "random 4",
+  "width, height, bits, colors": [
+   128,
+   64,
+   1,
+   1
+  ],
+  "old us": 43.241,
+  "old again us": 43.938,
+  "new us": 42.112,
+  "old again": 1.016,
+  "new": 0.974
+ },
+ {
+  "order": "random 4",
+  "width, height, bits, colors": [
+   4,
+   4,
+   4,
+   3
+  ],
+  "old us": 0.819,
+  "old again us": 0.827,
+  "new us": 0.825,
+  "old again": 1.01,
+  "new": 1.007
+ },
+ {
+  "order": "random 4",
+  "width, height, bits, colors": [
+   4096,
+   8,
+   4,
+   3
+  ],
+  "old us": 744.995,
+  "old again us": 751.205,
+  "new us": 224.551,
+  "old again": 1.008,
+  "new": 0.301
+ },
+ {
+  "order": "random 4",
+  "width, height, bits, colors": [
+   128,
+   64,
+   8,
+   1
+  ],
+  "old us": 92.454,
+  "old again us": 92.778,
+  "new us": 21.14,
+  "old again": 1.003,
+  "new": 0.229
+ },
+ {
+  "order": "random 4",
+  "width, height, bits, colors": [
+   4096,
+   8,
+   1,
+   1
+  ],
+  "old us": 168.776,
+  "old again us": 169.219,
+  "new us": 76.642,
+  "old again": 1.003,
+  "new": 0.454
+ },
+ {
+  "order": "random 4",
+  "width, height, bits, colors": [
+   1,
+   2000,
+   8,
+   1
+  ],
+  "old us": 77.762,
+  "old again us": 77.149,
+  "new us": 56.991,
+  "old again": 0.992,
+  "new": 0.733
+ },
+ {
+  "order": "random 4",
+  "width, height, bits, colors": [
+   33,
+   7,
+   1,
+   1
+  ],
+  "old us": 1.553,
+  "old again us": 1.533,
+  "new us": 1.06,
+  "old again": 0.987,
+  "new": 0.682
+ },
+ {
+  "order": "random 4",
+  "width, height, bits, colors": [
+   33,
+   7,
+   8,
+   1
+  ],
+  "old us": 2.813,
+  "old again us": 1.877,
+  "new us": 1.879,
+  "old again": 0.667,
+  "new": 0.668
+ },
+ {
+  "order": "random 4",
+  "width, height, bits, colors": [
+   4,
+   4,
+   4,
+   1
+  ],
+  "old us": 0.539,
+  "old again us": 0.415,
+  "new us": 0.45,
+  "old again": 0.77,
+  "new": 0.835
+ },
+ {
+  "order": "random 4",
+  "width, height, bits, colors": [
+   1000,
+   1000,
+   2,
+   1
+  ],
+  "old us": 7457.262,
+  "old again us": 4836.687,
+  "new us": 2661.615,
+  "old again": 0.649,
+  "new": 0.357
+ },
+ {
+  "order": "random 4",
+  "width, height, bits, colors": [
+   256,
+   64,
+   1,
+   1
+  ],
+  "old us": 85.521,
+  "old again us": 53.994,
+  "new us": 55.93,
+  "old again": 0.631,
+  "new": 0.654
+ },
+ {
+  "order": "random 4",
+  "width, height, bits, colors": [
+   64,
+   64,
+   4,
+   3
+  ],
+  "old us": 96.59,
+  "old again us": 67.1,
+  "new us": 23.35,
+  "old again": 0.695,
+  "new": 0.242
+ },
+ {
+  "order": "random 4",
+  "width, height, bits, colors": [
+   512,
+   64,
+   4,
+   1
+  ],
+  "old us": 249.983,
+  "old again us": 162.267,
+  "new us": 49.378,
+  "old again": 0.649,
+  "new": 0.198
+ },
+ {
+  "order": "random 4",
+  "width, height, bits, colors": [
+   64,
+   64,
+   1,
+   1
+  ],
+  "old us": 22.227,
+  "old again us": 14.309,
+  "new us": 14.765,
+  "old again": 0.644,
+  "new": 0.664
+ },
+ {
+  "order": "random 4",
+  "width, height, bits, colors": [
+   1,
+   2000,
+   2,
+   1
+  ],
+  "old us": 67.662,
+  "old again us": 50.877,
+  "new us": 52.805,
+  "old again": 0.752,
+  "new": 0.78
+ },
+ {
+  "order": "random 4",
+  "width, height, bits, colors": [
+   640,
+   440,
+   2,
+   1
+  ],
+  "old us": 1765.287,
+  "old again us": 1108.367,
+  "new us": 769.973,
+  "old again": 0.628,
+  "new": 0.436
+ },
+ {
+  "order": "random 4",
+  "width, height, bits, colors": [
+   4096,
+   8,
+   8,
+   1
+  ],
+  "old us": 342.748,
+  "old again us": 215.849,
+  "new us": 51.889,
+  "old again": 0.63,
+  "new": 0.151
+ },
+ {
+  "order": "random 4",
+  "width, height, bits, colors": [
+   1,
+   2000,
+   1,
+   1
+  ],
+  "old us": 66.956,
+  "old again us": 67.78,
+  "new us": 52.568,
+  "old again": 1.012,
+  "new": 0.785
+ },
+ {
+  "order": "random 4",
+  "width, height, bits, colors": [
+   4096,
+   8,
+   4,
+   1
+  ],
+  "old us": 246.728,
+  "old again us": 247.895,
+  "new us": 55.731,
+  "old again": 1.005,
+  "new": 0.226
+ },
+ {
+  "order": "random 4",
+  "width, height, bits, colors": [
+   32,
+   128,
+   2,
+   1
+  ],
+  "old us": 27.144,
+  "old again us": 26.058,
+  "new us": 17.657,
+  "old again": 0.96,
+  "new": 0.65
+ },
+ {
+  "order": "random 4",
+  "width, height, bits, colors": [
+   1000,
+   1000,
+   4,
+   1
+  ],
+  "old us": 7852.935,
+  "old again us": 7531.677,
+  "new us": 2569.196,
+  "old again": 0.959,
+  "new": 0.327
+ },
+ {
+  "order": "random 4",
+  "width, height, bits, colors": [
+   1000,
+   1000,
+   4,
+   3
+  ],
+  "old us": 23557.413,
+  "old again us": 14956.297,
+  "new us": 8311.95,
+  "old again": 0.635,
+  "new": 0.353
+ },
+ {
+  "order": "random 4",
+  "width, height, bits, colors": [
+   128,
+   64,
+   4,
+   3
+  ],
+  "old us": 187.793,
+  "old again us": 123.163,
+  "new us": 41.977,
+  "old again": 0.656,
+  "new": 0.224
+ },
+ {
+  "order": "random 4",
+  "width, height, bits, colors": [
+   32,
+   128,
+   8,
+   1
+  ],
+  "old us": 45.785,
+  "old again us": 30.211,
+  "new us": 30.2,
+  "old again": 0.66,
+  "new": 0.66
+ },
+ {
+  "order": "random 4",
+  "width, height, bits, colors": [
+   1,
+   2000,
+   4,
+   3
+  ],
+  "old us": 93.439,
+  "old again us": 66.625,
+  "new us": 72.195,
+  "old again": 0.713,
+  "new": 0.773
+ },
+ {
+  "order": "random 4",
+  "width, height, bits, colors": [
+   33,
+   7,
+   4,
+   3
+  ],
+  "old us": 5.523,
+  "old again us": 3.568,
+  "new us": 3.68,
+  "old again": 0.646,
+  "new": 0.666
+ },
+ {
+  "order": "random 4",
+  "width, height, bits, colors": [
+   1000,
+   1000,
+   1,
+   1
+  ],
+  "old us": 5285.327,
+  "old again us": 3335.612,
+  "new us": 2870.55,
+  "old again": 0.631,
+  "new": 0.543
+ },
+ {
+  "order": "random 4",
+  "width, height, bits, colors": [
+   20,
+   20,
+   1,
+   1
+  ],
+  "old us": 2.618,
+  "old again us": 1.753,
+  "new us": 1.8,
+  "old again": 0.67,
+  "new": 0.688
+ },
+ {
+  "order": "random 4",
+  "width, height, bits, colors": [
+   33,
+   7,
+   2,
+   1
+  ],
+  "old us": 1.721,
+  "old again us": 1.151,
+  "new us": 1.181,
+  "old again": 0.669,
+  "new": 0.686
+ },
+ {
+  "order": "random 4",
+  "width, height, bits, colors": [
+   20,
+   20,
+   2,
+   1
+  ],
+  "old us": 3.021,
+  "old again us": 1.942,
+  "new us": 2.065,
+  "old again": 0.643,
+  "new": 0.684
+ },
+ {
+  "order": "random 4",
+  "width, height, bits, colors": [
+   256,
+   250,
+   8,
+   1
+  ],
+  "old us": 677.583,
+  "old again us": 435.404,
+  "new us": 91.461,
+  "old again": 0.643,
+  "new": 0.135
+ },
+ {
+  "order": "random 4",
+  "width, height, bits, colors": [
+   640,
+   440,
+   8,
+   1
+  ],
+  "old us": 3036.227,
+  "old again us": 2005.009,
+  "new us": 718.34,
+  "old again": 0.66,
+  "new": 0.237
+ },
+ {
+  "order": "random 4",
+  "width, height, bits, colors": [
+   4,
+   4,
+   1,
+   1
+  ],
+  "old us": 0.447,
+  "old again us": 0.469,
+  "new us": 0.403,
+  "old again": 1.049,
+  "new": 0.902
+ },
+ {
+  "order": "random 4",
+  "width, height, bits, colors": [
+   256,
+   64,
+   4,
+   3
+  ],
+  "old us": 369.28,
+  "old again us": 247.074,
+  "new us": 75.301,
+  "old again": 0.669,
+  "new": 0.204
+ },
+ {
+  "order": "random 4",
+  "width, height, bits, colors": [
+   256,
+   250,
+   4,
+   3
+  ],
+  "old us": 1483.937,
+  "old again us": 981.087,
+  "new us": 466.399,
+  "old again": 0.661,
+  "new": 0.314
+ },
+ {
+  "order": "random 4",
+  "width, height, bits, colors": [
+   64,
+   64,
+   4,
+   1
+  ],
+  "old us": 32.115,
+  "old again us": 20.431,
+  "new us": 20.963,
+  "old again": 0.636,
+  "new": 0.653
+ },
+ {
+  "order": "random 4",
+  "width, height, bits, colors": [
+   640,
+   440,
+   1,
+   1
+  ],
+  "old us": 1453.664,
+  "old again us": 923.542,
+  "new us": 850.019,
+  "old again": 0.635,
+  "new": 0.585
+ },
+ {
+  "order": "random 4",
+  "width, height, bits, colors": [
+   640,
+   440,
+   4,
+   3
+  ],
+  "old us": 6415.481,
+  "old again us": 6536.165,
+  "new us": 2169.064,
+  "old again": 1.019,
+  "new": 0.338
+ },
+ {
+  "order": "random 5",
+  "width, height, bits, colors": [
+   32,
+   128,
+   4,
+   1
+  ],
+  "old us": 46.072,
+  "old again us": 56.701,
+  "new us": 42.205,
+  "old again": 1.231,
+  "new": 0.916
+ },
+ {
+  "order": "random 5",
+  "width, height, bits, colors": [
+   640,
+   440,
+   4,
+   1
+  ],
+  "old us": 2311.29,
+  "old again us": 2261.509,
+  "new us": 983.186,
+  "old again": 0.978,
+  "new": 0.425
+ },
+ {
+  "order": "random 5",
+  "width, height, bits, colors": [
+   128,
+   64,
+   4,
+   3
+  ],
+  "old us": 189.425,
+  "old again us": 187.838,
+  "new us": 102.637,
+  "old again": 0.992,
+  "new": 0.542
+ },
+ {
+  "order": "random 5",
+  "width, height, bits, colors": [
+   640,
+   440,
+   2,
+   1
+  ],
+  "old us": 1096.816,
+  "old again us": 1116.545,
+  "new us": 1062.583,
+  "old again": 1.018,
+  "new": 0.969
+ },
+ {
+  "order": "random 5",
+  "width, height, bits, colors": [
+   4096,
+   8,
+   2,
+   1
+  ],
+  "old us": 121.408,
+  "old again us": 129.4,
+  "new us": 76.384,
+  "old again": 1.066,
+  "new": 0.629
+ },
+ {
+  "order": "random 5",
+  "width, height, bits, colors": [
+   640,
+   440,
+   4,
+   3
+  ],
+  "old us": 5086.835,
+  "old again us": 5204.561,
+  "new us": 2270.086,
+  "old again": 1.023,
+  "new": 0.446
+ },
+ {
+  "order": "random 5",
+  "width, height, bits, colors": [
+   512,
+   64,
+   2,
+   1
+  ],
+  "old us": 127.098,
+  "old again us": 132.94,
+  "new us": 70.431,
+  "old again": 1.046,
+  "new": 0.554
+ },
+ {
+  "order": "random 5",
+  "width, height, bits, colors": [
+   256,
+   250,
+   2,
+   1
+  ],
+  "old us": 249.318,
+  "old again us": 255.35,
+  "new us": 151.388,
+  "old again": 1.024,
+  "new": 0.607
+ },
+ {
+  "order": "random 5",
+  "width, height, bits, colors": [
+   128,
+   64,
+   8,
+   1
+  ],
+  "old us": 62.649,
+  "old again us": 64.941,
+  "new us": 18.275,
+  "old again": 1.037,
+  "new": 0.292
+ },
+ {
+  "order": "random 5",
+  "width, height, bits, colors": [
+   640,
+   440,
+   1,
+   1
+  ],
+  "old us": 937.695,
+  "old again us": 947.004,
+  "new us": 1182.17,
+  "old again": 1.01,
+  "new": 1.261
+ },
+ {
+  "order": "random 5",
+  "width, height, bits, colors": [
+   133,
+   133,
+   2,
+   1
+  ],
+  "old us": 69.273,
+  "old again us": 78.325,
+  "new us": 73.889,
+  "old again": 1.131,
+  "new": 1.067
+ },
+ {
+  "order": "random 5",
+  "width, height, bits, colors": [
+   512,
+   64,
+   8,
+   1
+  ],
+  "old us": 220.94,
+  "old again us": 225.548,
+  "new us": 54.045,
+  "old again": 1.021,
+  "new": 0.245
+ },
+ {
+  "order": "random 5",
+  "width, height, bits, colors": [
+   4,
+   4,
+   8,
+   1
+  ],
+  "old us": 0.505,
+  "old again us": 0.514,
+  "new us": 0.529,
+  "old again": 1.018,
+  "new": 1.048
+ },
+ {
+  "order": "random 5",
+  "width, height, bits, colors": [
+   64,
+   64,
+   8,
+   1
+  ],
+  "old us": 29.334,
+  "old again us": 30.168,
+  "new us": 9.559,
+  "old again": 1.028,
+  "new": 0.326
+ },
+ {
+  "order": "random 5",
+  "width, height, bits, colors": [
+   1,
+   2000,
+   1,
+   1
+  ],
+  "old us": 48.981,
+  "old again us": 50.803,
+  "new us": 55.087,
+  "old again": 1.037,
+  "new": 1.125
+ },
+ {
+  "order": "random 5",
+  "width, height, bits, colors": [
+   1,
+   2000,
+   4,
+   3
+  ],
+  "old us": 66.076,
+  "old again us": 67.209,
+  "new us": 70.768,
+  "old again": 1.017,
+  "new": 1.071
+ },
+ {
+  "order": "random 5",
+  "width, height, bits, colors": [
+   32,
+   128,
+   4,
+   3
+  ],
+  "old us": 61.918,
+  "old again us": 64.729,
+  "new us": 64.815,
+  "old again": 1.045,
+  "new": 1.047
+ },
+ {
+  "order": "random 5",
+  "width, height, bits, colors": [
+   20,
+   20,
+   4,
+   1
+  ],
+  "old us": 2.448,
+  "old again us": 2.43,
+  "new us": 2.591,
+  "old again": 0.993,
+  "new": 1.058
+ },
+ {
+  "order": "random 5",
+  "width, height, bits, colors": [
+   20,
+   20,
+   4,
+   3
+  ],
+  "old us": 6.229,
+  "old again us": 6.191,
+  "new us": 6.323,
+  "old again": 0.994,
+  "new": 1.015
+ },
+ {
+  "order": "random 5",
+  "width, height, bits, colors": [
+   4,
+   4,
+   4,
+   1
+  ],
+  "old us": 0.431,
+  "old again us": 0.434,
+  "new us": 0.427,
+  "old again": 1.008,
+  "new": 0.99
+ },
+ {
+  "order": "random 5",
+  "width, height, bits, colors": [
+   1000,
+   1000,
+   4,
+   3
+  ],
+  "old us": 15399.599,
+  "old again us": 15995.203,
+  "new us": 8593.702,
+  "old again": 1.039,
+  "new": 0.558
+ },
+ {
+  "order": "random 5",
+  "width, height, bits, colors": [
+   33,
+   7,
+   4,
+   1
+  ],
+  "old us": 1.404,
+  "old again us": 1.403,
+  "new us": 1.436,
+  "old again": 0.999,
+  "new": 1.023
+ },
+ {
+  "order": "random 5",
+  "width, height, bits, colors": [
+   1000,
+   1000,
+   8,
+   1
+  ],
+  "old us": 6985.959,
+  "old again us": 6861.82,
+  "new us": 2631.675,
+  "old again": 0.982,
+  "new": 0.377
+ },
+ {
+  "order": "random 5",
+  "width, height, bits, colors": [
+   33,
+   7,
+   4,
+   3
+  ],
+  "old us": 3.648,
+  "old again us": 3.644,
+  "new us": 3.844,
+  "old again": 0.999,
+  "new": 1.054
+ },
+ {
+  "order": "random 5",
+  "width, height, bits, colors": [
+   4096,
+   8,
+   4,
+   3
+  ],
+  "old us": 482.736,
+  "old again us": 483.16,
+  "new us": 175.963,
+  "old again": 1.001,
+  "new": 0.365
+ },
+ {
+  "order": "random 5",
+  "width, height, bits, colors": [
+   4,
+   4,
+   4,
+   3
+  ],
+  "old us": 0.636,
+  "old again us": 0.627,
+  "new us": 0.847,
+  "old again": 0.986,
+  "new": 1.331
+ },
+ {
+  "order": "random 5",
+  "width, height, bits, colors": [
+   1,
+   2000,
+   2,
+   1
+  ],
+  "old us": 51.803,
+  "old again us": 50.663,
+  "new us": 56.664,
+  "old again": 0.978,
+  "new": 1.094
+ },
+ {
+  "order": "random 5",
+  "width, height, bits, colors": [
+   640,
+   440,
+   8,
+   1
+  ],
+  "old us": 1923.766,
+  "old again us": 1982.684,
+  "new us": 451.454,
+  "old again": 1.031,
+  "new": 0.235
+ },
+ {
+  "order": "random 5",
+  "width, height, bits, colors": [
+   1,
+   2000,
+   4,
+   1
+  ],
+  "old us": 49.272,
+  "old again us": 51.609,
+  "new us": 55.374,
+  "old again": 1.047,
+  "new": 1.124
+ },
+ {
+  "order": "random 5",
+  "width, height, bits, colors": [
+   33,
+   7,
+   2,
+   1
+  ],
+  "old us": 1.156,
+  "old again us": 1.191,
+  "new us": 1.158,
+  "old again": 1.03,
+  "new": 1.002
+ },
+ {
+  "order": "random 5",
+  "width, height, bits, colors": [
+   1000,
+   1000,
+   4,
+   1
+  ],
+  "old us": 5019.955,
+  "old again us": 4924.446,
+  "new us": 1621.575,
+  "old again": 0.981,
+  "new": 0.323
+ },
+ {
+  "order": "random 5",
+  "width, height, bits, colors": [
+   20,
+   20,
+   1,
+   1
+  ],
+  "old us": 1.783,
+  "old again us": 1.794,
+  "new us": 1.808,
+  "old again": 1.006,
+  "new": 1.014
+ },
+ {
+  "order": "random 5",
+  "width, height, bits, colors": [
+   133,
+   133,
+   4,
+   3
+  ],
+  "old us": 260.145,
+  "old again us": 259.225,
+  "new us": 86.463,
+  "old again": 0.996,
+  "new": 0.332
+ },
+ {
+  "order": "random 5",
+  "width, height, bits, colors": [
+   256,
+   250,
+   4,
+   1
+  ],
+  "old us": 347.9,
+  "old again us": 344.87,
+  "new us": 114.232,
+  "old again": 0.991,
+  "new": 0.328
+ },
+ {
+  "order": "random 5",
+  "width, height, bits, colors": [
+   128,
+   64,
+   4,
+   1
+  ],
+  "old us": 40.55,
+  "old again us": 41.284,
+  "new us": 19.434,
+  "old again": 1.018,
+  "new": 0.479
+ },
+ {
+  "order": "random 5",
+  "width, height, bits, colors": [
+   512,
+   64,
+   4,
+   1
+  ],
+  "old us": 163.473,
+  "old again us": 164.683,
+  "new us": 50.956,
+  "old again": 1.007,
+  "new": 0.312
+ },
+ {
+  "order": "random 5",
+  "width, height, bits, colors": [
+   128,
+   64,
+   1,
+   1
+  ],
+  "old us": 27.683,
+  "old again us": 28.199,
+  "new us": 27.539,
+  "old again": 1.019,
+  "new": 0.995
+ },
+ {
+  "order": "random 5",
+  "width, height, bits, colors": [
+   33,
+   7,
+   8,
+   1
+  ],
+  "old us": 1.915,
+  "old again us": 1.915,
+  "new us": 1.905,
+  "old again": 1.0,
+  "new": 0.995
+ },
+ {
+  "order": "random 5",
+  "width, height, bits, colors": [
+   4096,
+   8,
+   1,
+   1
+  ],
+  "old us": 105.769,
+  "old again us": 103.696,
+  "new us": 55.42,
+  "old again": 0.98,
+  "new": 0.524
+ },
+ {
+  "order": "random 5",
+  "width, height, bits, colors": [
+   128,
+   64,
+   2,
+   1
+  ],
+  "old us": 31.332,
+  "old again us": 31.5,
+  "new us": 31.694,
+  "old again": 1.005,
+  "new": 1.012
+ },
+ {
+  "order": "random 5",
+  "width, height, bits, colors": [
+   1000,
+   1000,
+   1,
+   1
+  ],
+  "old us": 3303.499,
+  "old again us": 3358.023,
+  "new us": 2846.874,
+  "old again": 1.017,
+  "new": 0.862
+ },
+ {
+  "order": "random 5",
+  "width, height, bits, colors": [
+   256,
+   64,
+   2,
+   1
+  ],
+  "old us": 61.901,
+  "old again us": 62.971,
+  "new us": 38.773,
+  "old again": 1.017,
+  "new": 0.626
+ },
+ {
+  "order": "random 5",
+  "width, height, bits, colors": [
+   256,
+   250,
+   8,
+   1
+  ],
+  "old us": 423.128,
+  "old again us": 465.968,
+  "new us": 97.902,
+  "old again": 1.101,
+  "new": 0.231
+ },
+ {
+  "order": "random 5",
+  "width, height, bits, colors": [
+   133,
+   133,
+   1,
+   1
+  ],
+  "old us": 59.817,
+  "old again us": 61.453,
+  "new us": 59.76,
+  "old again": 1.027,
+  "new": 0.999
+ },
+ {
+  "order": "random 5",
+  "width, height, bits, colors": [
+   133,
+   133,
+   4,
+   1
+  ],
+  "old us": 87.647,
+  "old again us": 90.581,
+  "new us": 40.194,
+  "old again": 1.033,
+  "new": 0.459
+ },
+ {
+  "order": "random 5",
+  "width, height, bits, colors": [
+   256,
+   64,
+   1,
+   1
+  ],
+  "old us": 53.441,
+  "old again us": 54.69,
+  "new us": 54.494,
+  "old again": 1.023,
+  "new": 1.02
+ },
+ {
+  "order": "random 5",
+  "width, height, bits, colors": [
+   512,
+   64,
+   1,
+   1
+  ],
+  "old us": 109.46,
+  "old again us": 109.483,
+  "new us": 76.978,
+  "old again": 1.0,
+  "new": 0.703
+ },
+ {
+  "order": "random 5",
+  "width, height, bits, colors": [
+   4096,
+   8,
+   8,
+   1
+  ],
+  "old us": 210.957,
+  "old again us": 224.985,
+  "new us": 70.367,
+  "old again": 1.066,
+  "new": 0.334
+ },
+ {
+  "order": "random 5",
+  "width, height, bits, colors": [
+   33,
+   7,
+   1,
+   1
+  ],
+  "old us": 1.042,
+  "old again us": 1.093,
+  "new us": 1.083,
+  "old again": 1.049,
+  "new": 1.039
+ },
+ {
+  "order": "random 5",
+  "width, height, bits, colors": [
+   64,
+   64,
+   4,
+   3
+  ],
+  "old us": 65.955,
+  "old again us": 70.33,
+  "new us": 25.825,
+  "old again": 1.066,
+  "new": 0.392
+ },
+ {
+  "order": "random 5",
+  "width, height, bits, colors": [
+   20,
+   20,
+   8,
+   1
+  ],
+  "old us": 3.347,
+  "old again us": 3.357,
+  "new us": 3.443,
+  "old again": 1.003,
+  "new": 1.029
+ },
+ {
+  "order": "random 5",
+  "width, height, bits, colors": [
+   133,
+   133,
+   8,
+   1
+  ],
+  "old us": 131.262,
+  "old again us": 127.801,
+  "new us": 32.677,
+  "old again": 0.974,
+  "new": 0.249
+ },
+ {
+  "order": "random 5",
+  "width, height, bits, colors": [
+   256,
+   64,
+   8,
+   1
+  ],
+  "old us": 109.048,
+  "old again us": 109.63,
+  "new us": 26.886,
+  "old again": 1.005,
+  "new": 0.247
+ },
+ {
+  "order": "random 5",
+  "width, height, bits, colors": [
+   64,
+   64,
+   4,
+   1
+  ],
+  "old us": 20.648,
+  "old again us": 20.434,
+  "new us": 22.056,
+  "old again": 0.99,
+  "new": 1.068
+ },
+ {
+  "order": "random 5",
+  "width, height, bits, colors": [
+   1,
+   2000,
+   8,
+   1
+  ],
+  "old us": 49.262,
+  "old again us": 49.736,
+  "new us": 55.755,
+  "old again": 1.01,
+  "new": 1.132
+ },
+ {
+  "order": "random 5",
+  "width, height, bits, colors": [
+   4,
+   4,
+   1,
+   1
+  ],
+  "old us": 0.42,
+  "old again us": 0.44,
+  "new us": 0.414,
+  "old again": 1.049,
+  "new": 0.986
+ },
+ {
+  "order": "random 5",
+  "width, height, bits, colors": [
+   256,
+   250,
+   4,
+   3
+  ],
+  "old us": 964.69,
+  "old again us": 954.577,
+  "new us": 298.516,
+  "old again": 0.99,
+  "new": 0.309
+ },
+ {
+  "order": "random 5",
+  "width, height, bits, colors": [
+   4096,
+   8,
+   4,
+   1
+  ],
+  "old us": 155.929,
+  "old again us": 158.238,
+  "new us": 59.234,
+  "old again": 1.015,
+  "new": 0.38
+ },
+ {
+  "order": "random 5",
+  "width, height, bits, colors": [
+   20,
+   20,
+   2,
+   1
+  ],
+  "old us": 2.085,
+  "old again us": 2.087,
+  "new us": 2.101,
+  "old again": 1.001,
+  "new": 1.007
+ },
+ {
+  "order": "random 5",
+  "width, height, bits, colors": [
+   32,
+   128,
+   1,
+   1
+  ],
+  "old us": 16.0,
+  "old again us": 15.356,
+  "new us": 15.71,
+  "old again": 0.96,
+  "new": 0.982
+ },
+ {
+  "order": "random 5",
+  "width, height, bits, colors": [
+   256,
+   64,
+   4,
+   1
+  ],
+  "old us": 90.314,
+  "old again us": 86.574,
+  "new us": 31.016,
+  "old again": 0.959,
+  "new": 0.343
+ },
+ {
+  "order": "random 5",
+  "width, height, bits, colors": [
+   256,
+   250,
+   1,
+   1
+  ],
+  "old us": 215.836,
+  "old again us": 210.183,
+  "new us": 216.198,
+  "old again": 0.974,
+  "new": 1.002
+ },
+ {
+  "order": "random 5",
+  "width, height, bits, colors": [
+   32,
+   128,
+   2,
+   1
+  ],
+  "old us": 17.403,
+  "old again us": 17.357,
+  "new us": 17.413,
+  "old again": 0.997,
+  "new": 1.001
+ },
+ {
+  "order": "random 5",
+  "width, height, bits, colors": [
+   4,
+   4,
+   2,
+   1
+  ],
+  "old us": 0.421,
+  "old again us": 0.408,
+  "new us": 0.395,
+  "old again": 0.969,
+  "new": 0.937
+ },
+ {
+  "order": "random 5",
+  "width, height, bits, colors": [
+   1000,
+   1000,
+   2,
+   1
+  ],
+  "old us": 3807.269,
+  "old again us": 3803.7,
+  "new us": 2626.295,
+  "old again": 0.999,
+  "new": 0.69
+ },
+ {
+  "order": "random 5",
+  "width, height, bits, colors": [
+   64,
+   64,
+   1,
+   1
+  ],
+  "old us": 14.713,
+  "old again us": 14.536,
+  "new us": 14.321,
+  "old again": 0.988,
+  "new": 0.973
+ },
+ {
+  "order": "random 5",
+  "width, height, bits, colors": [
+   512,
+   64,
+   4,
+   3
+  ],
+  "old us": 454.56,
+  "old again us": 496.575,
+  "new us": 151.451,
+  "old again": 1.092,
+  "new": 0.333
+ },
+ {
+  "order": "random 5",
+  "width, height, bits, colors": [
+   32,
+   128,
+   8,
+   1
+  ],
+  "old us": 30.159,
+  "old again us": 30.473,
+  "new us": 30.577,
+  "old again": 1.01,
+  "new": 1.014
+ },
+ {
+  "order": "random 5",
+  "width, height, bits, colors": [
+   256,
+   64,
+   4,
+   3
+  ],
+  "old us": 242.827,
+  "old again us": 244.791,
+  "new us": 72.268,
+  "old again": 1.008,
+  "new": 0.298
+ },
+ {
+  "order": "random 5",
+  "width, height, bits, colors": [
+   64,
+   64,
+   2,
+   1
+  ],
+  "old us": 16.4,
+  "old again us": 15.968,
+  "new us": 15.768,
+  "old again": 0.974,
+  "new": 0.961
+ },
+ {
+  "order": "random 6",
+  "width, height, bits, colors": [
+   128,
+   64,
+   4,
+   1
+  ],
+  "old us": 72.94,
+  "old again us": 70.839,
+  "new us": 47.659,
+  "old again": 0.971,
+  "new": 0.653
+ },
+ {
+  "order": "random 6",
+  "width, height, bits, colors": [
+   4,
+   4,
+   2,
+   1
+  ],
+  "old us": 0.425,
+  "old again us": 0.405,
+  "new us": 0.546,
+  "old again": 0.953,
+  "new": 1.285
+ },
+ {
+  "order": "random 6",
+  "width, height, bits, colors": [
+   4,
+   4,
+   4,
+   1
+  ],
+  "old us": 0.442,
+  "old again us": 0.441,
+  "new us": 0.492,
+  "old again": 0.998,
+  "new": 1.113
+ },
+ {
+  "order": "random 6",
+  "width, height, bits, colors": [
+   640,
+   440,
+   4,
+   1
+  ],
+  "old us": 1674.352,
+  "old again us": 1650.587,
+  "new us": 494.906,
+  "old again": 0.986,
+  "new": 0.296
+ },
+ {
+  "order": "random 6",
+  "width, height, bits, colors": [
+   128,
+   64,
+   2,
+   1
+  ],
+  "old us": 31.881,
+  "old again us": 31.484,
+  "new us": 41.715,
+  "old again": 0.988,
+  "new": 1.308
+ },
+ {
+  "order": "random 6",
+  "width, height, bits, colors": [
+   1000,
+   1000,
+   1,
+   1
+  ],
+  "old us": 4384.715,
+  "old again us": 4329.208,
+  "new us": 2868.499,
+  "old again": 0.987,
+  "new": 0.654
+ },
+ {
+  "order": "random 6",
+  "width, height, bits, colors": [
+   32,
+   128,
+   1,
+   1
+  ],
+  "old us": 16.598,
+  "old again us": 15.329,
+  "new us": 28.346,
+  "old again": 0.924,
+  "new": 1.708
+ },
+ {
+  "order": "random 6",
+  "width, height, bits, colors": [
+   133,
+   133,
+   4,
+   3
+  ],
+  "old us": 268.136,
+  "old again us": 269.307,
+  "new us": 92.681,
+  "old again": 1.004,
+  "new": 0.346
+ },
+ {
+  "order": "random 6",
+  "width, height, bits, colors": [
+   4,
+   4,
+   8,
+   1
+  ],
+  "old us": 0.549,
+  "old again us": 0.51,
+  "new us": 0.419,
+  "old again": 0.928,
+  "new": 0.763
+ },
+ {
+  "order": "random 6",
+  "width, height, bits, colors": [
+   256,
+   250,
+   4,
+   3
+  ],
+  "old us": 960.482,
+  "old again us": 964.119,
+  "new us": 462.88,
+  "old again": 1.004,
+  "new": 0.482
+ },
+ {
+  "order": "random 6",
+  "width, height, bits, colors": [
+   128,
+   64,
+   4,
+   3
+  ],
+  "old us": 126.701,
+  "old again us": 123.661,
+  "new us": 46.163,
+  "old again": 0.976,
+  "new": 0.364
+ },
+ {
+  "order": "random 6",
+  "width, height, bits, colors": [
+   256,
+   64,
+   8,
+   1
+  ],
+  "old us": 113.804,
+  "old again us": 111.651,
+  "new us": 28.699,
+  "old again": 0.981,
+  "new": 0.252
+ },
+ {
+  "order": "random 6",
+  "width, height, bits, colors": [
+   128,
+   64,
+   8,
+   1
+  ],
+  "old us": 62.164,
+  "old again us": 58.633,
+  "new us": 16.483,
+  "old again": 0.943,
+  "new": 0.265
+ },
+ {
+  "order": "random 6",
+  "width, height, bits, colors": [
+   256,
+   64,
+   4,
+   3
+  ],
+  "old us": 246.979,
+  "old again us": 246.16,
+  "new us": 78.082,
+  "old again": 0.997,
+  "new": 0.316
+ },
+ {
+  "order": "random 6",
+  "width, height, bits, colors": [
+   33,
+   7,
+   1,
+   1
+  ],
+  "old us": 1.085,
+  "old again us": 1.038,
+  "new us": 1.723,
+  "old again": 0.956,
+  "new": 1.588
+ },
+ {
+  "order": "random 6",
+  "width, height, bits, colors": [
+   64,
+   64,
+   2,
+   1
+  ],
+  "old us": 16.805,
+  "old again us": 16.537,
+  "new us": 21.826,
+  "old again": 0.984,
+  "new": 1.299
+ },
+ {
+  "order": "random 6",
+  "width, height, bits, colors": [
+   133,
+   133,
+   4,
+   1
+  ],
+  "old us": 93.271,
+  "old again us": 89.82,
+  "new us": 44.275,
+  "old again": 0.963,
+  "new": 0.475
+ },
+ {
+  "order": "random 6",
+  "width, height, bits, colors": [
+   4,
+   4,
+   4,
+   3
+  ],
+  "old us": 0.893,
+  "old again us": 0.639,
+  "new us": 0.673,
+  "old again": 0.716,
+  "new": 0.754
+ },
+ {
+  "order": "random 6",
+  "width, height, bits, colors": [
+   1,
+   2000,
+   1,
+   1
+  ],
+  "old us": 57.546,
+  "old again us": 49.981,
+  "new us": 57.172,
+  "old again": 0.869,
+  "new": 0.994
+ },
+ {
+  "order": "random 6",
+  "width, height, bits, colors": [
+   640,
+   440,
+   8,
+   1
+  ],
+  "old us": 2470.443,
+  "old again us": 1886.958,
+  "new us": 705.12,
+  "old again": 0.764,
+  "new": 0.285
+ },
+ {
+  "order": "random 6",
+  "width, height, bits, colors": [
+   640,
+   440,
+   4,
+   3
+  ],
+  "old us": 7869.553,
+  "old again us": 5096.23,
+  "new us": 2175.327,
+  "old again": 0.648,
+  "new": 0.276
+ },
+ {
+  "order": "random 6",
+  "width, height, bits, colors": [
+   256,
+   64,
+   1,
+   1
+  ],
+  "old us": 91.039,
+  "old again us": 54.648,
+  "new us": 85.714,
+  "old again": 0.6,
+  "new": 0.942
+ },
+ {
+  "order": "random 6",
+  "width, height, bits, colors": [
+   1,
+   2000,
+   4,
+   1
+  ],
+  "old us": 68.027,
+  "old again us": 49.402,
+  "new us": 61.321,
+  "old again": 0.726,
+  "new": 0.901
+ },
+ {
+  "order": "random 6",
+  "width, height, bits, colors": [
+   32,
+   128,
+   4,
+   1
+  ],
+  "old us": 35.412,
+  "old again us": 21.774,
+  "new us": 20.489,
+  "old again": 0.615,
+  "new": 0.579
+ },
+ {
+  "order": "random 6",
+  "width, height, bits, colors": [
+   32,
+   128,
+   4,
+   3
+  ],
+  "old us": 99.977,
+  "old again us": 63.341,
+  "new us": 57.574,
+  "old again": 0.634,
+  "new": 0.576
+ },
+ {
+  "order": "random 6",
+  "width, height, bits, colors": [
+   512,
+   64,
+   1,
+   1
+  ],
+  "old us": 174.462,
+  "old again us": 109.477,
+  "new us": 78.616,
+  "old again": 0.628,
+  "new": 0.451
+ },
+ {
+  "order": "random 6",
+  "width, height, bits, colors": [
+   256,
+   64,
+   2,
+   1
+  ],
+  "old us": 101.079,
+  "old again us": 63.032,
+  "new us": 37.851,
+  "old again": 0.624,
+  "new": 0.374
+ },
+ {
+  "order": "random 6",
+  "width, height, bits, colors": [
+   33,
+   7,
+   4,
+   3
+  ],
+  "old us": 5.927,
+  "old again us": 3.654,
+  "new us": 3.08,
+  "old again": 0.616,
+  "new": 0.52
+ },
+ {
+  "order": "random 6",
+  "width, height, bits, colors": [
+   640,
+   440,
+   1,
+   1
+  ],
+  "old us": 978.627,
+  "old again us": 970.189,
+  "new us": 570.907,
+  "old again": 0.991,
+  "new": 0.583
+ },
+ {
+  "order": "random 6",
+  "width, height, bits, colors": [
+   20,
+   20,
+   1,
+   1
+  ],
+  "old us": 1.857,
+  "old again us": 1.844,
+  "new us": 3.204,
+  "old again": 0.993,
+  "new": 1.726
+ },
+ {
+  "order": "random 6",
+  "width, height, bits, colors": [
+   64,
+   64,
+   8,
+   1
+  ],
+  "old us": 28.93,
+  "old again us": 29.142,
+  "new us": 9.72,
+  "old again": 1.007,
+  "new": 0.336
+ },
+ {
+  "order": "random 6",
+  "width, height, bits, colors": [
+   64,
+   64,
+   1,
+   1
+  ],
+  "old us": 14.427,
+  "old again us": 14.615,
+  "new us": 24.024,
+  "old again": 1.013,
+  "new": 1.665
+ },
+ {
+  "order": "random 6",
+  "width, height, bits, colors": [
+   1,
+   2000,
+   4,
+   3
+  ],
+  "old us": 80.262,
+  "old again us": 65.072,
+  "new us": 76.155,
+  "old again": 0.811,
+  "new": 0.949
+ },
+ {
+  "order": "random 6",
+  "width, height, bits, colors": [
+   1000,
+   1000,
+   4,
+   3
+  ],
+  "old us": 15851.151,
+  "old again us": 16227.582,
+  "new us": 8301.524,
+  "old again": 1.024,
+  "new": 0.524
+ },
+ {
+  "order": "random 6",
+  "width, height, bits, colors": [
+   4096,
+   8,
+   8,
+   1
+  ],
+  "old us": 212.634,
+  "old again us": 210.507,
+  "new us": 51.159,
+  "old again": 0.99,
+  "new": 0.241
+ },
+ {
+  "order": "random 6",
+  "width, height, bits, colors": [
+   512,
+   64,
+   2,
+   1
+  ],
+  "old us": 125.942,
+  "old again us": 127.584,
+  "new us": 58.31,
+  "old again": 1.013,
+  "new": 0.463
+ },
+ {
+  "order": "random 6",
+  "width, height, bits, colors": [
+   4096,
+   8,
+   4,
+   3
+  ],
+  "old us": 492.851,
+  "old again us": 525.147,
+  "new us": 150.701,
+  "old again": 1.066,
+  "new": 0.306
+ },
+ {
+  "order": "random 6",
+  "width, height, bits, colors": [
+   256,
+   250,
+   2,
+   1
+  ],
+  "old us": 248.623,
+  "old again us": 246.587,
+  "new us": 137.53,
+  "old again": 0.992,
+  "new": 0.553
+ },
+ {
+  "order": "random 6",
+  "width, height, bits, colors": [
+   4096,
+   8,
+   4,
+   1
+  ],
+  "old us": 159.289,
+  "old again us": 158.822,
+  "new us": 52.365,
+  "old again": 0.997,
+  "new": 0.329
+ },
+ {
+  "order": "random 6",
+  "width, height, bits, colors": [
+   133,
+   133,
+   8,
+   1
+  ],
+  "old us": 208.746,
+  "old again us": 129.216,
+  "new us": 32.603,
+  "old again": 0.619,
+  "new": 0.156
+ },
+ {
+  "order": "random 6",
+  "width, height, bits, colors": [
+   33,
+   7,
+   4,
+   1
+  ],
+  "old us": 1.385,
+  "old again us": 1.389,
+  "new us": 1.307,
+  "old again": 1.002,
+  "new": 0.943
+ },
+ {
+  "order": "random 6",
+  "width, height, bits, colors": [
+   133,
+   133,
+   1,
+   1
+  ],
+  "old us": 58.921,
+  "old again us": 58.507,
+  "new us": 97.709,
+  "old again": 0.993,
+  "new": 1.658
+ },
+ {
+  "order": "random 6",
+  "width, height, bits, colors": [
+   512,
+   64,
+   4,
+   1
+  ],
+  "old us": 160.901,
+  "old again us": 162.725,
+  "new us": 52.222,
+  "old again": 1.011,
+  "new": 0.325
+ },
+ {
+  "order": "random 6",
+  "width, height, bits, colors": [
+   33,
+   7,
+   8,
+   1
+  ],
+  "old us": 1.89,
+  "old again us": 1.864,
+  "new us": 1.039,
+  "old again": 0.986,
+  "new": 0.55
+ },
+ {
+  "order": "random 6",
+  "width, height, bits, colors": [
+   4096,
+   8,
+   2,
+   1
+  ],
+  "old us": 119.283,
+  "old again us": 120.108,
+  "new us": 48.744,
+  "old again": 1.007,
+  "new": 0.409
+ },
+ {
+  "order": "random 6",
+  "width, height, bits, colors": [
+   4,
+   4,
+   1,
+   1
+  ],
+  "old us": 0.414,
+  "old again us": 0.402,
+  "new us": 0.559,
+  "old again": 0.971,
+  "new": 1.35
+ },
+ {
+  "order": "random 6",
+  "width, height, bits, colors": [
+   33,
+   7,
+   2,
+   1
+  ],
+  "old us": 1.148,
+  "old again us": 1.139,
+  "new us": 1.48,
+  "old again": 0.993,
+  "new": 1.29
+ },
+ {
+  "order": "random 6",
+  "width, height, bits, colors": [
+   640,
+   440,
+   2,
+   1
+  ],
+  "old us": 1086.028,
+  "old again us": 1102.873,
+  "new us": 476.446,
+  "old again": 1.016,
+  "new": 0.439
+ },
+ {
+  "order": "random 6",
+  "width, height, bits, colors": [
+   20,
+   20,
+   2,
+   1
+  ],
+  "old us": 2.006,
+  "old again us": 1.975,
+  "new us": 2.685,
+  "old again": 0.984,
+  "new": 1.338
+ },
+ {
+  "order": "random 6",
+  "width, height, bits, colors": [
+   1000,
+   1000,
+   2,
+   1
+  ],
+  "old us": 3814.931,
+  "old again us": 3793.871,
+  "new us": 1674.16,
+  "old again": 0.994,
+  "new": 0.439
+ },
+ {
+  "order": "random 6",
+  "width, height, bits, colors": [
+   20,
+   20,
+   4,
+   1
+  ],
+  "old us": 2.431,
+  "old again us": 2.41,
+  "new us": 2.264,
+  "old again": 0.991,
+  "new": 0.931
+ },
+ {
+  "order": "random 6",
+  "width, height, bits, colors": [
+   32,
+   128,
+   2,
+   1
+  ],
+  "old us": 17.035,
+  "old again us": 17.439,
+  "new us": 23.562,
+  "old again": 1.024,
+  "new": 1.383
+ },
+ {
+  "order": "random 6",
+  "width, height, bits, colors": [
+   256,
+   64,
+   4,
+   1
+  ],
+  "old us": 85.174,
+  "old again us": 89.117,
+  "new us": 30.529,
+  "old again": 1.046,
+  "new": 0.358
+ },
+ {
+  "order": "random 6",
+  "width, height, bits, colors": [
+   20,
+   20,
+   4,
+   3
+  ],
+  "old us": 6.109,
+  "old again us": 6.317,
+  "new us": 5.557,
+  "old again": 1.034,
+  "new": 0.91
+ },
+ {
+  "order": "random 6",
+  "width, height, bits, colors": [
+   20,
+   20,
+   8,
+   1
+  ],
+  "old us": 3.32,
+  "old again us": 3.358,
+  "new us": 1.822,
+  "old again": 1.011,
+  "new": 0.549
+ },
+ {
+  "order": "random 6",
+  "width, height, bits, colors": [
+   256,
+   250,
+   8,
+   1
+  ],
+  "old us": 428.159,
+  "old again us": 426.916,
+  "new us": 98.242,
+  "old again": 0.997,
+  "new": 0.229
+ },
+ {
+  "order": "random 6",
+  "width, height, bits, colors": [
+   128,
+   64,
+   1,
+   1
+  ],
+  "old us": 27.638,
+  "old again us": 27.676,
+  "new us": 45.029,
+  "old again": 1.001,
+  "new": 1.629
+ },
+ {
+  "order": "random 6",
+  "width, height, bits, colors": [
+   1,
+   2000,
+   8,
+   1
+  ],
+  "old us": 52.323,
+  "old again us": 50.519,
+  "new us": 49.957,
+  "old again": 0.966,
+  "new": 0.955
+ },
+ {
+  "order": "random 6",
+  "width, height, bits, colors": [
+   4096,
+   8,
+   1,
+   1
+  ],
+  "old us": 104.01,
+  "old again us": 104.531,
+  "new us": 53.088,
+  "old again": 1.005,
+  "new": 0.51
+ },
+ {
+  "order": "random 6",
+  "width, height, bits, colors": [
+   512,
+   64,
+   4,
+   3
+  ],
+  "old us": 478.486,
+  "old again us": 484.246,
+  "new us": 153.761,
+  "old again": 1.012,
+  "new": 0.321
+ },
+ {
+  "order": "random 6",
+  "width, height, bits, colors": [
+   133,
+   133,
+   2,
+   1
+  ],
+  "old us": 68.353,
+  "old again us": 68.644,
+  "new us": 92.119,
+  "old again": 1.004,
+  "new": 1.348
+ },
+ {
+  "order": "random 6",
+  "width, height, bits, colors": [
+   1000,
+   1000,
+   4,
+   1
+  ],
+  "old us": 4898.898,
+  "old again us": 4960.195,
+  "new us": 1574.734,
+  "old again": 1.013,
+  "new": 0.321
+ },
+ {
+  "order": "random 6",
+  "width, height, bits, colors": [
+   256,
+   250,
+   1,
+   1
+  ],
+  "old us": 216.49,
+  "old again us": 214.973,
+  "new us": 336.039,
+  "old again": 0.993,
+  "new": 1.552
+ },
+ {
+  "order": "random 6",
+  "width, height, bits, colors": [
+   64,
+   64,
+   4,
+   3
+  ],
+  "old us": 69.128,
+  "old again us": 63.62,
+  "new us": 23.642,
+  "old again": 0.92,
+  "new": 0.342
+ },
+ {
+  "order": "random 6",
+  "width, height, bits, colors": [
+   512,
+   64,
+   8,
+   1
+  ],
+  "old us": 225.4,
+  "old again us": 213.957,
+  "new us": 47.786,
+  "old again": 0.949,
+  "new": 0.212
+ },
+ {
+  "order": "random 6",
+  "width, height, bits, colors": [
+   1,
+   2000,
+   2,
+   1
+  ],
+  "old us": 50.367,
+  "old again us": 51.94,
+  "new us": 57.068,
+  "old again": 1.031,
+  "new": 1.133
+ },
+ {
+  "order": "random 6",
+  "width, height, bits, colors": [
+   1000,
+   1000,
+   8,
+   1
+  ],
+  "old us": 6690.64,
+  "old again us": 7003.271,
+  "new us": 1530.862,
+  "old again": 1.047,
+  "new": 0.229
+ },
+ {
+  "order": "random 6",
+  "width, height, bits, colors": [
+   32,
+   128,
+   8,
+   1
+  ],
+  "old us": 30.177,
+  "old again us": 30.207,
+  "new us": 15.08,
+  "old again": 1.001,
+  "new": 0.5
+ },
+ {
+  "order": "random 6",
+  "width, height, bits, colors": [
+   256,
+   250,
+   4,
+   1
+  ],
+  "old us": 339.658,
+  "old again us": 513.461,
+  "new us": 111.217,
+  "old again": 1.512,
+  "new": 0.327
+ },
+ {
+  "order": "random 6",
+  "width, height, bits, colors": [
+   64,
+   64,
+   4,
+   1
+  ],
+  "old us": 20.367,
+  "old again us": 32.652,
+  "new us": 18.553,
+  "old again": 1.603,
+  "new": 0.911
+ }
+]

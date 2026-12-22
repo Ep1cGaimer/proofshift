@@ -27,10 +27,12 @@ MISTAKES = {
     "starts one byte late on small pictures": ("data_index = -1", "data_index = 0"),
 }
 
-if RUN.name == "simpler":
+if RUN.name in ("simpler", "final"):
     del MISTAKES["keeps the unused samples of a row"], MISTAKES["swaps the two halves of a byte"]
     MISTAKES["forgets the last byte of a row"] = ("(samples_per_row - index + samples_per_byte - 1) //", "(samples_per_row - index) //")
     MISTAKES["swaps the samples of a byte"] = ("8 - bits * (index + 1)", "bits * index")
+if RUN.name == "final":  # it keeps the loop of the original
+    MISTAKES["starts one byte late on small pictures"] = ("data_index = 0", "data_index = 1")
 
 repo = pypdf()
 one = Job(repo, RUN, TARGET)

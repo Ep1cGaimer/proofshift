@@ -18,7 +18,7 @@ from setup import HOME, PYTHON, TARGET, pypdf  # noqa: E402
 from nightlemma.job import Job  # noqa: E402
 
 # The first run, in runs/pypdf itself, was made before a change had to be better on every front.
-# "simpler" is the third version, made after the last check found the second one slower on PyPy at some sizes.
+# "simpler" and "final" are the third and fourth version, made after the last check found the second one slower on PyPy at some sizes.
 RUN = HERE.parents[1] / "runs" / "pypdf" / os.environ.get("PYPDF_RUN", "every-front")
 REWRITES, PROOFS = 12, 60
 

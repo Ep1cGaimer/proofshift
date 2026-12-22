@@ -5,7 +5,7 @@ The patch is [`runs/pypdf/every-front/bits2byte.patch`](../../runs/pypdf/every-f
 
 `bits2byte` unpacks pictures that store two or four bits per sample, so that each sample gets a byte of its own. The old version goes through the picture one sample at a time.
 
-**Read [CHECK_RESULTS.md](CHECK_RESULTS.md) before quoting anything from this page.** It has the later check on 1,396 real PDFs, on six Python versions, and of pypdf's rules: the change is right, few PDFs gain from it, and it needs a test. The check also led to a third, simpler version that is not slower on PyPy at the usual bit depth. This page is about the second one.
+**Read [CHECK_RESULTS.md](CHECK_RESULTS.md) before quoting anything from this page.** It has the later check on 1,396 real PDFs, on six Python versions, and of pypdf's rules: the change is right, few PDFs gain from it, and it needs a test. The check also led to a shorter version, [`runs/pypdf/final`](../../runs/pypdf/final), which keeps the original loop for small pictures and is the one for the pull request. This page is about the second one, which is slower on PyPy at some sizes.
 
 **This is the second version.** The first was 50 times as fast on big pictures, but nearly four times as slow on 8x8 ones, about 100 times as slow on empty ones, and it needed 1.5 times the memory. Under the rule that a change must be better or equal on every front
 ([bench/fronts](../fronts/PLAN.md)) it fails on 87 of 185 tested shapes for speed and on 158 for memory. It is still in `runs/pypdf/`, and should not be used.

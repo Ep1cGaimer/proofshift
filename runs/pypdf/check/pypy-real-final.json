@@ -1,0 +1,209 @@
+[
+ {
+  "file": "000859.pdf",
+  "calls": 3,
+  "old ms": 4.11,
+  "old again ms": 4.113,
+  "new ms": 4.051,
+  "copy": 1.001,
+  "ratio": 0.986
+ },
+ {
+  "file": "png-predictors-low-bit-depth.pdf",
+  "calls": 4,
+  "old ms": 5.168,
+  "old again ms": 5.21,
+  "new ms": 4.821,
+  "copy": 1.008,
+  "ratio": 0.933
+ },
+ {
+  "file": "tika-972962.pdf",
+  "calls": 11,
+  "old ms": 15.837,
+  "old again ms": 15.941,
+  "new ms": 8.536,
+  "copy": 1.007,
+  "ratio": 0.539
+ },
+ {
+  "file": "tika-976488.pdf",
+  "calls": 15,
+  "old ms": 5.489,
+  "old again ms": 5.794,
+  "new ms": 6.414,
+  "copy": 1.056,
+  "ratio": 1.168
+ },
+ {
+  "file": "000141.pdf",
+  "calls": 1,
+  "old ms": 7.796,
+  "old again ms": 7.822,
+  "new ms": 2.052,
+  "copy": 1.003,
+  "ratio": 0.263
+ },
+ {
+  "file": "000352.pdf",
+  "calls": 1,
+  "old ms": 5.285,
+  "old again ms": 5.229,
+  "new ms": 0.875,
+  "copy": 0.989,
+  "ratio": 0.166
+ },
+ {
+  "file": "000594.pdf",
+  "calls": 1,
+  "old ms": 8.07,
+  "old again ms": 7.93,
+  "new ms": 3.96,
+  "copy": 0.983,
+  "ratio": 0.491
+ },
+ {
+  "file": "000762.pdf",
+  "calls": 1,
+  "old ms": 7.348,
+  "old again ms": 7.218,
+  "new ms": 4.482,
+  "copy": 0.982,
+  "ratio": 0.61
+ },
+ {
+  "file": "0000017.pdf",
+  "calls": 1,
+  "old ms": 41.868,
+  "old again ms": 41.899,
+  "new ms": 17.908,
+  "copy": 1.001,
+  "ratio": 0.428
+ },
+ {
+  "file": "0000075.pdf",
+  "calls": 1,
+  "old ms": 2.302,
+  "old again ms": 2.285,
+  "new ms": 2.244,
+  "copy": 0.993,
+  "ratio": 0.975
+ },
+ {
+  "file": "0000345.pdf",
+  "calls": 1,
+  "old ms": 1.698,
+  "old again ms": 1.695,
+  "new ms": 1.653,
+  "copy": 0.998,
+  "ratio": 0.974
+ },
+ {
+  "file": "0000350.pdf",
+  "calls": 13,
+  "old ms": 3.702,
+  "old again ms": 3.652,
+  "new ms": 3.679,
+  "copy": 0.987,
+  "ratio": 0.994
+ },
+ {
+  "file": "0000352.pdf",
+  "calls": 1,
+  "old ms": 2.803,
+  "old again ms": 2.856,
+  "new ms": 0.298,
+  "copy": 1.019,
+  "ratio": 0.106
+ },
+ {
+  "file": "0000420.pdf",
+  "calls": 1,
+  "old ms": 3.266,
+  "old again ms": 3.231,
+  "new ms": 0.491,
+  "copy": 0.989,
+  "ratio": 0.15
+ },
+ {
+  "file": "0000560.pdf",
+  "calls": 726,
+  "old ms": 11.094,
+  "old again ms": 11.093,
+  "new ms": 11.029,
+  "copy": 1.0,
+  "ratio": 0.994
+ },
+ {
+  "file": "0000612.pdf",
+  "calls": 12,
+  "old ms": 4.377,
+  "old again ms": 4.349,
+  "new ms": 4.321,
+  "copy": 0.994,
+  "ratio": 0.987
+ },
+ {
+  "file": "0000624.pdf",
+  "calls": 53,
+  "old ms": 122.626,
+  "old again ms": 123.693,
+  "new ms": 54.97,
+  "copy": 1.009,
+  "ratio": 0.448
+ },
+ {
+  "file": "0000654.pdf",
+  "calls": 14,
+  "old ms": 6.473,
+  "old again ms": 6.474,
+  "new ms": 4.784,
+  "copy": 1.0,
+  "ratio": 0.739
+ },
+ {
+  "file": "0000749.pdf",
+  "calls": 1,
+  "old ms": 3.03,
+  "old again ms": 2.891,
+  "new ms": 0.46,
+  "copy": 0.954,
+  "ratio": 0.152
+ },
+ {
+  "file": "0000796.pdf",
+  "calls": 12,
+  "old ms": 3.864,
+  "old again ms": 3.826,
+  "new ms": 3.884,
+  "copy": 0.99,
+  "ratio": 1.005
+ },
+ {
+  "file": "0000850.pdf",
+  "calls": 1,
+  "old ms": 10.688,
+  "old again ms": 10.868,
+  "new ms": 5.099,
+  "copy": 1.017,
+  "ratio": 0.477
+ },
+ {
+  "file": "0000879.pdf",
+  "calls": 8,
+  "old ms": 31.104,
+  "old again ms": 30.763,
+  "new ms": 14.783,
+  "copy": 0.989,
+  "ratio": 0.475
+ },
+ {
+  "file": "all in one process",
+  "calls": 882,
+  "old ms": 221.506,
+  "old again ms": 224.557,
+  "new ms": 115.63,
+  "copy": 1.014,
+  "ratio": 0.522
+ }
+]

@@ -6,8 +6,8 @@
 @pytest.mark.parametrize(
     "size",
     [
-        (33, 7),  # Unpacked sample by sample.
-        (33, 130),  # Large enough to unpack whole rows.
+        (523, 7),  # Unpacked sample by sample.
+        (523, 70),  # Large enough to unpack whole rows.
     ],
 )
 def test_bits2byte__small_and_large_images(size: tuple[int, int], scale: bool, bits: int) -> None:

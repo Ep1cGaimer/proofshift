@@ -52,7 +52,7 @@ The results above were made before this rule. Held against it, **15 of the 41 pr
 
 ## A change for a real project
 
-Under that rule, Night Lemma took `bits2byte` from [pypdf](https://github.com/py-pdf/pypdf), which unpacks two- and four-bit pictures. Its version is about 50 times as fast on a gray picture of 1000x1000, 9% faster on one of 8x8, and never needs more memory, on 185 shapes and on 150 random ones that it hadn't seen. A last check on real PDFs, six Python versions and PyPy led to a shorter version, which is proven too.
+Under that rule, Night Lemma took `bits2byte` from [pypdf](https://github.com/py-pdf/pypdf), which unpacks two- and four-bit pictures. Its version is about 50 times as fast on a gray picture of 1000x1000, 9% faster on one of 8x8, and never needs more memory, on 185 shapes and on 150 random ones that it hadn't seen. A last check on real PDFs, six Python versions and PyPy found it slower at some sizes on PyPy. The version for the pull request is shorter, proven too, and leaves small pictures as they were.
 The whole function is proven the same, its size limit and warning included, for the bit depths that PDF pictures have. Its first version was faster still in places, but slower on small pictures and hungrier, and was refused.
 Few PDFs gain from it: of 1,396 real ones, 22 use the function, and 6 of those get at least 1.5 times as fast. Nothing was sent to pypdf. See [the results](bench/pypdf/RESULTS.md) and [the last check](bench/pypdf/CHECK_RESULTS.md).
 
