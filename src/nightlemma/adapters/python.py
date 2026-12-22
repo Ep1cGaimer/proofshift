@@ -11,12 +11,31 @@ import copy
 from pathlib import Path
 from typing import Any
 
-from ..ir import Expr, Stmt, Type, Unsupported, lit, none, op, show_type, var
+from ..ir import OPS, Expr, Stmt, Type, Unsupported, comparable, lit, none, op, show_type, var, walk
 
 COMPARE = {ast.Eq: "eq", ast.NotEq: "ne", ast.Lt: "lt", ast.LtE: "le", ast.Gt: "gt", ast.GtE: "ge"}
 ARITH = {ast.Add: "add", ast.Sub: "sub", ast.Mult: "mul"}
 FRESH_CALLS = {"list", "sorted", "dict"}
 MAX_EXACT = 2**53
+CHANGES = ("append", "extend", "setdefault", "pop", "insert", "reverse", "sort", "remove", "clear", "update", "popitem")
+UNKNOWN = "unknown"
+RAISES = {"ZeroDivisionError": "zeroDiv", "KeyError": "key", "IndexError": "index", "ValueError": "value", "OverflowError": "value"}
+INTEGERS: Expr = {"k": "lit", "t": "ZZ", "v": 0}
+NOTHING = INTEGERS  # what a function without a return value gives: the type with one value
+# What SymPy's ring of integers does, in terms of its arguments. Checked against the real ring by the translation tests.
+YES = (
+    "has_CharacteristicZero has_assoc_Field has_assoc_Ring is_ConjugateDomain is_Exact is_IntegerRing is_Numerical is_PID is_Ring is_Simple is_ZZ"
+)
+NO = (
+    "is_Algebraic is_AlgebraicField is_CC is_ComplexField is_Composite is_Cyclotomic is_CyclotomicField is_EX is_EXRAW is_FF is_Field is_FiniteExtension is_FiniteField is_Frac"
+    " is_FractionField is_GaussianField is_GaussianRing is_Poly is_PolynomialRing is_QQ is_QQ_I is_RR is_RationalField is_RealField is_RingExtension is_SymbolicDomain is_SymbolicRawDomain is_ZZ_I"
+)
+RING_VALUES = {"zero": 0, "one": 1, **dict.fromkeys(YES.split(), True), **dict.fromkeys(NO.split(), False)}
+RING_CALLS = {
+    "quo": "$1 // $2", "rem": "$1 % $2", "div": "($1 // $2, $1 % $2)", "is_one": "$1 == 1", "is_zero": "not $1", "is_negative": "$1 < 0", "is_positive": "$1 > 0",
+    "is_nonnegative": "$1 >= 0", "is_nonpositive": "$1 <= 0", "abs": "abs($1)", "neg": "-$1", "pos": "$1", "add": "$1 + $2", "sub": "$1 - $2", "mul": "$1 * $2",
+    "canonical_unit": "(-1 if $1 < 0 else 1)", "sum": "sum($1)", "numer": "$1", "denom": "1",
+}  # fmt: skip
 
 
 def fail(node: ast.AST | None, message: str) -> Unsupported:
@@ -64,6 +83,7 @@ class Program:
         self.structs: dict[str, list[tuple[str, Type, ast.expr | None]]] = {}
         self.typed_dicts: set[str] = set()
         self.functions: dict[str, ast.FunctionDef] = {}
+        self.called: dict[tuple[str, str], str] = {}  # which function each call means, for Origins
         self.externs = Externs(externs)
         self.extern_specs = externs
         classes = []
@@ -86,6 +106,8 @@ class Program:
     def type_of(self, node: ast.expr | None) -> Type:
         if node is None:
             raise Unsupported("every parameter and return value needs a type hint")
+        if isinstance(node, ast.Constant) and node.value is None:
+            return "ZZ"  # nothing: the type with one value
         if isinstance(node, ast.Constant) and isinstance(node.value, str):
             return self.type_of(ast.parse(node.value, mode="eval").body)
         if isinstance(node, ast.Name):
@@ -109,14 +131,41 @@ class Program:
                 return ["tuple", *(self.type_of(p) for p in parts)]
             if name in ("dict", "defaultdict") and len(parts) == 2:
                 key = self.type_of(parts[0])
-                if key not in ("int", "str", "bool") and not (isinstance(key, list) and key[0] == "tuple" and all(k in ("int", "str", "bool") for k in key[1:])):
+                if not key_type(key):
                     raise fail(node, "dictionary keys must be int, str, bool or a tuple of those")
                 return ["dict", key, self.type_of(parts[1])]
         raise fail(node, "unknown type hint")
 
+    # A big repo has many files, so finding a name depends on who asks. RepoProgram in repo.py overrides these four.
+
+    def find(self, owner: str, name: str) -> str | None:
+        """The key in `functions` of the function that `name` means inside `owner`."""
+        return name if name in self.functions else None
+
+    def signature(self, key: str) -> tuple[list[list[Any]], Type]:
+        node = self.functions[key]
+        return [[p.arg, self.type_of(p.annotation)] for p in node.args.args], self.type_of(node.returns)
+
+    def instance(self, key: str, given: Any) -> str:
+        """The version of a function that fits a call. Only big repos have functions that are used with several types."""
+        return key
+
+    def constant(self, owner: str, name: str) -> Expr | None:
+        """A module-level name that never changes."""
+        return None
+
+    def plainer(self, node: ast.expr) -> tuple[ast.expr, Type] | None:
+        """A simpler expression that means the same for one type, such as `n` for `as_int(n)` on an int."""
+        return None
+
+    def exception(self, owner: str, name: str) -> str | None:
+        """The kind of failure that raising this class gives."""
+        return RAISES.get(name)
+
     def translate(self, target: str) -> dict[str, Any]:
         """Translate a function and every helper it calls. Helpers come first."""
-        done: dict[str, dict[str, Any]] = {}
+        self.special: dict[tuple[str, str], str] = {}
+        done = self.ready = {}
         order: list[str] = []
         active: list[str] = []
 
@@ -124,17 +173,18 @@ class Program:
             if name in done:
                 return done[name]
             if name in active:
-                raise Unsupported(f"{name} calls itself; recursion is not supported yet")
+                raise Unsupported(f"{name} and {active[-1]} call each other; that is not supported yet")
             if name not in self.functions:
                 raise Unsupported(f"{name} is not a function in this file, a known outside function or a supported built-in")
             active.append(name)
-            result = Function(self, self.functions[name], visit).build()
+            result = Function(self, self.functions[name], visit, name).build()
             active.pop()
             done[name] = result
             order.append(name)
             return result
 
-        visit(target)
+        if visit(target)["ret"] == "ZZ":
+            raise Unsupported(f"{target} gives nothing back")
         fns = [done[name] for name in order]
         return {
             "lang": "python",
@@ -143,6 +193,15 @@ class Program:
             "externs": {s["name"]: {"args": s["args"], "ret": s["ret"], "raises": s["raises"]} for s in self.extern_specs},
             "fns": fns,
         }
+
+
+class Learned(Exception):  # noqa: N818 - not an error, a restart
+    """The type of a list that began as a bare `[]`."""
+
+    def __init__(self, name: str, kind: Type) -> None:
+        super().__init__(name)
+        self.name = name
+        self.kind = kind
 
 
 class Env:
@@ -172,9 +231,10 @@ def _names(text: str) -> set[str]:
 
 
 class Function:
-    def __init__(self, program: Program, node: ast.FunctionDef, visit: Any) -> None:
+    def __init__(self, program: Program, node: ast.FunctionDef, visit: Any, key: str) -> None:
         self.program = program
         self.node = node
+        self.key = key
         self.visit = visit
         self.counter = 0
 
@@ -187,18 +247,55 @@ class Function:
         if node.decorator_list:
             raise fail(None, f"{node.name}: decorators are not supported")
         a = node.args
-        if a.vararg or a.kwarg or a.kwonlyargs or a.posonlyargs or a.defaults:
-            raise Unsupported(f"{node.name}: only plain parameters with no defaults are supported")
-        params = [[p.arg, self.program.type_of(p.annotation)] for p in a.args]
-        self.ret = self.program.type_of(node.returns)
-        self.aliasing = Aliasing(self.program, node)
-        body = [s for s in node.body if not (isinstance(s, ast.Expr) and isinstance(s.value, ast.Constant))]
+        if a.vararg or a.kwarg or a.kwonlyargs or a.posonlyargs:
+            raise Unsupported(f"{node.name}: only plain parameters are supported")
+        params, self.ret = self.program.signature(self.key)
+        for p, default in zip(a.args[len(a.args) - len(a.defaults) :], a.defaults, strict=True):
+            if not isinstance(default, ast.Constant) and not (isinstance(default, ast.UnaryOp) and isinstance(default.operand, ast.Constant)):
+                raise Unsupported(f"{node.name}: the default of {p.arg} must be a plain constant")
+        body = [s for s in node.body if not (isinstance(s, ast.Expr) and isinstance(s.value, ast.Constant)) and not isinstance(s, ast.ImportFrom)]
+        self.params = params
+        self.learned: dict[str, Type] = {}
+        while True:
+            try:
+                return self.attempt(params, body)
+            except Learned as found:
+                if found.name in self.learned or UNKNOWN in str(found.kind):
+                    raise Unsupported(f"{node.name}: {found.name} holds items of different types") from found
+                self.learned[found.name] = found.kind
+
+    def attempt(self, params: list[list[Any]], body: list[ast.stmt]) -> dict[str, Any]:
+        node, stated = self.node, self.ret
+        # A function that gives nothing back is a check: all it can do is fail.
+        self.silent = not any(isinstance(n, ast.Return) and n.value is not None for n in ast.walk(node))
+        if self.silent:
+            self.ret = stated = "ZZ"
+        self.counter = 0
+        self.folded: set[int] = set()  # `if` statements whose test has a fixed answer
+        if stated == UNKNOWN:
+            try:
+                self.ret = self.returned(params, body)
+            except Learned:
+                self.ret = UNKNOWN
+                raise
+        self.aliasing = Aliasing(self.program, node, self.key)
         env = Env(dict(params))
         statements, falls = self.block(body, env, in_loop=False)
-        if falls is not None:
+        if falls is not None and not self.silent:
             raise Unsupported(f"{node.name}: every path must end in return")
+        if falls is not None:
+            statements.append({"s": "ret", "e": NOTHING})
         self.aliasing.check()
-        return {"name": node.name, "params": params, "ret": self.ret, "body": statements}
+        return {"name": self.key, "params": params, "ret": self.ret, "body": statements}
+
+    def returned(self, params: list[list[Any]], body: list[ast.stmt]) -> Type:
+        """The return type when nothing states it: what the return statements give."""
+        self.aliasing = Aliasing(self.program, self.node, self.key)
+        self.found: list[Type] = []
+        self.block(body, Env(dict(params)), in_loop=False)
+        self.ret = UNKNOWN
+        kinds = [t for t in self.found if t != ["list", UNKNOWN]]
+        return join_types(kinds, self.node)
 
     # Statements. block() returns the statements and the scope after them, or None if they never fall through.
 
@@ -212,13 +309,19 @@ class Function:
                 made, env2 = self.statement(node, env, in_loop)
                 out += made
             if env2 is None:
-                if index + 1 < len(body):
+                if index + 1 < len(body) and id(node) not in self.folded:
                     raise fail(body[index + 1], "this can never run")
                 return out, None
             env = env2
         return out, env
 
     def if_statement(self, node: ast.If, env: Env, in_loop: bool) -> tuple[list[Stmt], Env | None]:
+        if not self.tests_option(node.test, env):
+            fixed = fold(self.condition(node.test, env))
+            if fixed is not None:
+                self.folded.add(id(node))
+                # Such as `if K.is_QQ:` when K is the ring of integers. The other side can never run.
+                return self.block(node.body if fixed else node.orelse, env, in_loop)
         ends: list[Env | None] = []
 
         def then(e: Env) -> list[Stmt]:
@@ -243,8 +346,20 @@ class Function:
     def statement(self, node: ast.stmt, env: Env, in_loop: bool) -> tuple[list[Stmt], Env | None]:
         if isinstance(node, ast.Return):
             if node.value is None:
+                if self.silent:
+                    return [{"s": "ret", "e": NOTHING}], None
                 raise fail(node, "return needs a value")
-            return [{"s": "ret", "e": self.expr(node.value, env, self.ret)}], None
+            if self.ret == UNKNOWN:
+                if empty_list(node.value):
+                    self.found.append(["list", UNKNOWN])
+                    return [{"s": "ret", "e": lit(0)}], None
+                try:
+                    self.found.append(self.expr(node.value, env)["t"])
+                except Unsupported as error:
+                    if "give an empty list a type" not in str(error):
+                        raise
+                return [{"s": "ret", "e": lit(0)}], None  # this pass only collects types
+            return [{"s": "ret", "e": self.expr(node.value, env, None if self.ret == UNKNOWN else self.ret)}], None
         if isinstance(node, ast.Continue):
             return [{"s": "cont"}], None
         if isinstance(node, ast.Break):
@@ -254,25 +369,125 @@ class Function:
         if isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name) and node.value is not None:
             type_ = self.program.type_of(node.annotation)
             return self.assign(node.target, self.noted(node, node.value, env, type_), env)
+        if isinstance(node, ast.Raise):
+            kind, first = self.raised(node, env)
+            return [*first, {"s": "ret", "e": {"k": "fail", "kind": kind, "t": self.ret}}], None
+        if isinstance(node, ast.Assign) and len(node.targets) > 1 and all(isinstance(t, ast.Name) for t in node.targets):
+            # a = b = value: one value, then names for it.
+            out, env = self.assign(node.targets[0], self.noted(node, node.value, env, env.types.get(node.targets[0].id)), env)
+            self.aliasing.chained.append(({t.id for t in node.targets if isinstance(t, ast.Name)}, env.types[node.targets[0].id]))
+            for target in node.targets[1:]:
+                made, env = self.assign(target, var(node.targets[0].id, env.types[node.targets[0].id]), env)
+                out += made
+            return out, env
         if isinstance(node, ast.Assign) and len(node.targets) == 1:
             target = node.targets[0]
-            want = env.types.get(target.id) if isinstance(target, ast.Name) else None
+            want = env.types.get(target.id, self.learned.get(target.id)) if isinstance(target, ast.Name) else None
+            if isinstance(target, ast.Name) and want is None and (empty_list(node.value) and isinstance(node.value, ast.List) or ast.unparse(node.value) == "list()"):
+                want = ["list", UNKNOWN]
             if isinstance(target, ast.Subscript | ast.Attribute):
                 return self.store(target, node.value, env)
+            if isinstance(target, ast.Name) and is_pop(node.value):
+                return self.pop(target, node.value, env)
+            if isinstance(target, ast.Tuple) and any(isinstance(t, ast.Subscript) for t in target.elts):
+                return self.store_many(target, node, env)
             return self.assign(target, self.noted(node, node.value, env, want), env)
         if isinstance(node, ast.AugAssign):
             if isinstance(node.target, ast.Name):
                 value = ast.copy_location(ast.BinOp(node.target, node.op, node.value), node)
-                if isinstance(env.types.get(node.target.id), list):
-                    raise fail(node, "use append or build a new list instead of += on a list")
+                kind = env.types.get(node.target.id)
+                if isinstance(kind, list) and kind[0] == "list" and isinstance(node.op, ast.Add):
+                    self.aliasing.lists.add(node.target.id)
+                    call = ast.copy_location(ast.Call(ast.Attribute(node.target, "extend", ast.Load()), [node.value], []), node)
+                    return self.effect(call, env)
+                if isinstance(kind, list) and kind[0] != "seq":
+                    raise fail(node, "this change to a list or dictionary is not supported")
                 return self.assign(node.target, self.expr(value, env, env.types.get(node.target.id)), env)
             value = ast.copy_location(ast.BinOp(copy.deepcopy(node.target), node.op, node.value), node)
             return self.store(node.target, value, env)
+        if isinstance(node, ast.For) and node.orelse:
+            return self.for_else(node, env, in_loop)
         if isinstance(node, ast.For):
             return self.for_loop(node, env), self.after_loop(node, env)
+        if isinstance(node, ast.While):
+            return self.while_loop(node, env)
         if isinstance(node, ast.Expr) and isinstance(node.value, ast.Call):
+            if is_pop(node.value):
+                return self.pop(None, node.value, env)
+            called = self.program.find(self.key, node.value.func.id) if isinstance(node.value.func, ast.Name) else None
+            if called is not None:
+                return [{"s": "let", "n": self.fresh("did"), "e": self.user_call(called, node.value, env)}], env
             return self.effect(node.value, env)
         raise fail(node, f"{type(node).__name__} statements are not supported")
+
+    def raised(self, node: ast.Raise, env: Env) -> tuple[str, list[Stmt]]:
+        """The kind of a `raise`. The text is not modelled, so building it must be harmless, or be worked out first in case it fails."""
+        call = node.exc
+        parts = []
+        if isinstance(call, ast.Call):
+            parts, call = [*call.args, *(k.value for k in call.keywords)], call.func
+        kind = self.program.exception(self.key, call.id) if isinstance(call, ast.Name) else None
+        if kind is None:
+            raise fail(node, "this exception is not supported")
+        first: list[Stmt] = []
+        plain: list[ast.expr] = []
+        for part in parts:
+            if not isinstance(part, ast.JoinedStr):
+                plain.append(part)
+                continue
+            for piece in part.values:
+                if isinstance(piece, ast.FormattedValue) and not isinstance(piece.value, ast.Name) and piece.format_spec is None:
+                    first.append({"s": "let", "n": self.fresh("said"), "e": self.expr(piece.value, env)})
+                else:
+                    plain.append(piece)
+        for n in (x for part in plain for x in ast.walk(part)):
+            if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Load) and n.id not in env.types and n.id != "len" and self.program.constant(self.key, n.id) is None:
+                raise fail(node, f"{n.id} is not defined on every path to here")
+            if isinstance(n, ast.Name) and n.id == "len":
+                continue
+            harmless = isinstance(n, ast.Name | ast.Constant | ast.JoinedStr | ast.FormattedValue | ast.Tuple | ast.BinOp) or (
+                isinstance(n, ast.Call) and ((isinstance(n.func, ast.Name) and n.func.id == "len") or (isinstance(n.func, ast.Attribute) and n.func.attr == "format" and isinstance(n.func.value, ast.Constant)))
+            ) or (isinstance(n, ast.Attribute) and n.attr == "format" and isinstance(n.value, ast.Constant))
+            if isinstance(n, ast.expr) and not harmless or (
+                isinstance(n, ast.BinOp) and not isinstance(n.op, ast.Mod | ast.Add)
+            ):
+                raise fail(node, "keep the text of an exception simple")
+        return kind, first
+
+    def pop(self, target: ast.Name | None, call: ast.Call, env: Env) -> tuple[list[Stmt], Env]:
+        """x = xs.pop()"""
+        owner = call.func.value  # type: ignore[attr-defined]
+        if not isinstance(owner, ast.Name) or self.peek(owner, env)[0] != "list":
+            raise fail(call, "pop is supported as xs.pop() on a list variable")
+        kind = env.types[owner.id]
+        name = self.fresh("pop")
+        both = ["tuple", kind, kind[1]]
+        out: list[Stmt] = [{"s": "let", "n": name, "e": op("popfirst" if call.args else "poplast", var(owner.id, kind))}]
+        out.append({"s": "let", "n": owner.id, "e": {"k": "proj", "e": var(name, both), "i": 0, "t": kind}})
+        env = env.bind(name, both).bind(owner.id, kind)
+        if target is not None:
+            made, env = self.assign(target, {"k": "proj", "e": var(name, both), "i": 1, "t": kind[1]}, env)
+            out += made
+        return out, env
+
+    def store_many(self, target: ast.Tuple, node: ast.Assign, env: Env) -> tuple[list[Stmt], Env]:
+        """xs[i], xs[j] = xs[j], xs[i]: every value on the right first, then the stores from left to right."""
+        if not isinstance(node.value, ast.Tuple) or len(node.value.elts) != len(target.elts):
+            raise fail(node, "write one value for each target")
+        out: list[Stmt] = []
+        names = []
+        for element in node.value.elts:
+            name = self.fresh("part").replace("'", "_")
+            made, env = self.assign(ast.copy_location(ast.Name(name, ast.Store()), node), self.expr(element, env), env)
+            if self.aliasing.mutable(env.types[name]):
+                raise fail(node, "a list or dictionary would get a second name here")
+            out += made
+            names.append(name)
+        for part, name in zip(target.elts, names, strict=True):
+            value = ast.copy_location(ast.Name(name, ast.Load()), node)
+            made, env = self.store(part, value, env) if isinstance(part, ast.Subscript) else self.assign(part, self.expr(value, env), env)
+            out += made
+        return out, env
 
     def noted(self, statement: ast.stmt, node: ast.expr, env: Env, want: Type | None) -> Expr:
         value = self.expr(node, env, want)
@@ -287,6 +502,17 @@ class Function:
             return [{"s": "let", "n": target.id, "e": value}], env.bind(target.id, value["t"])
         if isinstance(target, ast.Tuple | ast.List):
             t = value["t"]
+            if t[0] in ("list", "seq") and not any(isinstance(e, ast.Starred) for e in target.elts):
+                # a, b = xs: a ValueError when the number of items is another one.
+                name = self.fresh("items")
+                xs = plain_list(value)
+                items = [{"k": "op", "op": "pyget", "as": [var(name, xs["t"]), lit(i)], "t": t[1]} for i in range(len(target.elts))]
+                both: Type = ["tuple", *([t[1]] * len(items))]
+                size = op("ieq", op("len", var(name, xs["t"])), lit(len(items)))
+                picked = {"k": "if", "c": size, "a": {"k": "tup", "es": items, "t": both}, "b": {"k": "fail", "kind": "value", "t": both}, "t": both}
+                if len(items) > 1:
+                    made, env = self.assign(target, picked, env.bind(name, xs["t"]))
+                    return [{"s": "let", "n": name, "e": xs}, *made], env
             if t[0] != "tuple" or len(t) - 1 != len(target.elts):
                 raise fail(target, f"can't unpack {show_type(t)} this way")
             name = self.fresh("tup")
@@ -312,10 +538,45 @@ class Function:
         body, _ = self.block(node.body, inner, in_loop=True)
         return [{"s": "for", "x": name, "src": source, "body": pre + body}]
 
-    def after_loop(self, node: ast.For, env: Env) -> Env:
+    def for_else(self, node: ast.For, env: Env, in_loop: bool) -> tuple[list[Stmt], Env | None]:
+        """for ... else: a flag notes whether the loop was left by a break."""
+        flag = self.fresh("broke").replace("'", "_")
+
+        class Mark(ast.NodeTransformer):
+            def visit_For(self, inner: ast.For) -> ast.AST:  # noqa: N802 - a break inside belongs to that loop
+                return inner
+
+            visit_While = visit_For  # noqa: N815
+
+            def visit_Break(self, inner: ast.Break) -> Any:  # noqa: N802
+                return [ast.copy_location(ast.Assign([ast.Name(flag, ast.Store())], ast.Constant(True)), inner), inner]
+
+        body = [Mark().visit(copy.deepcopy(s)) for s in node.body]
+        flat = [s for part in body for s in (part if isinstance(part, list) else [part])]
+        plain = ast.fix_missing_locations(ast.copy_location(ast.For(node.target, node.iter, flat, []), node))
+        start = ast.fix_missing_locations(ast.copy_location(ast.Assign([ast.Name(flag, ast.Store())], ast.Constant(False)), node))
+        after = ast.fix_missing_locations(ast.copy_location(ast.If(ast.UnaryOp(ast.Not(), ast.Name(flag, ast.Load())), node.orelse, []), node))
+        return self.block([start, plain, after], env, in_loop)
+
+    def while_loop(self, node: ast.While, env: Env) -> tuple[list[Stmt], Env | None]:
+        """A while loop is a loop without end that breaks when its test fails."""
+        if node.orelse:
+            raise fail(node, "while/else is not supported")
+        endless = isinstance(node.test, ast.Constant) and bool(node.test.value)
+        if endless:
+            body, _ = self.block(node.body, env, in_loop=True)
+        else:
+            choice = ast.copy_location(ast.If(node.test, node.body, [ast.copy_location(ast.Break(), node)]), node)
+            body, _ = self.if_statement(choice, env, in_loop=True)
+        made: list[Stmt] = [{"s": "while", "body": body}]
+        if endless and not own_breaks(node.body):
+            return [*made, {"s": "ret", "e": {"k": "fail", "kind": "diverge", "t": self.ret}}], None
+        return made, self.after_loop(node, env)
+
+    def after_loop(self, node: ast.For | ast.While, env: Env) -> Env:
         """Loop variables and names first set inside the loop are out of scope afterwards."""
         changed = {n.id for n in ast.walk(node) if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Store)}
-        changed |= {r for r in map(root_name, mutations(node)) if r}
+        changed |= {r for r in map(root_name, self.aliasing.changes(node)) if r}
         after = env
         for name in changed & set(env.types):
             after = after.bind(name, env.types[name])
@@ -333,6 +594,9 @@ class Function:
                 pre, env = self.effect(owner, env)
                 owner = ast.copy_location(ast.Subscript(owner.func.value, owner.args[0], ast.Load()), owner)
             root, change = self.path(owner, env)
+            if isinstance(owner, ast.Name) and env.types[root] == ["list", UNKNOWN]:
+                arg = self.expr(call.args[0], env) if f.attr == "append" else self.iterable(call.args[0], env)
+                raise Learned(root, ["list", arg["t"]] if f.attr == "append" else arg["t"])
 
             def grow(old: Expr) -> Expr:
                 if old["t"][0] != "list":
@@ -355,7 +619,28 @@ class Function:
                 return op("dictsetdefault", old, self.expr(call.args[0], env, old["t"][1]), self.keep(call.args[1], env, old["t"][2]))
 
             return [{"s": "let", "n": root, "e": change(default)}], env.bind(root, env.types[root])
-        raise fail(call, "a call on its own line must be append, extend or setdefault")
+        if f.attr == "insert" and len(call.args) == 2:
+            root, change = self.path(f.value, env)
+            if isinstance(f.value, ast.Name) and env.types[root] == ["list", UNKNOWN]:
+                raise Learned(root, ["list", self.expr(call.args[1], env)["t"]])
+
+            def put(old: Expr) -> Expr:
+                if old["t"][0] != "list":
+                    raise fail(call, "insert works on lists only")
+                at, item = self.expr(call.args[0], env, "int"), self.keep(call.args[1], env, old["t"][1])
+                return op("append", {"k": "list", "es": [item], "t": old["t"]}, old) if at == lit(0) else op("insert", old, at, item)
+
+            return [{"s": "let", "n": root, "e": change(put)}], env.bind(root, env.types[root])
+        if f.attr in ("reverse", "sort") and not call.args:
+            root, change = self.path(f.value, env)
+
+            def turn(old: Expr) -> Expr:
+                if old["t"] not in (["list", "int"], ["list", "str"]) and f.attr == "sort" or old["t"][0] != "list":
+                    raise fail(call, "sort is supported on lists of int or str")
+                return op("reverse", old) if f.attr == "reverse" else op("sortedints" if old["t"][1] == "int" else "sortedstr", old)
+
+            return [{"s": "let", "n": root, "e": change(turn)}], env.bind(root, env.types[root])
+        raise fail(call, "a call on its own line must change a list or dictionary in a way this adapter knows")
 
     def store(self, target: ast.expr, value: ast.expr, env: Env) -> tuple[list[Stmt], Env]:
         """d[k] = v, xs[i] = v and item["field"] = v."""
@@ -421,7 +706,7 @@ class Function:
         if isinstance(node, ast.UnaryOp) and isinstance(node.op, ast.Not):
             return self.tests_option(node.operand, env)
         if isinstance(node, ast.Compare) and len(node.ops) == 1 and isinstance(node.ops[0], ast.Is | ast.IsNot):
-            return True
+            return isinstance(node.comparators[0], ast.Constant)
         if isinstance(node, ast.Name | ast.Attribute | ast.Subscript):
             t = self.peek(node, env)
             return isinstance(t, list) and t[0] == "opt"
@@ -483,8 +768,8 @@ class Function:
             return op("not", op("feq", value, lit(0.0)))
         if t == "str":
             return op("not", op("seq", value, lit("")))
-        if t[0] == "list":
-            return op("not", op("ieq", op("len", value), lit(0)))
+        if t[0] in ("list", "seq"):
+            return op("not", op("ieq", op("len", plain_list(value)), lit(0)))
         if t[0] == "dict":
             return op("not", op("ieq", op("dictlen", value), lit(0)))
         if t[0] in ("rec", "tuple"):
@@ -533,6 +818,10 @@ class Function:
                 return none(want[1])
             if not (isinstance(have, list) and have[0] == "opt"):
                 return {"k": "some", "e": self.coerce(value, want[1], node), "t": want}
+        if isinstance(want, list) and want[0] == "seq" and isinstance(have, list) and have[0] == "tuple" and value["k"] == "tup":
+            return op("toseq", {"k": "list", "es": [self.coerce(e, want[1], node) for e in value["es"]], "t": ["list", want[1]]})
+        if isinstance(want, list) and want[0] == "tuple" and isinstance(have, list) and have[0] == "tuple" and len(want) == len(have) and value["k"] == "tup":
+            return {"k": "tup", "es": [self.coerce(e, w, node) for e, w in zip(value["es"], want[1:], strict=True)], "t": want}
         raise fail(node, f"expected {show_type(want)}, got {show_type(have)}")
 
     def numbers(self, a: Expr, b: Expr, node: ast.AST) -> tuple[Expr, Expr, str]:
@@ -549,6 +838,9 @@ class Function:
         found = self.program.externs.find(node)
         if found is not None:
             return self.extern(found, node, env)
+        plainer = self.program.plainer(node)
+        if plainer is not None:
+            return self.expr(plainer[0], env, plainer[1])
         method = getattr(self, f"on_{type(node).__name__.lower()}", None)
         if method is None:
             raise fail(node, f"{type(node).__name__} expressions are not supported")
@@ -572,7 +864,12 @@ class Function:
         raise fail(node, "this constant is not supported")
 
     def on_name(self, node: ast.Name, env: Env, want: Type | None) -> Expr:
+        if env.types.get(node.id) == ["list", UNKNOWN] and isinstance(want, list) and want[0] == "list" and UNKNOWN not in str(want):
+            raise Learned(node.id, want)
         if node.id not in env.types:
+            fixed = self.program.constant(self.key, node.id)
+            if fixed is not None:
+                return fixed
             raise fail(node, f"{node.id} is not defined on every path to here")
         return var(node.id, env.types[node.id])
 
@@ -587,12 +884,37 @@ class Function:
         raise fail(node, "only `-` and `not` are supported here")
 
     def on_binop(self, node: ast.BinOp, env: Env, want: Type | None) -> Expr:
-        a, b = self.expr(node.left, env), self.expr(node.right, env)
+        lists = ("list", "seq")
+        if isinstance(node.op, ast.Mult) and isinstance(node.left, ast.List) and len(node.left.elts) == 1:
+            item = want[1] if isinstance(want, list) and want[0] == "list" else None
+            one = self.keep(node.left.elts[0], env, item)
+            return op("repeat", one, self.expr(node.right, env, "int"))
+        near = want if isinstance(want, list) and want[0] in lists else None
+        a = self.expr(node.left, env, near) if empty_list(node.left) or near else self.expr(node.left, env)
+        if a["t"] == ["list", UNKNOWN] and isinstance(node.left, ast.Name):
+            raise Learned(node.left.id, self.expr(node.right, env)["t"])
+        b = self.expr(node.right, env, a["t"] if a["t"][0] in lists and isinstance(node.op, ast.Add) else None)
+        if isinstance(node.op, ast.Mult) and a["t"][0] in lists and b["t"] == "int":
+            made = op("repeats", plain_list(a), b)
+            return op("toseq", made) if a["t"][0] == "seq" else made
+        if isinstance(node.op, ast.Add) and a["t"] == b["t"] and a["t"][0] == "seq":
+            return op("toseq", op("append", plain_list(a), plain_list(b)))
         if isinstance(node.op, ast.Add) and a["t"] == b["t"] == "str":
             return op("concat", a, b)
         if isinstance(node.op, ast.Add) and a["t"] == b["t"] and a["t"][0] == "list":
             return op("append", a, b)
         a, b, kind = self.numbers(a, b, node)
+        if kind == "int" and b["k"] == "lit" and b["v"] >= 0:
+            if isinstance(node.op, ast.Pow):
+                return op("ipow", a, b)
+            if isinstance(node.op, ast.RShift):
+                return op("ishr", a, b)
+            if isinstance(node.op, ast.LShift):
+                return op("imul", a, lit(1 << b["v"]))
+            if isinstance(node.op, ast.BitAnd) and b["v"] and b["v"] & (b["v"] + 1) == 0:
+                return op("imodlit", a, lit(b["v"] + 1))
+        if kind == "int" and type(node.op) in (ast.Pow, ast.LShift, ast.RShift):
+            return op({ast.Pow: "ipowv", ast.LShift: "ishlv", ast.RShift: "ishrv"}[type(node.op)], a, b)
         if type(node.op) in ARITH:
             return op(("i" if kind == "int" else "f") + ARITH[type(node.op)], a, b)
         if isinstance(node.op, ast.Div):
@@ -633,21 +955,45 @@ class Function:
         return result
 
     def compare(self, operator: ast.cmpop, left: ast.expr, right: ast.expr, env: Env, node: ast.AST) -> Expr:
-        b = self.expr(right, env)
+        if type(operator) in (ast.Eq, ast.NotEq, ast.Is, ast.IsNot) and isinstance(right, ast.Name) and right.id not in env.types:
+            other = self.program.constant(self.key, right.id)
+            if other is not None and other["t"] in ("ZZ", "domain") and self.expr(left, env)["t"] == "ZZ":
+                return lit((other["t"] == "ZZ") == isinstance(operator, ast.Eq | ast.Is))
+        first = self.expr(left, env)["t"] if empty_list(right) else None
+        b = self.expr(right, env, first)
         if isinstance(operator, ast.In | ast.NotIn):
+            if b["t"][0] in ("list", "seq", "tuple") and right_items(b) is not None:
+                items = right_items(b)
+                x = self.expr(left, env, items["t"][1])
+                if not comparable(x["t"]):
+                    raise fail(node, "`in` needs whole numbers, text or lists of those")
+                if can_fail(x) and can_fail(items):
+                    raise fail(node, "give one side of `in` a name first")
+                found = op("listhas", items, x)
+                return op("not", found) if isinstance(operator, ast.NotIn) else found
             if b["t"][0] == "dict":
                 found = op("dicthas", b, self.expr(left, env, b["t"][1]))
             else:
                 raise fail(node, "`in` is supported for dictionaries only")
             return op("not", found) if isinstance(operator, ast.NotIn) else found
-        a = self.expr(left, env)
+        a = self.expr(left, env, b["t"] if empty_list(left) else None)
         kind = COMPARE.get(type(operator))
         if kind is None:
             raise fail(node, "this comparison is not supported")
         if a["t"] == b["t"] and a["t"] in ("str", "bool") and kind in ("eq", "ne"):
             same = op("seq" if a["t"] == "str" else "beq", a, b)
             return op("not", same) if kind == "ne" else same
+        if a["t"] != b["t"] and kind in ("eq", "ne") and "tup" in (a["k"], b["k"]):
+            a, b = (self.coerce(a, b["t"], node), b) if a["k"] == "tup" else (a, self.coerce(b, a["t"], node))
+        if a["t"] == b["t"] and isinstance(a["t"], list) and comparable(a["t"]) and kind in ("eq", "ne"):
+            same = op("geq", a, b)
+            return op("not", same) if kind == "ne" else same
         a, b, number = self.numbers(a, b, node)
+        if kind in ("gt", "ge") and can_fail(a) and can_fail(b):
+            # Python works out the left side first, and so must the shared form when both can fail.
+            name = self.fresh("left")
+            swapped = op(("i" if number == "int" else "f") + ("lt" if kind == "gt" else "le"), b, var(name, a["t"]))
+            return {"k": "let", "n": name, "e": a, "b": swapped, "t": "bool"}
         prefix = "i" if number == "int" else "f"
         if kind in ("gt", "ge"):
             a, b, kind = b, a, "lt" if kind == "gt" else "le"
@@ -675,7 +1021,11 @@ class Function:
 
     def on_tuple(self, node: ast.Tuple, env: Env, want: Type | None) -> Expr:
         wants = want[1:] if isinstance(want, list) and want[0] == "tuple" and len(want) - 1 == len(node.elts) else [None] * len(node.elts)
+        if isinstance(want, list) and want[0] == "seq":
+            return op("toseq", {"k": "list", "es": [self.keep(e, env, want[1]) for e in node.elts], "t": ["list", want[1]]})
         parts = [self.keep(e, env, w) for e, w in zip(node.elts, wants, strict=True)]
+        if len(parts) == 1:
+            return op("toseq", {"k": "list", "es": parts, "t": ["list", parts[0]["t"]]})
         if len(parts) < 2:
             raise fail(node, "tuples need at least two parts")
         return {"k": "tup", "es": parts, "t": ["tuple", *(p["t"] for p in parts)]}
@@ -696,6 +1046,10 @@ class Function:
                     raise fail(node, "** is not supported")
                 result = op("dictset", result, self.expr(key, env, want[1]), self.keep(value, env, want[2]))
             return result
+        if node.keys and not self.program.typed_dicts and want is None and node.keys[0] is not None:
+            first = ["dict", self.expr(node.keys[0], env)["t"], self.expr(node.values[0], env)["t"]]
+            if key_type(first[1]):
+                return self.on_dict(node, env, first)
         keys = [k.value if isinstance(k, ast.Constant) else None for k in node.keys]
         name = want[1] if isinstance(want, list) and want[0] == "rec" else None
         if name is None:
@@ -713,6 +1067,8 @@ class Function:
     def on_attribute(self, node: ast.Attribute, env: Env, want: Type | None) -> Expr:
         owner = self.expr(node.value, env)
         t = owner["t"]
+        if t == "ZZ" and node.attr in RING_VALUES:
+            return lit(RING_VALUES[node.attr])
         if t[0] == "opt":
             raise fail(node, f"{ast.unparse(node.value)} may be None here; check it first")
         if t[0] != "rec" or t[1] in self.program.typed_dicts:
@@ -721,6 +1077,13 @@ class Function:
 
     def on_subscript(self, node: ast.Subscript, env: Env, want: Type | None) -> Expr:
         owner = self.expr(node.value, env)
+        t = owner["t"]
+        if t[0] == "seq":
+            made = self.on_subscript_of(op("unseq", owner), node, env)
+            return op("toseq", made) if isinstance(node.slice, ast.Slice) else made
+        return self.on_subscript_of(owner, node, env)
+
+    def on_subscript_of(self, owner: Expr, node: ast.Subscript, env: Env) -> Expr:
         t = owner["t"]
         if t[0] == "tuple":
             if isinstance(node.slice, ast.Constant) and isinstance(node.slice.value, int) and 0 <= node.slice.value < len(t) - 1:
@@ -731,7 +1094,9 @@ class Function:
         if t[0] == "list":
             if isinstance(node.slice, ast.Slice):
                 if node.slice.step is not None:
-                    raise fail(node, "slices with a step are not supported")
+                    if node.slice.lower is None and node.slice.upper is None and ast.unparse(node.slice.step) == "-1":
+                        return op("reverse", owner)
+                    raise fail(node, "slices with a step other than [::-1] are not supported")
                 bounds = [
                     none("int") if b is None else {"k": "some", "e": self.expr(b, env, "int"), "t": ["opt", "int"]}
                     for b in (node.slice.lower, node.slice.upper)
@@ -778,13 +1143,22 @@ class Function:
         if isinstance(node, ast.Call) and not self.program.externs.find(node):
             f = node.func
             name = f.id if isinstance(f, ast.Name) else None
-            if name == "range" and not node.keywords and name not in self.program.functions:
+            if name == "range" and not node.keywords and self.program.find(self.key, name) is None:
                 args = [self.expr(a, env, "int") for a in node.args]
                 if len(args) == 1:
                     return op("range", lit(0), args[0])
                 return op("range", *args) if len(args) == 2 else op("rangestep", *args)
             if name == "enumerate" and len(node.args) == 1 and not node.keywords:
                 return op("enum", self.iterable(node.args[0], env))
+            start = node.args[1:] or [k.value for k in node.keywords if k.arg == "start"]
+            if name == "enumerate" and len(node.args) + len(node.keywords) == 2 and len(start) == 1:
+                first = self.expr(start[0], env, "int")
+                if first["k"] in ("lit", "var"):
+                    pairs = op("enum", self.iterable(node.args[0], env))
+                    pair = var(self.fresh("pair"), pairs["t"][1])
+                    number = op("iadd", first, {"k": "proj", "e": pair, "i": 0, "t": "int"})
+                    body = {"k": "tup", "es": [number, {"k": "proj", "e": pair, "i": 1, "t": pair["t"][2]}], "t": pair["t"]}
+                    return {"k": "map", "x": pair["n"], "src": pairs, "body": body, "t": pairs["t"]}
             if name == "zip" and len(node.args) == 2:
                 strict = [k.value for k in node.keywords if k.arg == "strict"]
                 if strict and not (isinstance(strict[0], ast.Constant) and strict[0].value is False):
@@ -796,7 +1170,12 @@ class Function:
                 owner = self.expr(f.value, env)
                 if owner["t"][0] == "dict":
                     return op("dict" + f.attr, owner)
-        value = self.expr(node, env, want)
+        if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "map" and len(node.args) == 2 and "map" not in env.types:
+            name = self.fresh("x").replace("'", "_")
+            each = ast.Call(node.args[0], [ast.Name(name, ast.Load())], [])
+            made = ast.ListComp(each, [ast.comprehension(ast.Name(name, ast.Store()), node.args[1], [], 0)])
+            return self.expr(ast.fix_missing_locations(ast.copy_location(made, node)), env, want)
+        value = plain_list(self.expr(node, env, want))
         if value["t"][0] == "dict":
             return op("dictkeys", value)
         if value["t"][0] == "tuple" and len(set(map(str, value["t"][1:]))) == 1:
@@ -848,7 +1227,7 @@ class Function:
         wanted = ["tuple", want[1], want[2]] if isinstance(want, list) and want[0] == "dict" else None
         pairs = self.comprehension(pair, node.generators, env, wanted)
         key, value = pairs["t"][1][1:]
-        if key == "float" or (isinstance(key, list) and key[0] != "tuple"):
+        if not key_type(key):
             raise fail(node, "dictionary keys must be int, str, bool or a tuple of those")
         return {"k": "todict", "e": pairs, "t": ["dict", key, value]}
 
@@ -856,9 +1235,16 @@ class Function:
 
     def on_call(self, node: ast.Call, env: Env, want: Type | None) -> Expr:
         f = node.func
+        if isinstance(f, ast.Name) and f.id in env.types:
+            if env.types[f.id] == "ZZ" and len(node.args) == 1 and not node.keywords:
+                return self.expr(node.args[0], env, "int")
+            raise fail(node, "a function kept in a variable can't be called")
         if isinstance(f, ast.Name):
-            if f.id in self.program.functions:
-                return self.user_call(f.id, node, env)
+            key = self.program.find(self.key, f.id)
+            if key is not None:
+                return self.user_call(key, node, env)
+            if self.program.constant(self.key, f.id) == INTEGERS and len(node.args) == 1 and not node.keywords:
+                return self.expr(node.args[0], env, "int")
             if f.id in self.program.structs:
                 return self.construct(f.id, node, env)
             method = getattr(self, f"call_{f.id}", None)
@@ -868,6 +1254,8 @@ class Function:
             if f.attr == "join" and len(node.args) == 1 and not node.keywords:
                 return op("join", self.expr(f.value, env, "str"), self.iterable(node.args[0], env))
             owner = self.expr(f.value, env)
+            if owner["t"] == "ZZ" and f.attr in RING_CALLS and not node.keywords:
+                return self.ring_call(f.attr, node, env)
             if owner["t"][0] == "dict" and f.attr == "get" and not node.keywords:
                 found = op("dictget?", owner, self.expr(node.args[0], env, owner["t"][1]))
                 if len(node.args) == 1:
@@ -881,11 +1269,56 @@ class Function:
         raise fail(node, "this call is not supported; use a function from this file or a listed outside function")
 
     def user_call(self, name: str, node: ast.Call, env: Env) -> Expr:
-        target = self.visit(name)
-        if node.keywords or len(node.args) != len(target["params"]):
-            raise fail(node, "call this function with plain positional arguments")
-        args = [self.expr(a, env, t) for a, (_, t) in zip(node.args, target["params"], strict=True)]
+        name = self.program.instance(name, lambda: self.given_types(name, node, env))
+        self.program.called[(self.key, ast.unparse(node))] = name
+        if name == self.key:
+            if self.ret == UNKNOWN:
+                raise fail(node, "a function that calls itself needs a return type")
+            target = {"params": self.params, "ret": self.ret}
+        else:
+            target = self.visit(name)
+        names = [n for n, _ in target["params"]]
+        given = [*zip(names, node.args, strict=False), *((k.arg, k.value) for k in node.keywords)]
+        if len(node.args) > len(names) or any(isinstance(a, ast.Starred) for a in node.args) or [n for n, _ in given] != [n for n in names if n in dict(given)]:
+            raise fail(node, "call this function with plain arguments in the order of its parameters")
+        spec = self.program.functions[name].args
+        defaults = dict(zip([p.arg for p in spec.args[len(spec.args) - len(spec.defaults) :]], spec.defaults, strict=True))
+        if any(n not in dict(given) and n not in defaults for n in names):
+            raise fail(node, "this call leaves out a parameter that has no default")
+        args = [self.expr(dict(given).get(n, defaults.get(n)), env, t) for n, t in target["params"]]
         return {"k": "call", "n": name, "as": args, "t": target["ret"]}
+
+    def given_types(self, name: str, node: ast.Call, env: Env) -> list[list[Any]]:
+        """The types this call passes, for a function that is used with several."""
+        spec = self.program.functions[name].args
+        defaults = dict(zip([p.arg for p in spec.args[len(spec.args) - len(spec.defaults) :]], spec.defaults, strict=True))
+        given = {**dict(zip([p.arg for p in spec.args], node.args, strict=False)), **{k.arg: k.value for k in node.keywords}}
+        if any(p.arg not in given and p.arg not in defaults for p in spec.args):
+            raise fail(node, "this call leaves out a parameter that has no default")
+        return [[p.arg, self.expr(given.get(p.arg, defaults.get(p.arg)), env)["t"]] for p in spec.args]
+
+    def ring_call(self, name: str, node: ast.Call, env: Env) -> Expr:
+        """A method of SymPy's ring of integers, by what it does to plain integers."""
+        if name == "sum":
+            return self.call_sum(ast.copy_location(ast.Call(ast.Name("sum", ast.Load()), node.args, []), node), env, "int")
+        pattern = ast.parse(RING_CALLS[name].replace("$", "__arg"), mode="eval").body
+        count = len({n.id for n in ast.walk(pattern) if isinstance(n, ast.Name) and n.id.startswith("__arg")})
+        if len(node.args) != count:
+            raise fail(node, "this method takes other arguments")
+        inner, binds = env, []
+        for i, arg in enumerate(node.args, 1):
+            value = self.expr(arg, env, "int")
+            binds.append((f"__arg{i}", self.fresh("arg"), value))
+            inner = inner.bind(f"__arg{i}", "int")
+        body = self.expr(ast.fix_missing_locations(ast.copy_location(pattern, node)), inner)
+        return substitute(body, {n: v for n, _, v in binds}) if all(v["k"] in ("var", "lit") for *_, v in binds) else self.let_all(binds, body)
+
+    @staticmethod
+    def let_all(binds: list[tuple[str, str, Expr]], body: Expr) -> Expr:
+        body = substitute(body, {n: var(fresh, v["t"]) for n, fresh, v in binds})
+        for _, fresh, value in reversed(binds):
+            body = {"k": "let", "n": fresh, "e": value, "b": body, "t": body["t"]}
+        return body
 
     def construct(self, name: str, node: ast.Call, env: Env) -> Expr:
         fields = self.program.structs[name]
@@ -913,7 +1346,9 @@ class Function:
         return node.args[0]
 
     def call_len(self, node: ast.Call, env: Env, want: Type | None) -> Expr:
-        value = self.expr(self.one(node), env)
+        value = plain_list(self.expr(self.one(node), env))
+        if value["t"] == "str":
+            return op("strlen", value)
         return op("dictlen" if value["t"][0] == "dict" else "len", value)
 
     def call_int(self, node: ast.Call, env: Env, want: Type | None) -> Expr:
@@ -948,20 +1383,76 @@ class Function:
         return self.iterable(self.one(node), env, want)
 
     def call_sorted(self, node: ast.Call, env: Env, want: Type | None) -> Expr:
+        reverse = [k.value for k in node.keywords if k.arg == "reverse"]
+        if len(reverse) == len(node.keywords) == 1 and isinstance(reverse[0], ast.Constant) and len(node.args) == 1:
+            # Python keeps equal items in order. Equal whole numbers and texts can't be told apart, so turning the list around is the same.
+            made = self.call_sorted(ast.copy_location(ast.Call(node.func, node.args, []), node), env, want)
+            if made["t"] == ["list", "float"]:
+                raise fail(node, "sorted with reverse is supported on int and str")
+            return op("reverse", made) if reverse[0].value else made
         value = self.iterable(self.one(node), env)
         if value["t"] == ["list", "str"]:
             return op("sortedstr", value)
+        if value["t"] == ["list", "int"]:
+            return op("sortedints", value)
         if value["t"] == ["list", "float"]:
             return op("fsorted", value)
-        raise fail(node, "sorted is supported on lists of str or float")
+        raise fail(node, "sorted is supported on lists of int, str or float")
 
     def call_sum(self, node: ast.Call, env: Env, want: Type | None) -> Expr:
+        if len(node.args) == 2 and not node.keywords:
+            total = self.iterable(node.args[0], env)
+            if total["t"] == ["list", "int"]:
+                start = self.expr(node.args[1], env, "int")
+                if start["k"] in ("lit", "var"):
+                    return op("iadd", start, op("isum", total))
+            raise fail(node, "sum with a start is supported on int")
         value = self.iterable(self.one(node), env)
         if value["t"] == ["list", "int"]:
             return op("isum", value)
         if value["t"] == ["list", "float"]:
             return op("fsum", value)
         raise fail(node, "sum is supported on int or float")
+
+    def call_tuple(self, node: ast.Call, env: Env, want: Type | None) -> Expr:
+        item = want[1] if isinstance(want, list) and want[0] == "seq" else None
+        if not node.args and item is not None:
+            return op("toseq", {"k": "list", "es": [], "t": ["list", item]})
+        return op("toseq", self.iterable(self.one(node), env, ["list", item] if item is not None and not isinstance(node.args[0], ast.Name | ast.Call) else None))
+
+    def quantifier(self, node: ast.Call, env: Env, which: str) -> Expr:
+        arg = self.one(node)
+        if isinstance(arg, ast.GeneratorExp) and len(arg.generators) == 1:
+            generator = arg.generators[0]
+            source = self.iterable(generator.iter, env)
+            name, inner, unpack = self.binder(generator.target, source["t"][1], env)
+            for test in generator.ifs:
+                condition = self.condition(test, inner)
+                if can_fail(condition):
+                    raise fail(test, "this filter can fail; use a for loop")
+                source = {"k": "filter", "x": name, "src": source, "body": unpack(condition), "t": source["t"]}
+            return {"k": which, "x": name, "src": source, "body": unpack(self.condition(arg.elt, inner)), "t": "bool"}
+        source = self.iterable(arg, env)
+        name = self.fresh("item")
+        truth = self.truth(var(name, source["t"][1]), node)
+        return {"k": which, "x": name, "src": source, "body": lit(True) if truth is None else truth, "t": "bool"}
+
+    def call_any(self, node: ast.Call, env: Env, want: Type | None) -> Expr:
+        return self.quantifier(node, env, "any")
+
+    def call_all(self, node: ast.Call, env: Env, want: Type | None) -> Expr:
+        return self.quantifier(node, env, "all")
+
+    def call_bool(self, node: ast.Call, env: Env, want: Type | None) -> Expr:
+        return self.condition(self.one(node), env)
+
+    def call_divmod(self, node: ast.Call, env: Env, want: Type | None) -> Expr:
+        if len(node.args) != 2 or node.keywords:
+            raise fail(node, "divmod takes two numbers")
+        binds = [(f"__arg{i}", self.fresh("arg"), self.expr(a, env, "int")) for i, a in enumerate(node.args, 1)]
+        a, b = (var(n, "int") for n, _, _ in binds)
+        body = {"k": "tup", "es": [op("ifloordiv", a, b), op("imod", a, b)], "t": ["tuple", "int", "int"]}
+        return self.let_all(binds, body)
 
     def extreme(self, node: ast.Call, env: Env, which: str) -> Expr:
         if node.keywords:
@@ -982,6 +1473,78 @@ class Function:
 
     def call_min(self, node: ast.Call, env: Env, want: Type | None) -> Expr:
         return self.extreme(node, env, "min")
+
+
+def key_type(t: Type) -> bool:
+    """Whether Python can use such a value as a dictionary key, and Lean can compare it."""
+    if isinstance(t, str):
+        return t in ("int", "str", "bool")
+    return t[0] in ("tuple", "seq") and all(key_type(part) for part in t[1:])
+
+
+def fold(condition: Expr) -> bool | None:
+    """The value of a condition made of fixed parts, or None."""
+    if condition["k"] == "lit":
+        return bool(condition["v"])
+    if condition["k"] == "op" and condition["op"] in ("not", "and", "or"):
+        parts = [fold(a) for a in condition["as"]]
+        if condition["op"] == "not":
+            return None if parts[0] is None else not parts[0]
+        if parts[0] is (condition["op"] == "or"):
+            return parts[0]
+        return parts[1] if parts[0] is not None else None
+    return None
+
+
+def is_pop(node: ast.expr) -> bool:
+    first = isinstance(node, ast.Call) and len(node.args) == 1 and isinstance(node.args[0], ast.Constant) and node.args[0].value == 0
+    return isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute) and node.func.attr == "pop" and (not node.args or first) and not node.keywords
+
+
+def own_breaks(body: list[ast.stmt]) -> bool:
+    """Whether a loop with this body has a break of its own."""
+    for s in body:
+        if isinstance(s, ast.Break):
+            return True
+        if isinstance(s, ast.If) and (own_breaks(s.body) or own_breaks(s.orelse)):
+            return True
+        if isinstance(s, ast.For | ast.While) and own_breaks(s.orelse):
+            return True
+    return False
+
+
+def empty_list(node: ast.expr) -> bool:
+    return isinstance(node, ast.List | ast.Tuple) and not node.elts
+
+
+def plain_list(value: Expr) -> Expr:
+    """A tuple of any length as a list."""
+    if value["t"][0] != "seq":
+        return value
+    return value["as"][0] if value["k"] == "op" and value["op"] == "toseq" else op("unseq", value)
+
+
+def right_items(value: Expr) -> Expr | None:
+    """The items of a list, of a tuple of any length, or of a fixed tuple with items of one type."""
+    t = value["t"]
+    if t[0] in ("list", "seq"):
+        return plain_list(value)
+    if len(set(map(str, t[1:]))) == 1:
+        return {"k": "list", "es": [{"k": "proj", "e": value, "i": i, "t": p} for i, p in enumerate(t[1:])], "t": ["list", t[1]]}
+    return None
+
+
+def can_fail(value: Expr) -> bool:
+    """Whether working this out might raise. Calls count, to be on the safe side."""
+    return any(n.get("k") in ("call", "ext", "toint", "fnr", "fail", "modify", "dictmodify") or (n.get("k") == "op" and OPS[n["op"]][2]) for n in walk(value))
+
+
+def substitute(value: Any, names: dict[str, Expr]) -> Any:
+    if isinstance(value, dict):
+        if value.get("k") == "var" and value["n"] in names:
+            return names[value["n"]]
+        return {k: substitute(v, names) for k, v in value.items()}
+    return [substitute(v, names) for v in value] if isinstance(value, list) else value
 
 
 def _float(value: Expr) -> float:
@@ -1021,8 +1584,9 @@ def root_name(node: ast.expr) -> str | None:
     return node.id if isinstance(node, ast.Name) else None
 
 
-def mutations(node: ast.AST) -> list[ast.expr]:
-    """The containers changed in place inside a node, as the expression that names each."""
+def mutations(node: ast.AST, lists: set[str] | None = None) -> list[ast.expr]:
+    """The containers changed in place inside a node, as the expression that names each. `lists` names the variables for which
+    `x += ...` changes a list."""
     found: list[ast.expr] = []
     for n in ast.walk(node):
         targets: list[ast.expr] = []
@@ -1030,8 +1594,10 @@ def mutations(node: ast.AST) -> list[ast.expr]:
             targets = n.targets
         elif isinstance(n, ast.AugAssign | ast.AnnAssign):
             targets = [n.target]
-        found += [t for t in targets if isinstance(t, ast.Subscript | ast.Attribute)]
-        if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute) and n.func.attr in ("append", "extend", "setdefault"):
+        found += [t for target in targets for t in (target.elts if isinstance(target, ast.Tuple | ast.List) else [target]) if isinstance(t, ast.Subscript | ast.Attribute)]
+        if isinstance(n, ast.AugAssign) and isinstance(n.op, ast.Add) and isinstance(n.target, ast.Name) and lists is not None and n.target.id in lists:
+            found.append(n.target)
+        if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute) and n.func.attr in CHANGES:
             owner = n.func.value
             if isinstance(owner, ast.Call) and isinstance(owner.func, ast.Attribute):
                 owner = ast.Subscript(owner.func.value, ast.Constant(0), ast.Load())
@@ -1051,11 +1617,17 @@ def assigned_names(node: ast.stmt) -> set[str]:
 class Aliasing:
     """Collects every value a function stores, with its type, then rejects unsafe sharing."""
 
-    def __init__(self, program: Program, function: ast.FunctionDef) -> None:
+    def __init__(self, program: Program, function: ast.FunctionDef, key: str) -> None:
         self.program = program
         self.function = function
+        self.key = key
         self.stored: dict[int, tuple[ast.expr, Type]] = {}
         self.assigned: dict[int, tuple[set[str], ast.expr, Type]] = {}
+        self.lists: set[str] = set()
+        self.chained: list[tuple[set[str], Type]] = []
+
+    def changes(self, node: ast.AST) -> list[ast.expr]:
+        return mutations(node, self.lists)
 
     def mutable(self, t: Type) -> bool:
         if isinstance(t, str):
@@ -1079,6 +1651,10 @@ class Aliasing:
         if isinstance(node, ast.Call):
             if isinstance(node.func, ast.Name) and node.func.id in self.program.structs:
                 return True
+            called = self.program.called.get((self.key, ast.unparse(node)))
+            if called in self.program.ready:
+                shallow = not Origins(self.program, {"fns": list(self.program.ready.values())}).function(called)
+                return shallow and not any(self.mutable(part) for part in t[1:] if t[0] in ("list", "dict"))
             shallow = (isinstance(node.func, ast.Name) and node.func.id in FRESH_CALLS) or (
                 isinstance(node.func, ast.Attribute) and node.func.attr == "copy"
             )
@@ -1086,13 +1662,13 @@ class Aliasing:
 
     def check(self) -> None:
         function = self.function
-        changed = mutations(function)
+        changed = self.changes(function)
         if not changed:
             return
         roots = {root_name(c) for c in changed}
         if None in roots:
             raise fail(None, f"{function.name}: change a list or dictionary through its variable")
-        for name in sorted(str(r) for r in roots & {a.arg for a in function.args.args}):
+        for name in sorted(str(r) for r in roots & {a.arg for a in function.args.args} if not self.own_copy(str(r))):
             raise Unsupported(f"{function.name}: parameter {name} is changed in place; copy it first")
         for n in ast.walk(function):
             if isinstance(n, ast.For | ast.comprehension):
@@ -1101,29 +1677,67 @@ class Aliasing:
                     raise Unsupported(f"{function.name}: loop variable {sorted(names & roots)[0]} is changed in place; build a new value instead")
             if isinstance(n, ast.For):
                 read = {x.id for x in ast.walk(n.iter) if isinstance(x, ast.Name)}
-                touched = {root_name(c) for s in n.body for c in mutations(s)}
+                touched = {root_name(c) for s in n.body for c in self.changes(s)}
                 if read & touched:
                     raise Unsupported(f"{function.name}: {sorted(str(x) for x in read & touched)[0]} is changed while the loop reads it")
+        for names, t in self.chained:
+            if self.mutable(t) and names & roots:
+                raise Unsupported(f"{function.name}: {' and '.join(sorted(names))} are one list or dictionary that is changed in place; copy it")
+        # Where only whole items are replaced, as in rows[i] = new, it doesn't matter that items are shared.
+        slots = {id(t) for n in ast.walk(function) if isinstance(n, ast.Assign) for target in n.targets for t in ast.walk(target) if isinstance(t, ast.Subscript)}
+        flat = {r for r in roots if all(isinstance(c, ast.Name) or (id(c) in slots and isinstance(c, ast.Subscript) and isinstance(c.value, ast.Name)) for c in changed if root_name(c) == r)}
         for targets, value, t in self.assigned.values():
+            if targets & roots <= flat and self.copies_top(value) and self.finished(value, (self.reads(value) & roots) - targets):
+                continue
             if self.mutable(t) and not self.fresh(value, t) and (targets & roots or not self.finished(value, self.reads(value) & roots)):
                 raise fail(value, "this gives a second name to a list or dictionary that is changed in place; use list(...) or go through the full path")
         nested = any(isinstance(c, ast.Subscript | ast.Attribute) and isinstance(c.value, ast.Subscript | ast.Attribute) for c in changed) or any(
             isinstance(c, ast.Subscript) for c in changed
         )
+        last = {id(x) for n in ast.walk(function) if isinstance(n, ast.Return) for x in ast.walk(n)}
         for value, t in self.stored.values():
-            if not self.mutable(t) or self.fresh(value, t):
-                continue
+            if not self.mutable(t) or self.fresh(value, t) or id(value) in last:
+                continue  # what a return statement builds can't be changed any more
             if isinstance(value, ast.Name) and value.id in roots:
                 if not self.stored_when_done(value.id):
                     raise Unsupported(f"{function.name}: {value.id} is stored and also changed in place; finish changing it, then store it, in the block that creates it")
             elif nested:
                 raise fail(value, "a function that changes nested values must store copies, such as list(...)")
 
+    @staticmethod
+    def copies_top(node: ast.expr) -> bool:
+        """Whether this builds a new outer list, even if its items are shared."""
+        return (
+            isinstance(node, ast.BinOp | ast.List | ast.ListComp)
+            or (isinstance(node, ast.Subscript) and isinstance(node.slice, ast.Slice))
+            or (isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id in ("list", "sorted"))
+        )
+
+    def own_copy(self, name: str) -> bool:
+        """Whether a parameter is replaced by a copy, as in `f = list(f)`, before anything changes it."""
+        for s in self.function.body:
+            if any(root_name(c) == name for c in self.changes(s)):
+                return False
+            if isinstance(s, ast.Assign) and len(s.targets) == 1:
+                target = s.targets[0]
+                pairs = [(target, s.value)]
+                if isinstance(target, ast.Tuple) and isinstance(s.value, ast.Tuple) and len(target.elts) == len(s.value.elts):
+                    pairs = list(zip(target.elts, s.value.elts, strict=True))
+                for t, value in pairs:
+                    if isinstance(t, ast.Name) and t.id == name:
+                        kind = next((k for _, v, k in self.assigned.values() if v is s.value), None)
+                        if kind is not None and value is not s.value:
+                            kind = kind[1 + next(i for i, (_, v) in enumerate(pairs) if v is value)]
+                        return kind is not None and self.fresh(value, kind)
+            elif name in {n.id for n in ast.walk(s) if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Store)}:
+                return False
+        return False
+
     def finished(self, value: ast.expr, names: set[str | None]) -> bool:
         """Whether every change to these containers comes in an earlier top-level statement."""
         body = self.function.body
         here = next(i for i, s in enumerate(body) if any(x is value for x in ast.walk(s)))
-        return not any(root_name(c) in names for s in body[here:] for c in mutations(s))
+        return not any(root_name(c) in names for s in body[here:] for c in self.changes(s))
 
     @staticmethod
     def reads(node: ast.expr) -> set[str]:
@@ -1136,7 +1750,7 @@ class Aliasing:
             return sum(1 for v, _ in self.stored.values() if isinstance(v, ast.Name) and v.id == name and any(x is v for x in ast.walk(node)))
 
         def changes(node: ast.AST) -> bool:
-            return any(root_name(c) == name for c in mutations(node))
+            return any(root_name(c) == name for c in self.changes(node))
 
         for n in ast.walk(self.function):
             for block in (getattr(n, "body", None), getattr(n, "orelse", None)):
@@ -1155,3 +1769,97 @@ class Aliasing:
 
 def load(paths: list[Path], externs: list[dict[str, Any]]) -> Program:
     return Program([p.read_text() for p in paths], externs)
+
+
+class Origins:
+    """Which parameters' own lists or dictionaries the result of a function may contain. It errs on the side of yes."""
+
+    def __init__(self, program: Program, module: dict[str, Any]) -> None:
+        self.program = program
+        self.kinds = {f["name"]: (f["params"], f["ret"]) for f in module["fns"]}
+        self.done: dict[str, set[str]] = {}
+
+    @staticmethod
+    def holds(t: Type) -> bool:
+        """Whether a value of this type is, or contains, something that can be changed in place."""
+        return isinstance(t, list) and (t[0] in ("list", "dict", "rec") or any(Origins.holds(p) for p in t[1:]))
+
+    def function(self, key: str) -> set[str]:
+        if key in self.done:
+            return self.done[key]
+        self.done[key] = set()
+        node = self.program.functions[key]
+        params, ret = self.kinds[key]
+        if not self.holds(ret):
+            return set()
+        kinds = dict(params)
+        while True:
+            names: dict[str, set[str]] = {n: {n} for n, t in params if self.holds(t)}
+            changed = True
+            while changed:
+                changed = False
+                for target, value in self.bindings(node):
+                    for name in {n.id for n in ast.walk(target) if isinstance(n, ast.Name)}:
+                        more = self.expression(value, names, key, kinds) - names.get(name, set())
+                        if more:
+                            names[name] = names.get(name, set()) | more
+                            changed = True
+            found = {o for n in ast.walk(node) if isinstance(n, ast.Return) and n.value is not None for o in self.expression(n.value, names, key, kinds)}
+            if found == self.done[key]:
+                return found
+            self.done[key] = found  # once more, for functions that call themselves
+
+    @staticmethod
+    def bindings(node: ast.AST) -> list[tuple[ast.expr, ast.expr]]:
+        found: list[tuple[ast.expr, ast.expr]] = []
+        for n in ast.walk(node):
+            if isinstance(n, ast.Assign):
+                for target in n.targets:
+                    if isinstance(target, ast.Tuple) and isinstance(n.value, ast.Tuple) and len(target.elts) == len(n.value.elts):
+                        found += list(zip(target.elts, n.value.elts, strict=True))
+                    else:
+                        found.append((target, n.value))
+            elif isinstance(n, ast.AnnAssign | ast.AugAssign) and n.value is not None:
+                found.append((n.target, n.value))
+            elif isinstance(n, ast.For | ast.comprehension):
+                found.append((n.target, ast.Subscript(n.iter, ast.Constant(0), ast.Load())))
+            elif isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute) and n.func.attr in ("append", "insert", "extend", "setdefault"):
+                value = n.args[-1] if n.args else ast.Constant(0)
+                found.append((n.func.value, ast.Subscript(value, ast.Constant(0), ast.Load()) if n.func.attr == "extend" else value))
+        return found
+
+    def expression(self, e: ast.expr, names: dict[str, set[str]], key: str, kinds: dict[str, Type]) -> set[str]:
+        def go(x: ast.expr) -> set[str]:
+            return self.expression(x, names, key, kinds)
+
+        def inside(x: ast.expr) -> set[str]:
+            """Origins of the items of a new list made from x: only items that can be changed themselves count."""
+            return {o for o in go(x) if any(self.holds(p) for p in (kinds.get(o) or ["list", "int"])[1:])}
+
+        if isinstance(e, ast.Name):
+            return names.get(e.id, set())
+        if isinstance(e, ast.Tuple | ast.List):
+            return set().union(*(go(x) for x in e.elts))
+        if isinstance(e, ast.Dict):
+            return set().union(*(go(x) for x in e.values))
+        if isinstance(e, ast.IfExp):
+            return go(e.body) | go(e.orelse)
+        if isinstance(e, ast.BoolOp):
+            return set().union(*(go(x) for x in e.values))
+        if isinstance(e, ast.Subscript):
+            return inside(e.value)
+        if isinstance(e, ast.BinOp):
+            return inside(e.left) | inside(e.right)
+        if isinstance(e, ast.ListComp | ast.GeneratorExp):
+            return go(e.elt)
+        if isinstance(e, ast.DictComp):
+            return go(e.value)
+        if isinstance(e, ast.Call):
+            called = self.program.called.get((key, ast.unparse(e)))
+            if called is not None:
+                passed = self.function(called)
+                spec = [n for n, _ in self.kinds[called][0]]
+                given = {**dict(zip(spec, e.args, strict=False)), **{k.arg: k.value for k in e.keywords}}
+                return set().union(*(go(given[n]) for n in passed if n in given))
+            return set().union(*(inside(a) for a in [*e.args, *([e.func.value] if isinstance(e.func, ast.Attribute) else [])]), set())
+        return set()

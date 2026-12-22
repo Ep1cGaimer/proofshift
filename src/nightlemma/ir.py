@@ -1,7 +1,8 @@
 """The shared form every language is translated into, before it becomes Lean.
 
-Types are strings ("int", "float", "bool", "str", and the fixed-size "i32", "i64", "u32", "u64") or lists: ["opt", T], ["list", T],
-["tuple", T, ...], ["dict", K, V], ["rec", name].
+Types are strings ("int", "float", "bool", "str", the fixed-size "i32", "i64", "u32", "u64", and "ZZ", which stands for one fixed object:
+SymPy's ring of integers) or lists: ["opt", T], ["list", T], ["tuple", T, ...], ["dict", K, V], ["rec", name]. ["seq", T] is a Python tuple
+of any length.
 
 Expressions and statements are plain dicts, so an adapter in any language can produce them as JSON.
 Every expression carries its type under "t".
@@ -10,10 +11,10 @@ Expression kinds ("k"):
   lit(v)  var(n)  none  some(e)  field(e, f)  rec(r, fs)  upd(e, f, v)
   tup(es)  proj(e, i)  list(es)  op(op, as)  ext(n, as)  call(n, as)
   if(c, a, b)  match(e, v, some, none)  let(n, e, b)
-  conv(e): between integer types  fail(kind): always fails  idx(e, i, kind)  idxmodify(e, i, x, body, kind)
+  conv(e): between integer types  fail(kind): always fails, kind "other:Name" for an exception of that name  idx(e, i, kind)  idxmodify(e, i, x, body, kind)
   map(x, src, body)  filter(x, src, body)  flat(x, src, body)  any(x, src, body)  all(x, src, body)
 Statement kinds ("s"):
-  let(n, e)  if(c, a, b)  match(e, v, a, b)  for(x, src, body)  ret(e)  cont  break
+  let(n, e)  if(c, a, b)  match(e, v, a, b)  for(x, src, body)  while(body): until a break or a return  ret(e)  cont  break
 """
 
 from __future__ import annotations
@@ -115,6 +116,24 @@ OPS: dict[str, tuple[list[Type], Type, bool]] = {
     "msorted": ([["list", "T"]], ["list", "T"], False),
     "csortf": ([["list", "float"]], ["list", "float"], True),
     "filled": (["int", "T"], ["list", "T"], True),
+    # Python lists and tuples of any length.
+    "repeat": (["T", "int"], ["list", "T"], False),
+    "repeats": ([["list", "T"], "int"], ["list", "T"], False),
+    "geq": (["T", "T"], "bool", False),
+    "listhas": ([["list", "T"], "T"], "bool", False),
+    "sortedints": ([["list", "int"]], ["list", "int"], False),
+    "toseq": ([["list", "T"]], ["seq", "T"], False),
+    "unseq": ([["seq", "T"]], ["list", "T"], False),
+    "poplast": ([["list", "T"]], ["tuple", ["list", "T"], "T"], True),
+    "strlen": (["str"], "int", False),
+    "ipow": (["int", "int"], "int", False),
+    "ishr": (["int", "int"], "int", False),
+    "ipowv": (["int", "int"], "int", True),
+    "ishlv": (["int", "int"], "int", True),
+    "ishrv": (["int", "int"], "int", True),
+    "popfirst": ([["list", "T"]], ["tuple", ["list", "T"], "T"], True),
+    "insert": ([["list", "T"], "int", "T"], ["list", "T"], False),
+    "imodlit": (["int", "int"], "int", False),
 }
 # Fixed-size integer types: (bits, signed).
 MACHINE = {"i32": (32, True), "i64": (64, True), "u32": (32, False), "u64": (64, False)}
@@ -172,6 +191,13 @@ def op(name: str, *args: Expr) -> Expr:
     return {"k": "op", "op": name, "as": list(args), "t": _fill(result, bound)}
 
 
+def comparable(type_: Type) -> bool:
+    """Whether Lean can decide if two values are equal, and Python's == means the same. Floats are left out because of NaN."""
+    if isinstance(type_, str):
+        return type_ in ("int", "bool", "str", *MACHINE)
+    return type_[0] in ("opt", "list", "seq", "tuple") and all(comparable(t) for t in type_[1:])
+
+
 def show_type(type_: Type) -> str:
     if isinstance(type_, str):
         return type_
@@ -209,7 +235,7 @@ def partial_functions(module: dict[str, Any]) -> set[str]:
     """Names of the functions in a module that can fail."""
     failing: set[str] = set()
     for function in module["fns"]:
-        if any(is_partial(node, module, failing) for node in walk_body(function["body"])):
+        if any(is_partial(node, module, failing) or (node.get("k") == "call" and node["n"] == function["name"]) for node in walk_body(function["body"])):
             failing.add(function["name"])
     return failing
 

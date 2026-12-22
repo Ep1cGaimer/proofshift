@@ -7,6 +7,8 @@ asks the real language, and are recorded so that Lean can replay them.
 
 from __future__ import annotations
 
+import contextlib
+import itertools
 from typing import Any
 
 from .ir import MACHINE, Expr, Stmt, bits_float, limits, wrap
@@ -86,6 +88,15 @@ class Interpreter:
                             continue
                 except Break:
                     pass
+            elif kind == "while":
+                try:
+                    for passes in itertools.count():
+                        if passes > 1_000_000:
+                            raise Stop("diverge")
+                        with contextlib.suppress(Continue):
+                            self.block(s["body"], scope)
+                except Break:
+                    pass
             elif kind == "ret":
                 raise Return(self.ev(s["e"], scope))
             elif kind == "cont":
@@ -151,6 +162,12 @@ class Interpreter:
 
     def k_filter(self, e: Expr, scope: dict[str, Any]) -> Any:
         return [v for v in self.ev(e["src"], scope) if self.ev(e["body"], {**scope, e["x"]: v})]
+
+    def k_any(self, e: Expr, scope: dict[str, Any]) -> Any:
+        return any(self.ev(e["body"], {**scope, e["x"]: v}) for v in self.ev(e["src"], scope))
+
+    def k_all(self, e: Expr, scope: dict[str, Any]) -> Any:
+        return all(self.ev(e["body"], {**scope, e["x"]: v}) for v in self.ev(e["src"], scope))
 
     def k_flat(self, e: Expr, scope: dict[str, Any]) -> Any:
         return [w for v in self.ev(e["src"], scope) for w in self.ev(e["body"], {**scope, e["x"]: v})]
@@ -284,6 +301,30 @@ def _lookup(d: list[Any], k: Any) -> Any:
     return dict(d)[k]
 
 
+def _pop(xs: list[Any]) -> tuple[list[Any], Any]:
+    if not xs:
+        raise Stop("index")
+    return xs[:-1], xs[-1]
+
+
+def _pop_first(xs: list[Any]) -> tuple[list[Any], Any]:
+    if not xs:
+        raise Stop("index")
+    return xs[1:], xs[0]
+
+
+def _insert(xs: list[Any], i: int, x: Any) -> list[Any]:
+    made = list(xs)
+    made.insert(i, x)
+    return made
+
+
+def _whole(kind: str, a: int, b: int) -> int:
+    if b < 0:
+        raise Stop("other:fraction" if kind == "pow" else "value")
+    return a**b if kind == "pow" else a << b if kind == "shl" else a >> b
+
+
 def _extreme(which: Any, xs: list[int]) -> int:
     if not xs:
         raise Stop("value")
@@ -324,6 +365,9 @@ PURE: dict[str, Any] = {
     "dictget?": lambda d, k: dict(d).get(k), "dictget": _lookup, "dicthas": lambda d, k: k in dict(d), "dictset": _set,
     "dictsetdefault": lambda d, k, v: d if k in dict(d) else _set(d, k, v),
     "dictitems": list, "dictkeys": lambda d: [k for k, _ in d], "dictvalues": lambda d: [v for _, v in d], "dictlen": len,
+    "repeat": lambda x, n: [x] * n, "repeats": lambda xs, n: xs * n, "geq": lambda a, b: a == b, "listhas": lambda xs, x: x in xs, "sortedints": sorted,
+    "ipowv": lambda a, b: _whole("pow", a, b), "ishlv": lambda a, b: _whole("shl", a, b), "ishrv": lambda a, b: _whole("shr", a, b), "popfirst": _pop_first, "insert": _insert,
+    "toseq": tuple, "unseq": list, "poplast": _pop, "strlen": len, "ipow": lambda a, b: a**b, "ishr": lambda a, b: a >> b, "imodlit": lambda a, b: a % b,
 }  # fmt: skip
 
 

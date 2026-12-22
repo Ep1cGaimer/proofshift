@@ -24,7 +24,10 @@ def hex_float(text: str) -> float:
     return struct.unpack(">d", bytes.fromhex(text))[0]
 
 
-def encode(value: Any, t: Type, structs: Structs) -> Any:
+def encode(value: Any, t: Type, structs: Structs, strict: bool = False) -> Any:
+    """`strict` is for real Python results, where a tuple is not a list."""
+    if t == "ZZ":
+        return 0
     if t == "float":
         if isinstance(value, float):
             return "nan" if value != value else float_hex(value)
@@ -33,36 +36,41 @@ def encode(value: Any, t: Type, structs: Structs) -> Any:
         wanted = {"bool": bool, "str": str}.get(t, int)
         return value if type(value) is wanted else {"odd": repr(value)}
     if t[0] == "opt":
-        return None if value is None else [encode(value, t[1], structs)]
-    if t[0] == "list":
-        return [encode(v, t[1], structs) for v in value]
+        return None if value is None else [encode(value, t[1], structs, strict)]
+    if t[0] in ("list", "seq"):
+        if strict and type(value) is not (list if t[0] == "list" else tuple):
+            return {"odd": repr(value)[:200]}
+        return [encode(v, t[1], structs, strict) for v in value]
     if t[0] == "tuple":
-        if len(value) != len(t) - 1:
+        if (strict and type(value) is not tuple) or len(value) != len(t) - 1:
             return {"odd": repr(value)}
-        return [encode(v, part, structs) for v, part in zip(value, t[1:], strict=True)]
+        return [encode(v, part, structs, strict) for v, part in zip(value, t[1:], strict=True)]
     if t[0] == "dict":
         pairs = value.items() if isinstance(value, dict) else value
-        return [[encode(k, t[1], structs), encode(v, t[2], structs)] for k, v in pairs]
+        return [[encode(k, t[1], structs, strict), encode(v, t[2], structs, strict)] for k, v in pairs]
     if isinstance(value, dict):
         fields = structs[t[1]]
         if set(value) != {f for f, _ in fields}:
             return {"odd": sorted(value)}
-        return [encode(value[f], ft, structs) for f, ft in fields]
-    return [encode(getattr(value, f), ft, structs) for f, ft in structs[t[1]]]
+        return [encode(value[f], ft, structs, strict) for f, ft in fields]
+    return [encode(getattr(value, f), ft, structs, strict) for f, ft in structs[t[1]]]
 
 
 def decode(value: Any, t: Type, structs: Structs, build: Any = None) -> Any:
     """The plain form, or real objects when `build(record name, fields)` is given."""
     if isinstance(value, dict):
         raise TypeError(f"a {t} came back as {value['odd']}")
+    if t == "ZZ":
+        return build("ZZ", {}) if build else 0
     if t == "float":
         return float("nan") if value == "nan" else hex_float(value)
     if isinstance(t, str):
         return value
     if t[0] == "opt":
         return None if value in (None, 0) else decode(value[0], t[1], structs, build)
-    if t[0] == "list":
-        return [decode(v, t[1], structs, build) for v in value]
+    if t[0] in ("list", "seq"):
+        items = [decode(v, t[1], structs, build) for v in value]
+        return tuple(items) if t[0] == "seq" else items
     if t[0] == "tuple":
         return tuple(decode(v, part, structs, build) for v, part in zip(value, t[1:], strict=True))
     if t[0] == "dict":

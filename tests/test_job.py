@@ -85,7 +85,7 @@ def test_the_statement_belongs_to_the_accepted_rewrite(project, tmp_path):
 
 
 def test_an_unsupported_function_is_left_alone(small, tmp_path):
-    project = small("def f(n: int) -> int:\n    while n > 0:\n        n -= 1\n    return n\n", cases="[[1]]", bench="[[1]]")
+    project = small("def f(n: int) -> int:\n    try:\n        return n\n    finally:\n        n = 0\n", cases="[[1]]", bench="[[1]]")
     job = Job(project, tmp_path, "f")
     assert job.scout()["outcome"] == "not supported"
 

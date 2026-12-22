@@ -78,8 +78,17 @@ SIMPLE_OPS = {
     "cdiv": "NL.cDiv {0} {1}", "crem": "NL.cRem {0} {1}", "cshl": "NL.cShl {bits} {0} {1}", "cshr": "NL.cShr {bits} {0} {1}",
     "jdiv": "NL.jDiv {0} {1}", "jrem": "NL.jRem {0} {1}", "mrange": "(NL.mRange {0} {1})", "mrangedown": "(NL.mRangeDown {0} {1})",
     "msorted": "(NL.mSorted {0})", "csortf": "NL.cSortF {0}", "filled": "NL.filled {0} {1}",
+    "repeat": "(List.replicate (Int.toNat {1}) {0})", "repeats": "(NL.pyRepeat {0} {1})", "sortedints": "(NL.sortedInts {0})",
+    "ipowv": "NL.pyPow {0} {1}", "ishlv": "NL.pyShl {0} {1}", "ishrv": "NL.pyShr {0} {1}", "popfirst": "NL.pyPopFirst {0}", "insert": "(NL.pyInsert {0} {1} {2})",
+    "toseq": "{0}", "unseq": "{0}", "poplast": "NL.pyPop {0}", "strlen": "((String.length {0} : Nat) : Int)",
+    "ipow": "({0} ^ (Int.toNat {1}))", "ishr": "(Int.fdiv {0} (2 ^ (Int.toNat {1})))", "imodlit": "(Int.fmod {0} {1})",
 }  # fmt: skip
-PROPS = {"meq": "{0} = {1}", "mlt": "{0} < {1}", "mle": "{0} ≤ {1}", "ieq": "{0} = {1}", "ilt": "{0} < {1}", "ile": "{0} ≤ {1}", "seq": "{0} = {1}"}
+PROPS = {"geq": "{0} = {1}", "listhas": "{1} ∈ {0}", "meq": "{0} = {1}", "mlt": "{0} < {1}", "mle": "{0} ≤ {1}", "ieq": "{0} = {1}", "ilt": "{0} < {1}", "ile": "{0} ≤ {1}", "seq": "{0} = {1}"}
+
+
+def error_term(kind: str) -> str:
+    """A kind of failure in Lean, such as `.index` or `(.other "NotInvertible")`."""
+    return f"(.other {json.dumps(kind[6:])})" if kind.startswith("other:") else f".{kind}"
 
 
 def ident(name: str) -> str:
@@ -89,7 +98,7 @@ def ident(name: str) -> str:
 
 def lean_type(t: Type) -> str:
     if isinstance(t, str):
-        return {"int": "Int", "float": "F", "bool": "Bool", "str": "String", "i32": "Int32", "i64": "Int64", "u32": "UInt32", "u64": "UInt64"}[t]
+        return {"ZZ": "Unit", "int": "Int", "float": "F", "bool": "Bool", "str": "String", "i32": "Int32", "i64": "Int64", "u32": "UInt32", "u64": "UInt64"}[t]
     if t[0] == "rec":
         return f"({ident(t[1])} F)"
     if t[0] == "tuple":
@@ -116,7 +125,9 @@ def assigned(body: list[Stmt]) -> list[str]:
             found = assigned(s["a"]) + assigned(s["b"])
         elif s["s"] == "for":
             found = [n for n in assigned(s["body"]) if n != s["x"]]
-        names += [n for n in found if n not in names]
+        elif s["s"] == "while":
+            found = assigned(s["body"])
+        names += [n for n in dict.fromkeys(found) if n not in names]
     return names
 
 
@@ -127,7 +138,7 @@ def leaves(body: list[Stmt], kinds: tuple[str, ...]) -> bool:
             return True
         if s["s"] in ("if", "match") and (leaves(s["a"], kinds) or leaves(s["b"], kinds)):
             return True
-        if s["s"] == "for" and "ret" in kinds and leaves(s["body"], ("ret",)):
+        if s["s"] in ("for", "while") and "ret" in kinds and leaves(s["body"], ("ret",)):
             return True
     return False
 
@@ -139,6 +150,7 @@ class FunctionEmitter:
         self.names = names
         self.count = 0
         self.size = 0
+        self.later: list[set[str]] = [set()]  # names that the code after the enclosing blocks still reads
 
     def fresh(self, hint: str) -> str:
         self.count += 1
@@ -149,7 +161,7 @@ class FunctionEmitter:
 
     def partial_body(self, body: list[Stmt]) -> bool:
         return any(is_partial(n, self.module, self.failing) for n in walk_body(body)) or any(
-            n.get("s") == "for" and leaves(n["body"], ("break", "ret")) for n in walk_body(body)
+            n.get("s") == "while" or (n.get("s") == "for" and leaves(n["body"], ("break", "ret"))) for n in walk_body(body)
         )
 
     def function(self, fn: dict[str, Any]) -> str:
@@ -159,11 +171,23 @@ class FunctionEmitter:
         def done(term: str) -> str:
             return f"pure {term}" if partial else term
 
+        self.inside = fn["name"]
         lines = self.block(fn["body"], scope, partial, {"ret": done}, None)
+        if any(n.get("k") == "call" and n["n"] == fn["name"] for n in walk_body(fn["body"])):
+            # It calls itself: `self'` stands for the function, and its arguments travel as one tuple.
+            size = len(fn["params"])
+            kinds = " × ".join(lean_type(t) for _, t in fn["params"]) or "Unit"
+            opened = [f"let {ident(n)} : {lean_type(t)} := {tuple_part("args'", i, size)}" for i, (n, t) in enumerate(fn["params"])]
+            given = "(" + ", ".join(ident(n) for n, _ in fn["params"]) + ")"
+            inner = "\n".join("    " + x for part in [*opened, *lines] for x in part.split("\n"))
+            lines = [f"NL.recur (fun self' (args' : {kinds}) => do\n{inner}) {given}"]
+            partial_head = ""
+        else:
+            partial_head = " do" if partial else ""
         params = " ".join(f"({ident(n)} : {lean_type(t)})" for n, t in fn["params"])
         result = f"NL.Res {lean_type(fn['ret'])}" if partial else lean_type(fn["ret"])
         head = f"def {ident(fn['name'])} (E : Ext F) {params} : {result} :="
-        return "\n".join([head + (" do" if partial else ""), *("  " + line for line in lines)])
+        return "\n".join([head + partial_head, *("  " + line for line in lines)])
 
     # Statements
 
@@ -191,11 +215,20 @@ class FunctionEmitter:
             elif kind in ("if", "match"):
                 early = ("ret", "cont", "break")
                 if leaves(s["a"], early) or leaves(s["b"], early):
-                    after = lambda sc, rest=rest: self.block(rest, sc, partial, exits, fall)  # noqa: E731
+                    outer = self.later[-1]
+
+                    def after(sc: list[str], rest: list[Stmt] = rest, outer: set[str] = outer) -> list[str]:
+                        self.later.append(outer)
+                        made = self.block(rest, sc, partial, exits, fall)
+                        self.later.pop()
+                        return made
+
+                    self.later.append(outer | {n["n"] for r in rest for n in walk(r) if n.get("k") == "var"})
                     lines += self.fork(s, scope, lines, partial, exits, after)
+                    self.later.pop()
                     return lines
                 changed = [n for n in dict.fromkeys(assigned(s["a"]) + assigned(s["b"])) if n in scope or (n in assigned(s["a"]) and n in assigned(s["b"]))]
-                used = {n["n"] for r in rest for n in walk(r) if n.get("k") == "var"}
+                used = {n["n"] for r in rest for n in walk(r) if n.get("k") == "var"} | self.later[-1]
                 changed = [n for n in changed if n in scope or n in used]
                 inner = self.partial_body(s["a"]) or self.partial_body(s["b"])
                 state = "(" + ", ".join(ident(n) for n in changed) + ")" if changed else "()"
@@ -203,14 +236,16 @@ class FunctionEmitter:
                 def close(sc: list[str], state: str = state, inner: bool = inner) -> list[str]:
                     return [f"pure {state}" if inner else state]
 
+                self.later.append(used)
                 made = self.fork(s, scope, lines, inner, {}, close)
+                self.later.pop()
                 name = self.fresh("st")
                 text = "(" + "\n".join(made) + ")"
                 lines.append(f"let {name} {'←' if inner else ':='} {text}".replace("\n", "\n  "))
                 for i, n in enumerate(changed):
                     lines.append(f"let {ident(n)} := {tuple_part(name, i, len(changed))}")
                     scope = [*scope, n] if n not in scope else scope
-            elif kind == "for":
+            elif kind in ("for", "while"):
                 done = self.loop(s, scope, lines, exits, rest, partial, fall)
                 if done:
                     return lines
@@ -236,15 +271,16 @@ class FunctionEmitter:
         ]
 
     def loop(self, s: Stmt, scope: list[str], lines: list[str], exits: dict[str, Any], rest: list[Stmt], partial: bool, fall: Any) -> bool:
-        source = self.term(s["src"], lines)
+        endless = s["s"] == "while"
+        source = "" if endless else self.term(s["src"], lines)
         state = [n for n in assigned(s["body"]) if n in scope]
         size = len(state)
         tup = "(" + ", ".join(ident(n) for n in state) + ")" if state else "()"
         st, out = self.fresh("st"), self.fresh("st")
         opened = [f"let {ident(n)} := {tuple_part(st, i, size)}" for i, n in enumerate(state)]
-        early = leaves(s["body"], ("break", "ret"))
+        early = endless or leaves(s["body"], ("break", "ret"))
         inner_partial = self.partial_body(s["body"]) or early
-        inner_scope = [*scope, s["x"]]
+        inner_scope = scope if endless else [*scope, s["x"]]
         if early:
             kinds = {
                 "ret": lambda t: f"pure (.ret {t})",
@@ -254,10 +290,12 @@ class FunctionEmitter:
         else:
             end = f"pure {tup}" if inner_partial else tup
             kinds = {"cont": lambda: end}
+        self.later.append(set())
         body = opened + self.block(s["body"], inner_scope, inner_partial, kinds, lambda sc: [kinds["cont"]()])
+        self.later.pop()
         do = " do" if inner_partial else ""
         text = "\n".join("    " + x for part in body for x in part.split("\n"))
-        function = f"(fun {st} {ident(s['x'])} =>{do}\n{text})"
+        function = f"(fun {st}{'' if endless else ' ' + ident(s['x'])} =>{do}\n{text})"
         if not early:
             name, arrow = ("List.foldlM (m := NL.Res)", "←") if inner_partial else ("List.foldl", ":=")
             lines.append(f"let {out} {arrow} {name} {function} {tup} {source}")
@@ -265,7 +303,7 @@ class FunctionEmitter:
             return False
         returns = leaves(s["body"], ("ret",))
         ret_type = "_" if returns else "Empty"
-        lines.append(f"let {out} ← NL.loopStep (ρ := {ret_type}) {function} {tup} {source}")
+        lines.append(f"let {out} ← NL.{'whileStep' if endless else 'loopStep'} (ρ := {ret_type}) {function} {tup} {source}".rstrip())
         opened = [f"let {ident(n)} := {tuple_part(out, i, size)}" for i, n in enumerate(state)]
         after = opened + self.block(rest, scope, partial, exits, fall)
         lines += [f"match {out} with", f"| .inl {out} =>{' do' if partial else ''}", *("  " + x for part in after for x in part.split("\n"))]
@@ -306,6 +344,8 @@ class FunctionEmitter:
         v = e["v"]
         if e["t"] == "float":
             return f"(NL.Flt.lit {v} : F)"
+        if e["t"] == "ZZ":
+            return "()"
         if e["t"] == "bool":
             return "true" if v else "false"
         if e["t"] == "str":
@@ -362,7 +402,7 @@ class FunctionEmitter:
         return f"({'NL.Machine.ofInt' if e['e']['t'] == 'int' else 'NL.conv'} {value} : {lean_type(e['t'])})"
 
     def k_fail(self, e: Expr, binds: list[str]) -> str:
-        return self.bind(f"(.error .{e['kind']} : NL.Res {lean_type(e['t'])})", binds)
+        return self.bind(f"(.error {error_term(e['kind'])} : NL.Res {lean_type(e['t'])})", binds)
 
     def k_idx(self, e: Expr, binds: list[str]) -> str:
         return self.bind(f"NL.idx .{e['kind']} {self.term(e['e'], binds)} {self.term(e['i'], binds)}", binds)
@@ -396,6 +436,8 @@ class FunctionEmitter:
         return f"(NL.Flt.fmt {json.dumps(e['n'])} {self.term(e['as'][0], binds)})"
 
     def k_call(self, e: Expr, binds: list[str]) -> str:
+        if e["n"] == self.inside:
+            return self.bind("self' (" + ", ".join(self.term(a, binds) for a in e["as"]) + ")", binds)
         text = f"{self.names[e['n']]} E " + " ".join(self.term(a, binds) for a in e["as"])
         return self.bind(text, binds) if e["n"] in self.failing else f"({text})"
 
@@ -442,6 +484,12 @@ class FunctionEmitter:
 
     def k_filter(self, e: Expr, binds: list[str]) -> str:
         return self.each(e, binds, "(List.filter {f} {xs})", "NL.filterR {f} {xs}")
+
+    def k_any(self, e: Expr, binds: list[str]) -> str:
+        return self.each(e, binds, "(List.any {xs} {f})", "NL.anyR {f} {xs}")
+
+    def k_all(self, e: Expr, binds: list[str]) -> str:
+        return self.each(e, binds, "(List.all {xs} {f})", "NL.allR {f} {xs}")
 
     def k_flat(self, e: Expr, binds: list[str]) -> str:
         return self.each(e, binds, "(List.flatMap {f} {xs})", "List.flatten <$> List.mapM (m := NL.Res) {f} {xs}")
@@ -565,7 +613,7 @@ def emit(old: dict[str, Any], new: dict[str, Any]) -> str:
     shared: list[str] = []
     for f in old["fns"]:
         calls = {n["n"] for n in walk_body(f["body"]) if n.get("k") == "call"}
-        if f["name"] != target and new_fns.get(f["name"]) == f and calls <= set(shared):
+        if f["name"] != target and new_fns.get(f["name"]) == f and calls - {f["name"]} <= set(shared):
             shared.append(f["name"])
 
     out = ["import NightLemma", "", "/-! Written by plain code from the source. Do not edit. -/", "", "set_option linter.unusedVariables false", "", "namespace Prog", ""]
@@ -612,6 +660,8 @@ def emit(old: dict[str, Any], new: dict[str, Any]) -> str:
             size = fits(t, ident(name), LONGEST[old["lang"]], structs)
             if size:
                 premises.append(size)
+    if fail_old and any(n.get("op") == "ipowv" for f in old["fns"] for n in walk_body(f["body"])):
+        premises.append(f'{right} ≠ .error (.other "fraction")')
     if old["lang"] == "cpp" and fail_old:
         premises.append(f"{right} ≠ .error .ub")
     if old["lang"] != "typescript":
@@ -630,7 +680,7 @@ def emit(old: dict[str, Any], new: dict[str, Any]) -> str:
     }
     out += [
         "/-- For every kind of float, every behaviour of the outside functions and every input, the new version",
-        f"gives exactly what the old one gives, errors included.{limits.get(old['lang'], '')} -/",
+        f"gives exactly what the old one gives, errors included.{limits.get(old['lang'], '')}{' Inputs where the old version raises to a negative power are left out.' if any('fraction' in p for p in premises) else ''} -/",
         f"def Statement : Prop :=\n  ∀ (F : Type) [NL.Flt F] {'[NL.JsNum F] [NL.JsLaws F] ' if script else ''}(E : Ext F) {params},\n    {' → '.join([*premises, goal]) if premises else goal}",
         "",
         "end Prog",
@@ -649,7 +699,7 @@ def failing_functions(module: dict[str, Any]) -> set[str]:
             if f["name"] in failing:
                 continue
             body = list(walk_body(f["body"]))
-            early = any(n.get("s") == "for" and leaves(n["body"], ("break", "ret")) for n in body)
+            early = any(n.get("s") == "while" or (n.get("s") == "for" and leaves(n["body"], ("break", "ret"))) for n in body)
             if early or any(n.get("k") == "call" and n["n"] in failing for n in body):
                 failing.add(f["name"])
                 changed = True

@@ -15,7 +15,7 @@ from typing import Any
 from . import checks
 from .conformance import compare
 from .ir import Unsupported
-from .project import Project, Runner, WorkerError
+from .project import Project, WorkerError
 from .proposer import Proposer, ProposerError, code_of
 
 HERE = Path(__file__).resolve().parent
@@ -87,7 +87,7 @@ class Job:
         if self.stage != "scout":
             return self.state
         try:
-            with Runner(self.project, self.target, self.work) as runner:
+            with self.project.runner(self.target, self.work) as runner:
                 cases = self.golden(runner)
                 problems, _, _ = compare(runner, "old", runner.module, cases)
                 if problems:
@@ -143,9 +143,9 @@ class Job:
 
         check, new_file = checks.form(self.project, self.target, text)
         if add(check) and new_file is not None:
-            with Runner(self.project, self.target, self.work) as runner:
+            with self.project.runner(self.target, self.work) as runner:
                 cases = self.golden(runner)
-                passed = add(checks.tests(runner, new_file, cases)) and add(checks.timing(runner, self.bench(runner)))
+                passed = add(checks.tests(runner, new_file, cases)) and add(checks.own_tests(self.project, self.target, new_file)) and add(checks.timing(runner, self.bench(runner)))
                 if passed and self.state["proof_gate"]:
                     add(checks.translation(runner, self.target, new_file, cases, self.lean_folder(number)))
         last = steps[-1]
@@ -169,7 +169,7 @@ class Job:
         if (folder / "Stmt.olean").exists():
             return
         new_file = self.project.splice(self.target, self.accepted())
-        with Runner(self.project, self.target, self.work) as runner:
+        with self.project.runner(self.target, self.work) as runner:
             check = checks.translation(runner, self.target, new_file, self.golden(runner), folder)
         if not check.ok:
             raise RuntimeError(check.message)
@@ -214,7 +214,7 @@ class Job:
         )  # fmt: skip
 
     def prove_prompt(self) -> str:
-        library = "\n\n".join((LEAN / name).read_text() for name in ("Core.lean", "Lemmas.lean", *(("Machine.lean", "MachineLemmas.lean") if self.language in MACHINE else ())))
+        library = "\n\n".join((LEAN / name).read_text() for name in ("Core.lean", "Lemmas.lean", *(("Machine.lean", "MachineLemmas.lean") if self.language in MACHINE else ()), *(("While.lean",) if "whileStep" in self.statement() or "NL.recur" in self.statement() else ())))
         examples = "\n\n".join((HERE / "prompts" / name).read_text().rstrip() for name in ("examples.md", *(("examples_machine.md",) if self.language in MACHINE else ())))
         return (HERE / "prompts" / "prove.md").read_text().format(
             language=LABEL[self.language], fence=self.language, rewrite=self.accepted().rstrip(),

@@ -35,9 +35,9 @@ class WorkerError(Exception):
 class Worker:
     """One process that runs real code. It gets a small environment and no secrets."""
 
-    def __init__(self, language: str, cwd: Path) -> None:
+    def __init__(self, language: str, cwd: Path, python: str = sys.executable) -> None:
         script = {
-            "python": lambda: [sys.executable, "-m", "nightlemma.workers.worker"],
+            "python": lambda: [python, "-m", "nightlemma.workers.worker"],
             "typescript": lambda: ["node", str(HERE / "workers" / "worker.mjs")],
             "java": lambda: ["java", "-cp", str(java.classes()), "Worker"],
             "cpp": lambda: [sys.executable, "-m", "nightlemma.workers.cpp_worker"],
@@ -169,6 +169,17 @@ class Project:
         lines = file["text"].splitlines(keepends=True)
         return "".join(lines[: before.lineno - 1]) + rewrite.strip() + "\n" + "".join(lines[before.end_lineno :])
 
+    def runner(self, target: str, work: Path) -> Runner:
+        return Runner(self, target, work)
+
+    def passes_through(self, target: str, text: str | None) -> set[str]:
+        """The parameters whose own list or dictionary the result may contain. Only Python in a big repo is looked at so far."""
+        return set()
+
+    def own_tests(self, target: str, text: str) -> str | None:
+        """What the repo's own tests say about a changed file: None when they pass. Small projects have none besides the recorded inputs."""
+        return None
+
     def cases(self) -> Any:
         """The project's own input generators."""
         if self._cases is None:
@@ -198,7 +209,7 @@ class Runner:
         fn = next(f for f in self.module["fns"] if f["name"] == target)
         self.types = [t for _, t in fn["params"]]
         self.ret = fn["ret"]
-        self.worker = Worker(project.targets[target]["language"], project.root)
+        self.worker = Worker(project.targets[target]["language"], project.root, getattr(project, "python", sys.executable))
         self.count = 0
         self.oracle_ready = False
         self.load("old", None)

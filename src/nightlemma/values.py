@@ -38,6 +38,8 @@ def plain(value: Any, t: Type, structs: dict[str, list[list[Any]]]) -> Any:
         return value
     if t == "float":
         return float(value)
+    if t == "ZZ":
+        return 0
     if isinstance(t, str):
         expected = {"bool": bool, "str": str}.get(t, int)
         if not isinstance(value, expected) or (expected is int and isinstance(value, bool)):
@@ -47,8 +49,9 @@ def plain(value: Any, t: Type, structs: dict[str, list[list[Any]]]) -> Any:
         return value
     if t[0] == "opt":
         return None if value is None else plain(value, t[1], structs)
-    if t[0] == "list":
-        return [plain(v, t[1], structs) for v in value]
+    if t[0] in ("list", "seq"):
+        items = [plain(v, t[1], structs) for v in value]
+        return tuple(items) if t[0] == "seq" else items
     if t[0] == "tuple":
         return tuple(plain(v, part, structs) for v, part in zip(value, t[1:], strict=True))
     if t[0] == "dict":
@@ -66,13 +69,15 @@ def ser(value: Any, t: Type, structs: dict[str, list[list[Any]]]) -> str:
         return "f:nan" if math.isnan(value) else f"f:{float_bits(value)}"
     if t == "int" or (isinstance(t, str) and t in MACHINE):
         return f"i:{value}"
+    if t == "ZZ":
+        return "u"
     if t == "bool":
         return "b:1" if value else "b:0"
     if t == "str":
         return f"s:{len(value.encode())}:{value}"
     if t[0] == "opt":
         return "N" if value is None else "S" + ser(value, t[1], structs)
-    if t[0] == "list":
+    if t[0] in ("list", "seq"):
         return "[" + ",".join(ser(v, t[1], structs) for v in value) + "]"
     if t[0] == "tuple":
         parts = [ser(v, part, structs) for v, part in zip(value, t[1:], strict=True)]
@@ -91,13 +96,15 @@ def lean_value(value: Any, t: Type, structs: dict[str, list[list[Any]]]) -> str:
         return f"(Float.ofBits {float_bits(value)})"
     if t == "int" or (isinstance(t, str) and t in MACHINE):
         return f"({value} : {lean_type(t)})"
+    if t == "ZZ":
+        return "()"
     if t == "bool":
         return "true" if value else "false"
     if t == "str":
         return lean_string(value)
     if t[0] == "opt":
         return "none" if value is None else f"(some {lean_value(value, t[1], structs)})"
-    if t[0] == "list":
+    if t[0] in ("list", "seq"):
         return "[" + ", ".join(lean_value(v, t[1], structs) for v in value) + "]"
     if t[0] == "tuple":
         return "(" + ", ".join(lean_value(v, part, structs) for v, part in zip(value, t[1:], strict=True)) + ")"

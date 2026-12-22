@@ -14,7 +14,7 @@ from typing import Any
 from .codec import decode
 from .gate import lean_env
 from .interp import Interpreter
-from .lean import ident, lean_string
+from .lean import error_term, ident, lean_string
 from .project import Runner
 from .values import Failed, concrete_type, lean_value, ser
 
@@ -37,6 +37,8 @@ def compare(runner: Runner, slot: str, module: dict[str, Any], cases: list[list[
         run = Interpreter(module, runner.oracle)
         model = ser(run.run(runner.decode_args(case)), runner.ret, runner.structs)
         runs.append(run)
+        if model == "E:other:fraction":
+            real = model  # a negative power, which the theorem leaves out
         texts.append(real)
         if real != model:
             problems.append(f"case {number}: the real function gave {real[:160]} but the shared form gave {model[:160]}")
@@ -75,7 +77,7 @@ def lean_check(runner: Runner, module: dict[str, Any], space: str, cases: list[l
 def _table(rows: dict[str, Any], t: Any, runner: Runner, fails: bool = False) -> str:
     def answer(value: Any) -> str:
         if isinstance(value, Failed):
-            return f"(.error .{value.kind})"
+            return f"(.error {error_term(value.kind)})"
         text = lean_value(value, t, runner.structs)
         return f"(.ok {text})" if fails else text
 

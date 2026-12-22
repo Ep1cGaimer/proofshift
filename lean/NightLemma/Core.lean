@@ -23,6 +23,10 @@ inductive Err where
   | ub
   /-- Java used `null` as an object (`NullPointerException`). -/
   | null
+  /-- The program never ends. -/
+  | diverge
+  /-- Any other exception, by the name of its class. -/
+  | other (name : String)
   deriving DecidableEq, Repr
 
 abbrev Res := Except Err
@@ -176,6 +180,49 @@ def pyEnum (xs : List α) : List (Int × α) := xs.zipIdx.map (fun p => ((p.2 : 
 
 /-- Python `sum` on integers. -/
 def sumInt (xs : List Int) : Int := xs.foldl (· + ·) 0
+
+/-- Python `xs * n`. -/
+def pyRepeat (xs : List α) (n : Int) : List α := (List.replicate n.toNat xs).flatten
+
+/-- Python `xs.pop()`: the list without its last item, and the item. -/
+def pyPop (xs : List α) : Res (List α × α) :=
+  match xs.getLast? with
+  | some x => .ok (xs.dropLast, x)
+  | none => .error .index
+
+/-- Python `xs.pop(0)`: the list without its first item, and the item. -/
+def pyPopFirst : List α → Res (List α × α)
+  | [] => .error .index
+  | x :: xs => .ok (xs, x)
+
+/-- Python `xs.insert(i, x)`. -/
+def pyInsert (xs : List α) (i : Int) (x : α) : List α := xs.take (pyBound xs.length i) ++ x :: xs.drop (pyBound xs.length i)
+
+/-- Python `a ** b` on integers. A negative power gives a fraction, which no type here holds. The theorem leaves those inputs out. -/
+def pyPow (a b : Int) : Res Int := if b < 0 then .error (.other "fraction") else .ok (a ^ b.toNat)
+
+/-- Python `a << b`. -/
+def pyShl (a b : Int) : Res Int := if b < 0 then .error .value else .ok (a * 2 ^ b.toNat)
+
+/-- Python `a >> b`. -/
+def pyShr (a b : Int) : Res Int := if b < 0 then .error .value else .ok (Int.fdiv a (2 ^ b.toNat))
+
+/-- Python `any(p(x) for x in xs)` when the test can fail. It stops at the first true one. -/
+def anyR (p : α → Res Bool) : List α → Res Bool
+  | [] => .ok false
+  | x :: xs => do
+    let found ← p x
+    if found then pure true else anyR p xs
+
+/-- Python `all(p(x) for x in xs)` when the test can fail. It stops at the first false one. -/
+def allR (p : α → Res Bool) : List α → Res Bool
+  | [] => .ok true
+  | x :: xs => do
+    let holds ← p x
+    if holds then allR p xs else pure false
+
+/-- Python `sorted` on integers. -/
+def sortedInts (xs : List Int) : List Int := xs.mergeSort (fun a b => decide (a ≤ b))
 
 /-- Python `sorted` on strings, by code point. -/
 def sortedStr (xs : List String) : List String := xs.mergeSort (fun a b => decide (a ≤ b))

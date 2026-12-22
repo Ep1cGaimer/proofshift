@@ -10,8 +10,10 @@ import gc
 import importlib
 import json
 import re
+import signal
 import sys
 import time
+import types
 from pathlib import Path
 from typing import Any
 
@@ -29,7 +31,32 @@ def failure(error: Exception) -> dict[str, str]:
     for types, kind in KINDS:
         if isinstance(error, types):
             return {"err": kind}
+    if NAMED and not isinstance(error, (RecursionError, MemoryError)):
+        return {"err": f"other:{type(error).__name__}"}
     return {"crash": f"{type(error).__name__}: {error}"[:300]}
+
+
+# In a big repo, errors that aren't one of the four kinds go by the name of their class.
+NAMED = False
+
+
+def shared_parts(result: Any, args: list[Any]) -> list[str]:
+    """Which lists and dictionaries inside the result are the very objects that were passed in, and where."""
+
+    def parts(value: Any, path: str) -> list[tuple[str, Any]]:
+        found = [(path, value)] if isinstance(value, (list, dict)) else []
+        if isinstance(value, (list, tuple)):
+            for i, item in enumerate(value):
+                if isinstance(item, (list, tuple, dict)):
+                    found += parts(item, f"{path}.{i}")
+        elif isinstance(value, dict):
+            for key, item in value.items():
+                if isinstance(item, (list, tuple, dict)):
+                    found += parts(item, f"{path}.{key}")
+        return found
+
+    given = {id(v): p for i, a in enumerate(args) for p, v in reversed(parts(a, str(i)))}
+    return sorted(f"{p}={given[id(v)]}" for p, v in parts(result, "result") if id(v) in given)
 
 
 class Slot:
@@ -68,14 +95,68 @@ class Slot:
             result = self.function(*args)
         except Exception as error:  # the kind of failure is the answer
             return failure(error)
-        if [encode(a, t, self.structs) for a, t in zip(args, self.types, strict=True)] != wire:
+        if [encode(a, t, self.structs, strict=True) for a, t in zip(args, self.types, strict=True)] != wire:
             return {"crash": "the function changed its arguments"}
-        return {"ok": encode(result, self.ret, self.structs)}
+        answer = {"ok": encode(result, self.ret, self.structs, strict=True)}
+        if NAMED:
+            answer["shared"] = shared_parts(result, args)
+        return answer
+
+
+class TooLong(BaseException):
+    pass
+
+
+def too_long(*_: Any) -> None:
+    raise TooLong
+
+
+class RepoSlot(Slot):
+    """One version of one module of a big package. Its text runs in a fresh module; everything it imports is the package's own."""
+
+    def __init__(self, request: dict[str, Any]) -> None:
+        global NAMED
+        NAMED = True
+        sys.set_int_max_str_digits(0)
+        if request["root"] not in sys.path:
+            sys.path.insert(0, request["root"])
+        importlib.import_module(request["package"])
+        module = importlib.import_module(request["module"])
+        fresh = types.ModuleType(module.__name__)
+        fresh.__dict__.update({k: v for k, v in module.__dict__.items() if k.startswith("__")})
+        exec(compile(request["text"], module.__file__ or "module", "exec"), fresh.__dict__)  # noqa: S102 - the code under test
+        self.structs = request["structs"]
+        self.types = request["types"]
+        self.ret = request["ret"]
+        self.function = getattr(fresh, request["target"])
+        self.limit = 0.0
+
+    def call(self, wire: list[Any]) -> dict[str, Any]:
+        """Some inputs that no caller would give make a function run for ever, so a call can have a time limit."""
+        if not self.limit:
+            return super().call(wire)
+        signal.setitimer(signal.ITIMER_REAL, self.limit)
+        try:
+            return super().call(wire)
+        except TooLong:
+            return {"crash": f"no answer after {self.limit} s"}
+        finally:
+            signal.setitimer(signal.ITIMER_REAL, 0)
+
+    def build(self, name: str, fields: dict[str, Any]) -> Any:
+        if name == "ZZ":
+            return importlib.import_module("sympy.polys.domains").ZZ
+        return super().build(name, fields)
 
 
 class Oracle:
     def __init__(self, request: dict[str, Any]) -> None:
         self.space = {name: importlib.import_module(name) for name in request["imports"]}
+        if request.get("space"):
+            sys.path.insert(0, request["dir"])
+            for name, where in request["space"].items():
+                module, _, attribute = where.partition(":")
+                self.space[name] = getattr(importlib.import_module(module), attribute) if attribute else importlib.import_module(module)
         self.specs = {}
         for spec in request["externs"]:
             source = re.sub(r"\$(\d)", r"arg\1", spec["pattern"])
@@ -91,7 +172,7 @@ class Oracle:
             function, types, ret = self.builtin(name, len(wire))
             args = [decode(v, t, {}) for v, t in zip(wire, types, strict=True)]
         try:
-            return {"ok": encode(function(*args), ret, {})}
+            return {"ok": encode(function(*args), ret, {}, strict=True)}
         except Exception as error:
             return failure(error)
 
@@ -147,19 +228,24 @@ def main() -> None:
     oracle: Oracle | None = None
     out = sys.stdout
     sys.stdout = sys.stderr
+    sys.set_int_max_str_digits(0)
     for line in sys.stdin:
         request = json.loads(line)
         try:
             kind = request["op"]
             answer: Any
             if kind == "load":
-                slots[request["slot"]] = Slot(request)
+                slots[request["slot"]] = RepoSlot(request) if "module" in request else Slot(request)
                 answer = True
             elif kind == "oracle":
                 oracle = Oracle(request)
                 answer = True
             elif kind == "calls":
-                answer = [slots[request["slot"]].call(c) for c in request["cases"]]
+                slot = slots[request["slot"]]
+                if isinstance(slot, RepoSlot):
+                    slot.limit = request.get("limit", 0.0)
+                    signal.signal(signal.SIGALRM, too_long)
+                answer = [slot.call(c) for c in request["cases"]]
             elif kind == "ask":
                 assert oracle is not None
                 answer = oracle.ask(request["name"], request["args"])

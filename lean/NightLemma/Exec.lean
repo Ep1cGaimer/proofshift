@@ -16,6 +16,7 @@ export Ser (ser)
 def serFloat (x : Float) : String := if x.isNaN then "f:nan" else s!"f:{x.toBits.toNat}"
 
 instance : Ser Float := ⟨serFloat⟩
+instance : Ser Unit := ⟨fun _ => "u"⟩
 instance : Ser Int := ⟨fun i => s!"i:{i}"⟩
 instance : Ser Int32 := ⟨fun i => s!"i:{i.toInt}"⟩
 instance : Ser Int64 := ⟨fun i => s!"i:{i.toInt}"⟩
@@ -35,6 +36,8 @@ def errName : Err → String
   | .undef => "undef"
   | .ub => "ub"
   | .null => "null"
+  | .diverge => "diverge"
+  | .other name => "other:" ++ name
 
 instance [Ser α] : Ser (Res α) := ⟨fun | .ok x => ser x | .error e => "E:" ++ errName e⟩
 
