@@ -1,0 +1,15 @@
+{
+ "target": "cross_entropy_loss",
+ "language": "python",
+ "origin": "torch.jit._shape_functions",
+ "stage": "done",
+ "outcome": "not supported",
+ "proof_gate": true,
+ "style": "rewrite_plain",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [],
+ "why": "the original fails on every input that could be timed"
+}

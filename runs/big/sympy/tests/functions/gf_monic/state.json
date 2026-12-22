@@ -1,0 +1,42 @@
+{
+ "target": "gf_monic",
+ "language": "python",
+ "origin": "sympy.polys.galoistools",
+ "stage": "done",
+ "outcome": "accepted without proof",
+ "proof_gate": false,
+ "style": "rewrite_plain",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [
+  {
+   "number": 1,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "01-rewrite.py",
+   "at": "2026-12-22T08:58:47+00:00",
+   "ok": true,
+   "stage": "timing",
+   "message": "2.04 times as fast (95% range 2.04 to 2.06)",
+   "timing": {
+    "old_ms": 0.04041,
+    "new_ms": 0.01973,
+    "speedup": 2.045,
+    "low": 2.039,
+    "high": 2.055,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 2.7
+  }
+ ],
+ "scout": {
+  "ms": 0.02771,
+  "tests": 150
+ },
+ "rewrite": 1,
+ "why": ""
+}

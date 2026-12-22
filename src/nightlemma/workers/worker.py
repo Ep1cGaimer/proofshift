@@ -6,12 +6,14 @@ they can be timed side by side.
 
 from __future__ import annotations
 
+import atexit
 import gc
 import importlib
 import json
 import re
 import signal
 import sys
+import tempfile
 import time
 import types
 from pathlib import Path
@@ -124,7 +126,11 @@ class RepoSlot(Slot):
         module = importlib.import_module(request["module"])
         fresh = types.ModuleType(module.__name__)
         fresh.__dict__.update({k: v for k, v in module.__dict__.items() if k.startswith("__")})
-        exec(compile(request["text"], module.__file__ or "module", "exec"), fresh.__dict__)  # noqa: S102 - the code under test
+        # The text gets a file of its own, because some code reads its own source: TorchScript compiles functions from it.
+        with tempfile.NamedTemporaryFile("w", suffix=".py", prefix=f"{Path(module.__file__ or 'module').stem}-", delete=False) as file:
+            file.write(request["text"])
+        atexit.register(Path(file.name).unlink, missing_ok=True)
+        exec(compile(request["text"], file.name, "exec"), fresh.__dict__)  # noqa: S102 - the code under test
         self.structs = request["structs"]
         self.types = request["types"]
         self.ret = request["ret"]

@@ -1,0 +1,42 @@
+{
+ "target": "gf_div",
+ "language": "python",
+ "origin": "sympy.polys.galoistools",
+ "stage": "done",
+ "outcome": "accepted without proof",
+ "proof_gate": false,
+ "style": "rewrite_plain",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [
+  {
+   "number": 1,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "01-rewrite.py",
+   "at": "2026-12-22T08:46:54+00:00",
+   "ok": true,
+   "stage": "timing",
+   "message": "2.44 times as fast (95% range 2.43 to 2.46)",
+   "timing": {
+    "old_ms": 0.10307,
+    "new_ms": 0.04212,
+    "speedup": 2.44,
+    "low": 2.426,
+    "high": 2.463,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 2.22
+  }
+ ],
+ "scout": {
+  "ms": 0.10039,
+  "tests": 150
+ },
+ "rewrite": 1,
+ "why": ""
+}

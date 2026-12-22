@@ -1,0 +1,41 @@
+{
+ "target": "_gf_pow_pnm1d2",
+ "language": "python",
+ "origin": "sympy.polys.galoistools",
+ "stage": "rewrite",
+ "outcome": null,
+ "proof_gate": true,
+ "style": "rewrite_plain",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [
+  {
+   "number": 1,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "01-rewrite.py",
+   "at": "2026-12-22T10:28:05+00:00",
+   "ok": false,
+   "stage": "translation",
+   "message": "line 1086: this call is not supported; use a function from this file or a listed outside function [isinstance(g[0], int)]",
+   "timing": {
+    "old_ms": 1.35243,
+    "new_ms": 0.81612,
+    "speedup": 1.658,
+    "low": 1.634,
+    "high": 1.671,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 1.84
+  }
+ ],
+ "scout": {
+  "ms": 2.70625,
+  "tests": 150
+ },
+ "why": ""
+}

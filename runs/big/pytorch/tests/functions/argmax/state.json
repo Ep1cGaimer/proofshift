@@ -1,0 +1,19 @@
+{
+ "target": "argmax",
+ "language": "python",
+ "origin": "torch.jit._shape_functions",
+ "stage": "done",
+ "outcome": "no faster rewrite",
+ "proof_gate": false,
+ "style": "rewrite_plain",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [],
+ "scout": {
+  "ms": 0.00171,
+  "tests": 13
+ },
+ "why": "the model stopped: A thin wrapper around _reduce_along_dim. Inlining that needs more lines than the original has, and the check fails on any change in the number of lines of this file (TorchScript then reads the later functions at the wrong place)."
+}

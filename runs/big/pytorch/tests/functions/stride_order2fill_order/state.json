@@ -1,0 +1,42 @@
+{
+ "target": "stride_order2fill_order",
+ "language": "python",
+ "origin": "torch._inductor.ir",
+ "stage": "done",
+ "outcome": "accepted without proof",
+ "proof_gate": false,
+ "style": "rewrite_plain",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [
+  {
+   "number": 1,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "01-rewrite.py",
+   "at": "2026-12-22T09:55:46+00:00",
+   "ok": true,
+   "stage": "timing",
+   "message": "1.16 times as fast (95% range 1.14 to 1.17)",
+   "timing": {
+    "old_ms": 0.00214,
+    "new_ms": 0.00184,
+    "speedup": 1.16,
+    "low": 1.14,
+    "high": 1.169,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 32.11
+  }
+ ],
+ "scout": {
+  "ms": 0.00215,
+  "tests": 10
+ },
+ "rewrite": 1,
+ "why": ""
+}

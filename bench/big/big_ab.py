@@ -49,8 +49,12 @@ def open_repo(which: str, side: str) -> Repo:
     repo = OPEN[which](tree(which, "tests" if side == "tests" else "start"))
     if side == "proof":
         repo.test_tree = tree(which, "spare")
+    else:
+        repo.typed_by = OPEN[which](tree(which, "start"))
     for row in rows(which):
         repo.add_target(f"{row['module']}:{row['name']}")
+        if repo.typed_by:
+            repo.typed_by.add_target(f"{row['module']}:{row['name']}")
     return repo
 
 
@@ -71,7 +75,7 @@ def desk(which: str, side: str, folder: Path, targets: list[str]) -> None:
     (folder / "crew").write_text(DESK.format(help=usage, python=sys.executable, script=HERE / "big_ab.py", repo=which, side=side))
     (folder / "crew").chmod(0o755)
     names = {"repo": {"sympy": "SymPy", "pytorch": "PyTorch"}[which], "count": len(rows(which)), "desk": folder.resolve(), "tries": REWRITES, "proofs": PROOFS, "tree": tree(which, "tests"), "python": f"PYTHONPATH={tree(which, 'tests')} {PYTHON}"}
-    (folder / "task.md").write_text((HERE / "prompts" / ("rewriter.md" if side == "tests" else "prover.md")).read_text().format(**names))
+    (folder / "task.md").write_text((HERE / "prompts" / ("rewriter.md" if side == "tests" else "prover.md")).read_text().format(**names) + ((HERE / "prompts" / "supported.md").read_text() if side == "proof" else ""))
     if targets:
         (folder / "functions.txt").write_text("\n".join(targets) + "\n")
 

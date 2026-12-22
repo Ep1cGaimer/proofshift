@@ -1,0 +1,19 @@
+{
+ "target": "numel",
+ "language": "python",
+ "origin": "torch.jit._shape_functions",
+ "stage": "done",
+ "outcome": "no faster rewrite",
+ "proof_gate": true,
+ "style": "rewrite_plain",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [],
+ "scout": {
+  "ms": 0.00257,
+  "tests": 80
+ },
+ "why": "the model stopped: math.prod would be faster, but TorchScript cannot compile it, and this file is compiled at import (numel through nonzero_upper_bound and view). The plain loop is otherwise about as fast as it gets in five lines."
+}

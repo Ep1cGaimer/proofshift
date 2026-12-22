@@ -1,0 +1,41 @@
+{
+ "target": "unary",
+ "language": "python",
+ "origin": "torch.jit._shape_functions",
+ "stage": "done",
+ "outcome": "no faster rewrite",
+ "proof_gate": false,
+ "style": "rewrite_plain",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [
+  {
+   "number": 1,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "01-rewrite.py",
+   "at": "2026-12-22T11:04:29+00:00",
+   "ok": false,
+   "stage": "timing",
+   "message": "0.85 times as fast (95% range 0.84 to 0.89); the low end must reach 1.10",
+   "timing": {
+    "old_ms": 0.00138,
+    "new_ms": 0.00164,
+    "speedup": 0.848,
+    "low": 0.84,
+    "high": 0.89,
+    "rounds": 21,
+    "faster": false
+   },
+   "check_seconds": 58.98
+  }
+ ],
+ "scout": {
+  "ms": 0.00204,
+  "tests": 34
+ },
+ "why": "the model stopped: It only calls _copy. A comprehension keeps the output shape in symbolic shape analysis but gave 0.85 times against the accepted _copy (list(self)), which is fast but loses that shape."
+}

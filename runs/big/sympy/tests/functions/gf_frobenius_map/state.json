@@ -1,0 +1,42 @@
+{
+ "target": "gf_frobenius_map",
+ "language": "python",
+ "origin": "sympy.polys.galoistools",
+ "stage": "done",
+ "outcome": "accepted without proof",
+ "proof_gate": false,
+ "style": "rewrite_plain",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [
+  {
+   "number": 1,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "01-rewrite.py",
+   "at": "2026-12-22T10:08:19+00:00",
+   "ok": true,
+   "stage": "timing",
+   "message": "1.78 times as fast (95% range 1.78 to 1.79)",
+   "timing": {
+    "old_ms": 0.27598,
+    "new_ms": 0.15487,
+    "speedup": 1.781,
+    "low": 1.777,
+    "high": 1.794,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 2.0
+  }
+ ],
+ "scout": {
+  "ms": 0.31864,
+  "tests": 150
+ },
+ "rewrite": 1,
+ "why": ""
+}

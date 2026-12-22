@@ -1,0 +1,83 @@
+{
+ "target": "dup_trunc",
+ "language": "python",
+ "origin": "sympy.polys.densetools",
+ "stage": "done",
+ "outcome": "no faster rewrite",
+ "proof_gate": true,
+ "style": "rewrite_plain",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [
+  {
+   "number": 1,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "01-rewrite.py",
+   "at": "2026-12-22T09:03:35+00:00",
+   "ok": false,
+   "stage": "timing",
+   "message": "1.09 times as fast (95% range 1.08 to 1.11); the low end must reach 1.10",
+   "timing": {
+    "old_ms": 0.01362,
+    "new_ms": 0.01245,
+    "speedup": 1.093,
+    "low": 1.078,
+    "high": 1.107,
+    "rounds": 21,
+    "faster": false
+   },
+   "check_seconds": 1.93
+  },
+  {
+   "number": 2,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "02-rewrite.py",
+   "at": "2026-12-22T09:08:35+00:00",
+   "ok": false,
+   "stage": "timing",
+   "message": "0.82 times as fast (95% range 0.81 to 0.82); the low end must reach 1.10",
+   "timing": {
+    "old_ms": 0.01343,
+    "new_ms": 0.01639,
+    "speedup": 0.818,
+    "low": 0.814,
+    "high": 0.823,
+    "rounds": 21,
+    "faster": false
+   },
+   "check_seconds": 1.87
+  },
+  {
+   "number": 3,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "03-rewrite.py",
+   "at": "2026-12-22T09:18:25+00:00",
+   "ok": false,
+   "stage": "timing",
+   "message": "1.09 times as fast (95% range 1.09 to 1.10); the low end must reach 1.10",
+   "timing": {
+    "old_ms": 0.01338,
+    "new_ms": 0.01225,
+    "speedup": 1.093,
+    "low": 1.091,
+    "high": 1.099,
+    "rounds": 21,
+    "faster": false
+   },
+   "check_seconds": 1.83
+  }
+ ],
+ "scout": {
+  "ms": 0.01336,
+  "tests": 150
+ },
+ "why": "the model stopped: Refused at 1.09, 0.82 and 1.09: a real gain, but not reliably 10 percent on inputs this short."
+}

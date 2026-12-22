@@ -1,0 +1,19 @@
+{
+ "target": "view",
+ "language": "python",
+ "origin": "torch.jit._shape_functions",
+ "stage": "done",
+ "outcome": "no faster rewrite",
+ "proof_gate": false,
+ "style": "rewrite_plain",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [],
+ "scout": {
+  "ms": 0.01191,
+  "tests": 80
+ },
+ "why": "the model stopped: One line that calls infer_size_impl, which is already faster, and numel. An inlined version needs more lines than the original has, which the check cannot handle in this file."
+}

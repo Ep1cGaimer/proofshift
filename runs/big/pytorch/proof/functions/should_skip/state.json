@@ -1,0 +1,42 @@
+{
+ "target": "should_skip",
+ "language": "python",
+ "origin": "torch.jit._shape_functions",
+ "stage": "prove",
+ "outcome": null,
+ "proof_gate": true,
+ "style": "rewrite_plain",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [
+  {
+   "number": 1,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "01-rewrite.py",
+   "at": "2026-12-22T10:55:22+00:00",
+   "ok": true,
+   "stage": "timing",
+   "message": "2.50 times as fast (95% range 2.49 to 2.52)",
+   "timing": {
+    "old_ms": 0.0028,
+    "new_ms": 0.00112,
+    "speedup": 2.503,
+    "low": 2.492,
+    "high": 2.518,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 50.73
+  }
+ ],
+ "scout": {
+  "ms": 0.00289,
+  "tests": 48
+ },
+ "rewrite": 1,
+ "why": ""
+}

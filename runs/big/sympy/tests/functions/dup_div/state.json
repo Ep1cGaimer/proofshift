@@ -1,0 +1,63 @@
+{
+ "target": "dup_div",
+ "language": "python",
+ "origin": "sympy.polys.densearith",
+ "stage": "done",
+ "outcome": "accepted without proof",
+ "proof_gate": false,
+ "style": "rewrite_plain",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [
+  {
+   "number": 1,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "01-rewrite.py",
+   "at": "2026-12-22T09:58:12+00:00",
+   "ok": false,
+   "stage": "timing",
+   "message": "1.08 times as fast (95% range 1.08 to 1.09); the low end must reach 1.10",
+   "timing": {
+    "old_ms": 0.06822,
+    "new_ms": 0.06304,
+    "speedup": 1.08,
+    "low": 1.077,
+    "high": 1.088,
+    "rounds": 21,
+    "faster": false
+   },
+   "check_seconds": 1.59
+  },
+  {
+   "number": 2,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "02-rewrite.py",
+   "at": "2026-12-22T10:04:13+00:00",
+   "ok": true,
+   "stage": "timing",
+   "message": "1.22 times as fast (95% range 1.20 to 1.24)",
+   "timing": {
+    "old_ms": 0.069,
+    "new_ms": 0.05665,
+    "speedup": 1.216,
+    "low": 1.204,
+    "high": 1.235,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 1.76
+  }
+ ],
+ "scout": {
+  "ms": 0.25838,
+  "tests": 150
+ },
+ "rewrite": 2,
+ "why": ""
+}

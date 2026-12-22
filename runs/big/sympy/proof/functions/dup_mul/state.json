@@ -1,0 +1,41 @@
+{
+ "target": "dup_mul",
+ "language": "python",
+ "origin": "sympy.polys.densearith",
+ "stage": "rewrite",
+ "outcome": null,
+ "proof_gate": true,
+ "style": "rewrite_plain",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [
+  {
+   "number": 1,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "01-rewrite.py",
+   "at": "2026-12-22T08:40:36+00:00",
+   "ok": false,
+   "stage": "translation",
+   "message": "line 762: this call is not supported; use a function from this file or a listed outside function [half.to_bytes(w, 'big')]",
+   "timing": {
+    "old_ms": 0.09373,
+    "new_ms": 0.07065,
+    "speedup": 1.337,
+    "low": 1.311,
+    "high": 1.351,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 2.53
+  }
+ ],
+ "scout": {
+  "ms": 0.15589,
+  "tests": 150
+ },
+ "why": ""
+}

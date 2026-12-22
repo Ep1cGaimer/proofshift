@@ -1,0 +1,42 @@
+{
+ "target": "embedding",
+ "language": "python",
+ "origin": "torch.jit._shape_functions",
+ "stage": "done",
+ "outcome": "accepted without proof",
+ "proof_gate": false,
+ "style": "rewrite_plain",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [
+  {
+   "number": 1,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "01-rewrite.py",
+   "at": "2026-12-22T10:30:05+00:00",
+   "ok": true,
+   "stage": "timing",
+   "message": "1.16 times as fast (95% range 1.14 to 1.17)",
+   "timing": {
+    "old_ms": 0.00074,
+    "new_ms": 0.00064,
+    "speedup": 1.164,
+    "low": 1.14,
+    "high": 1.168,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 59.15
+  }
+ ],
+ "scout": {
+  "ms": 0.00084,
+  "tests": 9
+ },
+ "rewrite": 1,
+ "why": ""
+}

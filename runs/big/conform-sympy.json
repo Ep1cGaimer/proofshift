@@ -1297,6 +1297,18 @@
  },
  {
   "module": "sympy.polys.euclidtools",
+  "name": "dup_half_gcdex",
+  "loops": 0,
+  "functions": 1,
+  "calls": 47748,
+  "samples": 1,
+  "lines": 39,
+  "cases": 1,
+  "errors": 1,
+  "problems": []
+ },
+ {
+  "module": "sympy.polys.euclidtools",
   "name": "dup_inner_subresultants",
   "loops": 0,
   "functions": 10,
@@ -1305,6 +1317,18 @@
   "lines": 78,
   "cases": 150,
   "errors": 0,
+  "problems": []
+ },
+ {
+  "module": "sympy.polys.euclidtools",
+  "name": "dup_invert",
+  "loops": 0,
+  "functions": 12,
+  "calls": 46748,
+  "samples": 1,
+  "lines": 29,
+  "cases": 1,
+  "errors": 1,
   "problems": []
  },
  {
@@ -2135,6 +2159,19 @@
   "cases": 150,
   "errors": 0,
   "problems": []
+ },
+ {
+  "module": "sympy.polys.rootisolation",
+  "name": "dup_sturm",
+  "loops": 0,
+  "functions": 1,
+  "calls": 114,
+  "samples": 1,
+  "lines": 37,
+  "cases": 0,
+  "problems": [
+   "TypeError: 'NoneType' object is not subscriptable"
+  ]
  },
  {
   "module": "sympy.polys.series.ringpython",

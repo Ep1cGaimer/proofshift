@@ -1,0 +1,63 @@
+{
+ "target": "gf_rem",
+ "language": "python",
+ "origin": "sympy.polys.galoistools",
+ "stage": "done",
+ "outcome": "accepted without proof",
+ "proof_gate": false,
+ "style": "rewrite_plain",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [
+  {
+   "number": 1,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "01-rewrite.py",
+   "at": "2026-12-22T09:24:42+00:00",
+   "ok": false,
+   "stage": "timing",
+   "message": "1.02 times as fast (95% range 1.01 to 1.02); the low end must reach 1.10",
+   "timing": {
+    "old_ms": 0.09472,
+    "new_ms": 0.09266,
+    "speedup": 1.019,
+    "low": 1.013,
+    "high": 1.024,
+    "rounds": 21,
+    "faster": false
+   },
+   "check_seconds": 2.62
+  },
+  {
+   "number": 2,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "02-rewrite.py",
+   "at": "2026-12-22T09:55:18+00:00",
+   "ok": true,
+   "stage": "timing",
+   "message": "1.40 times as fast (95% range 1.38 to 1.40)",
+   "timing": {
+    "old_ms": 0.06072,
+    "new_ms": 0.04345,
+    "speedup": 1.395,
+    "low": 1.381,
+    "high": 1.402,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 1.94
+  }
+ ],
+ "scout": {
+  "ms": 0.11496,
+  "tests": 150
+ },
+ "rewrite": 2,
+ "why": ""
+}

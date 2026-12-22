@@ -1,0 +1,41 @@
+{
+ "target": "dup_inflate",
+ "language": "python",
+ "origin": "sympy.polys.densebasic",
+ "stage": "rewrite",
+ "outcome": null,
+ "proof_gate": true,
+ "style": "rewrite_plain",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [
+  {
+   "number": 1,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "01-rewrite.py",
+   "at": "2026-12-22T09:04:30+00:00",
+   "ok": false,
+   "stage": "translation",
+   "message": "line 1615: expected int, got list[int] [f]",
+   "timing": {
+    "old_ms": 0.01203,
+    "new_ms": 0.00448,
+    "speedup": 2.673,
+    "low": 2.666,
+    "high": 2.692,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 1.87
+  }
+ ],
+ "scout": {
+  "ms": 0.01208,
+  "tests": 150
+ },
+ "why": ""
+}

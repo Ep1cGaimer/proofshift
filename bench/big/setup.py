@@ -62,7 +62,7 @@ def sympy(root: Path | None = None) -> Repo:
     equal = [{"name": f"same{i}", "pattern": p, "args": ["int"], "ret": "int", "raises": False} for i, p in enumerate(("as_int($1)", "MPZ($1)", "K.convert($1)", "int(MPZ($1))"))]
     space = {"K": "sympy.polys.domains:ZZ", "ZZ": "sympy.polys.domains:ZZ", "invert": "sympy.external.gmpy:invert", "gcd": "sympy.external.gmpy:gcd", "math": "math",
              "igcd": "sympy.core.intfunc:igcd", "isqrt": "math:isqrt", "query": "sympy.polys.polyconfig:query", "prod": "math:prod"}  # fmt: skip
-    return Repo(root or HOME / "sympy", "sympy", HOME / "types" / "sympy", names=names, externs=externs, equal=equal, space=space, fixed={("sympy.external.gmpy", "GROUND_TYPES"): "python"}, python=PYTHON, known_failures=known("sympy"))
+    return Repo(root or HOME / "sympy", "sympy", HOME / "types" / "sympy", names=names, externs=externs, equal=equal, space=space, fixed={("sympy.external.gmpy", "GROUND_TYPES"): "python"}, python=PYTHON, tests={"sympy.ntheory.residue_ntheory": ["sympy/ntheory/tests/test_residue.py"]}, known_failures=known("sympy"))
 
 
 def pytorch(root: Path | None = None) -> Repo:
@@ -72,6 +72,11 @@ def pytorch(root: Path | None = None) -> Repo:
         "torch.jit._shape_functions": [shapes],
         "torch._functorch._aot_autograd.codegen": ["functorch/test_codegen_runtime_wrapper.py", "functorch/test_codegen_dedup.py", "functorch/test_codegen_debug_assert.py"],
         "torch._inductor.cpp_builder": ["inductor/test_cpp_builder.py"],
+        # No test file is named after these, so they get small ones whose runs reached the function.
+        "torch._inductor.ir": ["inductor/test_compile.py"],
+        "torch._inductor.utils": ["inductor/test_compile.py"],
+        "torch._inductor.runtime.triton_heuristics": ["inductor/test_template_heuristics_registry.py"],
+        "torch.distributed._local_tensor": ["distributed/test_local_tensor.py"],
     }
     checkout = HOME / "pytorch" / "test"
     repo = Repo(root or HOME / "trees" / "pytorch-start", "torch", HOME / "types" / "pytorch", names={}, externs=TEXT, python=PYTHON, tests=tests, known_failures=known("pytorch"), extra_path=[str(HERE), str(HERE / "shims"), str(checkout)])

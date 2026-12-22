@@ -93,3 +93,22 @@ and is reported first.
   running time, memory, recursion depth, and what happens when a caller passes other types.
 - The check on handed-back lists is a separate program, not part of the Lean proof.
 - While the adapter was built, trial rewrites were made by hand for `dup_sub`, `dup_strip`, `gf_monic` and `_af_invert`. No proof was tried.
+
+## Changes after the first run had started
+
+- **Crash in the test bench, SymPy.** The bench read every function's types from the growing tree. After the rewriter had put in code that the
+  adapter can't read, functions that call that code crashed the bench before a try was counted. Types now come from the untouched tree. The first session had
+  ended by then with 46 of 60 functions closed, so a second session with fresh context did the last 14, with the first one's drafts at hand.
+- **Wrong test file, SymPy.** `residue_ntheory.py` has no test file of its own name, so the bench ran the whole suite and stopped at a test that fails on the
+  untouched code as well. It now runs `test_residue.py`. The three tries that this cost `_discrete_log_is_smooth` were given back; they are kept in its
+  `state.json` under `set_aside`.
+- **Source lines, PyTorch.** TorchScript reads a function's source from disk, and the bench ran new text under the old file's name. So versions with another number of
+  lines failed there with a source mismatch. The rewriter worked around it by keeping the number of lines. The bench now gives new text a file of its own. No function
+  ended without a version because of this, as far as the rewriter's report shows.
+- **PyTorch's list** grew from 41 to 45 functions once the rest of its test files had been run, before its first rewrite. `cross_entropy_loss` was dropped at the start,
+  because the original raises on every input that could be timed. PyTorch's distributed tests were left out of the recording from the middle on: they used up the memory.
+- **For the provers**, a list of what the adapter can read (`prompts/supported.md`) was added to the prompt before the first proof, because 28 of the 80 accepted changes use Python
+  that it can't read.
+- **A finding of the PyTorch rewriter after it was done.** It says that its accepted `_copy` (`return list(self)`) gives the same values and still harms PyTorch: TorchScript's
+  shape analysis can't look through that call. The judge as planned compares values and would miss this. So `torch_analysis.py` was added to the judge: it compares what the
+  shape analysis finds with the old and with the new file. It counts for both sides, and it is shown apart from the planned verdicts.

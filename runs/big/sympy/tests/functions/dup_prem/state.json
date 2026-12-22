@@ -1,0 +1,42 @@
+{
+ "target": "dup_prem",
+ "language": "python",
+ "origin": "sympy.polys.densearith",
+ "stage": "done",
+ "outcome": "accepted without proof",
+ "proof_gate": false,
+ "style": "rewrite_plain",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [
+  {
+   "number": 1,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "01-rewrite.py",
+   "at": "2026-12-22T08:54:44+00:00",
+   "ok": true,
+   "stage": "timing",
+   "message": "1.14 times as fast (95% range 1.14 to 1.16)",
+   "timing": {
+    "old_ms": 3.23071,
+    "new_ms": 2.81828,
+    "speedup": 1.143,
+    "low": 1.14,
+    "high": 1.156,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 2.39
+  }
+ ],
+ "scout": {
+  "ms": 3.27399,
+  "tests": 150
+ },
+ "rewrite": 1,
+ "why": ""
+}

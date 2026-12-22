@@ -384,6 +384,7 @@ class Repo:
         self.tests = tests or {}
         self.known_failures = known_failures or []
         self.extra_path = extra_path or []
+        self.typed_by: Repo | None = None  # the code to take a target's types from, when this tree holds changes nobody can model
         self.test_home: Path | None = None  # where the tests are, when that isn't the tree itself
         self.test_flags: list[str] = []
         self.config: dict[str, Any] = {"targets": []}
@@ -466,6 +467,8 @@ class Repo:
 
     def translate(self, target: str, text: str | None = None) -> dict[str, Any]:
         module = self.targets[target]["module"]
+        if self.typed_by is not None and text is None:
+            return self.typed_by.translate(target)
         try:
             program = RepoProgram(self, module, text)
             here = program.module(module)
@@ -490,6 +493,8 @@ class Repo:
         """Put the change into the tree and run the test file that belongs to this module. The change stays only when they pass."""
         path = self.test_tree / self.targets[target]["file"]
         files = self.test_files(target)
+        if not files:
+            return None  # without a name, pytest would run everything
         with (self.test_tree / ".lock").open("w") as lock:
             fcntl.flock(lock, fcntl.LOCK_EX)
             return self.try_tests(path, files, text)

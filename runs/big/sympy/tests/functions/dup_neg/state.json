@@ -1,0 +1,19 @@
+{
+ "target": "dup_neg",
+ "language": "python",
+ "origin": "sympy.polys.densearith",
+ "stage": "done",
+ "outcome": "no faster rewrite",
+ "proof_gate": false,
+ "style": "rewrite_plain",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [],
+ "scout": {
+  "ms": 0.00579,
+  "tests": 150
+ },
+ "why": "the model stopped: The original is a bare comprehension; the per-domain dispatch alone costs more than anything left to save."
+}

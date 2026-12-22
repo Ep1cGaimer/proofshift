@@ -1,0 +1,42 @@
+{
+ "target": "dup_diff",
+ "language": "python",
+ "origin": "sympy.polys.densetools",
+ "stage": "done",
+ "outcome": "accepted without proof",
+ "proof_gate": false,
+ "style": "rewrite_plain",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [
+  {
+   "number": 1,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "01-rewrite.py",
+   "at": "2026-12-22T09:03:53+00:00",
+   "ok": true,
+   "stage": "timing",
+   "message": "3.57 times as fast (95% range 3.49 to 3.63)",
+   "timing": {
+    "old_ms": 0.04247,
+    "new_ms": 0.01199,
+    "speedup": 3.574,
+    "low": 3.494,
+    "high": 3.627,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 2.17
+  }
+ ],
+ "scout": {
+  "ms": 0.04367,
+  "tests": 150
+ },
+ "rewrite": 1,
+ "why": ""
+}

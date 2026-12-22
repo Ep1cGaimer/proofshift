@@ -1,0 +1,42 @@
+{
+ "target": "_all_elements_same",
+ "language": "python",
+ "origin": "torch.distributed._local_tensor",
+ "stage": "done",
+ "outcome": "accepted without proof",
+ "proof_gate": false,
+ "style": "rewrite_plain",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [
+  {
+   "number": 1,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "01-rewrite.py",
+   "at": "2026-12-22T09:54:22+00:00",
+   "ok": true,
+   "stage": "timing",
+   "message": "1.89 times as fast (95% range 1.88 to 1.91)",
+   "timing": {
+    "old_ms": 0.00637,
+    "new_ms": 0.00335,
+    "speedup": 1.894,
+    "low": 1.878,
+    "high": 1.911,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 7.86
+  }
+ ],
+ "scout": {
+  "ms": 0.00637,
+  "tests": 78
+ },
+ "rewrite": 1,
+ "why": ""
+}

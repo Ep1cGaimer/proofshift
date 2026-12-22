@@ -1,0 +1,41 @@
+{
+ "target": "gf_trunc",
+ "language": "python",
+ "origin": "sympy.polys.galoistools",
+ "stage": "done",
+ "outcome": "no faster rewrite",
+ "proof_gate": true,
+ "style": "rewrite_plain",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [
+  {
+   "number": 1,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "01-rewrite.py",
+   "at": "2026-12-22T09:06:29+00:00",
+   "ok": false,
+   "stage": "timing",
+   "message": "1.05 times as fast (95% range 1.03 to 1.07); the low end must reach 1.10",
+   "timing": {
+    "old_ms": 0.00598,
+    "new_ms": 0.00572,
+    "speedup": 1.053,
+    "low": 1.029,
+    "high": 1.071,
+    "rounds": 21,
+    "faster": false
+   },
+   "check_seconds": 2.01
+  }
+ ],
+ "scout": {
+  "ms": 0.00596,
+  "tests": 150
+ },
+ "why": "the model stopped: Refused at 1.05: only the call to gf_strip can be saved."
+}

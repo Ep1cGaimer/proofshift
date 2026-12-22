@@ -1,0 +1,42 @@
+{
+ "target": "dup_zz_hensel_step",
+ "language": "python",
+ "origin": "sympy.polys.factortools",
+ "stage": "done",
+ "outcome": "accepted without proof",
+ "proof_gate": false,
+ "style": "rewrite_plain",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [
+  {
+   "number": 1,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "01-rewrite.py",
+   "at": "2026-12-22T10:06:58+00:00",
+   "ok": true,
+   "stage": "timing",
+   "message": "3.51 times as fast (95% range 3.49 to 3.54)",
+   "timing": {
+    "old_ms": 8.13954,
+    "new_ms": 2.31486,
+    "speedup": 3.509,
+    "low": 3.492,
+    "high": 3.536,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 2.39
+  }
+ ],
+ "scout": {
+  "ms": 14.46384,
+  "tests": 150
+ },
+ "rewrite": 1,
+ "why": ""
+}

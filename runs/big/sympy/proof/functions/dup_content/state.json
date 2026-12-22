@@ -1,0 +1,41 @@
+{
+ "target": "dup_content",
+ "language": "python",
+ "origin": "sympy.polys.densetools",
+ "stage": "rewrite",
+ "outcome": null,
+ "proof_gate": true,
+ "style": "rewrite_plain",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [
+  {
+   "number": 1,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "01-rewrite.py",
+   "at": "2026-12-22T08:56:34+00:00",
+   "ok": false,
+   "stage": "translation",
+   "message": "line 609: ZZ has no attribute gcd [K.gcd]",
+   "timing": {
+    "old_ms": 0.02545,
+    "new_ms": 0.01385,
+    "speedup": 1.828,
+    "low": 1.767,
+    "high": 1.87,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 2.07
+  }
+ ],
+ "scout": {
+  "ms": 0.02515,
+  "tests": 150
+ },
+ "why": ""
+}

@@ -1,0 +1,41 @@
+{
+ "target": "dup_zz_hensel_step",
+ "language": "python",
+ "origin": "sympy.polys.factortools",
+ "stage": "rewrite",
+ "outcome": null,
+ "proof_gate": true,
+ "style": "rewrite_plain",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [
+  {
+   "number": 1,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "01-rewrite.py",
+   "at": "2026-12-22T10:06:58+00:00",
+   "ok": false,
+   "stage": "translation",
+   "message": "_dup_zz_hensel_add: parameter r is changed in place; copy it first",
+   "timing": {
+    "old_ms": 8.13954,
+    "new_ms": 2.31486,
+    "speedup": 3.509,
+    "low": 3.492,
+    "high": 3.536,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 2.39
+  }
+ ],
+ "scout": {
+  "ms": 14.46384,
+  "tests": 150
+ },
+ "why": ""
+}

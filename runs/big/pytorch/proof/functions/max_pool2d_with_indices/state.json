@@ -1,0 +1,19 @@
+{
+ "target": "max_pool2d_with_indices",
+ "language": "python",
+ "origin": "torch.jit._shape_functions",
+ "stage": "done",
+ "outcome": "no faster rewrite",
+ "proof_gate": true,
+ "style": "rewrite_plain",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [],
+ "scout": {
+  "ms": 0.02661,
+  "tests": 62
+ },
+ "why": "the model stopped: A thin wrapper around max_pool2d, which is already faster. An inlined version needs far more lines than the original has, which the check cannot handle in this file."
+}

@@ -1,0 +1,41 @@
+{
+ "target": "_check_pair",
+ "language": "python",
+ "origin": "sympy.logic.boolalg",
+ "stage": "rewrite",
+ "outcome": null,
+ "proof_gate": true,
+ "style": "rewrite_plain",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [
+  {
+   "number": 1,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "01-rewrite.py",
+   "at": "2026-12-22T08:45:12+00:00",
+   "ok": false,
+   "stage": "translation",
+   "message": "line 2192: this call is not supported; use a function from this file or a listed outside function [iter(minterm1)]",
+   "timing": {
+    "old_ms": 0.00467,
+    "new_ms": 0.00358,
+    "speedup": 1.305,
+    "low": 1.293,
+    "high": 1.318,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 7.14
+  }
+ ],
+ "scout": {
+  "ms": 0.0065,
+  "tests": 150
+ },
+ "why": ""
+}

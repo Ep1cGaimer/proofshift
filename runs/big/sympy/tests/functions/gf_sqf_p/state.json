@@ -1,0 +1,42 @@
+{
+ "target": "gf_sqf_p",
+ "language": "python",
+ "origin": "sympy.polys.galoistools",
+ "stage": "done",
+ "outcome": "accepted without proof",
+ "proof_gate": false,
+ "style": "rewrite_plain",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [
+  {
+   "number": 1,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "01-rewrite.py",
+   "at": "2026-12-22T10:29:52+00:00",
+   "ok": true,
+   "stage": "timing",
+   "message": "1.14 times as fast (95% range 1.13 to 1.14)",
+   "timing": {
+    "old_ms": 0.27256,
+    "new_ms": 0.24168,
+    "speedup": 1.136,
+    "low": 1.126,
+    "high": 1.141,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 2.24
+  }
+ ],
+ "scout": {
+  "ms": 0.84438,
+  "tests": 150
+ },
+ "rewrite": 1,
+ "why": ""
+}

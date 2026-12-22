@@ -1,0 +1,62 @@
+{
+ "target": "dup_terms_gcd",
+ "language": "python",
+ "origin": "sympy.polys.densebasic",
+ "stage": "done",
+ "outcome": "no faster rewrite",
+ "proof_gate": true,
+ "style": "rewrite_plain",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [
+  {
+   "number": 1,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "01-rewrite.py",
+   "at": "2026-12-22T09:04:49+00:00",
+   "ok": false,
+   "stage": "timing",
+   "message": "1.06 times as fast (95% range 1.05 to 1.09); the low end must reach 1.10",
+   "timing": {
+    "old_ms": 0.00292,
+    "new_ms": 0.00271,
+    "speedup": 1.064,
+    "low": 1.049,
+    "high": 1.093,
+    "rounds": 21,
+    "faster": false
+   },
+   "check_seconds": 1.7
+  },
+  {
+   "number": 2,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "02-rewrite.py",
+   "at": "2026-12-22T09:11:51+00:00",
+   "ok": false,
+   "stage": "timing",
+   "message": "1.05 times as fast (95% range 1.04 to 1.06); the low end must reach 1.10",
+   "timing": {
+    "old_ms": 0.00282,
+    "new_ms": 0.00269,
+    "speedup": 1.055,
+    "low": 1.036,
+    "high": 1.064,
+    "rounds": 21,
+    "faster": false
+   },
+   "check_seconds": 1.64
+  }
+ ],
+ "scout": {
+  "ms": 0.00271,
+  "tests": 150
+ },
+ "why": "the model stopped: Refused twice at 1.05 to 1.06: the usual input has a nonzero last coefficient and returns at once."
+}

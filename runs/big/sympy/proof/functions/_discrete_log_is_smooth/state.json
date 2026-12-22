@@ -1,0 +1,85 @@
+{
+ "target": "_discrete_log_is_smooth",
+ "language": "python",
+ "origin": "sympy.ntheory.residue_ntheory",
+ "stage": "rewrite",
+ "outcome": null,
+ "proof_gate": true,
+ "style": "rewrite_plain",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [
+  {
+   "number": 1,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "01-rewrite.py",
+   "at": "2026-12-22T09:55:43+00:00",
+   "ok": false,
+   "stage": "translation",
+   "message": "line 1507: this call is not supported; use a function from this file or a listed outside function [factorbase.index(p)]",
+   "timing": {
+    "old_ms": 0.02015,
+    "new_ms": 0.01795,
+    "speedup": 1.122,
+    "low": 1.118,
+    "high": 1.126,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 4.33
+  }
+ ],
+ "scout": {
+  "ms": 0.02015,
+  "tests": 80
+ },
+ "set_aside": {
+  "why": "the harness ran the whole suite here instead of this module's test file, and stopped at a test that fails on the untouched code too",
+  "attempts": [
+   {
+    "number": 1,
+    "kind": "rewrite",
+    "by": "Claude subagent",
+    "answer_seconds": null,
+    "file": "01-rewrite.py",
+    "at": "2026-12-22T09:09:54+00:00",
+    "ok": false,
+    "stage": "repo tests",
+    "message": "  1%]\n............X...xx.....F\n=================================== FAILURES ===================================\n___________________________ test_is_convex_periodic ____________________________\n\n    def test_is_convex_periodic():\n        # Ideally this would return False but it fails since\n        # solve_univariate_inequality cannot handle an inequality like -cos(x) > 0\n>       raises(NotImplementedError, lambda: is_convex(cos(x) + cos(y), x))\nE       Failed: DID NOT RAISE NotImplementedError\n\nsympy/calculus/tests/test_util.py:307: Failed\n=============================== warnings summary ===============================\nconftest.py:34\n  /home/user/big/trees/sympy-tests/conftest.py:34: UserWarning: conftest.py:22: Could not find /home/user/big/trees/sympy-tests/.ci/durations.json, --quickcheck and --veryquickcheck will have no effect.\n  \n    warnings.warn(\"conftest.py:22: Could not find %s, --quickcheck and --veryquickcheck will have no effect.\\n\" % durations_path)\n\nconftest.py:41\n  /home/user/big/trees/sympy-tests/conftest.py:41: UserWarning: conftest.py:28: Could not find /home/user/big/trees/sympy-tests/.ci/blacklisted.json, no tests will be skipped due to blacklisting\n  \n    warnings.warn(\"conftest.py:28: Could not find %s, no tests will be skipped due to blacklisting\\n\" % blacklist_path)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n                                DO *NOT* COMMIT!                                \n=========================== short test summary info ============================\nFAILED sympy/calculus/tests/test_util.py::test_is_convex_periodic - Failed: D...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 222 passed, 260 deselected, 16 xfailed, 1 xpassed, 2 warnings in 99.37s (0:01:39)\n",
+    "timing": null,
+    "check_seconds": 102.02
+   },
+   {
+    "number": 2,
+    "kind": "rewrite",
+    "by": "Claude subagent",
+    "answer_seconds": null,
+    "file": "02-rewrite.py",
+    "at": "2026-12-22T09:12:24+00:00",
+    "ok": false,
+    "stage": "repo tests",
+    "message": "  1%]\n............X...xx.....F\n=================================== FAILURES ===================================\n___________________________ test_is_convex_periodic ____________________________\n\n    def test_is_convex_periodic():\n        # Ideally this would return False but it fails since\n        # solve_univariate_inequality cannot handle an inequality like -cos(x) > 0\n>       raises(NotImplementedError, lambda: is_convex(cos(x) + cos(y), x))\nE       Failed: DID NOT RAISE NotImplementedError\n\nsympy/calculus/tests/test_util.py:307: Failed\n=============================== warnings summary ===============================\nconftest.py:34\n  /home/user/big/trees/sympy-tests/conftest.py:34: UserWarning: conftest.py:22: Could not find /home/user/big/trees/sympy-tests/.ci/durations.json, --quickcheck and --veryquickcheck will have no effect.\n  \n    warnings.warn(\"conftest.py:22: Could not find %s, --quickcheck and --veryquickcheck will have no effect.\\n\" % durations_path)\n\nconftest.py:41\n  /home/user/big/trees/sympy-tests/conftest.py:41: UserWarning: conftest.py:28: Could not find /home/user/big/trees/sympy-tests/.ci/blacklisted.json, no tests will be skipped due to blacklisting\n  \n    warnings.warn(\"conftest.py:28: Could not find %s, no tests will be skipped due to blacklisting\\n\" % blacklist_path)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n                                DO *NOT* COMMIT!                                \n=========================== short test summary info ============================\nFAILED sympy/calculus/tests/test_util.py::test_is_convex_periodic - Failed: D...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 222 passed, 260 deselected, 16 xfailed, 1 xpassed, 2 warnings in 94.22s (0:01:34)\n",
+    "timing": null,
+    "check_seconds": 97.13
+   },
+   {
+    "number": 3,
+    "kind": "rewrite",
+    "by": "Claude subagent",
+    "answer_seconds": null,
+    "file": "03-rewrite.py",
+    "at": "2026-12-22T09:15:01+00:00",
+    "ok": false,
+    "stage": "repo tests",
+    "message": "  1%]\n............X...xx.....F\n=================================== FAILURES ===================================\n___________________________ test_is_convex_periodic ____________________________\n\n    def test_is_convex_periodic():\n        # Ideally this would return False but it fails since\n        # solve_univariate_inequality cannot handle an inequality like -cos(x) > 0\n>       raises(NotImplementedError, lambda: is_convex(cos(x) + cos(y), x))\nE       Failed: DID NOT RAISE NotImplementedError\n\nsympy/calculus/tests/test_util.py:307: Failed\n=============================== warnings summary ===============================\nconftest.py:34\n  /home/user/big/trees/sympy-tests/conftest.py:34: UserWarning: conftest.py:22: Could not find /home/user/big/trees/sympy-tests/.ci/durations.json, --quickcheck and --veryquickcheck will have no effect.\n  \n    warnings.warn(\"conftest.py:22: Could not find %s, --quickcheck and --veryquickcheck will have no effect.\\n\" % durations_path)\n\nconftest.py:41\n  /home/user/big/trees/sympy-tests/conftest.py:41: UserWarning: conftest.py:28: Could not find /home/user/big/trees/sympy-tests/.ci/blacklisted.json, no tests will be skipped due to blacklisting\n  \n    warnings.warn(\"conftest.py:28: Could not find %s, no tests will be skipped due to blacklisting\\n\" % blacklist_path)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n                                DO *NOT* COMMIT!                                \n=========================== short test summary info ============================\nFAILED sympy/calculus/tests/test_util.py::test_is_convex_periodic - Failed: D...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 222 passed, 260 deselected, 16 xfailed, 1 xpassed, 2 warnings in 92.88s (0:01:32)\n",
+    "timing": null,
+    "check_seconds": 95.92
+   }
+  ]
+ },
+ "why": ""
+}

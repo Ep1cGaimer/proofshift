@@ -1,0 +1,62 @@
+{
+ "target": "batch_norm",
+ "language": "python",
+ "origin": "torch.jit._shape_functions",
+ "stage": "done",
+ "outcome": "no faster rewrite",
+ "proof_gate": true,
+ "style": "rewrite_plain",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [
+  {
+   "number": 1,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "01-rewrite.py",
+   "at": "2026-12-22T10:14:08+00:00",
+   "ok": false,
+   "stage": "timing",
+   "message": "1.04 times as fast (95% range 1.03 to 1.05); the low end must reach 1.10",
+   "timing": {
+    "old_ms": 0.00062,
+    "new_ms": 0.0006,
+    "speedup": 1.041,
+    "low": 1.03,
+    "high": 1.052,
+    "rounds": 21,
+    "faster": false
+   },
+   "check_seconds": 50.55
+  },
+  {
+   "number": 2,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "02-rewrite.py",
+   "at": "2026-12-22T10:17:06+00:00",
+   "ok": false,
+   "stage": "timing",
+   "message": "1.09 times as fast (95% range 1.08 to 1.10); the low end must reach 1.10",
+   "timing": {
+    "old_ms": 0.00063,
+    "new_ms": 0.00057,
+    "speedup": 1.089,
+    "low": 1.081,
+    "high": 1.098,
+    "rounds": 21,
+    "faster": false
+   },
+   "check_seconds": 52.28
+  }
+ ],
+ "scout": {
+  "ms": 0.00063,
+  "tests": 10
+ },
+ "why": "the model stopped: It is a plain copy. The fast ways to copy (list(input), a slice, .copy(), unpacking) make TorchScript's symbolic shape analysis lose the output shape. The ways that keep it gave 1.04 and 1.09 times, below the limit."
+}

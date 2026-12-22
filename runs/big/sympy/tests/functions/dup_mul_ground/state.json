@@ -1,0 +1,19 @@
+{
+ "target": "dup_mul_ground",
+ "language": "python",
+ "origin": "sympy.polys.densearith",
+ "stage": "done",
+ "outcome": "no faster rewrite",
+ "proof_gate": false,
+ "style": "rewrite_plain",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [],
+ "scout": {
+  "ms": 0.0064,
+  "tests": 150
+ },
+ "why": "the model stopped: The original is a bare comprehension on mostly 1 to 3 coefficients; the dispatch costs more than the c == 1 shortcut saves."
+}

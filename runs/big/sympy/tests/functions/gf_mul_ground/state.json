@@ -1,0 +1,19 @@
+{
+ "target": "gf_mul_ground",
+ "language": "python",
+ "origin": "sympy.polys.galoistools",
+ "stage": "done",
+ "outcome": "no faster rewrite",
+ "proof_gate": false,
+ "style": "rewrite_plain",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [],
+ "scout": {
+  "ms": 0.0116,
+  "tests": 150
+ },
+ "why": "the model stopped: The original is a bare comprehension with one product and one remainder per coefficient; nothing timed clearly faster."
+}

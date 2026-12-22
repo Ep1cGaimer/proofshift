@@ -1,0 +1,19 @@
+{
+ "target": "_af_rmul",
+ "language": "python",
+ "origin": "sympy.combinatorics.permutations",
+ "stage": "done",
+ "outcome": "no faster rewrite",
+ "proof_gate": true,
+ "style": "rewrite_plain",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [],
+ "scout": {
+  "ms": 0.02257,
+  "tests": 150
+ },
+ "why": "the model stopped: The original is one list lookup per element in a comprehension; every other form timed slower."
+}

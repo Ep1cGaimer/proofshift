@@ -1,0 +1,19 @@
+{
+ "target": "topk",
+ "language": "python",
+ "origin": "torch.jit._shape_functions",
+ "stage": "done",
+ "outcome": "no faster rewrite",
+ "proof_gate": false,
+ "style": "rewrite_plain",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [],
+ "scout": {
+  "ms": 0.00054,
+  "tests": 5
+ },
+ "why": "the model stopped: Nearly all of it is the copy of the input. A version that keeps the output shape in symbolic shape analysis times at about 0.95 against the accepted _copy (list(self)), which is fast but loses that shape."
+}

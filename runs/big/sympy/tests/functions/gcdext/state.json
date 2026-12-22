@@ -1,0 +1,42 @@
+{
+ "target": "gcdext",
+ "language": "python",
+ "origin": "sympy.external.ntheory",
+ "stage": "done",
+ "outcome": "accepted without proof",
+ "proof_gate": false,
+ "style": "rewrite_plain",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [
+  {
+   "number": 1,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "01-rewrite.py",
+   "at": "2026-12-22T09:08:59+00:00",
+   "ok": true,
+   "stage": "timing",
+   "message": "1.89 times as fast (95% range 1.83 to 2.00)",
+   "timing": {
+    "old_ms": 0.10225,
+    "new_ms": 0.05364,
+    "speedup": 1.891,
+    "low": 1.83,
+    "high": 2.0,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 2.24
+  }
+ ],
+ "scout": {
+  "ms": 0.0985,
+  "tests": 150
+ },
+ "rewrite": 1,
+ "why": ""
+}

@@ -1,5 +1,5 @@
 {
- "watched": 10675,
+ "watched": 12823,
  "readable": [
   {
    "module": "torch._dynamo.exc",
@@ -15,8 +15,8 @@
    "name": "get_key_index_source",
    "loops": 0,
    "functions": 1,
-   "calls": 3922,
-   "samples": 125,
+   "calls": 5536,
+   "samples": 200,
    "lines": 2
   },
   {
@@ -24,7 +24,7 @@
    "name": "cache_dir",
    "loops": 0,
    "functions": 1,
-   "calls": 205,
+   "calls": 592,
    "samples": 1,
    "lines": 4
   },
@@ -33,8 +33,8 @@
    "name": "to_int_us",
    "loops": 0,
    "functions": 1,
-   "calls": 2853,
-   "samples": 505,
+   "calls": 7275,
+   "samples": 2108,
    "lines": 2
   },
   {
@@ -42,8 +42,8 @@
    "name": "_is_top_level_scope",
    "loops": 0,
    "functions": 1,
-   "calls": 90813,
-   "samples": 2,
+   "calls": 100667,
+   "samples": 3,
    "lines": 2
   },
   {
@@ -51,7 +51,7 @@
    "name": "is_fbcode",
    "loops": 0,
    "functions": 1,
-   "calls": 32681,
+   "calls": 208700,
    "samples": 1,
    "lines": 2
   },
@@ -60,8 +60,8 @@
    "name": "_format_runtime_wrapper_sources",
    "loops": 1,
    "functions": 1,
-   "calls": 344,
-   "samples": 96,
+   "calls": 2132,
+   "samples": 187,
    "lines": 2
   },
   {
@@ -69,8 +69,8 @@
    "name": "_check_if_mutation_can_be_in_graph",
    "loops": 0,
    "functions": 1,
-   "calls": 98,
-   "samples": 9,
+   "calls": 1426,
+   "samples": 12,
    "lines": 38
   },
   {
@@ -96,17 +96,71 @@
    "name": "_get_cpp_prefix_header",
    "loops": 0,
    "functions": 1,
-   "calls": 81,
+   "calls": 1437,
    "samples": 1,
    "lines": 4
+  },
+  {
+   "module": "torch._inductor.codegen.cpp_wrapper_cpu",
+   "name": "_ivalue_conversion",
+   "loops": 0,
+   "functions": 1,
+   "calls": 24,
+   "samples": 10,
+   "lines": 12
+  },
+  {
+   "module": "torch._inductor.codegen.cpp_wrapper_cpu",
+   "name": "_profiling_ivalue_lines",
+   "loops": 1,
+   "functions": 2,
+   "calls": 4,
+   "samples": 2,
+   "lines": 48
+  },
+  {
+   "module": "torch._inductor.codegen.cpp_wrapper_cpu",
+   "name": "_record_function_handle_line",
+   "loops": 0,
+   "functions": 2,
+   "calls": 1,
+   "samples": 1,
+   "lines": 14
+  },
+  {
+   "module": "torch._inductor.codegen.cpp_wrapper_cpu",
+   "name": "_record_function_var",
+   "loops": 0,
+   "functions": 1,
+   "calls": 1,
+   "samples": 1,
+   "lines": 3
+  },
+  {
+   "module": "torch._inductor.codegen.cpp_wrapper_gpu",
+   "name": "signature_is_tma_desc",
+   "loops": 0,
+   "functions": 1,
+   "calls": 3,
+   "samples": 2,
+   "lines": 9
+  },
+  {
+   "module": "torch._inductor.codegen.segmented_tree",
+   "name": "_value_or",
+   "loops": 0,
+   "functions": 1,
+   "calls": 240,
+   "samples": 6,
+   "lines": 2
   },
   {
    "module": "torch._inductor.cpp_builder",
    "name": "_remove_duplication_in_list",
    "loops": 1,
    "functions": 1,
-   "calls": 8862,
-   "samples": 25,
+   "calls": 121940,
+   "samples": 48,
    "lines": 6
   },
   {
@@ -114,7 +168,7 @@
    "name": "_use_custom_generated_macros",
    "loops": 0,
    "functions": 1,
-   "calls": 466,
+   "calls": 6107,
    "samples": 1,
    "lines": 2
   },
@@ -123,44 +177,188 @@
    "name": "get_mmap_self_macro",
    "loops": 0,
    "functions": 1,
-   "calls": 466,
+   "calls": 6107,
    "samples": 1,
    "lines": 14
+  },
+  {
+   "module": "torch._inductor.cudagraph_utils",
+   "name": "format_default_skip_message",
+   "loops": 0,
+   "functions": 1,
+   "calls": 80,
+   "samples": 5,
+   "lines": 2
   },
   {
    "module": "torch._inductor.dependencies",
    "name": "canonicalization_prefix",
    "loops": 0,
    "functions": 1,
-   "calls": 342,
+   "calls": 41028,
    "samples": 1,
    "lines": 2
+  },
+  {
+   "module": "torch._inductor.fx_passes.split_cat",
+   "name": "divide_into_consecutive_sublists",
+   "loops": 0,
+   "functions": 1,
+   "calls": 1,
+   "samples": 1,
+   "lines": 27
+  },
+  {
+   "module": "torch._inductor.heuristics.template.nv_universal_gemm",
+   "name": "_logical_nvfp4_k",
+   "loops": 0,
+   "functions": 1,
+   "calls": 18,
+   "samples": 8,
+   "lines": 2
+  },
+  {
+   "module": "torch._inductor.heuristics.template.triton",
+   "name": "_flex_needs_small_blocks",
+   "loops": 0,
+   "functions": 1,
+   "calls": 11,
+   "samples": 5,
+   "lines": 8
   },
   {
    "module": "torch._inductor.ir",
    "name": "stride_order2fill_order",
    "loops": 2,
    "functions": 1,
-   "calls": 8,
-   "samples": 2,
+   "calls": 988,
+   "samples": 10,
    "lines": 10
+  },
+  {
+   "module": "torch._inductor.kernel.flex.flex_flash_attention",
+   "name": "_flash_attention_unavailable_message",
+   "loops": 0,
+   "functions": 1,
+   "calls": 1,
+   "samples": 1,
+   "lines": 5
+  },
+  {
+   "module": "torch._inductor.kernel.flex_gemm.output_layout",
+   "name": "blocked_128x4_carrier_shape",
+   "loops": 0,
+   "functions": 1,
+   "calls": 1,
+   "samples": 1,
+   "lines": 3
+  },
+  {
+   "module": "torch._inductor.kernel.flex_gemm.output_layout",
+   "name": "transposed_carrier_shape",
+   "loops": 0,
+   "functions": 1,
+   "calls": 1,
+   "samples": 1,
+   "lines": 3
+  },
+  {
+   "module": "torch._inductor.kernel.mm_common",
+   "name": "_fits_int32_buffer_span",
+   "loops": 0,
+   "functions": 1,
+   "calls": 18,
+   "samples": 7,
+   "lines": 14
+  },
+  {
+   "module": "torch._inductor.kernel.vendored_templates.flydsl.kernels.grouped_config",
+   "name": "grouped_row_tiles_upper_bound",
+   "loops": 0,
+   "functions": 1,
+   "calls": 108,
+   "samples": 80,
+   "lines": 5
+  },
+  {
+   "module": "torch._inductor.kernel.vendored_templates.flydsl.kernels.grouped_gemm_gfx950_config",
+   "name": "is_grouped_gemm_gfx950_layout_valid",
+   "loops": 0,
+   "functions": 1,
+   "calls": 6,
+   "samples": 3,
+   "lines": 27
+  },
+  {
+   "module": "torch._inductor.runtime.hints",
+   "name": "native_matmul_block_numel",
+   "loops": 0,
+   "functions": 1,
+   "calls": 28,
+   "samples": 16,
+   "lines": 9
+  },
+  {
+   "module": "torch._inductor.runtime.hints",
+   "name": "native_matmul_persistent_rblock",
+   "loops": 0,
+   "functions": 1,
+   "calls": 9,
+   "samples": 3,
+   "lines": 2
+  },
+  {
+   "module": "torch._inductor.runtime.runtime_utils",
+   "name": "ceildiv",
+   "loops": 0,
+   "functions": 1,
+   "calls": 366,
+   "samples": 115,
+   "lines": 2
+  },
+  {
+   "module": "torch._inductor.runtime.runtime_utils",
+   "name": "get_max_y_grid",
+   "loops": 0,
+   "functions": 1,
+   "calls": 28,
+   "samples": 1,
+   "lines": 2
+  },
+  {
+   "module": "torch._inductor.runtime.triton_heuristics",
+   "name": "_get_config",
+   "loops": 1,
+   "functions": 1,
+   "calls": 108,
+   "samples": 21,
+   "lines": 6
   },
   {
    "module": "torch._inductor.standalone_compile",
    "name": "_resolve_ignore_shape_env",
    "loops": 0,
    "functions": 1,
-   "calls": 26,
-   "samples": 2,
+   "calls": 79,
+   "samples": 3,
    "lines": 4
   },
   {
    "module": "torch._inductor.utils",
-   "name": "cmp",
+   "name": "_round_up",
    "loops": 0,
    "functions": 1,
-   "calls": 20,
-   "samples": 1,
+   "calls": 14,
+   "samples": 7,
+   "lines": 3
+  },
+  {
+   "module": "torch._inductor.utils",
+   "name": "get_cloned_parameter_buffer_name",
+   "loops": 0,
+   "functions": 1,
+   "calls": 168,
+   "samples": 6,
    "lines": 2
   },
   {
@@ -168,8 +366,8 @@
    "name": "is_welford_reduction",
    "loops": 0,
    "functions": 1,
-   "calls": 76,
-   "samples": 2,
+   "calls": 21905,
+   "samples": 8,
    "lines": 2
   },
   {
@@ -177,8 +375,8 @@
    "name": "reduction_num_outputs",
    "loops": 0,
    "functions": 2,
-   "calls": 16,
-   "samples": 2,
+   "calls": 4147,
+   "samples": 8,
    "lines": 11
   },
   {
@@ -186,17 +384,26 @@
    "name": "is_scripting",
    "loops": 0,
    "functions": 1,
-   "calls": 1526325,
+   "calls": 1656800,
    "samples": 1,
    "lines": 20
+  },
+  {
+   "module": "torch._meta_registrations",
+   "name": "ceil_div",
+   "loops": 0,
+   "functions": 1,
+   "calls": 9,
+   "samples": 3,
+   "lines": 2
   },
   {
    "module": "torch._meta_registrations",
    "name": "ensure_nonempty_dim",
    "loops": 0,
    "functions": 1,
-   "calls": 19,
-   "samples": 1,
+   "calls": 218,
+   "samples": 2,
    "lines": 2
   },
   {
@@ -204,8 +411,8 @@
    "name": "maybe_wrap_dim",
    "loops": 0,
    "functions": 1,
-   "calls": 81,
-   "samples": 9,
+   "calls": 141,
+   "samples": 11,
    "lines": 16
   },
   {
@@ -258,8 +465,8 @@
    "name": "canonicalize_dim",
    "loops": 0,
    "functions": 1,
-   "calls": 6636,
-   "samples": 23,
+   "calls": 24627,
+   "samples": 27,
    "lines": 25
   },
   {
@@ -276,7 +483,7 @@
    "name": "export_training_ir_rollout_check",
    "loops": 0,
    "functions": 1,
-   "calls": 2160,
+   "calls": 2228,
    "samples": 1,
    "lines": 2
   },
@@ -285,7 +492,7 @@
    "name": "find_compile_subproc_binary",
    "loops": 0,
    "functions": 1,
-   "calls": 3,
+   "calls": 33,
    "samples": 1,
    "lines": 5
   },
@@ -294,7 +501,7 @@
    "name": "full_aoti_runtime_assert",
    "loops": 0,
    "functions": 1,
-   "calls": 253,
+   "calls": 404,
    "samples": 1,
    "lines": 2
   },
@@ -303,7 +510,7 @@
    "name": "get_mast_job_name_version",
    "loops": 0,
    "functions": 1,
-   "calls": 2514,
+   "calls": 5625,
    "samples": 1,
    "lines": 2
   },
@@ -312,8 +519,8 @@
    "name": "justknobs_check",
    "loops": 0,
    "functions": 1,
-   "calls": 48571,
-   "samples": 20,
+   "calls": 192384,
+   "samples": 23,
    "lines": 24
   },
   {
@@ -321,9 +528,18 @@
    "name": "justknobs_getval_int",
    "loops": 0,
    "functions": 1,
-   "calls": 205,
+   "calls": 527,
    "samples": 1,
    "lines": 5
+  },
+  {
+   "module": "torch._utils_internal",
+   "name": "profiler_allow_cudagraph_cupti_lazy_reinit_cuda12",
+   "loops": 0,
+   "functions": 1,
+   "calls": 79,
+   "samples": 1,
+   "lines": 2
   },
   {
    "module": "torch.ao.pruning.scheduler.cubic_scheduler",
@@ -339,8 +555,8 @@
    "name": "_filter_name",
    "loops": 0,
    "functions": 1,
-   "calls": 14141,
-   "samples": 156,
+   "calls": 14186,
+   "samples": 176,
    "lines": 13
   },
   {
@@ -375,7 +591,7 @@
    "name": "_get_qengine_str",
    "loops": 0,
    "functions": 1,
-   "calls": 145,
+   "calls": 274,
    "samples": 4,
    "lines": 3
   },
@@ -384,16 +600,88 @@
    "name": "is_dynamo_compiling",
    "loops": 0,
    "functions": 1,
-   "calls": 109776,
+   "calls": 229002,
    "samples": 1,
    "lines": 16
+  },
+  {
+   "module": "torch.cpu",
+   "name": "device_count",
+   "loops": 0,
+   "functions": 1,
+   "calls": 26,
+   "samples": 1,
+   "lines": 6
+  },
+  {
+   "module": "torch.cpu",
+   "name": "is_initialized",
+   "loops": 0,
+   "functions": 1,
+   "calls": 136,
+   "samples": 1,
+   "lines": 6
+  },
+  {
+   "module": "torch.distributed._local_tensor",
+   "name": "_all_elements_same",
+   "loops": 1,
+   "functions": 1,
+   "calls": 73358,
+   "samples": 78,
+   "lines": 5
+  },
+  {
+   "module": "torch.distributed._local_tensor",
+   "name": "_is_local_tensor_attr",
+   "loops": 0,
+   "functions": 1,
+   "calls": 24070,
+   "samples": 6,
+   "lines": 2
+  },
+  {
+   "module": "torch.distributed._local_tensor",
+   "name": "_to_local_tensor_attr",
+   "loops": 0,
+   "functions": 1,
+   "calls": 3600,
+   "samples": 4,
+   "lines": 2
+  },
+  {
+   "module": "torch.distributed._shard.sharding_spec._internals",
+   "name": "get_chunked_dim_size",
+   "loops": 0,
+   "functions": 1,
+   "calls": 334,
+   "samples": 31,
+   "lines": 14
+  },
+  {
+   "module": "torch.distributed._shard.sharding_spec._internals",
+   "name": "get_split_size",
+   "loops": 0,
+   "functions": 1,
+   "calls": 82,
+   "samples": 7,
+   "lines": 12
   },
   {
    "module": "torch.distributed.elastic.utils.log_level",
    "name": "get_log_level",
    "loops": 0,
    "functions": 1,
-   "calls": 17,
+   "calls": 241,
+   "samples": 1,
+   "lines": 5
+  },
+  {
+   "module": "torch.distributed.flight_recorder.components.utils",
+   "name": "format_frames",
+   "loops": 1,
+   "functions": 2,
+   "calls": 6,
    "samples": 1,
    "lines": 5
   },
@@ -402,17 +690,44 @@
    "name": "get_remote_module_template",
    "loops": 0,
    "functions": 1,
-   "calls": 205,
+   "calls": 527,
    "samples": 1,
    "lines": 6
+  },
+  {
+   "module": "torch.distributed.optim.named_optimizer",
+   "name": "_gen_param_group_key",
+   "loops": 0,
+   "functions": 1,
+   "calls": 5,
+   "samples": 4,
+   "lines": 3
+  },
+  {
+   "module": "torch.distributed.pipelining._IR",
+   "name": "get_submod_name",
+   "loops": 0,
+   "functions": 1,
+   "calls": 14,
+   "samples": 5,
+   "lines": 5
+  },
+  {
+   "module": "torch.distributed.tensor._ops.utils",
+   "name": "normalize_dim",
+   "loops": 0,
+   "functions": 1,
+   "calls": 44,
+   "samples": 5,
+   "lines": 2
   },
   {
    "module": "torch.export.unflatten",
    "name": "_call_name",
    "loops": 0,
    "functions": 1,
-   "calls": 4026,
-   "samples": 114,
+   "calls": 4078,
+   "samples": 155,
    "lines": 4
   },
   {
@@ -425,12 +740,21 @@
    "lines": 4
   },
   {
+   "module": "torch.func._random",
+   "name": "_as_int64",
+   "loops": 0,
+   "functions": 1,
+   "calls": 747,
+   "samples": 33,
+   "lines": 4
+  },
+  {
    "module": "torch.fx._utils",
    "name": "_format_graph_code",
    "loops": 0,
    "functions": 1,
-   "calls": 58,
-   "samples": 10,
+   "calls": 278,
+   "samples": 49,
    "lines": 5
   },
   {
@@ -438,8 +762,8 @@
    "name": "_identity",
    "loops": 0,
    "functions": 1,
-   "calls": 802332,
-   "samples": 2021,
+   "calls": 2503145,
+   "samples": 4228,
    "lines": 2
   },
   {
@@ -447,8 +771,8 @@
    "name": "_is_magic",
    "loops": 0,
    "functions": 1,
-   "calls": 118158,
-   "samples": 1016,
+   "calls": 430992,
+   "samples": 1760,
    "lines": 2
   },
   {
@@ -942,8 +1266,8 @@
    "name": "fuzzy_eq",
    "loops": 0,
    "functions": 1,
-   "calls": 1,
-   "samples": 1,
+   "calls": 265,
+   "samples": 3,
    "lines": 4
   },
   {
@@ -977,7 +1301,7 @@
  "refused": [
   [
    "the tests pass values that are not plain",
-   3543,
+   4800,
    [
     "torch.__all_and_float_types",
     "torch._as_tensor_fullprec",
@@ -995,46 +1319,29 @@
   ],
   [
    "the tests never show what is in this list or optional value",
-   239,
+   302,
    [
     "torch._import_device_backends",
     "torch._load_global_deps",
     "torch._preload_cuda_deps",
     "torch._preload_cuda_lib",
+    "torch.set_float32_matmul_precision",
     "_appdirs.user_cache_dir",
     "_dynamo.reset",
     "_dynamo.reset_code_caches",
     "compiled_autograd.reset",
+    "debug_utils.helper_for_dump_minify",
     "decorators._patch_dynamo_config_check",
-    "device_interface.init_device_reg",
-    "distributed.get_compile_pg",
-    "eval_frame._reset_guarded_backend_cache"
-   ]
-  ],
-  [
-   "torch is not defined on every path to here",
-   73,
-   [
-    "__config__._cxx_compiler",
-    "__config__._cxx_flags",
-    "__config__.show",
-    "compiled_autograd.snapshot_cudagraph_enabled",
-    "compiled_autograd.snapshot_verbose_logging_enabled",
-    "guards.is_recompiles_enabled",
-    "guards.is_recompiles_verbose_enabled",
-    "pgo.get_cache_key",
-    "utils.is_compile_supported",
-    "utils.is_parameter_freezing",
-    "autograd_cache.should_use_local_autograd_cache",
-    "autograd_cache.should_use_remote_autograd_cache"
+    "device_interface.init_device_reg"
    ]
   ],
   [
    "this call is not supported; use a function from this file or a listed outside fu",
-   68,
+   116,
    [
     "bytecode_transformation.make_compiled_fn_name",
     "bytecode_transformation.unique_id",
+    "create_parameter_op.can_convert_to_tracable_parameter",
     "eval_frame._is_eager_on_nested_compile",
     "guards.build_guard_function",
     "testing._squash_blank_lines",
@@ -1043,67 +1350,115 @@
     "trace_rules._strip_init_py",
     "utils._fix_offset",
     "builder._safe_ordered_dict_key",
-    "converter.ir_name_to_func_name",
-    "codegen._current_trace_sink"
+    "converter.ir_name_to_func_name"
+   ]
+  ],
+  [
+   "torch is not defined on every path to here",
+   91,
+   [
+    "__config__._cxx_compiler",
+    "__config__._cxx_flags",
+    "__config__.show",
+    "compiled_autograd.snapshot_cudagraph_enabled",
+    "compiled_autograd.snapshot_verbose_logging_enabled",
+    "guards.is_recompiles_enabled",
+    "guards.is_recompiles_verbose_enabled",
+    "pgo.code_state_path",
+    "pgo.get_cache_key",
+    "pgo.should_use_remote_dynamo_pgo_cache",
+    "utils.is_compile_supported",
+    "utils.is_parameter_freezing"
    ]
   ],
   [
    "os is not defined on every path to here",
-   45,
+   58,
    [
     "torch._is_device_backend_autoload_enabled",
     "config.default_debug_dir_root",
+    "debug_utils.get_minifier_repro_path",
+    "debug_utils.minifier_dir",
     "config.remote_autograd_cache_default",
+    "async_compile._pycodecache_kernel_compile_env",
+    "autotune_process._cache_env_for_subprocess",
     "codecache.get_lock_dir",
     "codecache.get_path",
     "config._autotune_num_choices_displayed_default",
     "config._get_debug_graph_format",
-    "config._nvgemm_max_profiling_configs_default",
-    "config._parse_autoheuristic_collect_env",
-    "config._parse_autoheuristic_use_env",
-    "config.autotune_at_compile_time_default",
-    "config.autotune_remote_cache_default"
+    "config._nvgemm_max_profiling_configs_default"
    ]
   ],
   [
-   "a file the build writes",
-   35,
-   []
-  ],
-  [
    "config is not defined on every path to here",
-   27,
+   46,
    [
+    "utils.get_debug_dir",
     "utils.get_optimize_ddp_mode",
     "autograd_cache.should_bundle_autograd_cache",
     "async_compile._process_pool_allowed",
     "async_compile.get_compile_threads",
     "autotune_process.use_pipelined_autotuning",
-    "wrapper.kernel_profile_enabled",
-    "compile_fx._cudagraph_trees_clone_live_user_outputs",
-    "compile_fx.get_cpp_wrapper_config",
-    "compile_fx.get_wrapper_cudagraph_skip_reason",
-    "cpp_builder._get_cpu_arch_cflags",
-    "cpp_builder._get_openmp_args",
-    "cpp_builder._get_optimization_cflags"
+    "compile_utils._aoti_cuda_target_arch",
+    "compile_utils._cuda_lib_options",
+    "compile_utils.use_re_build",
+    "triton.get_triton_reduction_function",
+    "triton_utils.use_block_ptr_enabled",
+    "wrapper._escape_triton_kernel_source_for_wrapper"
    ]
   ],
   [
    "the tests mix types:",
-   26,
+   43,
    [
     "guards._subclass_metadata_contains_tensor",
-    "utils.make_cell",
+    "utils.record_compilation_metrics",
     "codegen._trace_runtime_wrapper_sources",
     "profile_analysis.register_adapter",
+    "flex_flydsl_attention._contiguous_strides",
+    "pattern_matcher._python_constant_repr",
+    "profiler._find_events_covered_in",
+    "context._isolation_key",
+    "opaque_object.is_custom_class_obj",
     "_internal.register_log",
     "flydsl_rmsnorm_utils.normalized_shape_1d",
-    "_prims_common.extract_dims_from_varargs",
-    "_utils_internal.record_chromium_event_internal",
-    "int_tuple.crd2idx",
-    "int_tuple.flatten",
-    "int_tuple.has_none",
-    "int_tuple.is_int"
+    "_prims_common.extract_dims_from_varargs"
+   ]
+  ],
+  [
+   "Try statements are not supported",
+   21,
+   [
+    "eval_frame.is_dynamo_supported",
+    "utils._functorch_config_for_logging",
+    "cpp_utils.device_to_aten",
+    "flydsl_utils._flydsl_runtime_unavailable_reason",
+    "cpp_builder._normalize_device_type",
+    "cpp_builder.get_cpp_torch_device_options",
+    "fuzzer.check_halide_import",
+    "post_grad._canonicalize_dim_arg",
+    "conv._conv_template_allow_tf32",
+    "cache_dir_utils.default_cache_dir",
+    "utils._device_is_available",
+    "utils.get_benchmark_name"
+   ]
+  ],
+  [
+   "re is not defined on every path to here",
+   21,
+   [
+    "exc.remove_resume_prefix",
+    "testing.normalize_gm",
+    "testing.strip_comment",
+    "builder._match_source_list",
+    "builder.is_dynamic_source",
+    "builder.is_static_source",
+    "builder.is_unbacked_source",
+    "cpp_wrapper_gpu._tma_signature_rank",
+    "cpp_wrapper_gpu._unpack_tma_descriptor_args",
+    "wrapper._rename_kernel_module_globals",
+    "autotune_cache._comment_stripped_hash",
+    "triton_heuristics.generate_lookup_hash_from_source_code"
    ]
   ],
   [
@@ -1111,11 +1466,11 @@
    19,
    [
     "current_scope_id.current_scope_id",
+    "eval_frame._is_in_optimized_module",
     "utils.chromium_event_log_active",
     "builder.get_dynamic_sources",
     "builder.get_static_sources",
     "builder.get_unbacked_sources",
-    "builder.is_dynamic_value",
     "logging_utils.get_aot_graph_name",
     "eager_transforms.enter_jvp_nesting",
     "common._uses_gpu_cpp_wrapper",
@@ -1125,51 +1480,67 @@
    ]
   ],
   [
-   "Try statements are not supported",
-   16,
+   "the tests mix types: bool and int",
+   18,
    [
-    "eval_frame.is_dynamo_supported",
-    "utils._functorch_config_for_logging",
-    "cpp_utils.device_to_aten",
-    "cpp_builder._normalize_device_type",
-    "cpp_builder.get_cpp_torch_device_options",
-    "fuzzer.check_halide_import",
-    "cache_dir_utils.default_cache_dir",
-    "utils._device_is_available",
-    "utils.get_benchmark_name",
-    "common_utils._unavailable_reason",
-    "triton_utils._distribution_matches",
-    "triton_utils._module_origin"
+    "cpp_wrapper_gpu._launch_pdl_cpp_literal",
+    "flydsl.get_grouped_gemm_configs",
+    "flydsl.is_grouped_gemm_config_valid_for_shape",
+    "reduction._max_autotune_reduction_enabled",
+    "hints.mix_order_reduction_max_num_stages",
+    "triton_heuristics._persistent_reduction_configs",
+    "triton_heuristics.filter_reduction_configs_for_determinism",
+    "aot.kernel_precompile_grid",
+    "aot.kernel_precompile_grid",
+    "_funcs_impl.logspace",
+    "builder.build_collectives",
+    "utils.align_trace_from_beginning"
    ]
   ],
   [
-   "re is not defined on every path to here",
-   15,
+   "_IS_WINDOWS is not defined on every path to here",
+   12,
    [
-    "exc.remove_resume_prefix",
-    "testing.normalize_gm",
-    "testing.strip_comment",
-    "builder._match_source_list",
-    "builder.is_dynamic_source",
-    "builder.is_static_source",
-    "builder.is_unbacked_source",
-    "autotune_cache._comment_stripped_hash",
-    "_internal._validate_settings",
-    "_torch_docs.parse_kwargs",
-    "unflatten._is_call_name",
-    "_dynamism.normalize_source_name"
+    "cpp_builder._get_cpp_std_cflag",
+    "cpp_builder._get_ffast_math_flags",
+    "cpp_builder._get_inductor_debug_symbol_cflags",
+    "cpp_builder._get_os_related_cpp_cflags",
+    "cpp_builder._get_os_related_cpp_definitions",
+    "cpp_builder._get_shared_cflags",
+    "cpp_builder._get_warning_all_cflag",
+    "cpp_builder._setup_standard_sys_libs",
+    "cpp_builder._split_compiler_command",
+    "cpp_builder._use_fb_internal_macros",
+    "cpp_builder.get_ld_and_objcopy",
+    "cpp_builder.normalize_path_separator"
+   ]
+  ],
+  [
+   "can't index str",
+   11,
+   [
+    "converter.is_valid_for_codegen",
+    "converter.normalize_name",
+    "tiling._is_numbered_prefix",
+    "tiling.get_max_block",
+    "tiling.get_max_block_prefix",
+    "tiling.is_reduction_prefix",
+    "tiling.is_z_prefix",
+    "tiling.prefix_to_family",
+    "utils.prefix_is_reduction",
+    "_local_tensor._from_local_tensor_attr",
+    "utils.parse_rendezvous_endpoint"
    ]
   ],
   [
    "the tests mix types: int and str",
-   12,
+   11,
    [
-    "bytecode_transformation.create_load_const",
-    "guards._sequence_length",
-    "source._esc_str",
+    "ir.maybe_free_symbols",
     "structured.get_framework_stack",
     "structured.get_user_stack",
     "aot.cpp_dispatch",
+    "_util.normalize_axis_index",
     "_utils_internal.signpost_event",
     "_chrome_trace_export._annotation_args",
     "_trace_validator._check_stream_sync_overlap",
@@ -1179,39 +1550,27 @@
    ]
   ],
   [
-   "_IS_WINDOWS is not defined on every path to here",
+   "the tests mix types: int and float",
    10,
    [
-    "cpp_builder._get_cpp_std_cflag",
-    "cpp_builder._get_ffast_math_flags",
-    "cpp_builder._get_os_related_cpp_cflags",
-    "cpp_builder._get_os_related_cpp_definitions",
-    "cpp_builder._get_shared_cflags",
-    "cpp_builder._get_warning_all_cflag",
-    "cpp_builder._setup_standard_sys_libs",
-    "cpp_builder._split_compiler_command",
-    "cpp_builder._use_fb_internal_macros",
-    "cpp_builder.normalize_path_separator"
-   ]
-  ],
-  [
-   "Import statements are not supported",
-   8,
-   [
-    "guards.strip_local_scope",
-    "utils._is_expression_range",
-    "to_standalone_python._known_helper_table",
-    "config.decide_compile_threads",
-    "helion_utils._chosen_backend",
-    "random.use_numpy_random",
-    "_utils_internal.get_torch_source_version",
-    "distributed._is_spmd_types_available"
+    "knapsack.dp_knapsack",
+    "knapsack.dp_knapsack_sliding_hirschberg",
+    "eager_transforms._validate_and_wrap_argnum",
+    "reduced_atomic_contention._compute_num_partitions",
+    "lowering.tensor_constructor",
+    "_dtypes_impl._dtype_for_scalar_or_tensor",
+    "_dtypes_impl.is_complex_or_complex_tensor",
+    "_dtypes_impl.is_float_or_fp_tensor",
+    "_funcs_impl.kaiser",
+    "_prims_common.set_correction"
    ]
   ],
   [
    "_check_runtime_available: decorators are not supported",
-   8,
+   10,
    [
+    "flydsl_utils._check_runtime_available",
+    "flydsl_utils.runtime_available",
     "cutedsl_utils._check_runtime_available",
     "cutedsl_utils.runtime_available",
     "flydsl_utils._check_runtime_available",
@@ -1220,6 +1579,102 @@
     "helion_utils.runtime_available",
     "triton_utils._check_runtime_available",
     "triton_utils.runtime_available"
+   ]
+  ],
+  [
+   "Import statements are not supported",
+   9,
+   [
+    "guards.strip_local_scope",
+    "utils._is_expression_range",
+    "to_standalone_python._known_helper_table",
+    "config.decide_compile_threads",
+    "cpp_builder._ensure_mingw_cudart_import_lib",
+    "helion_utils._chosen_backend",
+    "random.use_numpy_random",
+    "_utils_internal.get_torch_source_version",
+    "distributed._is_spmd_types_available"
+   ]
+  ],
+  [
+   "the tests mix types: int and",
+   9,
+   [
+    "eager_transforms._check_unique_non_empty",
+    "eager_transforms._validate_and_wrap_argnums",
+    "debug.create_kernel_information_json",
+    "debug.create_mapping_pre_post_grad_nodes",
+    "debug.get_kernel_information_jsons",
+    "group_batch_fusion.generate_fusion_from_config",
+    "_util.normalize_axis_tuple",
+    "planner_helpers._create_write_item_for_bytesio",
+    "utils.match_one_event"
+   ]
+  ],
+  [
+   "the tests mix types: float and int",
+   8,
+   [
+    "cpp_utils.value_to_cpp",
+    "simd.constant_repr",
+    "index_propagation._is_constant",
+    "lowering._unwrap",
+    "utils.tabulate_2d",
+    "_normalizations.normalize_optional_array_like",
+    "_prims_common.number_type",
+    "_shape_functions.addmm"
+   ]
+  ],
+  [
+   "sys is not defined on every path to here",
+   7,
+   [
+    "bytecode_transformation.get_call_callable_depth",
+    "codecache.get_device_information",
+    "utils.is_windows",
+    "utils.caller_module",
+    "_internal.process_env_var_string_for_windows",
+    "collect_env.get_nvidia_smi",
+    "collect_env.get_platform"
+   ]
+  ],
+  [
+   "FunctionDef statements are not supported",
+   7,
+   [
+    "utils._compiler_config_for_logging",
+    "utils._get_dynamo_config_for_logging",
+    "cpu_vec_isa.x86_isa_checker",
+    "graph_view._clean_stack_name",
+    "pattern_matcher._should_debug_node",
+    "_sources.normalize_source_lines",
+    "swa_utils.get_ema_avg_fn"
+   ]
+  ],
+  [
+   "the tests mix types: bool and str",
+   7,
+   [
+    "flex_gemm.flex_gemm_body_decomposition_table",
+    "common.patch_compile_options",
+    "autotune_cache._should_use_remote_autotune_cache",
+    "utils.maybe_aoti_standalone_config",
+    "backends._set_fp32_precision_state",
+    "traceback._get_current_annotation",
+    "_config_module._read_env_variable"
+   ]
+  ],
+  [
+   "V is not defined on every path to here",
+   7,
+   [
+    "common._is_runtime_triton_assert_target",
+    "common.is_buffer_removed",
+    "triton_combo_kernel._size_hint",
+    "triton_utils.should_unwrap_unspec_arg",
+    "common.infer_dense_strides",
+    "lowering.cur_node_has_non_foreach_users",
+    "utils.get_current_backend"
    ]
   ],
   [
@@ -1236,38 +1691,49 @@
    ]
   ],
   [
-   "FunctionDef statements are not supported",
+   "the tests mix types: str and int",
    6,
    [
-    "utils._compiler_config_for_logging",
-    "utils._get_dynamo_config_for_logging",
-    "cpu_vec_isa.x86_isa_checker",
-    "pattern_matcher._should_debug_node",
-    "_sources.normalize_source_lines",
-    "swa_utils.get_ema_avg_fn"
+    "source._esc_str",
+    "utils.key_is_id",
+    "dynamic_shapes._postprocess_serialized_shapes",
+    "flex_attn_bwd_utils._canonical_mask_expression",
+    "shape_propagation.get_broadcasted_shape",
+    "_traverse.set_element"
    ]
   ],
   [
-   "the tests mix types: int and float",
+   "the tests mix types: bool and",
    6,
    [
-    "knapsack.dp_knapsack",
-    "knapsack.dp_knapsack_sliding_hirschberg",
-    "compile_utils._normalize_cse_arg",
-    "eager_transforms._validate_and_wrap_argnum",
-    "index_propagation._is_constant",
-    "lowering.tensor_constructor"
+    "config._serialize_inductor_choices",
+    "context._collect_compile_context",
+    "context._collect_runtime_context",
+    "context._isolation_context",
+    "triton_heuristics._combo_coordesc_meta",
+    "triton_heuristics._combo_coordesc_min_block_sizes"
    ]
   ],
   [
-   "a call on its own line must change a list or dictionary in a way this adapter kn",
+   "this operator is not supported for these types",
    5,
    [
-    "_meta_registrations._parse_qr_mode",
-    "_meta_registrations.get_operator_enum",
-    "_prims_common.make_channels_last_2d_strides_for",
-    "_prims_common.make_channels_last_3d_strides_for",
-    "fake_impls._spdiags_nnz"
+    "bytecode_transformation.encode_exception_table_varint",
+    "bytecode_transformation.encode_varint",
+    "runtime_utils.is_power_of_2",
+    "sizevars._largest_power_of_2_factor",
+    "utils._align"
+   ]
+  ],
+  [
+   "get_gpu_type: decorators are not supported",
+   5,
+   [
+    "autotune_process.get_visible_devices_env_var",
+    "comm_analysis.get_gpu_type",
+    "benchmarking._get_default_gpu_device_type",
+    "benchmarking._normalize_gpu_device_type",
+    "utils.get_gpu_type"
    ]
   ],
   [
@@ -1282,13 +1748,93 @@
    ]
   ],
   [
-   "sys is not defined on every path to here",
+   "_C is not defined on every path to here",
    4,
    [
-    "bytecode_transformation.get_call_callable_depth",
-    "utils.is_windows",
-    "utils.caller_module",
-    "_internal.process_env_var_string_for_windows"
+    "torch.are_deterministic_algorithms_enabled",
+    "torch.get_float32_matmul_precision",
+    "torch.is_deterministic_algorithms_warn_only_enabled",
+    "torch.is_warn_always_enabled"
+   ]
+  ],
+  [
+   "functools is not defined on every path to here",
+   4,
+   [
+    "utils.product",
+    "_c10d._gcd_list",
+    "_c10d._indices_to_layout",
+    "fuzzer.prod"
+   ]
+  ],
+  [
+   "amax: decorators are not supported",
+   4,
+   [
+    "decomposition.amax",
+    "_reductions_impl.amax",
+    "_refs.amax",
+    "_ops.amax"
+   ]
+  ],
+  [
+   "amin: decorators are not supported",
+   4,
+   [
+    "decomposition.amin",
+    "_reductions_impl.amin",
+    "_refs.amin",
+    "_ops.amin"
+   ]
+  ],
+  [
+   "lazy_init: decorators are not supported",
+   4,
+   [
+    "freezing_patterns.lazy_init",
+    "joint_graph.lazy_init",
+    "post_grad.lazy_init",
+    "pre_grad.lazy_init"
+   ]
+  ],
+  [
+   "mean: decorators are not supported",
+   4,
+   [
+    "lowering.mean",
+    "_reductions_impl.mean",
+    "_refs.mean",
+    "_ops.mean"
+   ]
+  ],
+  [
+   "prod: decorators are not supported",
+   4,
+   [
+    "lowering.prod",
+    "_reductions_impl.prod",
+    "_refs.prod",
+    "_ops.prod"
+   ]
+  ],
+  [
+   "NamedExpr expressions are not supported",
+   4,
+   [
+    "_internal.get_structured_logging_overhead",
+    "accelerator.device_count",
+    "accelerator.is_available",
+    "_triton._triton_cache_dir_for_error_message"
+   ]
+  ],
+  [
+   "With statements are not supported",
+   4,
+   [
+    "_runtime_cache.has_frozen_cpp_kernel",
+    "_runtime_cache.has_frozen_cpp_kernels",
+    "package_exporter._read_file",
+    "_cpp_extension_versioner.hash_source_files"
    ]
   ],
   [
@@ -1302,12 +1848,12 @@
    ]
   ],
   [
-   "_C is not defined on every path to here",
+   "addmm: decorators are not supported",
    3,
    [
-    "torch.are_deterministic_algorithms_enabled",
-    "torch.is_deterministic_algorithms_warn_only_enabled",
-    "torch.is_warn_always_enabled"
+    "decompositions.addmm",
+    "decomposition.addmm",
+    "post_grad.addmm"
    ]
   ],
   [
@@ -1320,30 +1866,21 @@
    ]
   ],
   [
-   "can't index str",
+   "cond: decorators are not supported",
    3,
    [
-    "converter.is_valid_for_codegen",
-    "converter.normalize_name",
-    "tiling.prefix_to_family"
+    "cond.cond",
+    "lowering.cond",
+    "linalg.cond"
    ]
   ],
   [
-   "the tests mix types: int and",
+   "cuda_env is not defined on every path to here",
    3,
    [
-    "eager_transforms._check_unique_non_empty",
-    "eager_transforms._validate_and_wrap_argnums",
-    "ir.maybe_free_symbols"
-   ]
-  ],
-  [
-   "amax: decorators are not supported",
-   3,
-   [
-    "decomposition.amax",
-    "_refs.amax",
-    "_ops.amax"
+    "compile_utils._cuda_gencode_options_have_non_current_sass",
+    "compile_utils._cuda_multi_arch_gencode_options",
+    "compile_utils._nvcc_arch_as_compile_option_or_raise"
    ]
   ],
   [
@@ -1356,12 +1893,48 @@
    ]
   ],
   [
-   "lazy_init: decorators are not supported",
+   "clamp: decorators are not supported",
    3,
    [
-    "joint_graph.lazy_init",
-    "post_grad.lazy_init",
-    "pre_grad.lazy_init"
+    "decomposition.clamp",
+    "lowering.clamp",
+    "_refs.clamp"
+   ]
+  ],
+  [
+   "constant_pad_nd: decorators are not supported",
+   3,
+   [
+    "post_grad.constant_pad_nd",
+    "lowering.constant_pad_nd",
+    "_refs.constant_pad_nd"
+   ]
+  ],
+  [
+   "the tests mix types: int and bool",
+   3,
+   [
+    "flex_flydsl_backward.create_flydsl_flex_attention_backward_kernel",
+    "utils.cmp",
+    "_local_tensor._combine_int_rank_results"
+   ]
+  ],
+  [
+   "cumprod: decorators are not supported",
+   3,
+   [
+    "lowering.cumprod",
+    "_refs.cumprod",
+    "_ops.cumprod"
+   ]
+  ],
+  [
+   "cumsum: decorators are not supported",
+   3,
+   [
+    "lowering.cumsum",
+    "_refs.cumsum",
+    "_ops.cumsum"
    ]
   ],
   [
@@ -1374,30 +1947,66 @@
    ]
   ],
   [
-   "NamedExpr expressions are not supported",
+   "inspect is not defined on every path to here",
    3,
    [
-    "_internal.get_structured_logging_overhead",
-    "accelerator.device_count",
-    "accelerator.is_available"
+    "utils.get_source",
+    "dynamic_rendezvous.get_method_name",
+    "_unlift._ok_to_generate_guards_fn"
    ]
   ],
   [
-   "the tests mix types: bool and int",
+   "a call on its own line must change a list or dictionary in a way this adapter kn",
    3,
    [
-    "aot.kernel_precompile_grid",
-    "aot.kernel_precompile_grid",
-    "dataframe_wrapper.is_column"
+    "_meta_registrations._parse_qr_mode",
+    "_meta_registrations.get_operator_enum",
+    "fake_impls._spdiags_nnz"
    ]
   ],
   [
-   "With statements are not supported",
+   "std: decorators are not supported",
    3,
    [
-    "_runtime_cache.has_frozen_cpp_kernels",
-    "package_exporter._read_file",
-    "_cpp_extension_versioner.hash_source_files"
+    "_reductions_impl.std",
+    "_refs.std",
+    "_ops.std"
+   ]
+  ],
+  [
+   "sum: decorators are not supported",
+   3,
+   [
+    "_reductions_impl.sum",
+    "_refs.sum",
+    "_ops.sum"
+   ]
+  ],
+  [
+   "var: decorators are not supported",
+   3,
+   [
+    "_reductions_impl.var",
+    "_refs.var",
+    "_ops.var"
+   ]
+  ],
+  [
+   "norm: decorators are not supported",
+   3,
+   [
+    "linalg.norm",
+    "_refs.norm",
+    "_ops.norm"
+   ]
+  ],
+  [
+   "`in` is supported for dictionaries only",
+   3,
+   [
+    "profiler_util._filter_stack_entry",
+    "distributed_c10d.is_backend_available",
+    "cpp_extension._get_cuda_arch_flags"
    ]
   ],
   [
@@ -1407,6 +2016,15 @@
     "cuda.is_initialized",
     "mtia.is_initialized",
     "xpu.is_initialized"
+   ]
+  ],
+  [
+   "decorators are not supported",
+   3,
+   [
+    "_math_ops.linear_reduction_single_dim_strategy",
+    "graph_gradual_typechecker.linear_inference_rule",
+    "graph_gradual_typechecker.linear_refinement_rule"
    ]
   ],
   [
@@ -1437,11 +2055,35 @@
    ]
   ],
   [
-   "addmm: decorators are not supported",
+   "_softmax_backward_data: decorators are not supported",
    2,
    [
-    "decompositions.addmm",
-    "decomposition.addmm"
+    "decompositions._softmax_backward_data",
+    "decomposition._softmax_backward_data"
+   ]
+  ],
+  [
+   "_unsafe_masked_index: decorators are not supported",
+   2,
+   [
+    "decompositions._unsafe_masked_index",
+    "lowering._unsafe_masked_index"
+   ]
+  ],
+  [
+   "_unsafe_masked_index_put_accumulate: decorators are not supported",
+   2,
+   [
+    "decompositions._unsafe_masked_index_put_accumulate",
+    "lowering._unsafe_masked_index_put_accumulate"
+   ]
+  ],
+  [
+   "floor_divide: decorators are not supported",
+   2,
+   [
+    "decompositions.floor_divide",
+    "_refs.floor_divide"
    ]
   ],
   [
@@ -1450,6 +2092,22 @@
    [
     "decompositions.index_add",
     "decomposition.index_add"
+   ]
+  ],
+  [
+   "matmul: decorators are not supported",
+   2,
+   [
+    "decompositions.matmul",
+    "_ufuncs.matmul"
+   ]
+  ],
+  [
+   "native_dropout: decorators are not supported",
+   2,
+   [
+    "decompositions.native_dropout",
+    "lowering.native_dropout"
    ]
   ],
   [
@@ -1466,6 +2124,14 @@
    [
     "decompositions.split",
     "lowering.split"
+   ]
+  ],
+  [
+   "uniform: decorators are not supported",
+   2,
+   [
+    "decompositions.uniform",
+    "random.uniform"
    ]
   ],
   [
@@ -1493,6 +2159,22 @@
    ]
   ],
   [
+   "dist is not defined on every path to here",
+   2,
+   [
+    "pgo.format_cache_key",
+    "dataloader._get_distributed_settings"
+   ]
+  ],
+  [
+   "dump_compiler_graph_state: only plain parameters are supported",
+   2,
+   [
+    "after_aot.dump_compiler_graph_state",
+    "aoti.dump_compiler_graph_state"
+   ]
+  ],
+  [
    "get_mod_inlinelist: decorators are not supported",
    2,
    [
@@ -1517,6 +2199,14 @@
    ]
   ],
   [
+   "aot_compile: only plain parameters are supported",
+   2,
+   [
+    "_export.aot_compile",
+    "_inductor.aot_compile"
+   ]
+  ],
+  [
    "compile_to_python: only plain parameters are supported",
    2,
    [
@@ -1533,11 +2223,43 @@
    ]
   ],
   [
+   "nop: decorators are not supported",
+   2,
+   [
+    "compilers.nop",
+    "lowering.nop"
+   ]
+  ],
+  [
+   "functional_call: decorators are not supported",
+   2,
+   [
+    "functional_call.functional_call",
+    "stateless.functional_call"
+   ]
+  ],
+  [
    "inner: decorators are not supported",
    2,
    [
     "cond.inner",
     "hints_wrap.inner"
+   ]
+  ],
+  [
+   "_: decorators are not supported",
+   2,
+   [
+    "flex_gemm._",
+    "library._"
+   ]
+  ],
+  [
+   "standalone_compile: only plain parameters are supported",
+   2,
+   [
+    "_inductor.standalone_compile",
+    "standalone_compile.standalone_compile"
    ]
   ],
   [
@@ -1565,27 +2287,27 @@
    ]
   ],
   [
-   "V is not defined on every path to here",
+   "get_cuda_arch: decorators are not supported",
    2,
    [
-    "common.is_buffer_removed",
-    "utils.get_current_backend"
+    "cuda_env.get_cuda_arch",
+    "utils.is_cutlass_arch_supported"
    ]
   ],
   [
-   "the tests mix types: float and int",
+   "_get_flydsl_device_arch: decorators are not supported",
    2,
    [
-    "cpp_utils.value_to_cpp",
-    "_shape_functions.addmm"
+    "flydsl_scheduling._get_flydsl_device_arch",
+    "flydsl_utils._get_flydsl_device_arch"
    ]
   ],
   [
-   "the tests mix types: bool and",
+   "_heartbeat is not defined on every path to here",
    2,
    [
-    "compile_fx.get_patched_config_dict",
-    "config._serialize_inductor_choices"
+    "watchdog.enabled",
+    "watchdog.read_heartbeats"
    ]
   ],
   [
@@ -1613,11 +2335,59 @@
    ]
   ],
   [
+   "roll: decorators are not supported",
+   2,
+   [
+    "decomposition.roll",
+    "_refs.roll"
+   ]
+  ],
+  [
+   "silu: decorators are not supported",
+   2,
+   [
+    "decomposition.silu",
+    "_meta_registrations.silu"
+   ]
+  ],
+  [
    "register_lowering_pattern: only plain parameters are supported",
    2,
    [
     "post_grad.register_lowering_pattern",
     "pattern_matcher.register_lowering_pattern"
+   ]
+  ],
+  [
+   "len got",
+   2,
+   [
+    "nv_universal_gemm.nvgemm_cold_cache_shape",
+    "_shape_functions.conv_transpose2d_input"
+   ]
+  ],
+  [
+   "_quack_cache_dir: decorators are not supported",
+   2,
+   [
+    "runtime._quack_cache_dir",
+    "runtime.inductor_quack_cache_dir"
+   ]
+  ],
+  [
+   "addcdiv: decorators are not supported",
+   2,
+   [
+    "lowering.addcdiv",
+    "_meta_registrations.addcdiv"
+   ]
+  ],
+  [
+   "addcmul: decorators are not supported",
+   2,
+   [
+    "lowering.addcmul",
+    "_meta_registrations.addcmul"
    ]
   ],
   [
@@ -1629,11 +2399,11 @@
    ]
   ],
   [
-   "constant_pad_nd: decorators are not supported",
+   "copy_: decorators are not supported",
    2,
    [
-    "lowering.constant_pad_nd",
-    "_refs.constant_pad_nd"
+    "lowering.copy_",
+    "_fsdp_param.copy_"
    ]
   ],
   [
@@ -1653,11 +2423,51 @@
    ]
   ],
   [
+   "embedding: decorators are not supported",
+   2,
+   [
+    "lowering.embedding",
+    "_meta_registrations.embedding"
+   ]
+  ],
+  [
+   "empty_strided: decorators are not supported",
+   2,
+   [
+    "lowering.empty_strided",
+    "_refs.empty_strided"
+   ]
+  ],
+  [
+   "fmod: decorators are not supported",
+   2,
+   [
+    "lowering.fmod",
+    "_refs.fmod"
+   ]
+  ],
+  [
    "mul: decorators are not supported",
    2,
    [
     "lowering.mul",
     "_refs.mul"
+   ]
+  ],
+  [
+   "new_empty_strided: decorators are not supported",
+   2,
+   [
+    "lowering.new_empty_strided",
+    "_refs.new_empty_strided"
+   ]
+  ],
+  [
+   "pow: decorators are not supported",
+   2,
+   [
+    "lowering.pow",
+    "_refs.pow"
    ]
   ],
   [
@@ -1701,6 +2511,14 @@
    ]
   ],
   [
+   "var_mean: decorators are not supported",
+   2,
+   [
+    "lowering.var_mean",
+    "_refs.var_mean"
+   ]
+  ],
+  [
    "where: decorators are not supported",
    2,
    [
@@ -1717,11 +2535,51 @@
    ]
   ],
   [
+   "package_pt2: only plain parameters are supported",
+   2,
+   [
+    "package.package_aoti",
+    "_package.package_pt2"
+   ]
+  ],
+  [
    "has_triton: decorators are not supported",
    2,
    [
     "autotune_cache.inductor_meta_from_config",
     "_triton.has_triton"
+   ]
+  ],
+  [
+   "_Z_FAMILY is not defined on every path to here",
+   2,
+   [
+    "tiling.get_yz_grid_extents",
+    "tiling.pointwise_prefixes"
+   ]
+  ],
+  [
+   "driver is not defined on every path to here",
+   2,
+   [
+    "triton_helpers.get_backend_options",
+    "utils.get_gpu_shared_memory"
+   ]
+  ],
+  [
+   "conditional_product: only plain parameters are supported",
+   2,
+   [
+    "triton_heuristics._get_nd_reduction_numels",
+    "triton_heuristics.get_total_reduction_numel"
+   ]
+  ],
+  [
+   "compiler_config is not defined on every path to here",
+   2,
+   [
+    "stream_utils.get_raw_stream_name",
+    "proxy_tensor._coor_enabled"
    ]
   ],
   [
@@ -1733,19 +2591,19 @@
    ]
   ],
   [
-   "inspect is not defined on every path to here",
-   2,
-   [
-    "utils.get_source",
-    "_unlift._ok_to_generate_guards_fn"
-   ]
-  ],
-  [
    "_make_module_path_relative: decorators are not supported",
    2,
    [
     "_internal._make_module_path_relative",
     "_internal.make_module_path_relative"
+   ]
+  ],
+  [
+   "nan_to_num: decorators are not supported",
+   2,
+   [
+    "_meta_registrations.nan_to_num",
+    "_refs.nan_to_num"
    ]
   ],
   [
@@ -1789,59 +2647,83 @@
    ]
   ],
   [
-   "amin: decorators are not supported",
+   "full: only plain parameters are supported",
    2,
    [
-    "_refs.amin",
-    "_ops.amin"
+    "_funcs_impl.full",
+    "_api.full"
    ]
   ],
   [
-   "cumsum: decorators are not supported",
+   "from_dlpack: only plain parameters are supported",
    2,
    [
-    "_refs.cumsum",
-    "_ops.cumsum"
+    "_ndarray.from_dlpack",
+    "dlpack.from_dlpack"
    ]
   ],
   [
-   "mean: decorators are not supported",
+   "all: decorators are not supported",
    2,
    [
-    "_refs.mean",
-    "_ops.mean"
+    "_reductions_impl.all",
+    "_refs.all"
    ]
   ],
   [
-   "norm: decorators are not supported",
+   "any: decorators are not supported",
    2,
    [
-    "_refs.norm",
-    "_ops.norm"
+    "_reductions_impl.any",
+    "_refs.any"
    ]
   ],
   [
-   "sum: decorators are not supported",
+   "argmax: decorators are not supported",
    2,
    [
-    "_refs.sum",
-    "_ops.sum"
+    "_reductions_impl.argmax",
+    "_ops.argmax"
    ]
   ],
   [
-   "var: decorators are not supported",
+   "argmin: decorators are not supported",
    2,
    [
-    "_refs.var",
-    "_ops.var"
+    "_reductions_impl.argmin",
+    "_ops.argmin"
    ]
   ],
   [
-   "the tests mix types: bool and str",
+   "count_nonzero: decorators are not supported",
    2,
    [
-    "backends._set_fp32_precision_state",
-    "traceback._get_current_annotation"
+    "_reductions_impl.count_nonzero",
+    "_refs.count_nonzero"
+   ]
+  ],
+  [
+   "normal: decorators are not supported",
+   2,
+   [
+    "random.normal",
+    "_refs.normal"
+   ]
+  ],
+  [
+   "logsumexp: decorators are not supported",
+   2,
+   [
+    "_refs.logsumexp",
+    "_ops.logsumexp"
+   ]
+  ],
+  [
+   "load: only plain parameters are supported",
+   2,
+   [
+    "_weights_only_unpickler.load",
+    "export.load"
    ]
   ],
   [
@@ -1861,6 +2743,38 @@
    ]
   ],
   [
+   "uuid is not defined on every path to here",
+   2,
+   [
+    "contract.generate_state_key",
+    "filesystem._generate_uuid"
+   ]
+  ],
+  [
+   "socket is not defined on every path to here",
+   2,
+   [
+    "api._get_fq_hostname",
+    "distributed.get_free_port"
+   ]
+  ],
+  [
+   "main: decorators are not supported",
+   2,
+   [
+    "launch.main",
+    "run.main"
+   ]
+  ],
+  [
+   "can't format bool with ''",
+   2,
+   [
+    "rendezvous._agent_store_serves",
+    "rendezvous._torchelastic_use_agent_store"
+   ]
+  ],
+  [
    "register_dataclass: only plain parameters are supported",
    2,
    [
@@ -1869,27 +2783,11 @@
    ]
   ],
   [
-   "the tests mix types: str and",
-   2,
-   [
-    "unflatten._is_prefix",
-    "file_structure_representation._create_directory_from_file_list"
-   ]
-  ],
-  [
    "is_fx_tracing_warning: decorators are not supported",
    2,
    [
     "_symbolic_trace.is_fx_tracing",
     "_symbolic_trace.is_fx_tracing_warning"
-   ]
-  ],
-  [
-   "decorators are not supported",
-   2,
-   [
-    "graph_gradual_typechecker.linear_inference_rule",
-    "graph_gradual_typechecker.linear_refinement_rule"
    ]
   ],
   [
@@ -2108,10 +3006,31 @@
    ]
   ],
   [
-   "_softmax_backward_data: decorators are not supported",
+   "_reflection_pad: decorators are not supported",
    1,
    [
-    "decompositions._softmax_backward_data"
+    "decompositions._reflection_pad"
+   ]
+  ],
+  [
+   "_reflection_pad_backward: decorators are not supported",
+   1,
+   [
+    "decompositions._reflection_pad_backward"
+   ]
+  ],
+  [
+   "_replication_pad: decorators are not supported",
+   1,
+   [
+    "decompositions._replication_pad"
+   ]
+  ],
+  [
+   "_softmax: decorators are not supported",
+   1,
+   [
+    "decompositions._softmax"
    ]
   ],
   [
@@ -2164,6 +3083,27 @@
    ]
   ],
   [
+   "arange_default: decorators are not supported",
+   1,
+   [
+    "decompositions.arange_default"
+   ]
+  ],
+  [
+   "arange_start: decorators are not supported",
+   1,
+   [
+    "decompositions.arange_start"
+   ]
+  ],
+  [
+   "binary_cross_entropy: decorators are not supported",
+   1,
+   [
+    "decompositions.binary_cross_entropy"
+   ]
+  ],
+  [
    "dist: decorators are not supported",
    1,
    [
@@ -2178,10 +3118,24 @@
    ]
   ],
   [
+   "embedding_dense_backward: decorators are not supported",
+   1,
+   [
+    "decompositions.embedding_dense_backward"
+   ]
+  ],
+  [
    "fill_scalar: decorators are not supported",
    1,
    [
     "decompositions.fill_scalar"
+   ]
+  ],
+  [
+   "fill_tensor: decorators are not supported",
+   1,
+   [
+    "decompositions.fill_tensor"
    ]
   ],
   [
@@ -2220,6 +3174,13 @@
    ]
   ],
   [
+   "index_add_: decorators are not supported",
+   1,
+   [
+    "decompositions.index_add_"
+   ]
+  ],
+  [
    "is_same_size: decorators are not supported",
    1,
    [
@@ -2255,10 +3216,10 @@
    ]
   ],
   [
-   "matmul: decorators are not supported",
+   "max_pool2d_with_indices_backward: decorators are not supported",
    1,
    [
-    "decompositions.matmul"
+    "decompositions.max_pool2d_with_indices_backward"
    ]
   ],
   [
@@ -2290,10 +3251,17 @@
    ]
   ],
   [
-   "native_dropout: decorators are not supported",
+   "native_dropout_backward: decorators are not supported",
    1,
    [
-    "decompositions.native_dropout"
+    "decompositions.native_dropout_backward"
+   ]
+  ],
+  [
+   "native_layer_norm_backward: decorators are not supported",
+   1,
+   [
+    "decompositions.native_layer_norm_backward"
    ]
   ],
   [
@@ -2409,6 +3377,13 @@
    ]
   ],
   [
+   "tanh_backward: decorators are not supported",
+   1,
+   [
+    "decompositions.tanh_backward"
+   ]
+  ],
+  [
    "tensor_split_tensor_indices_or_sections_py_impl: decorators are not supported",
    1,
    [
@@ -2427,13 +3402,6 @@
    1,
    [
     "decompositions.unfold_backward"
-   ]
-  ],
-  [
-   "uniform: decorators are not supported",
-   1,
-   [
-    "decompositions.uniform"
    ]
   ],
   [
@@ -2465,6 +3433,13 @@
    ]
   ],
   [
+   "bernoulli_p: decorators are not supported",
+   1,
+   [
+    "decompositions_for_rng.bernoulli_p"
+   ]
+  ],
+  [
    "_discover_entrypoint_backends: decorators are not supported",
    1,
    [
@@ -2486,6 +3461,13 @@
    ]
   ],
   [
+   "list_backends: the default of exclude_tags must be a plain constant",
+   1,
+   [
+    "registry.list_backends"
+   ]
+  ],
+  [
    "_cached_cleaned_instructions: decorators are not supported",
    1,
    [
@@ -2497,13 +3479,6 @@
    1,
    [
     "bytecode_transformation.create_instruction"
-   ]
-  ],
-  [
-   "this operator is not supported for these types",
-   1,
-   [
-    "bytecode_transformation.encode_varint"
    ]
   ],
   [
@@ -2591,6 +3566,13 @@
    ]
   ],
   [
+   "backend_accuracy_fails: only plain parameters are supported",
+   1,
+   [
+    "debug_utils.backend_accuracy_fails"
+   ]
+  ],
+  [
    "generate_config_string: only plain parameters are supported",
    1,
    [
@@ -2602,6 +3584,13 @@
    1,
    [
     "debug_utils.generate_env_vars_string"
+   ]
+  ],
+  [
+   "same_two_models: only plain parameters are supported",
+   1,
+   [
+    "debug_utils.same_two_models"
    ]
   ],
   [
@@ -2766,10 +3755,31 @@
    ]
   ],
   [
+   "dump_to_minify: only plain parameters are supported",
+   1,
+   [
+    "after_aot.dump_to_minify"
+   ]
+  ],
+  [
    "generate_compiler_repro_string: only plain parameters are supported",
    1,
    [
     "after_aot.generate_compiler_repro_string"
+   ]
+  ],
+  [
+   "inductor_accuracy_fails: only plain parameters are supported",
+   1,
+   [
+    "after_aot.inductor_accuracy_fails"
+   ]
+  ],
+  [
+   "inductor_fails: only plain parameters are supported",
+   1,
+   [
+    "after_aot.inductor_fails"
    ]
   ],
   [
@@ -2787,10 +3797,31 @@
    ]
   ],
   [
+   "generate_compiler_repro_exported_program: only plain parameters are supported",
+   1,
+   [
+    "aoti.generate_compiler_repro_exported_program"
+   ]
+  ],
+  [
+   "save_graph_repro_ep: only plain parameters are supported",
+   1,
+   [
+    "aoti.save_graph_repro_ep"
+   ]
+  ],
+  [
    "_codegen_attribute_mutation: decorators are not supported",
    1,
    [
     "side_effects._codegen_attribute_mutation"
+   ]
+  ],
+  [
+   "_codegen_cell_mutation: decorators are not supported",
+   1,
+   [
+    "side_effects._codegen_cell_mutation"
    ]
   ],
   [
@@ -2941,6 +3972,27 @@
    ]
   ],
   [
+   "_tensor_version_fake: decorators are not supported",
+   1,
+   [
+    "tensor_version_op._tensor_version_fake"
+   ]
+  ],
+  [
+   "_tensor_version_functional: decorators are not supported",
+   1,
+   [
+    "tensor_version_op._tensor_version_functional"
+   ]
+  ],
+  [
+   "_unsafe_set_version_counter_functional: decorators are not supported",
+   1,
+   [
+    "tensor_version_op._unsafe_set_version_counter_functional"
+   ]
+  ],
+  [
    "_autocast_state_specs: decorators are not supported",
    1,
    [
@@ -3039,6 +4091,13 @@
    ]
   ],
   [
+   "_get_debug_dir: decorators are not supported",
+   1,
+   [
+    "utils._get_debug_dir"
+   ]
+  ],
+  [
    "_error_on_graph_break is not defined on every path to here",
    1,
    [
@@ -3088,10 +4147,24 @@
    ]
   ],
   [
+   "clone_inputs is not defined once in this file",
+   1,
+   [
+    "utils.clone_inputs"
+   ]
+  ],
+  [
    "constant_bits: only plain parameters are supported",
    1,
    [
     "utils.constant_bits"
+   ]
+  ],
+  [
+   "dict_keys_getitem: decorators are not supported",
+   1,
+   [
+    "utils.dict_keys_getitem"
    ]
   ],
   [
@@ -3106,13 +4179,6 @@
    1,
    [
     "utils.is_lru_cache_wrapped_function"
-   ]
-  ],
-  [
-   "the tests mix types: int and bool",
-   1,
-   [
-    "utils.is_safe_constant"
    ]
   ],
   [
@@ -3228,6 +4294,13 @@
    ]
   ],
   [
+   "get_tnp_to_np_map: decorators are not supported",
+   1,
+   [
+    "misc.get_tnp_to_np_map"
+   ]
+  ],
+  [
    "_get_cached_slots: decorators are not supported",
    1,
    [
@@ -3277,6 +4350,13 @@
    ]
   ],
   [
+   "aot_compile_warning: decorators are not supported",
+   1,
+   [
+    "_export.aot_compile_warning"
+   ]
+  ],
+  [
    "_EXAMPLE_CASES is not defined on every path to here",
    1,
    [
@@ -3284,10 +4364,17 @@
    ]
   ],
   [
-   "the tests mix types: str and int",
+   "serialize: only plain parameters are supported",
    1,
    [
-    "dynamic_shapes._postprocess_serialized_shapes"
+    "serialize.serialize"
+   ]
+  ],
+  [
+   "_get_field_names: decorators are not supported",
+   1,
+   [
+    "union._get_field_names"
    ]
   ],
   [
@@ -3529,6 +4616,13 @@
    ]
   ],
   [
+   "unlift_tokens: only plain parameters are supported",
+   1,
+   [
+    "utils.unlift_tokens"
+   ]
+  ],
+  [
    "_aot_export_function: only plain parameters are supported",
    1,
    [
@@ -3596,13 +4690,6 @@
    1,
    [
     "batch_norm_replacement.replace_all_batch_norm_modules_"
-   ]
-  ],
-  [
-   "nop: decorators are not supported",
-   1,
-   [
-    "compilers.nop"
    ]
   ],
   [
@@ -3739,13 +4826,6 @@
    ]
   ],
   [
-   "functional_call: decorators are not supported",
-   1,
-   [
-    "functional_call.functional_call"
-   ]
-  ],
-  [
    "stack_module_state: decorators are not supported",
    1,
    [
@@ -3844,13 +4924,6 @@
    ]
   ],
   [
-   "cond: decorators are not supported",
-   1,
-   [
-    "cond.cond"
-   ]
-  ],
-  [
    "cond_autograd: decorators are not supported",
    1,
    [
@@ -3921,6 +4994,20 @@
    ]
   ],
   [
+   "flex_attention_backward_fake_tensor_mode: decorators are not supported",
+   1,
+   [
+    "flex_attention.flex_attention_backward_fake_tensor_mode"
+   ]
+  ],
+  [
+   "flex_attention_backward_proxy_torch_dispatch_mode: decorators are not supported",
+   1,
+   [
+    "flex_attention.flex_attention_backward_proxy_torch_dispatch_mode"
+   ]
+  ],
+  [
    "flex_attention_fake_impl: decorators are not supported",
    1,
    [
@@ -3939,6 +5026,83 @@
    1,
    [
     "flex_attention.sdpa_dense"
+   ]
+  ],
+  [
+   "_flex_gemm_autograd_not_implemented_fake: decorators are not supported",
+   1,
+   [
+    "flex_gemm._flex_gemm_autograd_not_implemented_fake"
+   ]
+  ],
+  [
+   "flex_gemm: only plain parameters are supported",
+   1,
+   [
+    "flex_gemm.flex_gemm"
+   ]
+  ],
+  [
+   "flex_gemm_autograd: decorators are not supported",
+   1,
+   [
+    "flex_gemm.flex_gemm_autograd"
+   ]
+  ],
+  [
+   "flex_gemm_autograd_not_implemented: decorators are not supported",
+   1,
+   [
+    "flex_gemm.flex_gemm_autograd_not_implemented"
+   ]
+  ],
+  [
+   "flex_gemm_dense: decorators are not supported",
+   1,
+   [
+    "flex_gemm.flex_gemm_dense"
+   ]
+  ],
+  [
+   "flex_gemm_fake_tensor_mode: decorators are not supported",
+   1,
+   [
+    "flex_gemm.flex_gemm_fake_tensor_mode"
+   ]
+  ],
+  [
+   "flex_gemm_fast_math_sigmoid: decorators are not supported",
+   1,
+   [
+    "flex_gemm.flex_gemm_fast_math_sigmoid"
+   ]
+  ],
+  [
+   "flex_gemm_fast_math_silu: decorators are not supported",
+   1,
+   [
+    "flex_gemm.flex_gemm_fast_math_silu"
+   ]
+  ],
+  [
+   "flex_gemm_functionalize: decorators are not supported",
+   1,
+   [
+    "flex_gemm.flex_gemm_functionalize"
+   ]
+  ],
+  [
+   "flex_gemm_proxy_torch_dispatch_mode: decorators are not supported",
+   1,
+   [
+    "flex_gemm.flex_gemm_proxy_torch_dispatch_mode"
+   ]
+  ],
+  [
+   "to_blocked: decorators are not supported",
+   1,
+   [
+    "flex_gemm.to_blocked"
    ]
   ],
   [
@@ -3963,6 +5127,20 @@
    ]
   ],
   [
+   "get_invoke_subgraph_compile_options: only plain parameters are supported",
+   1,
+   [
+    "invoke_subgraph.get_invoke_subgraph_compile_options"
+   ]
+  ],
+  [
+   "map_autograd: decorators are not supported",
+   1,
+   [
+    "map.map_autograd"
+   ]
+  ],
+  [
    "map_dense: decorators are not supported",
    1,
    [
@@ -3974,6 +5152,13 @@
    1,
    [
     "map.map_fake_tensor_mode"
+   ]
+  ],
+  [
+   "map_functionalize: decorators are not supported",
+   1,
+   [
+    "map.map_functionalize"
    ]
   ],
   [
@@ -3991,6 +5176,13 @@
    ]
   ],
   [
+   "scan_autograd: decorators are not supported",
+   1,
+   [
+    "scan.scan_autograd"
+   ]
+  ],
+  [
    "scan_batch_rule: decorators are not supported",
    1,
    [
@@ -4002,6 +5194,13 @@
    1,
    [
     "scan.scan_fake_tensor_mode"
+   ]
+  ],
+  [
+   "scan_functionalize: decorators are not supported",
+   1,
+   [
+    "scan.scan_functionalize"
    ]
   ],
   [
@@ -4103,10 +5302,38 @@
    ]
   ],
   [
+   "_aoti_compile_and_package_inner: only plain parameters are supported",
+   1,
+   [
+    "_inductor._aoti_compile_and_package_inner"
+   ]
+  ],
+  [
+   "aoti_compile_and_package: only plain parameters are supported",
+   1,
+   [
+    "_inductor.aoti_compile_and_package"
+   ]
+  ],
+  [
    "aoti_load_package: only plain parameters are supported",
    1,
    [
     "_inductor.aoti_load_package"
+   ]
+  ],
+  [
+   "lite_mode_options is not defined on every path to here",
+   1,
+   [
+    "_inductor.list_mode_options"
+   ]
+  ],
+  [
+   "cuda_compile_utils is not defined on every path to here",
+   1,
+   [
+    "codecache._cuda_fatbin_command"
    ]
   ],
   [
@@ -4131,10 +5358,10 @@
    ]
   ],
   [
-   "CODE_CACHE_KEY_STRATEGY is not defined on every path to here",
+   "split_aot_inductor_output_path: decorators are not supported",
    1,
    [
-    "codecache.code_hash"
+    "codecache.split_aot_inductor_output_path"
    ]
   ],
   [
@@ -4173,10 +5400,129 @@
    ]
   ],
   [
+   "_cuda_driver_lib_dirs: decorators are not supported",
+   1,
+   [
+    "compile_utils._cuda_driver_lib_dirs"
+   ]
+  ],
+  [
+   "is_datacenter_blackwell_arch: decorators are not supported",
+   1,
+   [
+    "cuda_env.is_datacenter_blackwell_arch"
+   ]
+  ],
+  [
+   "aligned_contiguous_width: only plain parameters are supported",
+   1,
+   [
+    "lane_analysis.aligned_contiguous_width"
+   ]
+  ],
+  [
+   "classify_lane_expr: only plain parameters are supported",
+   1,
+   [
+    "lane_analysis.classify_lane_expr"
+   ]
+  ],
+  [
    "try_import_cutlass: decorators are not supported",
    1,
    [
     "utils.try_import_cutlass"
+   ]
+  ],
+  [
+   "_compile_nvgemm: only plain parameters are supported",
+   1,
+   [
+    "nv_universal_gemm_kernel._compile_nvgemm"
+   ]
+  ],
+  [
+   "_create_gemm_cache_key: only plain parameters are supported",
+   1,
+   [
+    "nv_universal_gemm_kernel._create_gemm_cache_key"
+   ]
+  ],
+  [
+   "_nvgemm_source_fingerprint: decorators are not supported",
+   1,
+   [
+    "nv_universal_gemm_kernel._nvgemm_source_fingerprint"
+   ]
+  ],
+  [
+   "_log_partition_separation_once: decorators are not supported",
+   1,
+   [
+    "triton_combo_kernel._log_partition_separation_once"
+   ]
+  ],
+  [
+   "_warn_block_ptr_unavailable: decorators are not supported",
+   1,
+   [
+    "triton_utils._warn_block_ptr_unavailable"
+   ]
+  ],
+  [
+   "config_of: only plain parameters are supported",
+   1,
+   [
+    "triton_utils.config_of"
+   ]
+  ],
+  [
+   "equal_1_arg_indices: only plain parameters are supported",
+   1,
+   [
+    "triton_utils.equal_1_arg_indices"
+   ]
+  ],
+  [
+   "signature_of: only plain parameters are supported",
+   1,
+   [
+    "triton_utils.signature_of"
+   ]
+  ],
+  [
+   "signature_to_meta: only plain parameters are supported",
+   1,
+   [
+    "triton_utils.signature_to_meta"
+   ]
+  ],
+  [
+   "use_uint8_triton_storage_for_cuda_float8_e4m3fn: only plain parameters are suppo",
+   1,
+   [
+    "triton_utils.use_uint8_triton_storage_for_cuda_float8_e4m3fn"
+   ]
+  ],
+  [
+   "render_user_defined_triton_kernel_transitive_closure: only plain parameters are ",
+   1,
+   [
+    "wrapper.render_user_defined_triton_kernel_transitive_closure"
+   ]
+  ],
+  [
+   "_has_nvlink: decorators are not supported",
+   1,
+   [
+    "comm_analysis._has_nvlink"
+   ]
+  ],
+  [
+   "_aoti_flatten_inputs: only plain parameters are supported",
+   1,
+   [
+    "compile_fx._aoti_flatten_inputs"
    ]
   ],
   [
@@ -4191,6 +5537,13 @@
    1,
    [
     "compile_fx._maybe_wrap_and_compile_fx_main"
+   ]
+  ],
+  [
+   "_warn_tf32_disabled: decorators are not supported",
+   1,
+   [
+    "compile_fx._warn_tf32_disabled"
    ]
   ],
   [
@@ -4212,6 +5565,34 @@
    1,
    [
     "config.effective_provenance_tracking_level"
+   ]
+  ],
+  [
+   "_get_linux_aarch64_arch_cflags: decorators are not supported",
+   1,
+   [
+    "cpp_builder._get_linux_aarch64_arch_cflags"
+   ]
+  ],
+  [
+   "_get_linux_aarch64_cpu_flags: decorators are not supported",
+   1,
+   [
+    "cpp_builder._get_linux_aarch64_cpu_flags"
+   ]
+  ],
+  [
+   "_get_rocm_clang_cl_windows: decorators are not supported",
+   1,
+   [
+    "cpp_builder._get_rocm_clang_cl_windows"
+   ]
+  ],
+  [
+   "_is_apple_clang: decorators are not supported",
+   1,
+   [
+    "cpp_builder._is_apple_clang"
    ]
   ],
   [
@@ -4243,6 +5624,20 @@
    ]
   ],
   [
+   "check_compiler_exist_windows: decorators are not supported",
+   1,
+   [
+    "cpp_builder.check_compiler_exist_windows"
+   ]
+  ],
+  [
+   "check_msvc_cl_language_id: decorators are not supported",
+   1,
+   [
+    "cpp_builder.check_msvc_cl_language_id"
+   ]
+  ],
+  [
    "cpp_compiler_search: decorators are not supported",
    1,
    [
@@ -4271,6 +5666,83 @@
    ]
   ],
   [
+   "check_lowering_disable_cudagraph: only plain parameters are supported",
+   1,
+   [
+    "cudagraph_utils.check_lowering_disable_cudagraph"
+   ]
+  ],
+  [
+   "check_multiple_devices_or_any_cpu_nodes: only plain parameters are supported",
+   1,
+   [
+    "cudagraph_utils.check_multiple_devices_or_any_cpu_nodes"
+   ]
+  ],
+  [
+   "get_hash_for_files: decorators are not supported",
+   1,
+   [
+    "custom_graph_pass.get_hash_for_files"
+   ]
+  ],
+  [
+   "aot_inductor_minifier_wrapper: only plain parameters are supported",
+   1,
+   [
+    "debug.aot_inductor_minifier_wrapper"
+   ]
+  ],
+  [
+   "_embedding_dense_backward: decorators are not supported",
+   1,
+   [
+    "decomposition._embedding_dense_backward"
+   ]
+  ],
+  [
+   "_foreach_lerp_scalar: decorators are not supported",
+   1,
+   [
+    "decomposition._foreach_lerp_scalar"
+   ]
+  ],
+  [
+   "_lerp_scalar: decorators are not supported",
+   1,
+   [
+    "decomposition._lerp_scalar"
+   ]
+  ],
+  [
+   "_native_layer_norm: decorators are not supported",
+   1,
+   [
+    "decomposition._native_layer_norm"
+   ]
+  ],
+  [
+   "bmm: decorators are not supported",
+   1,
+   [
+    "decomposition.bmm"
+   ]
+  ],
+  [
+   "conj_physical: decorators are not supported",
+   1,
+   [
+    "decomposition.conj_physical"
+   ]
+  ],
+  [
+   "convolution_backward: decorators are not supported",
+   1,
+   [
+    "decomposition.convolution_backward"
+   ]
+  ],
+  [
    "fast_random_decomps: decorators are not supported",
    1,
    [
@@ -4285,6 +5757,20 @@
    ]
   ],
   [
+   "masked_scatter: decorators are not supported",
+   1,
+   [
+    "decomposition.masked_scatter"
+   ]
+  ],
+  [
+   "max_pool2d_with_indices: decorators are not supported",
+   1,
+   [
+    "decomposition.max_pool2d_with_indices"
+   ]
+  ],
+  [
    "mm: decorators are not supported",
    1,
    [
@@ -4292,10 +5778,45 @@
    ]
   ],
   [
+   "topk_small_k: decorators are not supported",
+   1,
+   [
+    "decomposition.topk_small_k"
+   ]
+  ],
+  [
    "view_copy_default: decorators are not supported",
    1,
    [
     "decomposition.view_copy_default"
+   ]
+  ],
+  [
+   "binary_folding_init: decorators are not supported",
+   1,
+   [
+    "binary_folding.binary_folding_init"
+   ]
+  ],
+  [
+   "decompose_addmm: decorators are not supported",
+   1,
+   [
+    "decompose_mem_bound_mm.decompose_addmm"
+   ]
+  ],
+  [
+   "decompose_bmm: decorators are not supported",
+   1,
+   [
+    "decompose_mem_bound_mm.decompose_bmm"
+   ]
+  ],
+  [
+   "addmm_patterns_init: decorators are not supported",
+   1,
+   [
+    "freezing_patterns.addmm_patterns_init"
    ]
   ],
   [
@@ -4313,10 +5834,52 @@
    ]
   ],
   [
+   "_sfdp_params_check: only plain parameters are supported",
+   1,
+   [
+    "fuse_attention._sfdp_params_check"
+   ]
+  ],
+  [
+   "bmm_to_mm: decorators are not supported",
+   1,
+   [
+    "joint_graph.bmm_to_mm"
+   ]
+  ],
+  [
+   "div_softmax_pattern: only plain parameters are supported",
+   1,
+   [
+    "joint_graph.div_softmax_pattern"
+   ]
+  ],
+  [
+   "fix_iota_device: decorators are not supported",
+   1,
+   [
+    "joint_graph.fix_iota_device"
+   ]
+  ],
+  [
    "joint_graph_passes: decorators are not supported",
    1,
    [
     "joint_graph.joint_graph_passes"
+   ]
+  ],
+  [
+   "mul_softmax_pattern: only plain parameters are supported",
+   1,
+   [
+    "joint_graph.mul_softmax_pattern"
+   ]
+  ],
+  [
+   "pointless_convert: decorators are not supported",
+   1,
+   [
+    "joint_graph.pointless_convert"
    ]
   ],
   [
@@ -4341,10 +5904,24 @@
    ]
   ],
   [
+   "scatter_upon_const_tensor: decorators are not supported",
+   1,
+   [
+    "joint_graph.scatter_upon_const_tensor"
+   ]
+  ],
+  [
    "_misc_patterns_init: decorators are not supported",
    1,
    [
     "misc_patterns._misc_patterns_init"
+   ]
+  ],
+  [
+   "get_group_name: decorators are not supported",
+   1,
+   [
+    "overlap_scheduling.get_group_name"
    ]
   ],
   [
@@ -4355,6 +5932,48 @@
    ]
   ],
   [
+   "_should_pad: decorators are not supported",
+   1,
+   [
+    "pad_mm._should_pad"
+   ]
+  ],
+  [
+   "convert_element_type_noop: decorators are not supported",
+   1,
+   [
+    "post_grad.convert_element_type_noop"
+   ]
+  ],
+  [
+   "int_noop: decorators are not supported",
+   1,
+   [
+    "post_grad.int_noop"
+   ]
+  ],
+  [
+   "pointless_cumsum_replacement: decorators are not supported",
+   1,
+   [
+    "post_grad.pointless_cumsum_replacement"
+   ]
+  ],
+  [
+   "pow_noop: decorators are not supported",
+   1,
+   [
+    "post_grad.pow_noop"
+   ]
+  ],
+  [
+   "reciprocal_sqrt_to_rsqrt: decorators are not supported",
+   1,
+   [
+    "post_grad.reciprocal_sqrt_to_rsqrt"
+   ]
+  ],
+  [
    "slice_noop: decorators are not supported",
    1,
    [
@@ -4362,10 +5981,38 @@
    ]
   ],
   [
+   "slice_scatter_noop: decorators are not supported",
+   1,
+   [
+    "post_grad.slice_scatter_noop"
+   ]
+  ],
+  [
+   "unfuse_bias_add_to_pointwise: decorators are not supported",
+   1,
+   [
+    "post_grad.unfuse_bias_add_to_pointwise"
+   ]
+  ],
+  [
+   "unfuse_bias_baddbmm_to_pointwise: decorators are not supported",
+   1,
+   [
+    "post_grad.unfuse_bias_baddbmm_to_pointwise"
+   ]
+  ],
+  [
    "view_default_noop: decorators are not supported",
    1,
    [
     "post_grad.view_default_noop"
+   ]
+  ],
+  [
+   "view_dtype_noop: decorators are not supported",
+   1,
+   [
+    "post_grad.view_dtype_noop"
    ]
   ],
   [
@@ -4397,6 +6044,90 @@
    ]
   ],
   [
+   "itertools is not defined on every path to here",
+   1,
+   [
+    "split_cat.is_sorted_and_consecutive"
+   ]
+  ],
+  [
+   "merge_getitem_cat: decorators are not supported",
+   1,
+   [
+    "split_cat.merge_getitem_cat"
+   ]
+  ],
+  [
+   "merge_split_squeeze: decorators are not supported",
+   1,
+   [
+    "split_cat.merge_split_squeeze"
+   ]
+  ],
+  [
+   "merge_splits: decorators are not supported",
+   1,
+   [
+    "split_cat.merge_splits"
+   ]
+  ],
+  [
+   "merge_unbind_stack: decorators are not supported",
+   1,
+   [
+    "split_cat.merge_unbind_stack"
+   ]
+  ],
+  [
+   "mutate_cat_node: decorators are not supported",
+   1,
+   [
+    "split_cat.mutate_cat_node"
+   ]
+  ],
+  [
+   "give an empty list a type, such as `rows: list[int] =",
+   1,
+   [
+    "split_cat.remove_zeros"
+   ]
+  ],
+  [
+   "simplify_split_cat: decorators are not supported",
+   1,
+   [
+    "split_cat.simplify_split_cat"
+   ]
+  ],
+  [
+   "split_cat_to_slices: decorators are not supported",
+   1,
+   [
+    "split_cat.split_cat_to_slices"
+   ]
+  ],
+  [
+   "split_stack_to_cats: decorators are not supported",
+   1,
+   [
+    "split_cat.split_stack_to_cats"
+   ]
+  ],
+  [
+   "unbind_cat_to_view: decorators are not supported",
+   1,
+   [
+    "split_cat.unbind_cat_to_view"
+   ]
+  ],
+  [
+   "unbind_stack_to_slices: decorators are not supported",
+   1,
+   [
+    "split_cat.unbind_stack_to_slices"
+   ]
+  ],
+  [
    "_is_fake_tensor_same: only plain parameters are supported",
    1,
    [
@@ -4425,6 +6156,27 @@
    ]
   ],
   [
+   "_DENSE_SKINNY is not defined on every path to here",
+   1,
+   [
+    "flex_gemm._dense_default_ranks"
+   ]
+  ],
+  [
+   "_prioritized: only plain parameters are supported",
+   1,
+   [
+    "flex_gemm._prioritized"
+   ]
+  ],
+  [
+   "_priority_rank: only plain parameters are supported",
+   1,
+   [
+    "flex_gemm._priority_rank"
+   ]
+  ],
+  [
    "_sm100_priority_rank: only plain parameters are supported",
    1,
    [
@@ -4432,10 +6184,227 @@
    ]
   ],
   [
+   "flex_gemm_default_config: only plain parameters are supported",
+   1,
+   [
+    "flex_gemm.flex_gemm_default_config"
+   ]
+  ],
+  [
+   "flex_gemm_search_space: only plain parameters are supported",
+   1,
+   [
+    "flex_gemm.flex_gemm_search_space"
+   ]
+  ],
+  [
+   "get_default_grouped_gemm_configs: decorators are not supported",
+   1,
+   [
+    "flydsl.get_default_grouped_gemm_configs"
+   ]
+  ],
+  [
+   "get_exhaustive_grouped_gemm_configs: decorators are not supported",
+   1,
+   [
+    "flydsl.get_exhaustive_grouped_gemm_configs"
+   ]
+  ],
+  [
+   "_nvfp4_candidate_configs: only plain parameters are supported",
+   1,
+   [
+    "nv_universal_gemm._nvfp4_candidate_configs"
+   ]
+  ],
+  [
+   "use_nvfp4_late_pdl_wait: only plain parameters are supported",
+   1,
+   [
+    "nv_universal_gemm.use_nvfp4_late_pdl_wait"
+   ]
+  ],
+  [
+   "_origami_flex_attention_tiles: decorators are not supported",
+   1,
+   [
+    "triton._origami_flex_attention_tiles"
+   ]
+  ],
+  [
+   "_origami_flex_problem: only plain parameters are supported",
+   1,
+   [
+    "triton._origami_flex_problem"
+   ]
+  ],
+  [
+   "can't combine tuple[int, int] and tuple[int, int]",
+   1,
+   [
+    "triton._origami_package_supported"
+   ]
+  ],
+  [
    "ir_node_to_tensor is not defined once in this file",
    1,
    [
     "ir.ir_node_to_tensor"
+   ]
+  ],
+  [
+   "nop_loader_fn: only plain parameters are supported",
+   1,
+   [
+    "ir.nop_loader_fn"
+   ]
+  ],
+  [
+   "tuned_baddbmm: decorators are not supported",
+   1,
+   [
+    "bmm.tuned_baddbmm"
+   ]
+  ],
+  [
+   "tuned_bmm: decorators are not supported",
+   1,
+   [
+    "bmm.tuned_bmm"
+   ]
+  ],
+  [
+   "convolution: decorators are not supported",
+   1,
+   [
+    "conv.convolution"
+   ]
+  ],
+  [
+   "convolution_backward_lowering: decorators are not supported",
+   1,
+   [
+    "conv.convolution_backward_lowering"
+   ]
+  ],
+  [
+   "make_fx_index_symbols: only plain parameters are supported",
+   1,
+   [
+    "aux_vectorization.make_fx_index_symbols"
+   ]
+  ],
+  [
+   "select_mask_mod_vec_size: only plain parameters are supported",
+   1,
+   [
+    "aux_vectorization.select_mask_mod_vec_size"
+   ]
+  ],
+  [
+   "select_score_mod_vec_size: only plain parameters are supported",
+   1,
+   [
+    "aux_vectorization.select_score_mod_vec_size"
+   ]
+  ],
+  [
+   "ensure_flash_available: decorators are not supported",
+   1,
+   [
+    "flex_flash_attention.ensure_flash_available"
+   ]
+  ],
+  [
+   "flash_supports_aux_scalars: decorators are not supported",
+   1,
+   [
+    "flex_flash_attention.flash_supports_aux_scalars"
+   ]
+  ],
+  [
+   "_get_block_mask_metadata: only plain parameters are supported",
+   1,
+   [
+    "flex_flydsl_attention._get_block_mask_metadata"
+   ]
+  ],
+  [
+   "_get_flydsl_common_config: only plain parameters are supported",
+   1,
+   [
+    "flex_flydsl_attention._get_flydsl_common_config"
+   ]
+  ],
+  [
+   "_get_flydsl_flex_attention_forward_config: only plain parameters are supported",
+   1,
+   [
+    "flex_flydsl_attention._get_flydsl_flex_attention_forward_config"
+   ]
+  ],
+  [
+   "_get_supported_bhsd_stride: only plain parameters are supported",
+   1,
+   [
+    "flex_flydsl_attention._get_supported_bhsd_stride"
+   ]
+  ],
+  [
+   "maybe_append_flydsl_flex_attention_choice: only plain parameters are supported",
+   1,
+   [
+    "flex_flydsl_attention.maybe_append_flydsl_flex_attention_choice"
+   ]
+  ],
+  [
+   "_get_flydsl_flex_attention_backward_config: only plain parameters are supported",
+   1,
+   [
+    "flex_flydsl_backward._get_flydsl_flex_attention_backward_config"
+   ]
+  ],
+  [
+   "lower_flydsl_mask_graph: only plain parameters are supported",
+   1,
+   [
+    "flex_flydsl_mask.lower_flydsl_mask_graph"
+   ]
+  ],
+  [
+   "format_flex_gemm_problem: only plain parameters are supported",
+   1,
+   [
+    "debug.format_flex_gemm_problem"
+   ]
+  ],
+  [
+   "log_flex_gemm_artifact: only plain parameters are supported",
+   1,
+   [
+    "debug.log_flex_gemm_artifact"
+   ]
+  ],
+  [
+   "flex_gemm_lowering: decorators are not supported",
+   1,
+   [
+    "lowering.flex_gemm_lowering"
+   ]
+  ],
+  [
+   "importlib is not defined on every path to here",
+   1,
+   [
+    "lowering.has_flex_gemm_quack"
+   ]
+  ],
+  [
+   "_loaded_names: only plain parameters are supported",
+   1,
+   [
+    "loop_ir_epilogue_lowering._loaded_names"
    ]
   ],
   [
@@ -4460,6 +6429,48 @@
    ]
   ],
   [
+   "tuned_scaled_mm: decorators are not supported",
+   1,
+   [
+    "mm.tuned_scaled_mm"
+   ]
+  ],
+  [
+   "tuned_scaled_mm_v2: decorators are not supported",
+   1,
+   [
+    "mm.tuned_scaled_mm_v2"
+   ]
+  ],
+  [
+   "blackwell_persistent_mm_grid: decorators are not supported",
+   1,
+   [
+    "mm_common.blackwell_persistent_mm_grid"
+   ]
+  ],
+  [
+   "choose_dq_partitions: only plain parameters are supported",
+   1,
+   [
+    "flex_attn_bwd_utils.choose_dq_partitions"
+   ]
+  ],
+  [
+   "classify_mask_traversal: only plain parameters are supported",
+   1,
+   [
+    "flex_attn_bwd_utils.classify_mask_traversal"
+   ]
+  ],
+  [
+   "_adaptive_avg_pool2d: decorators are not supported",
+   1,
+   [
+    "lowering._adaptive_avg_pool2d"
+   ]
+  ],
+  [
    "_assert_scalar: decorators are not supported",
    1,
    [
@@ -4481,10 +6492,87 @@
    ]
   ],
   [
+   "_low_memory_max_pool_offsets_to_indices: decorators are not supported",
+   1,
+   [
+    "lowering._low_memory_max_pool_offsets_to_indices"
+   ]
+  ],
+  [
+   "_low_memory_max_pool_with_offsets: decorators are not supported",
+   1,
+   [
+    "lowering._low_memory_max_pool_with_offsets"
+   ]
+  ],
+  [
    "_make_reduction_inner: only plain parameters are supported",
    1,
    [
     "lowering._make_reduction_inner"
+   ]
+  ],
+  [
+   "_make_scan_inner: only plain parameters are supported",
+   1,
+   [
+    "lowering._make_scan_inner"
+   ]
+  ],
+  [
+   "_make_token: decorators are not supported",
+   1,
+   [
+    "lowering._make_token"
+   ]
+  ],
+  [
+   "_max_pool_with_offsets: only plain parameters are supported",
+   1,
+   [
+    "lowering._max_pool_with_offsets"
+   ]
+  ],
+  [
+   "_realize: decorators are not supported",
+   1,
+   [
+    "lowering._realize"
+   ]
+  ],
+  [
+   "_sink_tokens: decorators are not supported",
+   1,
+   [
+    "lowering._sink_tokens"
+   ]
+  ],
+  [
+   "_unsafe_index: decorators are not supported",
+   1,
+   [
+    "lowering._unsafe_index"
+   ]
+  ],
+  [
+   "_unsafe_index_put: decorators are not supported",
+   1,
+   [
+    "lowering._unsafe_index_put"
+   ]
+  ],
+  [
+   "_view_dtype: decorators are not supported",
+   1,
+   [
+    "lowering._view_dtype"
+   ]
+  ],
+  [
+   "_warn_complex_not_supported: decorators are not supported",
+   1,
+   [
+    "lowering._warn_complex_not_supported"
    ]
   ],
   [
@@ -4502,6 +6590,27 @@
    ]
   ],
   [
+   "as_strided_copy: decorators are not supported",
+   1,
+   [
+    "lowering.as_strided_copy"
+   ]
+  ],
+  [
+   "avg_pool2d: decorators are not supported",
+   1,
+   [
+    "lowering.avg_pool2d"
+   ]
+  ],
+  [
+   "avg_pool2d_backward: decorators are not supported",
+   1,
+   [
+    "lowering.avg_pool2d_backward"
+   ]
+  ],
+  [
    "constrain_to_fake_tensors: only plain parameters are supported",
    1,
    [
@@ -4509,10 +6618,17 @@
    ]
   ],
   [
-   "copy_: decorators are not supported",
+   "copy: decorators are not supported",
    1,
    [
-    "lowering.copy_"
+    "lowering.copy"
+   ]
+  ],
+  [
+   "div_mode: decorators are not supported",
+   1,
+   [
+    "lowering.div_mode"
    ]
   ],
   [
@@ -4527,6 +6643,48 @@
    1,
    [
     "lowering.expand"
+   ]
+  ],
+  [
+   "floordiv: decorators are not supported",
+   1,
+   [
+    "lowering.floordiv"
+   ]
+  ],
+  [
+   "gather: decorators are not supported",
+   1,
+   [
+    "lowering.gather"
+   ]
+  ],
+  [
+   "index: decorators are not supported",
+   1,
+   [
+    "lowering.index"
+   ]
+  ],
+  [
+   "index_put: decorators are not supported",
+   1,
+   [
+    "lowering.index_put"
+   ]
+  ],
+  [
+   "index_put_: decorators are not supported",
+   1,
+   [
+    "lowering.index_put_"
+   ]
+  ],
+  [
+   "inductor_force_stride_order: decorators are not supported",
+   1,
+   [
+    "lowering.inductor_force_stride_order"
    ]
   ],
   [
@@ -4558,6 +6716,20 @@
    ]
   ],
   [
+   "iota: decorators are not supported",
+   1,
+   [
+    "lowering.iota"
+   ]
+  ],
+  [
+   "lower_assert_async: decorators are not supported",
+   1,
+   [
+    "lowering.lower_assert_async"
+   ]
+  ],
+  [
    "make_reduction: only plain parameters are supported",
    1,
    [
@@ -4565,10 +6737,94 @@
    ]
   ],
   [
+   "max_pool_checks: only plain parameters are supported",
+   1,
+   [
+    "lowering.max_pool_checks"
+   ]
+  ],
+  [
    "permute: decorators are not supported",
    1,
    [
     "lowering.permute"
+   ]
+  ],
+  [
+   "pooling_size: only plain parameters are supported",
+   1,
+   [
+    "lowering.pooling_size"
+   ]
+  ],
+  [
+   "pow_native: decorators are not supported",
+   1,
+   [
+    "lowering.pow_native"
+   ]
+  ],
+  [
+   "reduce_any: decorators are not supported",
+   1,
+   [
+    "lowering.reduce_any"
+   ]
+  ],
+  [
+   "repeat: decorators are not supported",
+   1,
+   [
+    "lowering.repeat"
+   ]
+  ],
+  [
+   "resize_storage_bytes_: decorators are not supported",
+   1,
+   [
+    "lowering.resize_storage_bytes_"
+   ]
+  ],
+  [
+   "rev: decorators are not supported",
+   1,
+   [
+    "lowering.rev"
+   ]
+  ],
+  [
+   "scatter_: decorators are not supported",
+   1,
+   [
+    "lowering.scatter_"
+   ]
+  ],
+  [
+   "scatter_add: decorators are not supported",
+   1,
+   [
+    "lowering.scatter_add"
+   ]
+  ],
+  [
+   "scatter_add_: decorators are not supported",
+   1,
+   [
+    "lowering.scatter_add_"
+   ]
+  ],
+  [
+   "scatter_fallback: only plain parameters are supported",
+   1,
+   [
+    "lowering.scatter_fallback"
+   ]
+  ],
+  [
+   "scatter_reduce_: decorators are not supported",
+   1,
+   [
+    "lowering.scatter_reduce_"
    ]
   ],
   [
@@ -4586,6 +6842,20 @@
    ]
   ],
   [
+   "set__source_tensor: decorators are not supported",
+   1,
+   [
+    "lowering.set__source_tensor"
+   ]
+  ],
+  [
+   "should_fallback_max_pool_with_indices: only plain parameters are supported",
+   1,
+   [
+    "lowering.should_fallback_max_pool_with_indices"
+   ]
+  ],
+  [
    "slice_: decorators are not supported",
    1,
    [
@@ -4597,6 +6867,20 @@
    1,
    [
     "lowering.slice_scatter"
+   ]
+  ],
+  [
+   "sort: decorators are not supported",
+   1,
+   [
+    "lowering.sort"
+   ]
+  ],
+  [
+   "sort_stable: decorators are not supported",
+   1,
+   [
+    "lowering.sort_stable"
    ]
   ],
   [
@@ -4614,6 +6898,13 @@
    ]
   ],
   [
+   "sym_stride: decorators are not supported",
+   1,
+   [
+    "lowering.sym_stride"
+   ]
+  ],
+  [
    "tensor: decorators are not supported",
    1,
    [
@@ -4628,10 +6919,59 @@
    ]
   ],
   [
+   "to_dtype_bitcast: only plain parameters are supported",
+   1,
+   [
+    "lowering.to_dtype_bitcast"
+   ]
+  ],
+  [
+   "var_: decorators are not supported",
+   1,
+   [
+    "lowering.var_"
+   ]
+  ],
+  [
+   "var_mean_helper_: only plain parameters are supported",
+   1,
+   [
+    "lowering.var_mean_helper_"
+   ]
+  ],
+  [
+   "var_mean_welford_: only plain parameters are supported",
+   1,
+   [
+    "lowering.var_mean_welford_"
+   ]
+  ],
+  [
    "view: decorators are not supported",
    1,
    [
     "lowering.view"
+   ]
+  ],
+  [
+   "while_loop: decorators are not supported",
+   1,
+   [
+    "lowering.while_loop"
+   ]
+  ],
+  [
+   "estimate_region_memory: only plain parameters are supported",
+   1,
+   [
+    "memory.estimate_region_memory"
+   ]
+  ],
+  [
+   "estimate_region_peak_memory: only plain parameters are supported",
+   1,
+   [
+    "memory.estimate_region_peak_memory"
    ]
   ],
   [
@@ -4663,10 +7003,52 @@
    ]
   ],
   [
+   "joint_fwd_bwd: decorators are not supported",
+   1,
+   [
+    "pattern_matcher.joint_fwd_bwd"
+   ]
+  ],
+  [
    "register_graph_pattern: only plain parameters are supported",
    1,
    [
     "pattern_matcher.register_graph_pattern"
+   ]
+  ],
+  [
+   "capture_region_inputs: only plain parameters are supported",
+   1,
+   [
+    "regional_aoti.capture_region_inputs"
+   ]
+  ],
+  [
+   "mark_region is not defined once in this file",
+   1,
+   [
+    "regional_aoti.mark_region"
+   ]
+  ],
+  [
+   "create_cache: only plain parameters are supported",
+   1,
+   [
+    "remote_cache.create_cache"
+   ]
+  ],
+  [
+   "dump_cache_stats: decorators are not supported",
+   1,
+   [
+    "remote_cache.dump_cache_stats"
+   ]
+  ],
+  [
+   "_triton_benchmarking_context: decorators are not supported",
+   1,
+   [
+    "benchmarking._triton_benchmarking_context"
    ]
   ],
   [
@@ -4691,10 +7073,129 @@
    ]
   ],
   [
+   "_set_triton_ptxas_path: decorators are not supported",
+   1,
+   [
+    "compile_tasks._set_triton_ptxas_path"
+   ]
+  ],
+  [
+   "register_check_mem_op: decorators are not supported",
+   1,
+   [
+    "debug_utils.register_check_mem_op"
+   ]
+  ],
+  [
+   "run_flydsl_template: only plain parameters are supported",
+   1,
+   [
+    "flydsl_cache.run_flydsl_template"
+   ]
+  ],
+  [
+   "give an empty dictionary a type, or match one TypedDict exactly",
+   1,
+   [
+    "hints.is_valid_mix_order_reduction_config"
+   ]
+  ],
+  [
+   "int is not defined on every path to here",
+   1,
+   [
+    "hints.is_valid_mix_order_reduction_xblock"
+   ]
+  ],
+  [
    "register_statically_launched_kernel: only plain parameters are supported",
    1,
    [
     "static_triton_launcher.register_statically_launched_kernel"
+   ]
+  ],
+  [
+   "_AXIS_PREFIX is not defined on every path to here",
+   1,
+   [
+    "tiling.get_axis_prefix"
+   ]
+  ],
+  [
+   "_REDUCTION_FAMILY is not defined on every path to here",
+   1,
+   [
+    "tiling.reduction_prefixes"
+   ]
+  ],
+  [
+   "_check_max_grid_x: only plain parameters are supported",
+   1,
+   [
+    "triton_heuristics._check_max_grid_x"
+   ]
+  ],
+  [
+   "_could_dynamic_scale_rblock: only plain parameters are supported",
+   1,
+   [
+    "triton_heuristics._could_dynamic_scale_rblock"
+   ]
+  ],
+  [
+   "expected dict[str, int], got seq[str]",
+   1,
+   [
+    "triton_heuristics._get_nd_pointwise_numels"
+   ]
+  ],
+  [
+   "_num_warps: only plain parameters are supported",
+   1,
+   [
+    "triton_heuristics._num_warps"
+   ]
+  ],
+  [
+   "_warn_host_tma_clone: decorators are not supported",
+   1,
+   [
+    "triton_heuristics._warn_host_tma_clone"
+   ]
+  ],
+  [
+   "check_config: only plain parameters are supported",
+   1,
+   [
+    "triton_heuristics.check_config"
+   ]
+  ],
+  [
+   "triton_config: only plain parameters are supported",
+   1,
+   [
+    "triton_heuristics.triton_config"
+   ]
+  ],
+  [
+   "triton_config_reduction: only plain parameters are supported",
+   1,
+   [
+    "triton_heuristics.triton_config_reduction"
+   ]
+  ],
+  [
+   "get_num_workers: decorators are not supported",
+   1,
+   [
+    "select_algorithm.get_num_workers"
+   ]
+  ],
+  [
+   "_get_broadcasted_shape: decorators are not supported",
+   1,
+   [
+    "shape_propagation._get_broadcasted_shape"
    ]
   ],
   [
@@ -4726,10 +7227,59 @@
    ]
   ],
   [
+   "_raw_stream_name_for_device: decorators are not supported",
+   1,
+   [
+    "stream_utils._raw_stream_name_for_device"
+   ]
+  ],
+  [
+   "get_stream_name: decorators are not supported",
+   1,
+   [
+    "stream_utils.get_stream_name"
+   ]
+  ],
+  [
+   "get_pw_red_splits is not defined once in this file",
+   1,
+   [
+    "tiling_utils.get_pw_red_splits"
+   ]
+  ],
+  [
+   "_get_device_dram_gbps: decorators are not supported",
+   1,
+   [
+    "utils._get_device_dram_gbps"
+   ]
+  ],
+  [
+   "_get_device_tflops: decorators are not supported",
+   1,
+   [
+    "utils._get_device_tflops"
+   ]
+  ],
+  [
    "_device_initialized is not defined on every path to here",
    1,
    [
     "utils._gpu_types"
+   ]
+  ],
+  [
+   "_is_big_gpu: decorators are not supported",
+   1,
+   [
+    "utils._is_big_gpu"
+   ]
+  ],
+  [
+   "_triton_supported_fp8_dtypes: decorators are not supported",
+   1,
+   [
+    "utils._triton_supported_fp8_dtypes"
    ]
   ],
   [
@@ -4761,6 +7311,20 @@
    ]
   ],
   [
+   "ensure_nv_universal_gemm_available: decorators are not supported",
+   1,
+   [
+    "utils.ensure_nv_universal_gemm_available"
+   ]
+  ],
+  [
+   "get_backend_num_stages: decorators are not supported",
+   1,
+   [
+    "utils.get_backend_num_stages"
+   ]
+  ],
+  [
    "get_dtype_size: decorators are not supported",
    1,
    [
@@ -4768,10 +7332,24 @@
    ]
   ],
   [
-   "get_gpu_type: decorators are not supported",
+   "get_gpu_dram_gbps: decorators are not supported",
    1,
    [
-    "utils.get_gpu_type"
+    "utils.get_gpu_dram_gbps"
+   ]
+  ],
+  [
+   "get_max_num_sms: decorators are not supported",
+   1,
+   [
+    "utils.get_max_num_sms"
+   ]
+  ],
+  [
+   "get_triton_attrs_descriptor_version: decorators are not supported",
+   1,
+   [
+    "utils.get_triton_attrs_descriptor_version"
    ]
   ],
   [
@@ -4786,6 +7364,13 @@
    1,
    [
     "utils.is_triton_fp8_dtype_supported"
+   ]
+  ],
+  [
+   "sanitize_constexpr_for_repr: only plain parameters are supported",
+   1,
+   [
+    "utils.sanitize_constexpr_for_repr"
    ]
   ],
   [
@@ -4936,17 +7521,17 @@
    ]
   ],
   [
+   "argmax_argmin_meta: decorators are not supported",
+   1,
+   [
+    "_meta_registrations.argmax_argmin_meta"
+   ]
+  ],
+  [
    "assert_async_meta: decorators are not supported",
    1,
    [
     "_meta_registrations.assert_async_meta"
-   ]
-  ],
-  [
-   "embedding: decorators are not supported",
-   1,
-   [
-    "_meta_registrations.embedding"
    ]
   ],
   [
@@ -4964,6 +7549,13 @@
    ]
   ],
   [
+   "linalg_cross: decorators are not supported",
+   1,
+   [
+    "_meta_registrations.linalg_cross"
+   ]
+  ],
+  [
    "linalg_qr_meta: decorators are not supported",
    1,
    [
@@ -4975,6 +7567,13 @@
    1,
    [
     "_meta_registrations.lu_unpack_meta"
+   ]
+  ],
+  [
+   "make_dep_token: decorators are not supported",
+   1,
+   [
+    "_meta_registrations.make_dep_token"
    ]
   ],
   [
@@ -5006,10 +7605,24 @@
    ]
   ],
   [
+   "meta__fused_adam_: decorators are not supported",
+   1,
+   [
+    "_meta_registrations.meta__fused_adam_"
+   ]
+  ],
+  [
    "meta__fused_moving_avg_obs_fq_helper: decorators are not supported",
    1,
    [
     "_meta_registrations.meta__fused_moving_avg_obs_fq_helper"
+   ]
+  ],
+  [
+   "meta__jagged_to_padded_dense_forward: decorators are not supported",
+   1,
+   [
+    "_meta_registrations.meta__jagged_to_padded_dense_forward"
    ]
   ],
   [
@@ -5027,10 +7640,24 @@
    ]
   ],
   [
+   "meta__scaled_dot_product_efficient_attention: decorators are not supported",
+   1,
+   [
+    "_meta_registrations.meta__scaled_dot_product_efficient_attention"
+   ]
+  ],
+  [
    "meta__scaled_dot_product_flash_attention_for_cpu: decorators are not supported",
    1,
    [
     "_meta_registrations.meta__scaled_dot_product_flash_attention_for_cpu"
+   ]
+  ],
+  [
+   "meta__scaled_dot_product_flash_attention_for_cpu_backward: decorators are not su",
+   1,
+   [
+    "_meta_registrations.meta__scaled_dot_product_flash_attention_for_cpu_backward"
    ]
   ],
   [
@@ -5048,10 +7675,24 @@
    ]
   ],
   [
+   "meta_angle: decorators are not supported",
+   1,
+   [
+    "_meta_registrations.meta_angle"
+   ]
+  ],
+  [
    "meta_avg_pool2d: decorators are not supported",
    1,
    [
     "_meta_registrations.meta_avg_pool2d"
+   ]
+  ],
+  [
+   "meta_avg_pool2d_backward: decorators are not supported",
+   1,
+   [
+    "_meta_registrations.meta_avg_pool2d_backward"
    ]
   ],
   [
@@ -5066,6 +7707,13 @@
    1,
    [
     "_meta_registrations.meta_baddbmm"
+   ]
+  ],
+  [
+   "meta_bernoulli_: decorators are not supported",
+   1,
+   [
+    "_meta_registrations.meta_bernoulli_"
    ]
   ],
   [
@@ -5160,6 +7808,13 @@
    ]
   ],
   [
+   "meta_embedding_dense_backward: decorators are not supported",
+   1,
+   [
+    "_meta_registrations.meta_embedding_dense_backward"
+   ]
+  ],
+  [
    "meta_fft_c2c: decorators are not supported",
    1,
    [
@@ -5192,6 +7847,13 @@
    1,
    [
     "_meta_registrations.meta_gather"
+   ]
+  ],
+  [
+   "meta_grouped_mm: decorators are not supported",
+   1,
+   [
+    "_meta_registrations.meta_grouped_mm"
    ]
   ],
   [
@@ -5251,10 +7913,31 @@
    ]
   ],
   [
+   "meta_masked_scatter: decorators are not supported",
+   1,
+   [
+    "_meta_registrations.meta_masked_scatter"
+   ]
+  ],
+  [
+   "meta_masked_scatter_: decorators are not supported",
+   1,
+   [
+    "_meta_registrations.meta_masked_scatter_"
+   ]
+  ],
+  [
    "meta_max: decorators are not supported",
    1,
    [
     "_meta_registrations.meta_max"
+   ]
+  ],
+  [
+   "meta_max_dim: decorators are not supported",
+   1,
+   [
+    "_meta_registrations.meta_max_dim"
    ]
   ],
   [
@@ -5311,6 +7994,55 @@
    1,
    [
     "_meta_registrations.meta_ones"
+   ]
+  ],
+  [
+   "meta_philox_key_fold_in: decorators are not supported",
+   1,
+   [
+    "_meta_registrations.meta_philox_key_fold_in"
+   ]
+  ],
+  [
+   "meta_philox_key_fold_in_tensor: decorators are not supported",
+   1,
+   [
+    "_meta_registrations.meta_philox_key_fold_in_tensor"
+   ]
+  ],
+  [
+   "meta_philox_key_split: decorators are not supported",
+   1,
+   [
+    "_meta_registrations.meta_philox_key_split"
+   ]
+  ],
+  [
+   "meta_philox_normal_: decorators are not supported",
+   1,
+   [
+    "_meta_registrations.meta_philox_normal_"
+   ]
+  ],
+  [
+   "meta_philox_randint_: decorators are not supported",
+   1,
+   [
+    "_meta_registrations.meta_philox_randint_"
+   ]
+  ],
+  [
+   "meta_philox_uniform_: decorators are not supported",
+   1,
+   [
+    "_meta_registrations.meta_philox_uniform_"
+   ]
+  ],
+  [
+   "meta_philox_uniform_tensor_: decorators are not supported",
+   1,
+   [
+    "_meta_registrations.meta_philox_uniform_tensor_"
    ]
   ],
   [
@@ -5419,6 +8151,20 @@
    ]
   ],
   [
+   "meta_scaled_mm: decorators are not supported",
+   1,
+   [
+    "_meta_registrations.meta_scaled_mm"
+   ]
+  ],
+  [
+   "meta_scaled_mm_v2: decorators are not supported",
+   1,
+   [
+    "_meta_registrations.meta_scaled_mm_v2"
+   ]
+  ],
+  [
    "meta_scatter: decorators are not supported",
    1,
    [
@@ -5426,10 +8172,31 @@
    ]
   ],
   [
+   "meta_scatter_: decorators are not supported",
+   1,
+   [
+    "_meta_registrations.meta_scatter_"
+   ]
+  ],
+  [
    "meta_scatter_add: decorators are not supported",
    1,
    [
     "_meta_registrations.meta_scatter_add"
+   ]
+  ],
+  [
+   "meta_scatter_add_: decorators are not supported",
+   1,
+   [
+    "_meta_registrations.meta_scatter_add_"
+   ]
+  ],
+  [
+   "meta_scatter_reduce_two: decorators are not supported",
+   1,
+   [
+    "_meta_registrations.meta_scatter_reduce_two"
    ]
   ],
   [
@@ -5479,13 +8246,6 @@
    1,
    [
     "_meta_registrations.meta_zero_"
-   ]
-  ],
-  [
-   "nan_to_num: decorators are not supported",
-   1,
-   [
-    "_meta_registrations.nan_to_num"
    ]
   ],
   [
@@ -5577,13 +8337,6 @@
    1,
    [
     "plan_cache.cached_plan"
-   ]
-  ],
-  [
-   "_get_flydsl_device_arch: decorators are not supported",
-   1,
-   [
-    "flydsl_utils._get_flydsl_device_arch"
    ]
   ],
   [
@@ -5748,6 +8501,146 @@
    ]
   ],
   [
+   "arange: only plain parameters are supported",
+   1,
+   [
+    "_funcs_impl.arange"
+   ]
+  ],
+  [
+   "bincount: only plain parameters are supported",
+   1,
+   [
+    "_funcs_impl.bincount"
+   ]
+  ],
+  [
+   "column_stack: only plain parameters are supported",
+   1,
+   [
+    "_funcs_impl.column_stack"
+   ]
+  ],
+  [
+   "corrcoef: only plain parameters are supported",
+   1,
+   [
+    "_funcs_impl.corrcoef"
+   ]
+  ],
+  [
+   "cov: only plain parameters are supported",
+   1,
+   [
+    "_funcs_impl.cov"
+   ]
+  ],
+  [
+   "dstack: only plain parameters are supported",
+   1,
+   [
+    "_funcs_impl.dstack"
+   ]
+  ],
+  [
+   "empty: only plain parameters are supported",
+   1,
+   [
+    "_funcs_impl.empty"
+   ]
+  ],
+  [
+   "eye: only plain parameters are supported",
+   1,
+   [
+    "_funcs_impl.eye"
+   ]
+  ],
+  [
+   "hstack: only plain parameters are supported",
+   1,
+   [
+    "_funcs_impl.hstack"
+   ]
+  ],
+  [
+   "identity: only plain parameters are supported",
+   1,
+   [
+    "_funcs_impl.identity"
+   ]
+  ],
+  [
+   "inner: only plain parameters are supported",
+   1,
+   [
+    "_funcs_impl.inner"
+   ]
+  ],
+  [
+   "min_scalar_type: only plain parameters are supported",
+   1,
+   [
+    "_funcs_impl.min_scalar_type"
+   ]
+  ],
+  [
+   "ones: only plain parameters are supported",
+   1,
+   [
+    "_funcs_impl.ones"
+   ]
+  ],
+  [
+   "stack: only plain parameters are supported",
+   1,
+   [
+    "_funcs_impl.stack"
+   ]
+  ],
+  [
+   "tri: only plain parameters are supported",
+   1,
+   [
+    "_funcs_impl.tri"
+   ]
+  ],
+  [
+   "unique: only plain parameters are supported",
+   1,
+   [
+    "_funcs_impl.unique"
+   ]
+  ],
+  [
+   "vdot: only plain parameters are supported",
+   1,
+   [
+    "_funcs_impl.vdot"
+   ]
+  ],
+  [
+   "vstack: only plain parameters are supported",
+   1,
+   [
+    "_funcs_impl.vstack"
+   ]
+  ],
+  [
+   "where: only plain parameters are supported",
+   1,
+   [
+    "_funcs_impl.where"
+   ]
+  ],
+  [
+   "zeros: only plain parameters are supported",
+   1,
+   [
+    "_funcs_impl.zeros"
+   ]
+  ],
+  [
    "array: only plain parameters are supported",
    1,
    [
@@ -5762,10 +8655,346 @@
    ]
   ],
   [
+   "ascontiguousarray: only plain parameters are supported",
+   1,
+   [
+    "_ndarray.ascontiguousarray"
+   ]
+  ],
+  [
    "normalizer is not defined once in this file",
    1,
    [
     "_normalizations.normalizer"
+   ]
+  ],
+  [
+   "average: only plain parameters are supported",
+   1,
+   [
+    "_reductions_impl.average"
+   ]
+  ],
+  [
+   "percentile: only plain parameters are supported",
+   1,
+   [
+    "_reductions_impl.percentile"
+   ]
+  ],
+  [
+   "ptp: decorators are not supported",
+   1,
+   [
+    "_reductions_impl.ptp"
+   ]
+  ],
+  [
+   "quantile: only plain parameters are supported",
+   1,
+   [
+    "_reductions_impl.quantile"
+   ]
+  ],
+  [
+   "divmod: decorators are not supported",
+   1,
+   [
+    "_ufuncs.divmod"
+   ]
+  ],
+  [
+   "ldexp: decorators are not supported",
+   1,
+   [
+    "_ufuncs.ldexp"
+   ]
+  ],
+  [
+   "expected opt[int], got opt[seq[int]]",
+   1,
+   [
+    "_util.allow_only_single_axis"
+   ]
+  ],
+  [
+   "fft: decorators are not supported",
+   1,
+   [
+    "fft.fft"
+   ]
+  ],
+  [
+   "fft2: decorators are not supported",
+   1,
+   [
+    "fft.fft2"
+   ]
+  ],
+  [
+   "fftfreq: decorators are not supported",
+   1,
+   [
+    "fft.fftfreq"
+   ]
+  ],
+  [
+   "fftn: decorators are not supported",
+   1,
+   [
+    "fft.fftn"
+   ]
+  ],
+  [
+   "fftshift: decorators are not supported",
+   1,
+   [
+    "fft.fftshift"
+   ]
+  ],
+  [
+   "hfft: decorators are not supported",
+   1,
+   [
+    "fft.hfft"
+   ]
+  ],
+  [
+   "ifft: decorators are not supported",
+   1,
+   [
+    "fft.ifft"
+   ]
+  ],
+  [
+   "ifft2: decorators are not supported",
+   1,
+   [
+    "fft.ifft2"
+   ]
+  ],
+  [
+   "ifftn: decorators are not supported",
+   1,
+   [
+    "fft.ifftn"
+   ]
+  ],
+  [
+   "ifftshift: decorators are not supported",
+   1,
+   [
+    "fft.ifftshift"
+   ]
+  ],
+  [
+   "ihfft: decorators are not supported",
+   1,
+   [
+    "fft.ihfft"
+   ]
+  ],
+  [
+   "irfft: decorators are not supported",
+   1,
+   [
+    "fft.irfft"
+   ]
+  ],
+  [
+   "irfft2: decorators are not supported",
+   1,
+   [
+    "fft.irfft2"
+   ]
+  ],
+  [
+   "irfftn: decorators are not supported",
+   1,
+   [
+    "fft.irfftn"
+   ]
+  ],
+  [
+   "rfft: decorators are not supported",
+   1,
+   [
+    "fft.rfft"
+   ]
+  ],
+  [
+   "rfft2: decorators are not supported",
+   1,
+   [
+    "fft.rfft2"
+   ]
+  ],
+  [
+   "rfftfreq: decorators are not supported",
+   1,
+   [
+    "fft.rfftfreq"
+   ]
+  ],
+  [
+   "rfftn: decorators are not supported",
+   1,
+   [
+    "fft.rfftn"
+   ]
+  ],
+  [
+   "cholesky: decorators are not supported",
+   1,
+   [
+    "linalg.cholesky"
+   ]
+  ],
+  [
+   "det: decorators are not supported",
+   1,
+   [
+    "linalg.det"
+   ]
+  ],
+  [
+   "eig: decorators are not supported",
+   1,
+   [
+    "linalg.eig"
+   ]
+  ],
+  [
+   "eigh: decorators are not supported",
+   1,
+   [
+    "linalg.eigh"
+   ]
+  ],
+  [
+   "eigvals: decorators are not supported",
+   1,
+   [
+    "linalg.eigvals"
+   ]
+  ],
+  [
+   "eigvalsh: decorators are not supported",
+   1,
+   [
+    "linalg.eigvalsh"
+   ]
+  ],
+  [
+   "inv: decorators are not supported",
+   1,
+   [
+    "linalg.inv"
+   ]
+  ],
+  [
+   "lstsq: decorators are not supported",
+   1,
+   [
+    "linalg.lstsq"
+   ]
+  ],
+  [
+   "matrix_rank: decorators are not supported",
+   1,
+   [
+    "linalg.matrix_rank"
+   ]
+  ],
+  [
+   "multi_dot: decorators are not supported",
+   1,
+   [
+    "linalg.multi_dot"
+   ]
+  ],
+  [
+   "pinv: decorators are not supported",
+   1,
+   [
+    "linalg.pinv"
+   ]
+  ],
+  [
+   "qr: decorators are not supported",
+   1,
+   [
+    "linalg.qr"
+   ]
+  ],
+  [
+   "slogdet: decorators are not supported",
+   1,
+   [
+    "linalg.slogdet"
+   ]
+  ],
+  [
+   "solve: decorators are not supported",
+   1,
+   [
+    "linalg.solve"
+   ]
+  ],
+  [
+   "svd: decorators are not supported",
+   1,
+   [
+    "linalg.svd"
+   ]
+  ],
+  [
+   "tensorinv: decorators are not supported",
+   1,
+   [
+    "linalg.tensorinv"
+   ]
+  ],
+  [
+   "tensorsolve: decorators are not supported",
+   1,
+   [
+    "linalg.tensorsolve"
+   ]
+  ],
+  [
+   "choice: decorators are not supported",
+   1,
+   [
+    "random.choice"
+   ]
+  ],
+  [
+   "randint: decorators are not supported",
+   1,
+   [
+    "random.randint"
+   ]
+  ],
+  [
+   "random_sample: decorators are not supported",
+   1,
+   [
+    "random.random_sample"
+   ]
+  ],
+  [
+   "seed: decorators are not supported",
+   1,
+   [
+    "random.seed"
+   ]
+  ],
+  [
+   "shuffle: decorators are not supported",
+   1,
+   [
+    "random.shuffle"
    ]
   ],
   [
@@ -5829,6 +9058,13 @@
    1,
    [
     "_prims._fft_r2c_meta"
+   ]
+  ],
+  [
+   "_iota_meta: only plain parameters are supported",
+   1,
+   [
+    "_prims._iota_meta"
    ]
   ],
   [
@@ -5958,13 +9194,6 @@
    ]
   ],
   [
-   "`is` is supported for None only",
-   1,
-   [
-    "_prims_common.set_correction"
-   ]
-  ],
-  [
    "upsample_output_memory_format: only plain parameters are supported",
    1,
    [
@@ -6035,6 +9264,13 @@
    ]
   ],
   [
+   "acos: decorators are not supported",
+   1,
+   [
+    "_refs.acos"
+   ]
+  ],
+  [
    "alias: decorators are not supported",
    1,
    [
@@ -6042,17 +9278,10 @@
    ]
   ],
   [
-   "all: decorators are not supported",
+   "arange: decorators are not supported",
    1,
    [
-    "_refs.all"
-   ]
-  ],
-  [
-   "any: decorators are not supported",
-   1,
-   [
-    "_refs.any"
+    "_refs.arange"
    ]
   ],
   [
@@ -6098,10 +9327,17 @@
    ]
   ],
   [
-   "clamp: decorators are not supported",
+   "clamp_max: decorators are not supported",
    1,
    [
-    "_refs.clamp"
+    "_refs.clamp_max"
+   ]
+  ],
+  [
+   "clamp_min: decorators are not supported",
+   1,
+   [
+    "_refs.clamp_min"
    ]
   ],
   [
@@ -6140,17 +9376,17 @@
    ]
   ],
   [
-   "empty_strided: decorators are not supported",
-   1,
-   [
-    "_refs.empty_strided"
-   ]
-  ],
-  [
    "eq: decorators are not supported",
    1,
    [
     "_refs.eq"
+   ]
+  ],
+  [
+   "erf: decorators are not supported",
+   1,
+   [
+    "_refs.erf"
    ]
   ],
   [
@@ -6189,17 +9425,17 @@
    ]
   ],
   [
-   "floor_divide: decorators are not supported",
+   "fmax: decorators are not supported",
    1,
    [
-    "_refs.floor_divide"
+    "_refs.fmax"
    ]
   ],
   [
-   "fmod: decorators are not supported",
+   "fmin: decorators are not supported",
    1,
    [
-    "_refs.fmod"
+    "_refs.fmin"
    ]
   ],
   [
@@ -6207,6 +9443,13 @@
    1,
    [
     "_refs.full"
+   ]
+  ],
+  [
+   "gcd: decorators are not supported",
+   1,
+   [
+    "_refs.gcd"
    ]
   ],
   [
@@ -6224,6 +9467,13 @@
    ]
   ],
   [
+   "index_select: decorators are not supported",
+   1,
+   [
+    "_refs.index_select"
+   ]
+  ],
+  [
    "isnan: decorators are not supported",
    1,
    [
@@ -6231,10 +9481,31 @@
    ]
   ],
   [
+   "isneginf: decorators are not supported",
+   1,
+   [
+    "_refs.isneginf"
+   ]
+  ],
+  [
+   "isposinf: decorators are not supported",
+   1,
+   [
+    "_refs.isposinf"
+   ]
+  ],
+  [
    "istft: decorators are not supported",
    1,
    [
     "_refs.istft"
+   ]
+  ],
+  [
+   "lcm: decorators are not supported",
+   1,
+   [
+    "_refs.lcm"
    ]
   ],
   [
@@ -6263,6 +9534,13 @@
    1,
    [
     "_refs.log1p"
+   ]
+  ],
+  [
+   "log2: decorators are not supported",
+   1,
+   [
+    "_refs.log2"
    ]
   ],
   [
@@ -6315,6 +9593,13 @@
    ]
   ],
   [
+   "native_group_norm: decorators are not supported",
+   1,
+   [
+    "_refs.native_group_norm"
+   ]
+  ],
+  [
    "native_layer_norm: decorators are not supported",
    1,
    [
@@ -6343,13 +9628,6 @@
    ]
   ],
   [
-   "new_empty_strided: decorators are not supported",
-   1,
-   [
-    "_refs.new_empty_strided"
-   ]
-  ],
-  [
    "new_full: decorators are not supported",
    1,
    [
@@ -6371,10 +9649,10 @@
    ]
   ],
   [
-   "normal: decorators are not supported",
+   "nextafter: decorators are not supported",
    1,
    [
-    "_refs.normal"
+    "_refs.nextafter"
    ]
   ],
   [
@@ -6392,17 +9670,10 @@
    ]
   ],
   [
-   "pow: decorators are not supported",
+   "reciprocal: decorators are not supported",
    1,
    [
-    "_refs.pow"
-   ]
-  ],
-  [
-   "roll: decorators are not supported",
-   1,
-   [
-    "_refs.roll"
+    "_refs.reciprocal"
    ]
   ],
   [
@@ -6424,6 +9695,13 @@
    1,
    [
     "_refs.scalar_tensor"
+   ]
+  ],
+  [
+   "sgn: decorators are not supported",
+   1,
+   [
+    "_refs.sgn"
    ]
   ],
   [
@@ -6553,10 +9831,10 @@
    ]
   ],
   [
-   "var_mean: decorators are not supported",
+   "cross: decorators are not supported",
    1,
    [
-    "_refs.var_mean"
+    "linalg.cross"
    ]
   ],
   [
@@ -6581,10 +9859,45 @@
    ]
   ],
   [
+   "gelu: decorators are not supported",
+   1,
+   [
+    "functional.gelu"
+   ]
+  ],
+  [
+   "hardshrink: decorators are not supported",
+   1,
+   [
+    "functional.hardshrink"
+   ]
+  ],
+  [
    "relu: decorators are not supported",
    1,
    [
     "functional.relu"
+   ]
+  ],
+  [
+   "threshold: decorators are not supported",
+   1,
+   [
+    "functional.threshold"
+   ]
+  ],
+  [
+   "entr: decorators are not supported",
+   1,
+   [
+    "special.entr"
+   ]
+  ],
+  [
+   "xlog1py: decorators are not supported",
+   1,
+   [
+    "special.xlog1py"
    ]
   ],
   [
@@ -6599,6 +9912,20 @@
    1,
    [
     "fake_impls._is_tensor_constructor"
+   ]
+  ],
+  [
+   "_padded_dense_to_jagged_forward: decorators are not supported",
+   1,
+   [
+    "fake_impls._padded_dense_to_jagged_forward"
+   ]
+  ],
+  [
+   "_record_function_enter_new: decorators are not supported",
+   1,
+   [
+    "fake_impls._record_function_enter_new"
    ]
   ],
   [
@@ -6854,6 +10181,13 @@
    ]
   ],
   [
+   "reduce_op: only plain parameters are supported",
+   1,
+   [
+    "_tensor_iterator.reduce_op"
+   ]
+  ],
+  [
    "_functorch_wrapper_str_intern: only plain parameters are supported",
    1,
    [
@@ -6886,6 +10220,13 @@
    1,
    [
     "_weights_only_unpickler._get_allowed_globals"
+   ]
+  ],
+  [
+   "current_stream: only plain parameters are supported",
+   1,
+   [
+    "accelerator.current_stream"
    ]
   ],
   [
@@ -6994,10 +10335,24 @@
    ]
   ],
   [
+   "_get_analytical_jacobian_forward_ad: only plain parameters are supported",
+   1,
+   [
+    "gradcheck._get_analytical_jacobian_forward_ad"
+   ]
+  ],
+  [
    "_make_vectors: only plain parameters are supported",
    1,
    [
     "gradcheck._make_vectors"
+   ]
+  ],
+  [
+   "_slow_gradcheck: only plain parameters are supported",
+   1,
+   [
+    "gradcheck._slow_gradcheck"
    ]
   ],
   [
@@ -7036,13 +10391,6 @@
    ]
   ],
   [
-   "`in` is supported for dictionaries only",
-   1,
-   [
-    "profiler_util._filter_stack_entry"
-   ]
-  ],
-  [
    "nested_compile_region: only plain parameters are supported",
    1,
    [
@@ -7078,10 +10426,185 @@
    ]
   ],
   [
-   "uuid is not defined on every path to here",
+   "_wrap_tensor_autograd: decorators are not supported",
    1,
    [
-    "contract.generate_state_key"
+    "_functional_collectives._wrap_tensor_autograd"
+   ]
+  ],
+  [
+   "all_gather_single: only plain parameters are supported",
+   1,
+   [
+    "_functional_collectives.all_gather_single"
+   ]
+  ],
+  [
+   "all_reduce: only plain parameters are supported",
+   1,
+   [
+    "_functional_collectives.all_reduce"
+   ]
+  ],
+  [
+   "all_reduce_inplace: only plain parameters are supported",
+   1,
+   [
+    "_functional_collectives.all_reduce_inplace"
+   ]
+  ],
+  [
+   "reduce_scatter_inplace: only plain parameters are supported",
+   1,
+   [
+    "_functional_collectives.reduce_scatter_inplace"
+   ]
+  ],
+  [
+   "reduce_scatter_single: only plain parameters are supported",
+   1,
+   [
+    "_functional_collectives.reduce_scatter_single"
+   ]
+  ],
+  [
+   "_for_each_rank_run_func: only plain parameters are supported",
+   1,
+   [
+    "_local_tensor._for_each_rank_run_func"
+   ]
+  ],
+  [
+   "random is not defined on every path to here",
+   1,
+   [
+    "_meta_registrations.generate_unique_id"
+   ]
+  ],
+  [
+   "_runtime_compute_coordinate_on_dim_fake: decorators are not supported",
+   1,
+   [
+    "device_mesh._runtime_compute_coordinate_on_dim_fake"
+   ]
+  ],
+  [
+   "_runtime_compute_coordinate_on_dim_impl: decorators are not supported",
+   1,
+   [
+    "device_mesh._runtime_compute_coordinate_on_dim_impl"
+   ]
+  ],
+  [
+   "_copy_state_dict: decorators are not supported",
+   1,
+   [
+    "_state_dict_utils._copy_state_dict"
+   ]
+  ],
+  [
+   "_create_cpu_state_dict: decorators are not supported",
+   1,
+   [
+    "_state_dict_utils._create_cpu_state_dict"
+   ]
+  ],
+  [
+   "_iterate_state_dict: only plain parameters are supported",
+   1,
+   [
+    "_state_dict_utils._iterate_state_dict"
+   ]
+  ],
+  [
+   "_is_test_mode is not defined on every path to here",
+   1,
+   [
+    "_symmetric_memory.is_symm_mem_enabled_for_group"
+   ]
+  ],
+  [
+   "save_wrapper: only plain parameters are supported",
+   1,
+   [
+    "_async_thread_executor.save_wrapper"
+   ]
+  ],
+  [
+   "_get_optim_state_dict: decorators are not supported",
+   1,
+   [
+    "state_dict._get_optim_state_dict"
+   ]
+  ],
+  [
+   "_verify_options: only plain parameters are supported",
+   1,
+   [
+    "state_dict._verify_options"
+   ]
+  ],
+  [
+   "get_optimizer_state_dict: only plain parameters are supported",
+   1,
+   [
+    "state_dict.get_optimizer_state_dict"
+   ]
+  ],
+  [
+   "_load_state_dict_from_keys: only plain parameters are supported",
+   1,
+   [
+    "state_dict_loader._load_state_dict_from_keys"
+   ]
+  ],
+  [
+   "load: decorators are not supported",
+   1,
+   [
+    "state_dict_loader.load"
+   ]
+  ],
+  [
+   "load_state_dict: decorators are not supported",
+   1,
+   [
+    "state_dict_loader.load_state_dict"
+   ]
+  ],
+  [
+   "_stateful_to_state_dict: decorators are not supported",
+   1,
+   [
+    "state_dict_saver._stateful_to_state_dict"
+   ]
+  ],
+  [
+   "async_save: decorators are not supported",
+   1,
+   [
+    "state_dict_saver.async_save"
+   ]
+  ],
+  [
+   "save: decorators are not supported",
+   1,
+   [
+    "state_dict_saver.save"
+   ]
+  ],
+  [
+   "save_state_dict: decorators are not supported",
+   1,
+   [
+    "state_dict_saver.save_state_dict"
+   ]
+  ],
+  [
+   "_store_based_barrier: decorators are not supported",
+   1,
+   [
+    "distributed_c10d._store_based_barrier"
    ]
   ],
   [
@@ -7089,6 +10612,13 @@
    1,
    [
     "distributed_c10d.all_gather"
+   ]
+  ],
+  [
+   "all_gather_object: decorators are not supported",
+   1,
+   [
+    "distributed_c10d.all_gather_object"
    ]
   ],
   [
@@ -7103,6 +10633,20 @@
    1,
    [
     "distributed_c10d.all_reduce"
+   ]
+  ],
+  [
+   "broadcast: decorators are not supported",
+   1,
+   [
+    "distributed_c10d.broadcast"
+   ]
+  ],
+  [
+   "broadcast_object_list: decorators are not supported",
+   1,
+   [
+    "distributed_c10d.broadcast_object_list"
    ]
   ],
   [
@@ -7141,6 +10685,41 @@
    ]
   ],
   [
+   "new_group: decorators are not supported",
+   1,
+   [
+    "distributed_c10d.new_group"
+   ]
+  ],
+  [
+   "reduce_scatter is not defined once in this file",
+   1,
+   [
+    "distributed_c10d.reduce_scatter"
+   ]
+  ],
+  [
+   "scatter: decorators are not supported",
+   1,
+   [
+    "distributed_c10d.scatter"
+   ]
+  ],
+  [
+   "time is not defined on every path to here",
+   1,
+   [
+    "api.get_elapsed_time_ms"
+   ]
+  ],
+  [
+   "copy__functionalize: decorators are not supported",
+   1,
+   [
+    "_fsdp_param.copy__functionalize"
+   ]
+  ],
+  [
    "_scripted_functional_optimizer_deprecation_warning: decorators are not supported",
    1,
    [
@@ -7148,10 +10727,45 @@
    ]
   ],
   [
+   "_apply_optimizer_in_backward: decorators are not supported",
+   1,
+   [
+    "apply_optimizer_in_backward._apply_optimizer_in_backward"
+   ]
+  ],
+  [
+   "_pipe_split is not defined once in this file",
+   1,
+   [
+    "_IR._pipe_split"
+   ]
+  ],
+  [
    "BackendType is not defined on every path to here",
    1,
    [
     "backend_registry.backend_registered"
+   ]
+  ],
+  [
+   "distribute_tensor: only plain parameters are supported",
+   1,
+   [
+    "_api.distribute_tensor"
+   ]
+  ],
+  [
+   "linspace: only plain parameters are supported",
+   1,
+   [
+    "_api.linspace"
+   ]
+  ],
+  [
+   "logspace: only plain parameters are supported",
+   1,
+   [
+    "_api.logspace"
    ]
   ],
   [
@@ -7166,6 +10780,174 @@
    1,
    [
     "_collective_utils._mesh_get_process_group_impl"
+   ]
+  ],
+  [
+   "mesh_broadcast: only plain parameters are supported",
+   1,
+   [
+    "_collective_utils.mesh_broadcast"
+   ]
+  ],
+  [
+   "mesh_scatter: only plain parameters are supported",
+   1,
+   [
+    "_collective_utils.mesh_scatter"
+   ]
+  ],
+  [
+   "pad_tensor: decorators are not supported",
+   1,
+   [
+    "_collective_utils.pad_tensor"
+   ]
+  ],
+  [
+   "unpad_tensor: decorators are not supported",
+   1,
+   [
+    "_collective_utils.unpad_tensor"
+   ]
+  ],
+  [
+   "embedding_dense_backward_strategy: decorators are not supported",
+   1,
+   [
+    "_embedding_ops.embedding_dense_backward_strategy"
+   ]
+  ],
+  [
+   "embedding_strategy: decorators are not supported",
+   1,
+   [
+    "_embedding_ops.embedding_strategy"
+   ]
+  ],
+  [
+   "argmax_argmin_single_dim_strategy: decorators are not supported",
+   1,
+   [
+    "_math_ops.argmax_argmin_single_dim_strategy"
+   ]
+  ],
+  [
+   "nll_loss_backward_single_dim_strategy: decorators are not supported",
+   1,
+   [
+    "_math_ops.nll_loss_backward_single_dim_strategy"
+   ]
+  ],
+  [
+   "nll_loss_forward_single_dim_strategy: decorators are not supported",
+   1,
+   [
+    "_math_ops.nll_loss_forward_single_dim_strategy"
+   ]
+  ],
+  [
+   "softmax_backward_single_dim_strategy: decorators are not supported",
+   1,
+   [
+    "_math_ops.softmax_backward_single_dim_strategy"
+   ]
+  ],
+  [
+   "softmax_single_dim_strategy: decorators are not supported",
+   1,
+   [
+    "_math_ops.softmax_single_dim_strategy"
+   ]
+  ],
+  [
+   "vector_norm_single_dim_strategy: decorators are not supported",
+   1,
+   [
+    "_math_ops.vector_norm_single_dim_strategy"
+   ]
+  ],
+  [
+   "addmm_single_dim_strategy: decorators are not supported",
+   1,
+   [
+    "_matrix_ops.addmm_single_dim_strategy"
+   ]
+  ],
+  [
+   "bmm_single_dim_strategy: decorators are not supported",
+   1,
+   [
+    "_matrix_ops.bmm_single_dim_strategy"
+   ]
+  ],
+  [
+   "constant_pad_nd_single_dim_strategy: decorators are not supported",
+   1,
+   [
+    "_matrix_ops.constant_pad_nd_single_dim_strategy"
+   ]
+  ],
+  [
+   "gen_single_dim_einsum_strategies: only plain parameters are supported",
+   1,
+   [
+    "_matrix_ops.gen_single_dim_einsum_strategies"
+   ]
+  ],
+  [
+   "mm_single_dim_strategy: decorators are not supported",
+   1,
+   [
+    "_matrix_ops.mm_single_dim_strategy"
+   ]
+  ],
+  [
+   "scaled_dot_product_efficient_attention_single_dim_strategy: decorators are not s",
+   1,
+   [
+    "_matrix_ops.scaled_dot_product_efficient_attention_single_dim_strategy"
+   ]
+  ],
+  [
+   "transpose_single_dim_strategy: decorators are not supported",
+   1,
+   [
+    "_matrix_ops.transpose_single_dim_strategy"
+   ]
+  ],
+  [
+   "cat_single_dim_strategy: decorators are not supported",
+   1,
+   [
+    "_tensor_ops.cat_single_dim_strategy"
+   ]
+  ],
+  [
+   "create_like_single_dim_strategy: decorators are not supported",
+   1,
+   [
+    "_tensor_ops.create_like_single_dim_strategy"
+   ]
+  ],
+  [
+   "propagate_single_input_single_dim_strategy: decorators are not supported",
+   1,
+   [
+    "_tensor_ops.propagate_single_input_single_dim_strategy"
+   ]
+  ],
+  [
+   "slice_backward_single_dim_strategy: decorators are not supported",
+   1,
+   [
+    "_tensor_ops.slice_backward_single_dim_strategy"
+   ]
+  ],
+  [
+   "slice_single_dim_strategy: decorators are not supported",
+   1,
+   [
+    "_tensor_ops.slice_single_dim_strategy"
    ]
   ],
   [
@@ -7197,10 +10979,73 @@
    ]
   ],
   [
+   "expand_to_full_mesh_op_strategy: only plain parameters are supported",
+   1,
+   [
+    "utils.expand_to_full_mesh_op_strategy"
+   ]
+  ],
+  [
+   "_gen_transform_infos: decorators are not supported",
+   1,
+   [
+    "_redistribute._gen_transform_infos"
+   ]
+  ],
+  [
+   "_redistribute_backward: only plain parameters are supported",
+   1,
+   [
+    "_redistribute._redistribute_backward"
+   ]
+  ],
+  [
+   "redistribute_local_tensor: only plain parameters are supported",
+   1,
+   [
+    "_redistribute.redistribute_local_tensor"
+   ]
+  ],
+  [
+   "_compute_local_shape_and_chunks: decorators are not supported",
+   1,
+   [
+    "_utils._compute_local_shape_and_chunks"
+   ]
+  ],
+  [
+   "_get_first_offset: decorators are not supported",
+   1,
+   [
+    "_utils._get_first_offset"
+   ]
+  ],
+  [
+   "_get_shard_size_and_offsets: decorators are not supported",
+   1,
+   [
+    "_utils._get_shard_size_and_offsets"
+   ]
+  ],
+  [
+   "_guarded_hint_int: only plain parameters are supported",
+   1,
+   [
+    "placement_types._guarded_hint_int"
+   ]
+  ],
+  [
    "export: only plain parameters are supported",
    1,
    [
     "export.export"
+   ]
+  ],
+  [
+   "save: only plain parameters are supported",
+   1,
+   [
+    "export.save"
    ]
   ],
   [
@@ -7274,6 +11119,13 @@
    ]
   ],
   [
+   "load_pt2: only plain parameters are supported",
+   1,
+   [
+    "_package.load_pt2"
+   ]
+  ],
+  [
    "_binary_doc: only plain parameters are supported",
    1,
    [
@@ -7299,6 +11151,34 @@
    1,
    [
     "foreach._unary_doc"
+   ]
+  ],
+  [
+   "key: only plain parameters are supported",
+   1,
+   [
+    "_random.key"
+   ]
+  ],
+  [
+   "normal_: only plain parameters are supported",
+   1,
+   [
+    "_random.normal_"
+   ]
+  ],
+  [
+   "randint_: only plain parameters are supported",
+   1,
+   [
+    "_random.randint_"
+   ]
+  ],
+  [
+   "uniform_: only plain parameters are supported",
+   1,
+   [
+    "_random.uniform_"
    ]
   ],
   [
@@ -7470,13 +11350,6 @@
    ]
   ],
   [
-   "compiler_config is not defined on every path to here",
-   1,
-   [
-    "proxy_tensor._coor_enabled"
-   ]
-  ],
-  [
    "_disable_update_tensor_tracker_tls is not defined on every path to here",
    1,
    [
@@ -7579,6 +11452,13 @@
    1,
    [
     "symbolic_shapes._maybe_evaluate_static_worker"
+   ]
+  ],
+  [
+   "constrain_range: only plain parameters are supported",
+   1,
+   [
+    "symbolic_shapes.constrain_range"
    ]
   ],
   [
@@ -8044,20 +11924,6 @@
    ]
   ],
   [
-   "len got",
-   1,
-   [
-    "_shape_functions.conv_transpose2d_input"
-   ]
-  ],
-  [
-   "_: decorators are not supported",
-   1,
-   [
-    "library._"
-   ]
-  ],
-  [
    "_impl is not defined once in this file",
    1,
    [
@@ -8107,27 +11973,6 @@
    ]
   ],
   [
-   "argmax: decorators are not supported",
-   1,
-   [
-    "_ops.argmax"
-   ]
-  ],
-  [
-   "argmin: decorators are not supported",
-   1,
-   [
-    "_ops.argmin"
-   ]
-  ],
-  [
-   "cumprod: decorators are not supported",
-   1,
-   [
-    "_ops.cumprod"
-   ]
-  ],
-  [
    "log_softmax: decorators are not supported",
    1,
    [
@@ -8139,13 +11984,6 @@
    1,
    [
     "_ops.logaddexp"
-   ]
-  ],
-  [
-   "logsumexp: decorators are not supported",
-   1,
-   [
-    "_ops.logsumexp"
    ]
   ],
   [
@@ -8163,13 +12001,6 @@
    ]
   ],
   [
-   "prod: decorators are not supported",
-   1,
-   [
-    "_ops.prod"
-   ]
-  ],
-  [
    "softmin: decorators are not supported",
    1,
    [
@@ -8177,17 +12008,17 @@
    ]
   ],
   [
-   "std: decorators are not supported",
-   1,
-   [
-    "_ops.std"
-   ]
-  ],
-  [
    "is_masked_tensor: only plain parameters are supported",
    1,
    [
     "core.is_masked_tensor"
+   ]
+  ],
+  [
+   "_sharing_strategy is not defined on every path to here",
+   1,
+   [
+    "multiprocessing.get_sharing_strategy"
    ]
   ],
   [
@@ -8230,6 +12061,13 @@
    1,
    [
     "functional._linear_cross_entropy_chunked_applies"
+   ]
+  ],
+  [
+   "grouped_mm: only plain parameters are supported",
+   1,
+   [
+    "functional.grouped_mm"
    ]
   ],
   [
@@ -8863,6 +12701,13 @@
    ]
   ],
   [
+   "the tests mix types: str and",
+   1,
+   [
+    "file_structure_representation._create_directory_from_file_list"
+   ]
+  ],
+  [
    "_GNODE_RE is not defined on every path to here",
    1,
    [
@@ -9087,6 +12932,13 @@
    ]
   ],
   [
+   "has_cpu_pallas: decorators are not supported",
+   1,
+   [
+    "_pallas.has_cpu_pallas"
+   ]
+  ],
+  [
    "has_jax_package: decorators are not supported",
    1,
    [
@@ -9129,6 +12981,13 @@
    ]
   ],
   [
+   "_is_in_torch_dispatch_mode is not defined on every path to here",
+   1,
+   [
+    "_python_dispatch.is_in_torch_dispatch_mode"
+   ]
+  ],
+  [
    "_private_register_pytree_node: only plain parameters are supported",
    1,
    [
@@ -9161,6 +13020,13 @@
    1,
    [
     "_pytree.tree_all_only"
+   ]
+  ],
+  [
+   "tree_any_only is not defined once in this file",
+   1,
+   [
+    "_pytree.tree_any_only"
    ]
   ],
   [
@@ -9234,6 +13100,27 @@
    ]
   ],
   [
+   "_has_triton_for_interface_on_device: decorators are not supported",
+   1,
+   [
+    "_triton._has_triton_for_interface_on_device"
+   ]
+  ],
+  [
+   "get_triton_constexpr_function_type: decorators are not supported",
+   1,
+   [
+    "_triton.get_triton_constexpr_function_type"
+   ]
+  ],
+  [
+   "has_datacenter_blackwell_tma_device: decorators are not supported",
+   1,
+   [
+    "_triton.has_datacenter_blackwell_tma_device"
+   ]
+  ],
+  [
    "has_triton_block_ptr: decorators are not supported",
    1,
    [
@@ -9245,6 +13132,13 @@
    1,
    [
     "_triton.has_triton_cpu_backend"
+   ]
+  ],
+  [
+   "has_triton_cuda_tma_device: decorators are not supported",
+   1,
+   [
+    "_triton.has_triton_cuda_tma_device"
    ]
   ],
   [
@@ -9262,10 +13156,24 @@
    ]
   ],
   [
+   "has_triton_stable_tma_api: decorators are not supported",
+   1,
+   [
+    "_triton.has_triton_stable_tma_api"
+   ]
+  ],
+  [
    "has_triton_tensor_descriptor_host_tma: decorators are not supported",
    1,
    [
     "_triton.has_triton_tensor_descriptor_host_tma"
+   ]
+  ],
+  [
+   "has_triton_tma_device: decorators are not supported",
+   1,
+   [
+    "_triton.has_triton_tma_device"
    ]
   ],
   [
@@ -9276,17 +13184,17 @@
    ]
   ],
   [
-   "functools is not defined on every path to here",
-   1,
-   [
-    "fuzzer.prod"
-   ]
-  ],
-  [
    "_checkpoint_impl: only plain parameters are supported",
    1,
    [
     "checkpoint._checkpoint_impl"
+   ]
+  ],
+  [
+   "str is not defined on every path to here",
+   1,
+   [
+    "collect_env.run"
    ]
   ],
   [
@@ -9336,20 +13244,6 @@
    1,
    [
     "collate.collate_tensor_fn"
-   ]
-  ],
-  [
-   "dist is not defined on every path to here",
-   1,
-   [
-    "dataloader._get_distributed_settings"
-   ]
-  ],
-  [
-   "from_dlpack: only plain parameters are supported",
-   1,
-   [
-    "dlpack.from_dlpack"
    ]
   ],
   [

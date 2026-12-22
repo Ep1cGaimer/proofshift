@@ -1,0 +1,19 @@
+{
+ "target": "expand_one_unused",
+ "language": "python",
+ "origin": "torch.jit._shape_functions",
+ "stage": "done",
+ "outcome": "no faster rewrite",
+ "proof_gate": true,
+ "style": "rewrite_plain",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [],
+ "scout": {
+  "ms": 0.01248,
+  "tests": 80
+ },
+ "why": "the model stopped: A one-line wrapper around expand, which is already faster. An inlined version needs more lines than the original has, which the check cannot handle in this file."
+}

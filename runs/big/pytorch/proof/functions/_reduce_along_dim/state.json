@@ -1,0 +1,55 @@
+{
+ "target": "_reduce_along_dim",
+ "language": "python",
+ "origin": "torch.jit._shape_functions",
+ "stage": "prove",
+ "outcome": null,
+ "proof_gate": true,
+ "style": "rewrite_plain",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [
+  {
+   "number": 1,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "01-rewrite.py",
+   "at": "2026-12-22T10:08:01+00:00",
+   "ok": false,
+   "stage": "tests",
+   "message": "SyntaxError: unmatched ')' (<unknown>, line 1)",
+   "timing": null,
+   "check_seconds": 1.79
+  },
+  {
+   "number": 2,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "02-rewrite.py",
+   "at": "2026-12-22T10:08:43+00:00",
+   "ok": true,
+   "stage": "timing",
+   "message": "1.15 times as fast (95% range 1.15 to 1.17)",
+   "timing": {
+    "old_ms": 0.00238,
+    "new_ms": 0.00208,
+    "speedup": 1.154,
+    "low": 1.151,
+    "high": 1.173,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 52.9
+  }
+ ],
+ "scout": {
+  "ms": 0.00165,
+  "tests": 9
+ },
+ "rewrite": 2,
+ "why": ""
+}
