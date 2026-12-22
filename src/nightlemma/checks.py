@@ -1,6 +1,6 @@
 """The checks one attempt goes through. Each gives a plain verdict that can be shown to a model.
 
-    rewrite:  form -> tests -> timing -> translation
+    rewrite:  readers -> form -> tests -> timing -> translation
     proof:    Lean's kernel, axioms, a second kernel (see gate.py)
 """
 
@@ -37,6 +37,12 @@ def _different(old: dict[str, Any], new: dict[str, Any]) -> str:
 def _answer(result: dict[str, Any]) -> dict[str, Any]:
     """What a call gave, without the note on which lists in it were passed in."""
     return {k: v for k, v in result.items() if k != "shared"}
+
+
+def readers(project: Project, target: str) -> Check:
+    """Is the code itself read by something, and not only called? Then the same values are not enough, whatever the tests and Lean say."""
+    why = project.read_by(target)
+    return Check(why is None, "readers", f"hands off: {why}. A version that gives the same values can still break that" if why else "")
 
 
 def own_tests(project: Project, target: str, text: str) -> Check:

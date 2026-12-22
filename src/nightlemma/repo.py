@@ -23,6 +23,7 @@ from .adapters.python import INTEGERS, UNKNOWN, Externs, Origins, Program, key_t
 from .codec import decode, encode
 from .ir import Expr, Type, Unsupported, lit
 from .project import Runner, WorkerError, _builtin
+from .readers import off_limits, python_files
 from .values import Failed
 
 EMPTY = "nothing"
@@ -384,6 +385,7 @@ class Repo:
         self.tests = tests or {}
         self.known_failures = known_failures or []
         self.extra_path = extra_path or []
+        self.off_limits: dict[str, str] | None = None
         self.typed_by: Repo | None = None  # the code to take a target's types from, when this tree holds changes nobody can model
         self.test_home: Path | None = None  # where the tests are, when that isn't the tree itself
         self.test_flags: list[str] = []
@@ -485,6 +487,12 @@ class Repo:
         self.translate(target, text)
         program, made = self.last
         return Origins(program, made).function(target)
+
+    def read_by(self, target: str) -> str | None:
+        """What reads this function's code, instead of only calling it. See readers.py."""
+        if self.off_limits is None:
+            self.off_limits = off_limits(python_files(self.root, self.package))["marked"]
+        return self.off_limits.get(f"{self.targets[target]['module']}:{target}")
 
     def runner(self, target: str, work: Path) -> RepoRunner:
         return RepoRunner(self, target, work)

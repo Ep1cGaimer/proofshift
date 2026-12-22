@@ -86,6 +86,10 @@ class Job:
         """Can this function be modelled, does the model match the real code, and how slow is it?"""
         if self.stage != "scout":
             return self.state
+        hands_off = checks.readers(self.project, self.target)
+        if not hands_off.ok:
+            self.finish("off limits", hands_off.message)
+            return self.state
         try:
             with self.project.runner(self.target, self.work) as runner:
                 cases = self.golden(runner)
@@ -141,7 +145,8 @@ class Job:
             steps.append({"stage": check.stage, "ok": check.ok, "message": check.message, "data": check.data})
             return check.ok
 
-        check, new_file = checks.form(self.project, self.target, text)
+        hands_off = checks.readers(self.project, self.target)
+        check, new_file = checks.form(self.project, self.target, text) if hands_off.ok else (hands_off, None)
         if add(check) and new_file is not None:
             with self.project.runner(self.target, self.work) as runner:
                 cases = self.golden(runner)

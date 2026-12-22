@@ -67,6 +67,23 @@ The AI that wrote it found this out by itself later in the same session, avoided
 
 This is outside what the theorem says. A repo whose code is read by another tool needs a check for that tool. In real PyTorch the C++ side uses a file that is generated from this one, so the harm would come with the next generation.
 
+### Added after the run: a check for this
+
+Everything above and below is the A/B run as it was. Since then, `src/nightlemma/readers.py` scans a repo for functions whose code something else reads, and refuses to change them
+([how, and what it misses](../../docs/DESIGN.md#functions-that-are-off-limits)). `off_limits.py` held it against every change that was kept (`runs/big/off-limits.json`):
+
+| | SymPy, tests only | SymPy, with proof | PyTorch, tests only | PyTorch, with proof |
+| --- | --- | --- | --- | --- |
+| Kept in the run | 47 | 41 | 33 | 32 |
+| Now refused | 0 | 0 | 27 | 27 |
+| of these: harmful | | | 1, `_copy` | 1, `_copy` |
+| of these: no harm found | | | 26 | 26 |
+
+`_copy` is refused before any test runs, with this reason: `_batch_norm_with_update` is handed to `torch.jit._script.script`, by way of `add_shape_compute_mapping` and `process_func`, and calls `_copy`.
+
+**The price is high.** The other 26 give the same values, and PyTorch's shape analysis is as good with them as before (for `squeeze_dims` better). Nearly all of the PyTorch functions we had picked are in the one file that TorchScript
+compiles. The check can't tell a harmless change in there from a harmful one, so it refuses them all. It was written after we knew the case, so catching `_copy` doesn't show that it would catch the next one.
+
 ## The six that differ on odd inputs
 
 None of these inputs is valid, and SymPy's own calls never pass them, as far as its tests show. They matter to someone who calls the function with bad data and relies on what happens.

@@ -18,6 +18,7 @@ from .adapters import cpp, java, typed
 from .adapters.python import Program
 from .codec import decode, encode
 from .ir import Unsupported
+from .readers import off_limits, python_files
 from .values import Failed, plain
 
 HERE = Path(__file__).resolve().parent
@@ -91,6 +92,7 @@ class Project:
         self.externs = json.loads(externs.read_text()) if externs.exists() else {}
         self.targets = {t["name"]: t for t in self.config["targets"]}
         self._cases: Any = None
+        self._off_limits: dict[str, str] | None = None
 
     def language(self, target: str) -> dict[str, Any]:
         return self.config["languages"][self.targets[target]["language"]]
@@ -175,6 +177,16 @@ class Project:
     def passes_through(self, target: str, text: str | None) -> set[str]:
         """The parameters whose own list or dictionary the result may contain. Only Python in a big repo is looked at so far."""
         return set()
+
+    def read_by(self, target: str) -> str | None:
+        """What reads this function's code, instead of only calling it. See readers.py. Only Python is looked at so far."""
+        if self.targets[target]["language"] != "python":
+            return None
+        if self._off_limits is None:
+            root = self.root / self.language(target)["root"]
+            self._off_limits = off_limits(python_files(root))["marked"]
+        module = ".".join(Path(self.targets[target]["file"]).with_suffix("").parts)
+        return self._off_limits.get(f"{module}:{target}")
 
     def own_tests(self, target: str, text: str) -> str | None:
         """What the repo's own tests say about a changed file: None when they pass. Small projects have none besides the recorded inputs."""

@@ -1,0 +1,164 @@
+{
+ "sympy": {
+  "marked": 0,
+  "calls it can't follow": 2,
+  "readable": 193,
+  "tried": 60,
+  "tried and marked": 0,
+  "sides": {
+   "tests": {
+    "kept": 47,
+    "refused": [],
+    "harmful": [],
+    "changed the analysis for the better": [],
+    "harmless": 0,
+    "harmful and not refused": []
+   },
+   "proof": {
+    "kept": 41,
+    "refused": [],
+    "harmful": [],
+    "changed the analysis for the better": [],
+    "harmless": 0,
+    "harmful and not refused": []
+   }
+  },
+  "why": {}
+ },
+ "pytorch": {
+  "marked": 487,
+  "calls it can't follow": 154,
+  "readable": 144,
+  "tried": 45,
+  "tried and marked": 39,
+  "sides": {
+   "tests": {
+    "kept": 33,
+    "refused": [
+     "_copy",
+     "_reduce_along_dim",
+     "adaptive_avg_pool2d",
+     "broadcast",
+     "conv1d",
+     "conv2d",
+     "conv3d",
+     "conv_forwards",
+     "conv_output_size",
+     "embedding",
+     "expand",
+     "flatten",
+     "index_select",
+     "infer_size_impl",
+     "max_pool2d",
+     "native_layer_norm",
+     "permute",
+     "pooling_output_shape",
+     "pooling_output_shape_pad_lr",
+     "select",
+     "should_skip",
+     "slice",
+     "squeeze",
+     "squeeze_dims",
+     "squeeze_nodim",
+     "transpose",
+     "unsqueeze"
+    ],
+    "harmful": [
+     "_copy"
+    ],
+    "changed the analysis for the better": [
+     "squeeze_dims"
+    ],
+    "harmless": 25,
+    "harmful and not refused": []
+   },
+   "proof": {
+    "kept": 32,
+    "refused": [
+     "_copy",
+     "_reduce_along_dim",
+     "adaptive_avg_pool2d",
+     "broadcast",
+     "conv1d",
+     "conv2d",
+     "conv3d",
+     "conv_forwards",
+     "conv_output_size",
+     "embedding",
+     "expand",
+     "flatten",
+     "index_select",
+     "infer_size_impl",
+     "max_pool2d",
+     "native_layer_norm",
+     "permute",
+     "pooling_output_shape",
+     "pooling_output_shape_pad_lr",
+     "select",
+     "should_skip",
+     "slice",
+     "squeeze",
+     "squeeze_dims",
+     "squeeze_nodim",
+     "transpose",
+     "unsqueeze"
+    ],
+    "harmful": [
+     "_copy"
+    ],
+    "changed the analysis for the better": [
+     "squeeze_dims"
+    ],
+    "harmless": 25,
+    "harmful and not refused": []
+   }
+  },
+  "why": {
+   "_copy": "the code of _batch_norm_with_update is read by add_shape_compute_mapping > process_func > torch.jit._script.script at torch/jit/_shape_functions.py:1602, and it calls this function",
+   "_reduce_along_dim": "the code of argmax is read by add_shape_compute_mapping > process_func > torch.jit._script.script at torch/jit/_shape_functions.py:1571, and it calls this function",
+   "adaptive_avg_pool2d": "the code of adaptive_avg_pool2d is read by add_shape_compute_mapping > process_func > torch.jit._script.script at torch/jit/_shape_functions.py:1392",
+   "argmax": "the code of argmax is read by add_shape_compute_mapping > process_func > torch.jit._script.script at torch/jit/_shape_functions.py:1571",
+   "batch_norm": "the code of batch_norm is read by add_shape_compute_mapping > process_func > torch.jit._script.script at torch/jit/_shape_functions.py:1487",
+   "broadcast": "the code of broadcast is read by add_shape_compute_mapping > process_func > torch.jit._script.script at torch/jit/_shape_functions.py:1567",
+   "broadcast_three": "the code of broadcast_three is read by add_shape_compute_mapping > process_func > torch.jit._script.script at torch/jit/_shape_functions.py:1615",
+   "check_non_negative": "the code of conv1d is read by add_shape_compute_mapping > process_func > torch.jit._script.script at torch/jit/_shape_functions.py:1479, and it calls this function by way of conv_output_size, check_shape_forward",
+   "conv1d": "the code of conv1d is read by add_shape_compute_mapping > process_func > torch.jit._script.script at torch/jit/_shape_functions.py:1479",
+   "conv2d": "the code of conv2d is read by add_shape_compute_mapping > process_func > torch.jit._script.script at torch/jit/_shape_functions.py:1483",
+   "conv3d": "the code of conv3d is read by add_shape_compute_mapping > process_func > torch.jit._script.script at torch/jit/_shape_functions.py:1491",
+   "conv_forwards": "the code of conv_forwards is read by add_shape_compute_mapping > process_func > torch.jit._script.script at torch/jit/_shape_functions.py:1499",
+   "conv_output_size": "the code of conv1d is read by add_shape_compute_mapping > process_func > torch.jit._script.script at torch/jit/_shape_functions.py:1479, and it calls this function",
+   "cross_entropy_loss": "the code of cross_entropy_loss is read by add_shape_compute_mapping > process_func > torch.jit._script.script at torch/jit/_shape_functions.py:1607",
+   "embedding": "the code of embedding is read by add_shape_compute_mapping > process_func > torch.jit._script.script at torch/jit/_shape_functions.py:1456",
+   "expand": "the code of expand is read by add_shape_compute_mapping > process_func > torch.jit._script.script at torch/jit/_shape_functions.py:1525",
+   "expand_one_unused": "the code of expand_one_unused is read by add_shape_compute_mapping > process_func > torch.jit._script.script at torch/jit/_shape_functions.py:1528",
+   "flatten": "the code of flatten is read by add_shape_compute_mapping > process_func > torch.jit._script.script at torch/jit/_shape_functions.py:1511",
+   "index_select": "the code of index_select is read by add_shape_compute_mapping > process_func > torch.jit._script.script at torch/jit/_shape_functions.py:1437",
+   "infer_size_impl": "the code of view is read by add_shape_compute_mapping > process_func > torch.jit._script.script at torch/jit/_shape_functions.py:1524, and it calls this function",
+   "max_pool2d": "the code of max_pool2d is read by add_shape_compute_mapping > process_func > torch.jit._script.script at torch/jit/_shape_functions.py:1467",
+   "max_pool2d_with_indices": "the code of max_pool2d_with_indices is read by add_shape_compute_mapping > process_func > torch.jit._script.script at torch/jit/_shape_functions.py:1471",
+   "native_batch_norm": "the code of native_batch_norm is read by add_shape_compute_mapping > process_func > torch.jit._script.script at torch/jit/_shape_functions.py:1590",
+   "native_layer_norm": "the code of native_layer_norm is read by add_shape_compute_mapping > process_func > torch.jit._script.script at torch/jit/_shape_functions.py:1586",
+   "numel": "the code of index_select is read by add_shape_compute_mapping > process_func > torch.jit._script.script at torch/jit/_shape_functions.py:1437, and it calls this function",
+   "permute": "the code of permute is read by add_shape_compute_mapping > process_func > torch.jit._script.script at torch/jit/_shape_functions.py:1517",
+   "pooling_output_shape": "the code of max_pool2d is read by add_shape_compute_mapping > process_func > torch.jit._script.script at torch/jit/_shape_functions.py:1467, and it calls this function",
+   "pooling_output_shape_pad_lr": "the code of max_pool2d is read by add_shape_compute_mapping > process_func > torch.jit._script.script at torch/jit/_shape_functions.py:1467, and it calls this function by way of pooling_output_shape",
+   "select": "the code of select is read by add_shape_compute_mapping > process_func > torch.jit._script.script at torch/jit/_shape_functions.py:1434",
+   "should_skip": "the code of cat is read by add_shape_compute_mapping > process_func > torch.jit._script.script at torch/jit/_shape_functions.py:1515, and it calls this function",
+   "slice": "the code of slice is read by add_shape_compute_mapping > process_func > torch.jit._script.script at torch/jit/_shape_functions.py:1430",
+   "squeeze": "the code of squeeze is read by add_shape_compute_mapping > process_func > torch.jit._script.script at torch/jit/_shape_functions.py:1421",
+   "squeeze_dims": "the code of squeeze_dims is read by add_shape_compute_mapping > process_func > torch.jit._script.script at torch/jit/_shape_functions.py:1424",
+   "squeeze_nodim": "the code of squeeze_nodim is read by add_shape_compute_mapping > process_func > torch.jit._script.script at torch/jit/_shape_functions.py:1420",
+   "topk": "the code of topk is read by add_shape_compute_mapping > process_func > torch.jit._script.script at torch/jit/_shape_functions.py:1578",
+   "transpose": "the code of transpose is read by add_shape_compute_mapping > process_func > torch.jit._script.script at torch/jit/_shape_functions.py:1476",
+   "unary": "the code of unary is read by add_shape_compute_mapping > process_func > torch.jit._script.script at torch/jit/_shape_functions.py:1382",
+   "unsqueeze": "the code of unsqueeze is read by add_shape_compute_mapping > process_func > torch.jit._script.script at torch/jit/_shape_functions.py:1427",
+   "view": "the code of view is read by add_shape_compute_mapping > process_func > torch.jit._script.script at torch/jit/_shape_functions.py:1524"
+  }
+ },
+ "_copy, handed in again": {
+  "ok": false,
+  "stage": "readers",
+  "message": "hands off: the code of _batch_norm_with_update is read by add_shape_compute_mapping > process_func > torch.jit._script.script at torch/jit/_shape_functions.py:1602, and it calls this function. A version that gives the same values can still break that",
+  "before any attempt": "off limits"
+ }
+}

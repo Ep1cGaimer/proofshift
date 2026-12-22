@@ -67,6 +67,19 @@ proof of something else does not fit. Its axioms are listed and compared with `p
 Last, the finished theorem is exported and checked by nanoda, a separate kernel written in Rust. `tests/test_gate.py` tries 13 ways
 to cheat on a wrong rewrite.
 
+## Functions that are off limits
+
+A proof is about what a function returns. That isn't enough when something reads the function's code. `readers.py` looks for that before anything else is tried:
+
+1. It starts from a fixed list of readers, such as `inspect.getsource`, `dis.dis`, `torch.jit.script`, `torch.compile` and `numba.njit`.
+2. A function of the repo that hands one of its own parameters to a reader is a reader too, and so on.
+3. Whatever is handed to a reader is off limits. When the reader is a compiler, so is every function that this one calls.
+
+A rewrite of such a function is refused with the reason, whatever the tests and Lean say, and a run doesn't even start on it.
+
+**This is a plain scan and not a proof.** It misses readers that aren't on the list, functions that are looked up by name at run time or kept in an object first, methods,
+and code outside the package, tests included. It lists the calls it could not follow (154 in PyTorch, 2 in SymPy). It covers Python only. And it is blunt: it also refuses changes that would do no harm.
+
 ## What you still have to trust
 
 1. **The translation.** Nothing proves that the Lean code means what the source means. It is tested: on every run with the
@@ -80,9 +93,9 @@ to cheat on a wrong rewrite.
    multiplication and an addition, can give other last bits than the model.
 
 Not covered: running time, memory and recursion limits, the text of error messages, whether two results share the same
-object, other threads, and other programs that read the code itself. In a big repo, one kind of sharing is checked separately: the new version may not hand back
-a list or dictionary that the caller passed in when the original gives a copy. The last gap is real: on PyTorch a proven change still did harm, because TorchScript compiles that file and
-could not look through the new code ([the case](../bench/big/RESULTS.md#the-change-that-passed-every-test-and-is-harmful)). One example is `Math.min(...xs)`, which fails in JavaScript for very long arrays; the model has no such limit.
+object, other threads, and a program that reads the code itself in a way the scan above doesn't find. In a big repo, one kind of sharing is checked separately: the new version may not hand back
+a list or dictionary that the caller passed in when the original gives a copy. The last gap was found the hard way: on PyTorch a proven change did harm, because TorchScript compiles that file and
+could not look through the new code. The scan now refuses it ([the case](../bench/big/RESULTS.md#the-change-that-passed-every-test-and-is-harmful)). One example is `Math.min(...xs)`, which fails in JavaScript for very long arrays; the model has no such limit.
 
 ## Supported code
 
