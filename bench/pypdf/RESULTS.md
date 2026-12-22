@@ -53,7 +53,8 @@ Middle value of repeated runs (`runs/pypdf/every-front/measure.json`). The two P
 
 - **More code:** 60 lines come in and 22 go, with two helper functions and two ways through the function. The switch between them is the price of not being slower or hungrier anywhere. A test for both sides of the switch would be a good addition. pypdf's own tests don't aim at it.
 - **How common is this?** Pictures with two or four bits are rare. In the PDFs that come with pypdf, 4 of 135 pictures use the function.
-- **Tests:** pypdf's 2,769 tests that need no download give the same outcome before and after; 43 are skipped on both. Tests that download files were left out. mypy was not run. pypdf's own ruff settings find nothing new in the file.
+- **Tests:** pypdf's 2,769 tests that need no download give the same outcome before and after; 43 are skipped on both. Tests that download files were left out. pypdf's own ruff and mypy settings find nothing new.
+  The same holds on pypdf's code of commit `e9e5e79`, a few changes later: 2,775 tests pass with and without the change.
 - **Is someone else on it?** On 22 December none of the 98 open pull requests changed this function.
 
 ## How the tool got there
