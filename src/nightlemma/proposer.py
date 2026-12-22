@@ -94,11 +94,16 @@ class Mailbox:
             draft.write_text(prompt)
             draft.rename(request)
         deadline = time.monotonic() + self.timeout
-        while not reply.exists():
+        before = ""
+        while True:
+            # The file may still be being written, so its text counts once two looks in a row see the same.
+            now = reply.read_text() if reply.exists() else ""
+            if now and now == before:
+                return now
             if time.monotonic() > deadline:
                 raise ProposerError(f"no reply to {request.name}")
+            before = now
             time.sleep(self.pause)
-        return reply.read_text()
 
 
 class Replay:
