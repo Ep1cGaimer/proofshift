@@ -1,0 +1,4561 @@
+{
+ "watched": 4558,
+ "readable": [
+  {
+   "module": "sympy.combinatorics.group_numbers",
+   "name": "_is_nilpotent_number",
+   "loops": 3,
+   "functions": 1,
+   "calls": 252,
+   "samples": 80,
+   "lines": 16
+  },
+  {
+   "module": "sympy.combinatorics.permutations",
+   "name": "_af_commutes_with",
+   "loops": 1,
+   "functions": 1,
+   "calls": 20964,
+   "samples": 123,
+   "lines": 18
+  },
+  {
+   "module": "sympy.combinatorics.permutations",
+   "name": "_af_invert",
+   "loops": 1,
+   "functions": 1,
+   "calls": 454162,
+   "samples": 861,
+   "lines": 23
+  },
+  {
+   "module": "sympy.combinatorics.permutations",
+   "name": "_af_parity",
+   "loops": 1,
+   "functions": 1,
+   "calls": 268,
+   "samples": 171,
+   "lines": 37
+  },
+  {
+   "module": "sympy.combinatorics.permutations",
+   "name": "_af_pow",
+   "loops": 6,
+   "functions": 2,
+   "calls": 115608,
+   "samples": 623,
+   "lines": 43
+  },
+  {
+   "module": "sympy.combinatorics.permutations",
+   "name": "_af_rmul",
+   "loops": 1,
+   "functions": 1,
+   "calls": 1687983,
+   "samples": 1053,
+   "lines": 31
+  },
+  {
+   "module": "sympy.combinatorics.schur_number",
+   "name": "_generate_next_list",
+   "loops": 4,
+   "functions": 1,
+   "calls": 23,
+   "samples": 23,
+   "lines": 14
+  },
+  {
+   "module": "sympy.combinatorics.tensor_can",
+   "name": "_get_map_slots",
+   "loops": 1,
+   "functions": 1,
+   "calls": 476,
+   "samples": 53,
+   "lines": 9
+  },
+  {
+   "module": "sympy.combinatorics.util",
+   "name": "_base_ordering",
+   "loops": 2,
+   "functions": 1,
+   "calls": 622,
+   "samples": 87,
+   "lines": 54
+  },
+  {
+   "module": "sympy.crypto.crypto",
+   "name": "_legendre",
+   "loops": 0,
+   "functions": 1,
+   "calls": 6952,
+   "samples": 80,
+   "lines": 32
+  },
+  {
+   "module": "sympy.crypto.crypto",
+   "name": "cycle_list",
+   "loops": 0,
+   "functions": 1,
+   "calls": 3,
+   "samples": 3,
+   "lines": 15
+  },
+  {
+   "module": "sympy.crypto.crypto",
+   "name": "decipher_elgamal",
+   "loops": 0,
+   "functions": 1,
+   "calls": 1,
+   "samples": 1,
+   "lines": 37
+  },
+  {
+   "module": "sympy.crypto.crypto",
+   "name": "decipher_kid_rsa",
+   "loops": 0,
+   "functions": 1,
+   "calls": 3,
+   "samples": 3,
+   "lines": 22
+  },
+  {
+   "module": "sympy.crypto.crypto",
+   "name": "dh_public_key",
+   "loops": 0,
+   "functions": 1,
+   "calls": 2,
+   "samples": 2,
+   "lines": 33
+  },
+  {
+   "module": "sympy.crypto.crypto",
+   "name": "elgamal_public_key",
+   "loops": 0,
+   "functions": 1,
+   "calls": 1,
+   "samples": 1,
+   "lines": 28
+  },
+  {
+   "module": "sympy.crypto.crypto",
+   "name": "encipher_kid_rsa",
+   "loops": 0,
+   "functions": 1,
+   "calls": 3,
+   "samples": 3,
+   "lines": 18
+  },
+  {
+   "module": "sympy.crypto.crypto",
+   "name": "kid_rsa_private_key",
+   "loops": 0,
+   "functions": 1,
+   "calls": 3,
+   "samples": 3,
+   "lines": 20
+  },
+  {
+   "module": "sympy.crypto.crypto",
+   "name": "kid_rsa_public_key",
+   "loops": 0,
+   "functions": 1,
+   "calls": 3,
+   "samples": 3,
+   "lines": 37
+  },
+  {
+   "module": "sympy.external.ntheory",
+   "name": "_sign",
+   "loops": 0,
+   "functions": 1,
+   "calls": 1683680,
+   "samples": 958,
+   "lines": 4
+  },
+  {
+   "module": "sympy.external.ntheory",
+   "name": "gcdext",
+   "loops": 0,
+   "functions": 2,
+   "calls": 841874,
+   "samples": 1850,
+   "lines": 19
+  },
+  {
+   "module": "sympy.external.ntheory",
+   "name": "is_euler_prp",
+   "loops": 0,
+   "functions": 2,
+   "calls": 37,
+   "samples": 37,
+   "lines": 13
+  },
+  {
+   "module": "sympy.external.ntheory",
+   "name": "is_fermat_prp",
+   "loops": 0,
+   "functions": 1,
+   "calls": 41,
+   "samples": 41,
+   "lines": 13
+  },
+  {
+   "module": "sympy.external.ntheory",
+   "name": "jacobi",
+   "loops": 0,
+   "functions": 1,
+   "calls": 11884,
+   "samples": 578,
+   "lines": 22
+  },
+  {
+   "module": "sympy.external.ntheory",
+   "name": "legendre",
+   "loops": 0,
+   "functions": 1,
+   "calls": 5,
+   "samples": 4,
+   "lines": 14
+  },
+  {
+   "module": "sympy.logic.boolalg",
+   "name": "_check_pair",
+   "loops": 1,
+   "functions": 1,
+   "calls": 2916069,
+   "samples": 235,
+   "lines": 15
+  },
+  {
+   "module": "sympy.matrices.eigen",
+   "name": "_blocks_from_nullity_chain",
+   "loops": 1,
+   "functions": 1,
+   "calls": 140,
+   "samples": 12,
+   "lines": 13
+  },
+  {
+   "module": "sympy.matrices.inverse",
+   "name": "_use_exact_domain",
+   "loops": 0,
+   "functions": 1,
+   "calls": 1582,
+   "samples": 1,
+   "lines": 9
+  },
+  {
+   "module": "sympy.ntheory.bbp_pi",
+   "name": "_dn",
+   "loops": 0,
+   "functions": 1,
+   "calls": 35,
+   "samples": 6,
+   "lines": 9
+  },
+  {
+   "module": "sympy.ntheory.bbp_pi",
+   "name": "_series",
+   "loops": 1,
+   "functions": 2,
+   "calls": 28,
+   "samples": 24,
+   "lines": 30
+  },
+  {
+   "module": "sympy.ntheory.egyptian_fraction",
+   "name": "egypt_golomb",
+   "loops": 0,
+   "functions": 1,
+   "calls": 7,
+   "samples": 5,
+   "lines": 10
+  },
+  {
+   "module": "sympy.ntheory.egyptian_fraction",
+   "name": "egypt_greedy",
+   "loops": 0,
+   "functions": 1,
+   "calls": 34,
+   "samples": 29,
+   "lines": 13
+  },
+  {
+   "module": "sympy.ntheory.modular",
+   "name": "crt1",
+   "loops": 0,
+   "functions": 2,
+   "calls": 4,
+   "samples": 1,
+   "lines": 39
+  },
+  {
+   "module": "sympy.ntheory.primetest",
+   "name": "_lucas_lehmer_primality_test",
+   "loops": 1,
+   "functions": 1,
+   "calls": 24,
+   "samples": 24,
+   "lines": 39
+  },
+  {
+   "module": "sympy.ntheory.primetest",
+   "name": "_test",
+   "loops": 1,
+   "functions": 1,
+   "calls": 22048,
+   "samples": 806,
+   "lines": 18
+  },
+  {
+   "module": "sympy.ntheory.primetest",
+   "name": "is_euler_pseudoprime",
+   "loops": 0,
+   "functions": 1,
+   "calls": 1593185,
+   "samples": 80,
+   "lines": 54
+  },
+  {
+   "module": "sympy.ntheory.residue_ntheory",
+   "name": "_discrete_log_is_smooth",
+   "loops": 1,
+   "functions": 1,
+   "calls": 57898,
+   "samples": 80,
+   "lines": 12
+  },
+  {
+   "module": "sympy.physics.paulialgebra",
+   "name": "delta",
+   "loops": 0,
+   "functions": 1,
+   "calls": 15,
+   "samples": 7,
+   "lines": 19
+  },
+  {
+   "module": "sympy.physics.paulialgebra",
+   "name": "epsilon",
+   "loops": 0,
+   "functions": 1,
+   "calls": 45,
+   "samples": 21,
+   "lines": 23
+  },
+  {
+   "module": "sympy.physics.quantum.qasm",
+   "name": "flip_index",
+   "loops": 0,
+   "functions": 1,
+   "calls": 49,
+   "samples": 6,
+   "lines": 10
+  },
+  {
+   "module": "sympy.physics.wigner",
+   "name": "_check_dj_couple",
+   "loops": 0,
+   "functions": 1,
+   "calls": 9346,
+   "samples": 95,
+   "lines": 11
+  },
+  {
+   "module": "sympy.polys.appellseqs",
+   "name": "dup_andre",
+   "loops": 1,
+   "functions": 8,
+   "calls": 10,
+   "samples": 7,
+   "lines": 8
+  },
+  {
+   "module": "sympy.polys.appellseqs",
+   "name": "dup_genocchi",
+   "loops": 1,
+   "functions": 8,
+   "calls": 38,
+   "samples": 12,
+   "lines": 10
+  },
+  {
+   "module": "sympy.polys.densearith",
+   "name": "_dup_series_mul_base",
+   "loops": 2,
+   "functions": 3,
+   "calls": 16649,
+   "samples": 175,
+   "lines": 13
+  },
+  {
+   "module": "sympy.polys.densearith",
+   "name": "dup_abs",
+   "loops": 1,
+   "functions": 1,
+   "calls": 228022,
+   "samples": 5013,
+   "lines": 15
+  },
+  {
+   "module": "sympy.polys.densearith",
+   "name": "dup_add_ground",
+   "loops": 0,
+   "functions": 3,
+   "calls": 1080,
+   "samples": 9,
+   "lines": 15
+  },
+  {
+   "module": "sympy.polys.densearith",
+   "name": "dup_add_mul",
+   "loops": 0,
+   "functions": 11,
+   "calls": 1,
+   "samples": 1,
+   "lines": 15
+  },
+  {
+   "module": "sympy.polys.densearith",
+   "name": "dup_add_term",
+   "loops": 0,
+   "functions": 2,
+   "calls": 1102178,
+   "samples": 6262,
+   "lines": 27
+  },
+  {
+   "module": "sympy.polys.densearith",
+   "name": "dup_div",
+   "loops": 0,
+   "functions": 9,
+   "calls": 511666,
+   "samples": 6505,
+   "lines": 22
+  },
+  {
+   "module": "sympy.polys.densearith",
+   "name": "dup_expand",
+   "loops": 1,
+   "functions": 11,
+   "calls": 2,
+   "samples": 2,
+   "lines": 23
+  },
+  {
+   "module": "sympy.polys.densearith",
+   "name": "dup_exquo",
+   "loops": 0,
+   "functions": 10,
+   "calls": 102,
+   "samples": 9,
+   "lines": 25
+  },
+  {
+   "module": "sympy.polys.densearith",
+   "name": "dup_exquo_ground",
+   "loops": 1,
+   "functions": 1,
+   "calls": 172266,
+   "samples": 4196,
+   "lines": 20
+  },
+  {
+   "module": "sympy.polys.densearith",
+   "name": "dup_l1_norm",
+   "loops": 0,
+   "functions": 2,
+   "calls": 16512,
+   "samples": 1704,
+   "lines": 18
+  },
+  {
+   "module": "sympy.polys.densearith",
+   "name": "dup_l2_norm_squared",
+   "loops": 1,
+   "functions": 1,
+   "calls": 1176,
+   "samples": 8,
+   "lines": 15
+  },
+  {
+   "module": "sympy.polys.densearith",
+   "name": "dup_lshift",
+   "loops": 0,
+   "functions": 1,
+   "calls": 4077,
+   "samples": 268,
+   "lines": 18
+  },
+  {
+   "module": "sympy.polys.densearith",
+   "name": "dup_max_norm",
+   "loops": 0,
+   "functions": 2,
+   "calls": 263248,
+   "samples": 4759,
+   "lines": 18
+  },
+  {
+   "module": "sympy.polys.densearith",
+   "name": "dup_mul",
+   "loops": 2,
+   "functions": 10,
+   "calls": 1982349,
+   "samples": 7135,
+   "lines": 55
+  },
+  {
+   "module": "sympy.polys.densearith",
+   "name": "dup_mul_ground",
+   "loops": 1,
+   "functions": 1,
+   "calls": 566212,
+   "samples": 5054,
+   "lines": 18
+  },
+  {
+   "module": "sympy.polys.densearith",
+   "name": "dup_mul_term",
+   "loops": 1,
+   "functions": 1,
+   "calls": 1132248,
+   "samples": 6202,
+   "lines": 18
+  },
+  {
+   "module": "sympy.polys.densearith",
+   "name": "dup_neg",
+   "loops": 1,
+   "functions": 1,
+   "calls": 570325,
+   "samples": 4341,
+   "lines": 15
+  },
+  {
+   "module": "sympy.polys.densearith",
+   "name": "dup_pdiv",
+   "loops": 0,
+   "functions": 9,
+   "calls": 12,
+   "samples": 3,
+   "lines": 53
+  },
+  {
+   "module": "sympy.polys.densearith",
+   "name": "dup_pexquo",
+   "loops": 0,
+   "functions": 10,
+   "calls": 2,
+   "samples": 1,
+   "lines": 25
+  },
+  {
+   "module": "sympy.polys.densearith",
+   "name": "dup_pow",
+   "loops": 0,
+   "functions": 11,
+   "calls": 67432,
+   "samples": 518,
+   "lines": 35
+  },
+  {
+   "module": "sympy.polys.densearith",
+   "name": "dup_pquo",
+   "loops": 0,
+   "functions": 10,
+   "calls": 2,
+   "samples": 1,
+   "lines": 18
+  },
+  {
+   "module": "sympy.polys.densearith",
+   "name": "dup_prem",
+   "loops": 0,
+   "functions": 8,
+   "calls": 20975,
+   "samples": 331,
+   "lines": 43
+  },
+  {
+   "module": "sympy.polys.densearith",
+   "name": "dup_quo",
+   "loops": 0,
+   "functions": 10,
+   "calls": 61228,
+   "samples": 1884,
+   "lines": 19
+  },
+  {
+   "module": "sympy.polys.densearith",
+   "name": "dup_quo_ground",
+   "loops": 1,
+   "functions": 2,
+   "calls": 22686,
+   "samples": 1506,
+   "lines": 24
+  },
+  {
+   "module": "sympy.polys.densearith",
+   "name": "dup_rem",
+   "loops": 0,
+   "functions": 10,
+   "calls": 48758,
+   "samples": 40,
+   "lines": 19
+  },
+  {
+   "module": "sympy.polys.densearith",
+   "name": "dup_rr_div",
+   "loops": 0,
+   "functions": 8,
+   "calls": 489334,
+   "samples": 6591,
+   "lines": 51
+  },
+  {
+   "module": "sympy.polys.densearith",
+   "name": "dup_rshift",
+   "loops": 0,
+   "functions": 1,
+   "calls": 1356,
+   "samples": 191,
+   "lines": 17
+  },
+  {
+   "module": "sympy.polys.densearith",
+   "name": "dup_sqr",
+   "loops": 2,
+   "functions": 2,
+   "calls": 408868,
+   "samples": 761,
+   "lines": 39
+  },
+  {
+   "module": "sympy.polys.densearith",
+   "name": "dup_sub",
+   "loops": 2,
+   "functions": 4,
+   "calls": 2282983,
+   "samples": 7542,
+   "lines": 33
+  },
+  {
+   "module": "sympy.polys.densearith",
+   "name": "dup_sub_ground",
+   "loops": 0,
+   "functions": 3,
+   "calls": 241,
+   "samples": 25,
+   "lines": 15
+  },
+  {
+   "module": "sympy.polys.densearith",
+   "name": "dup_sub_mul",
+   "loops": 0,
+   "functions": 11,
+   "calls": 165167,
+   "samples": 4158,
+   "lines": 15
+  },
+  {
+   "module": "sympy.polys.densearith",
+   "name": "dup_sub_term",
+   "loops": 0,
+   "functions": 2,
+   "calls": 268,
+   "samples": 49,
+   "lines": 27
+  },
+  {
+   "module": "sympy.polys.densebasic",
+   "name": "dup_LC",
+   "loops": 0,
+   "functions": 1,
+   "calls": 2627538,
+   "samples": 7049,
+   "lines": 18
+  },
+  {
+   "module": "sympy.polys.densebasic",
+   "name": "dup_TC",
+   "loops": 0,
+   "functions": 1,
+   "calls": 482779,
+   "samples": 3876,
+   "lines": 18
+  },
+  {
+   "module": "sympy.polys.densebasic",
+   "name": "dup_copy",
+   "loops": 0,
+   "functions": 1,
+   "calls": 1,
+   "samples": 1,
+   "lines": 17
+  },
+  {
+   "module": "sympy.polys.densebasic",
+   "name": "dup_from_list",
+   "loops": 1,
+   "functions": 2,
+   "calls": 38,
+   "samples": 8,
+   "lines": 25
+  },
+  {
+   "module": "sympy.polys.densebasic",
+   "name": "dup_from_raw_dict",
+   "loops": 1,
+   "functions": 2,
+   "calls": 251,
+   "samples": 44,
+   "lines": 24
+  },
+  {
+   "module": "sympy.polys.densebasic",
+   "name": "dup_inflate",
+   "loops": 1,
+   "functions": 1,
+   "calls": 72085,
+   "samples": 634,
+   "lines": 28
+  },
+  {
+   "module": "sympy.polys.densebasic",
+   "name": "dup_nth",
+   "loops": 0,
+   "functions": 2,
+   "calls": 427,
+   "samples": 78,
+   "lines": 24
+  },
+  {
+   "module": "sympy.polys.densebasic",
+   "name": "dup_reverse",
+   "loops": 0,
+   "functions": 2,
+   "calls": 167457,
+   "samples": 1921,
+   "lines": 17
+  },
+  {
+   "module": "sympy.polys.densebasic",
+   "name": "dup_slice",
+   "loops": 0,
+   "functions": 1,
+   "calls": 21878,
+   "samples": 339,
+   "lines": 22
+  },
+  {
+   "module": "sympy.polys.densebasic",
+   "name": "dup_strip",
+   "loops": 1,
+   "functions": 1,
+   "calls": 5690262,
+   "samples": 8150,
+   "lines": 26
+  },
+  {
+   "module": "sympy.polys.densebasic",
+   "name": "dup_terms_gcd",
+   "loops": 1,
+   "functions": 2,
+   "calls": 79699,
+   "samples": 1826,
+   "lines": 28
+  },
+  {
+   "module": "sympy.polys.densebasic",
+   "name": "dup_to_raw_dict",
+   "loops": 1,
+   "functions": 1,
+   "calls": 118,
+   "samples": 14,
+   "lines": 19
+  },
+  {
+   "module": "sympy.polys.densebasic",
+   "name": "dup_truncate",
+   "loops": 0,
+   "functions": 2,
+   "calls": 19352,
+   "samples": 179,
+   "lines": 17
+  },
+  {
+   "module": "sympy.polys.densetools",
+   "name": "_dup_right_decompose",
+   "loops": 2,
+   "functions": 5,
+   "calls": 115,
+   "samples": 15,
+   "lines": 26
+  },
+  {
+   "module": "sympy.polys.densetools",
+   "name": "_dup_series_reversion_small",
+   "loops": 0,
+   "functions": 4,
+   "calls": 12,
+   "samples": 7,
+   "lines": 25
+  },
+  {
+   "module": "sympy.polys.densetools",
+   "name": "dup_compose",
+   "loops": 1,
+   "functions": 15,
+   "calls": 1403,
+   "samples": 92,
+   "lines": 27
+  },
+  {
+   "module": "sympy.polys.densetools",
+   "name": "dup_content",
+   "loops": 2,
+   "functions": 1,
+   "calls": 689098,
+   "samples": 5620,
+   "lines": 40
+  },
+  {
+   "module": "sympy.polys.densetools",
+   "name": "dup_diff",
+   "loops": 3,
+   "functions": 3,
+   "calls": 140918,
+   "samples": 4191,
+   "lines": 41
+  },
+  {
+   "module": "sympy.polys.densetools",
+   "name": "dup_eval",
+   "loops": 1,
+   "functions": 2,
+   "calls": 1359997,
+   "samples": 5451,
+   "lines": 24
+  },
+  {
+   "module": "sympy.polys.densetools",
+   "name": "dup_extract",
+   "loops": 0,
+   "functions": 3,
+   "calls": 118235,
+   "samples": 5211,
+   "lines": 24
+  },
+  {
+   "module": "sympy.polys.densetools",
+   "name": "dup_integrate",
+   "loops": 2,
+   "functions": 1,
+   "calls": 1773,
+   "samples": 25,
+   "lines": 30
+  },
+  {
+   "module": "sympy.polys.densetools",
+   "name": "dup_monic",
+   "loops": 0,
+   "functions": 3,
+   "calls": 70930,
+   "samples": 17,
+   "lines": 27
+  },
+  {
+   "module": "sympy.polys.densetools",
+   "name": "dup_primitive",
+   "loops": 0,
+   "functions": 3,
+   "calls": 331825,
+   "samples": 4822,
+   "lines": 31
+  },
+  {
+   "module": "sympy.polys.densetools",
+   "name": "dup_revert",
+   "loops": 1,
+   "functions": 19,
+   "calls": 498,
+   "samples": 14,
+   "lines": 34
+  },
+  {
+   "module": "sympy.polys.densetools",
+   "name": "dup_scale",
+   "loops": 1,
+   "functions": 2,
+   "calls": 817,
+   "samples": 357,
+   "lines": 20
+  },
+  {
+   "module": "sympy.polys.densetools",
+   "name": "dup_shift",
+   "loops": 2,
+   "functions": 1,
+   "calls": 184472,
+   "samples": 2029,
+   "lines": 21
+  },
+  {
+   "module": "sympy.polys.densetools",
+   "name": "dup_transform",
+   "loops": 2,
+   "functions": 12,
+   "calls": 3379,
+   "samples": 905,
+   "lines": 29
+  },
+  {
+   "module": "sympy.polys.densetools",
+   "name": "dup_trunc",
+   "loops": 3,
+   "functions": 2,
+   "calls": 774930,
+   "samples": 6621,
+   "lines": 32
+  },
+  {
+   "module": "sympy.polys.distributedmodules",
+   "name": "sdm_monomial_deg",
+   "loops": 0,
+   "functions": 2,
+   "calls": 26369,
+   "samples": 164,
+   "lines": 14
+  },
+  {
+   "module": "sympy.polys.distributedmodules",
+   "name": "sdm_monomial_divides",
+   "loops": 1,
+   "functions": 1,
+   "calls": 10958,
+   "samples": 311,
+   "lines": 50
+  },
+  {
+   "module": "sympy.polys.distributedmodules",
+   "name": "sdm_monomial_lcm",
+   "loops": 0,
+   "functions": 2,
+   "calls": 2060,
+   "samples": 169,
+   "lines": 18
+  },
+  {
+   "module": "sympy.polys.distributedmodules",
+   "name": "sdm_monomial_mul",
+   "loops": 0,
+   "functions": 2,
+   "calls": 11770,
+   "samples": 284,
+   "lines": 15
+  },
+  {
+   "module": "sympy.polys.euclidtools",
+   "name": "_collins_crt",
+   "loops": 0,
+   "functions": 3,
+   "calls": 589,
+   "samples": 80,
+   "lines": 3
+  },
+  {
+   "module": "sympy.polys.euclidtools",
+   "name": "_dup_zz_gcd_interpolate",
+   "loops": 0,
+   "functions": 1,
+   "calls": 55318,
+   "samples": 2669,
+   "lines": 14
+  },
+  {
+   "module": "sympy.polys.euclidtools",
+   "name": "dup_half_gcdex",
+   "loops": 0,
+   "functions": 1,
+   "calls": 47748,
+   "samples": 1,
+   "lines": 39
+  },
+  {
+   "module": "sympy.polys.euclidtools",
+   "name": "dup_inner_subresultants",
+   "loops": 0,
+   "functions": 10,
+   "calls": 13703,
+   "samples": 192,
+   "lines": 78
+  },
+  {
+   "module": "sympy.polys.euclidtools",
+   "name": "dup_invert",
+   "loops": 0,
+   "functions": 12,
+   "calls": 46748,
+   "samples": 1,
+   "lines": 29
+  },
+  {
+   "module": "sympy.polys.euclidtools",
+   "name": "dup_primitive_prs",
+   "loops": 0,
+   "functions": 12,
+   "calls": 1,
+   "samples": 1,
+   "lines": 38
+  },
+  {
+   "module": "sympy.polys.euclidtools",
+   "name": "dup_prs_resultant",
+   "loops": 0,
+   "functions": 11,
+   "calls": 3360,
+   "samples": 190,
+   "lines": 23
+  },
+  {
+   "module": "sympy.polys.euclidtools",
+   "name": "dup_subresultants",
+   "loops": 0,
+   "functions": 11,
+   "calls": 10461,
+   "samples": 16,
+   "lines": 15
+  },
+  {
+   "module": "sympy.polys.factortools",
+   "name": "_test_pl",
+   "loops": 0,
+   "functions": 1,
+   "calls": 62266,
+   "samples": 1745,
+   "lines": 6
+  },
+  {
+   "module": "sympy.polys.factortools",
+   "name": "dmp_zz_wang_non_divisors",
+   "loops": 2,
+   "functions": 1,
+   "calls": 32474,
+   "samples": 2069,
+   "lines": 18
+  },
+  {
+   "module": "sympy.polys.factortools",
+   "name": "dup_zz_hensel_lift",
+   "loops": 3,
+   "functions": 35,
+   "calls": 52319,
+   "samples": 4011,
+   "lines": 58
+  },
+  {
+   "module": "sympy.polys.factortools",
+   "name": "dup_zz_hensel_step",
+   "loops": 0,
+   "functions": 18,
+   "calls": 64279,
+   "samples": 4304,
+   "lines": 55
+  },
+  {
+   "module": "sympy.polys.galoistools",
+   "name": "_gf_pow_pnm1d2",
+   "loops": 1,
+   "functions": 11,
+   "calls": 22025,
+   "samples": 2429,
+   "lines": 18
+  },
+  {
+   "module": "sympy.polys.galoistools",
+   "name": "_gf_trace_map",
+   "loops": 1,
+   "functions": 8,
+   "calls": 30,
+   "samples": 30,
+   "lines": 14
+  },
+  {
+   "module": "sympy.polys.galoistools",
+   "name": "_raise_mod_power",
+   "loops": 0,
+   "functions": 6,
+   "calls": 61,
+   "samples": 61,
+   "lines": 39
+  },
+  {
+   "module": "sympy.polys.galoistools",
+   "name": "gf_LC",
+   "loops": 0,
+   "functions": 1,
+   "calls": 5,
+   "samples": 3,
+   "lines": 18
+  },
+  {
+   "module": "sympy.polys.galoistools",
+   "name": "gf_TC",
+   "loops": 0,
+   "functions": 1,
+   "calls": 3,
+   "samples": 3,
+   "lines": 18
+  },
+  {
+   "module": "sympy.polys.galoistools",
+   "name": "gf_add",
+   "loops": 2,
+   "functions": 3,
+   "calls": 118417,
+   "samples": 3778,
+   "lines": 33
+  },
+  {
+   "module": "sympy.polys.galoistools",
+   "name": "gf_add_ground",
+   "loops": 0,
+   "functions": 1,
+   "calls": 330,
+   "samples": 80,
+   "lines": 26
+  },
+  {
+   "module": "sympy.polys.galoistools",
+   "name": "gf_add_mul",
+   "loops": 0,
+   "functions": 5,
+   "calls": 6959,
+   "samples": 418,
+   "lines": 15
+  },
+  {
+   "module": "sympy.polys.galoistools",
+   "name": "gf_cofactors",
+   "loops": 0,
+   "functions": 10,
+   "calls": 8,
+   "samples": 8,
+   "lines": 22
+  },
+  {
+   "module": "sympy.polys.galoistools",
+   "name": "gf_compose",
+   "loops": 1,
+   "functions": 7,
+   "calls": 5,
+   "samples": 5,
+   "lines": 27
+  },
+  {
+   "module": "sympy.polys.galoistools",
+   "name": "gf_compose_mod",
+   "loops": 1,
+   "functions": 7,
+   "calls": 83,
+   "samples": 39,
+   "lines": 27
+  },
+  {
+   "module": "sympy.polys.galoistools",
+   "name": "gf_crt1",
+   "loops": 1,
+   "functions": 1,
+   "calls": 3643,
+   "samples": 112,
+   "lines": 48
+  },
+  {
+   "module": "sympy.polys.galoistools",
+   "name": "gf_degree",
+   "loops": 0,
+   "functions": 1,
+   "calls": 2518150,
+   "samples": 3456,
+   "lines": 16
+  },
+  {
+   "module": "sympy.polys.galoistools",
+   "name": "gf_diff",
+   "loops": 1,
+   "functions": 3,
+   "calls": 27575,
+   "samples": 1313,
+   "lines": 28
+  },
+  {
+   "module": "sympy.polys.galoistools",
+   "name": "gf_div",
+   "loops": 2,
+   "functions": 3,
+   "calls": 600622,
+   "samples": 4805,
+   "lines": 54
+  },
+  {
+   "module": "sympy.polys.galoistools",
+   "name": "gf_eval",
+   "loops": 1,
+   "functions": 1,
+   "calls": 10454,
+   "samples": 263,
+   "lines": 22
+  },
+  {
+   "module": "sympy.polys.galoistools",
+   "name": "gf_exquo",
+   "loops": 0,
+   "functions": 4,
+   "calls": 2,
+   "samples": 2,
+   "lines": 25
+  },
+  {
+   "module": "sympy.polys.galoistools",
+   "name": "gf_frobenius_map",
+   "loops": 1,
+   "functions": 7,
+   "calls": 37068,
+   "samples": 2957,
+   "lines": 38
+  },
+  {
+   "module": "sympy.polys.galoistools",
+   "name": "gf_from_dict",
+   "loops": 1,
+   "functions": 3,
+   "calls": 40846,
+   "samples": 250,
+   "lines": 21
+  },
+  {
+   "module": "sympy.polys.galoistools",
+   "name": "gf_from_int_poly",
+   "loops": 0,
+   "functions": 3,
+   "calls": 99342,
+   "samples": 3260,
+   "lines": 14
+  },
+  {
+   "module": "sympy.polys.galoistools",
+   "name": "gf_gcd",
+   "loops": 0,
+   "functions": 8,
+   "calls": 133643,
+   "samples": 2878,
+   "lines": 18
+  },
+  {
+   "module": "sympy.polys.galoistools",
+   "name": "gf_gcdex",
+   "loops": 0,
+   "functions": 11,
+   "calls": 24311,
+   "samples": 1459,
+   "lines": 68
+  },
+  {
+   "module": "sympy.polys.galoistools",
+   "name": "gf_int",
+   "loops": 0,
+   "functions": 1,
+   "calls": 324253,
+   "samples": 694,
+   "lines": 19
+  },
+  {
+   "module": "sympy.polys.galoistools",
+   "name": "gf_lcm",
+   "loops": 0,
+   "functions": 11,
+   "calls": 538,
+   "samples": 88,
+   "lines": 20
+  },
+  {
+   "module": "sympy.polys.galoistools",
+   "name": "gf_lshift",
+   "loops": 0,
+   "functions": 1,
+   "calls": 56678,
+   "samples": 2127,
+   "lines": 18
+  },
+  {
+   "module": "sympy.polys.galoistools",
+   "name": "gf_monic",
+   "loops": 0,
+   "functions": 3,
+   "calls": 278351,
+   "samples": 2429,
+   "lines": 23
+  },
+  {
+   "module": "sympy.polys.galoistools",
+   "name": "gf_mul",
+   "loops": 2,
+   "functions": 3,
+   "calls": 248671,
+   "samples": 3708,
+   "lines": 29
+  },
+  {
+   "module": "sympy.polys.galoistools",
+   "name": "gf_mul_ground",
+   "loops": 1,
+   "functions": 1,
+   "calls": 327229,
+   "samples": 3205,
+   "lines": 18
+  },
+  {
+   "module": "sympy.polys.galoistools",
+   "name": "gf_multi_eval",
+   "loops": 1,
+   "functions": 2,
+   "calls": 1,
+   "samples": 1,
+   "lines": 15
+  },
+  {
+   "module": "sympy.polys.galoistools",
+   "name": "gf_neg",
+   "loops": 1,
+   "functions": 1,
+   "calls": 56467,
+   "samples": 1072,
+   "lines": 15
+  },
+  {
+   "module": "sympy.polys.galoistools",
+   "name": "gf_normal",
+   "loops": 0,
+   "functions": 3,
+   "calls": 2,
+   "samples": 2,
+   "lines": 15
+  },
+  {
+   "module": "sympy.polys.galoistools",
+   "name": "gf_pow",
+   "loops": 0,
+   "functions": 5,
+   "calls": 35,
+   "samples": 33,
+   "lines": 36
+  },
+  {
+   "module": "sympy.polys.galoistools",
+   "name": "gf_pow_mod",
+   "loops": 0,
+   "functions": 7,
+   "calls": 51515,
+   "samples": 2407,
+   "lines": 49
+  },
+  {
+   "module": "sympy.polys.galoistools",
+   "name": "gf_quo",
+   "loops": 2,
+   "functions": 2,
+   "calls": 68811,
+   "samples": 2140,
+   "lines": 37
+  },
+  {
+   "module": "sympy.polys.galoistools",
+   "name": "gf_quo_ground",
+   "loops": 0,
+   "functions": 2,
+   "calls": 124183,
+   "samples": 2041,
+   "lines": 15
+  },
+  {
+   "module": "sympy.polys.galoistools",
+   "name": "gf_rem",
+   "loops": 0,
+   "functions": 4,
+   "calls": 509101,
+   "samples": 4739,
+   "lines": 15
+  },
+  {
+   "module": "sympy.polys.galoistools",
+   "name": "gf_rshift",
+   "loops": 0,
+   "functions": 1,
+   "calls": 5,
+   "samples": 5,
+   "lines": 18
+  },
+  {
+   "module": "sympy.polys.galoistools",
+   "name": "gf_sqf_p",
+   "loops": 0,
+   "functions": 10,
+   "calls": 27174,
+   "samples": 1486,
+   "lines": 22
+  },
+  {
+   "module": "sympy.polys.galoistools",
+   "name": "gf_sqr",
+   "loops": 2,
+   "functions": 3,
+   "calls": 69803,
+   "samples": 1848,
+   "lines": 41
+  },
+  {
+   "module": "sympy.polys.galoistools",
+   "name": "gf_strip",
+   "loops": 1,
+   "functions": 1,
+   "calls": 958712,
+   "samples": 3504,
+   "lines": 26
+  },
+  {
+   "module": "sympy.polys.galoistools",
+   "name": "gf_sub",
+   "loops": 2,
+   "functions": 4,
+   "calls": 123296,
+   "samples": 1785,
+   "lines": 33
+  },
+  {
+   "module": "sympy.polys.galoistools",
+   "name": "gf_sub_ground",
+   "loops": 0,
+   "functions": 1,
+   "calls": 23467,
+   "samples": 1362,
+   "lines": 26
+  },
+  {
+   "module": "sympy.polys.galoistools",
+   "name": "gf_sub_mul",
+   "loops": 0,
+   "functions": 6,
+   "calls": 96513,
+   "samples": 1653,
+   "lines": 17
+  },
+  {
+   "module": "sympy.polys.galoistools",
+   "name": "gf_to_dict",
+   "loops": 1,
+   "functions": 3,
+   "calls": 4,
+   "samples": 4,
+   "lines": 28
+  },
+  {
+   "module": "sympy.polys.galoistools",
+   "name": "gf_to_int_poly",
+   "loops": 1,
+   "functions": 2,
+   "calls": 117278,
+   "samples": 1593,
+   "lines": 20
+  },
+  {
+   "module": "sympy.polys.galoistools",
+   "name": "gf_trace_map",
+   "loops": 0,
+   "functions": 9,
+   "calls": 9,
+   "samples": 8,
+   "lines": 56
+  },
+  {
+   "module": "sympy.polys.galoistools",
+   "name": "gf_trunc",
+   "loops": 1,
+   "functions": 2,
+   "calls": 140221,
+   "samples": 3522,
+   "lines": 14
+  },
+  {
+   "module": "sympy.polys.galoistools",
+   "name": "gf_value",
+   "loops": 1,
+   "functions": 1,
+   "calls": 123,
+   "samples": 89,
+   "lines": 20
+  },
+  {
+   "module": "sympy.polys.galoistools",
+   "name": "linear_congruence",
+   "loops": 1,
+   "functions": 1,
+   "calls": 75,
+   "samples": 71,
+   "lines": 37
+  },
+  {
+   "module": "sympy.polys.groebnertools",
+   "name": "sig",
+   "loops": 0,
+   "functions": 1,
+   "calls": 4045,
+   "samples": 83,
+   "lines": 2
+  },
+  {
+   "module": "sympy.polys.groebnertools",
+   "name": "sig_mult",
+   "loops": 0,
+   "functions": 3,
+   "calls": 3969,
+   "samples": 83,
+   "lines": 8
+  },
+  {
+   "module": "sympy.polys.matrices.normalforms",
+   "name": "_gcdex",
+   "loops": 0,
+   "functions": 1,
+   "calls": 2891,
+   "samples": 182,
+   "lines": 19
+  },
+  {
+   "module": "sympy.polys.monomials",
+   "name": "monomial_deg",
+   "loops": 0,
+   "functions": 1,
+   "calls": 26369,
+   "samples": 88,
+   "lines": 14
+  },
+  {
+   "module": "sympy.polys.monomials",
+   "name": "monomial_divides",
+   "loops": 1,
+   "functions": 1,
+   "calls": 13509,
+   "samples": 86,
+   "lines": 14
+  },
+  {
+   "module": "sympy.polys.monomials",
+   "name": "monomial_lcm",
+   "loops": 1,
+   "functions": 1,
+   "calls": 6210,
+   "samples": 272,
+   "lines": 18
+  },
+  {
+   "module": "sympy.polys.orthopolys",
+   "name": "_dup_chebyshevt_rec",
+   "loops": 1,
+   "functions": 7,
+   "calls": 211,
+   "samples": 14,
+   "lines": 29
+  },
+  {
+   "module": "sympy.polys.orthopolys",
+   "name": "dup_chebyshevu",
+   "loops": 1,
+   "functions": 7,
+   "calls": 44,
+   "samples": 9,
+   "lines": 8
+  },
+  {
+   "module": "sympy.polys.orthopolys",
+   "name": "dup_hermite",
+   "loops": 1,
+   "functions": 7,
+   "calls": 51,
+   "samples": 10,
+   "lines": 10
+  },
+  {
+   "module": "sympy.polys.orthopolys",
+   "name": "dup_hermite_prob",
+   "loops": 1,
+   "functions": 7,
+   "calls": 16,
+   "samples": 7,
+   "lines": 10
+  },
+  {
+   "module": "sympy.polys.orthopolys",
+   "name": "dup_spherical_bessel_fn",
+   "loops": 1,
+   "functions": 7,
+   "calls": 52,
+   "samples": 7,
+   "lines": 8
+  },
+  {
+   "module": "sympy.polys.orthopolys",
+   "name": "dup_spherical_bessel_fn_minus",
+   "loops": 1,
+   "functions": 7,
+   "calls": 48,
+   "samples": 7,
+   "lines": 6
+  },
+  {
+   "module": "sympy.polys.rootisolation",
+   "name": "_disjoint_p",
+   "loops": 0,
+   "functions": 1,
+   "calls": 5167,
+   "samples": 741,
+   "lines": 21
+  },
+  {
+   "module": "sympy.polys.rootisolation",
+   "name": "dup_sturm",
+   "loops": 0,
+   "functions": 1,
+   "calls": 114,
+   "samples": 1,
+   "lines": 37
+  },
+  {
+   "module": "sympy.polys.series.ringpython",
+   "name": "_useries_valuation",
+   "loops": 0,
+   "functions": 1,
+   "calls": 212,
+   "samples": 14,
+   "lines": 16
+  },
+  {
+   "module": "sympy.polys.sparsetools",
+   "name": "smp_is_one",
+   "loops": 0,
+   "functions": 1,
+   "calls": 641,
+   "samples": 149,
+   "lines": 4
+  },
+  {
+   "module": "sympy.polys.sparsetools",
+   "name": "smp_neg",
+   "loops": 1,
+   "functions": 1,
+   "calls": 994,
+   "samples": 398,
+   "lines": 3
+  },
+  {
+   "module": "sympy.polys.zippel",
+   "name": "vandermonde_interp",
+   "loops": 4,
+   "functions": 1,
+   "calls": 5608,
+   "samples": 145,
+   "lines": 61
+  },
+  {
+   "module": "sympy.simplify.sqrtdenest",
+   "name": "_subsets",
+   "loops": 2,
+   "functions": 1,
+   "calls": 97,
+   "samples": 4,
+   "lines": 27
+  },
+  {
+   "module": "sympy.solvers.diophantine.diophantine",
+   "name": "equivalent",
+   "loops": 0,
+   "functions": 2,
+   "calls": 8,
+   "samples": 8,
+   "lines": 37
+  },
+  {
+   "module": "sympy.solvers.ode.riccati",
+   "name": "check_necessary_conds",
+   "loops": 1,
+   "functions": 1,
+   "calls": 19,
+   "samples": 14,
+   "lines": 17
+  },
+  {
+   "module": "sympy.solvers.ode.riccati",
+   "name": "construct_c_case_3",
+   "loops": 0,
+   "functions": 1,
+   "calls": 2,
+   "samples": 1,
+   "lines": 4
+  },
+  {
+   "module": "sympy.strategies.core",
+   "name": "_identity",
+   "loops": 0,
+   "functions": 1,
+   "calls": 10,
+   "samples": 7,
+   "lines": 2
+  },
+  {
+   "module": "sympy.utilities.iterables",
+   "name": "rotate_right",
+   "loops": 0,
+   "functions": 1,
+   "calls": 2,
+   "samples": 2,
+   "lines": 17
+  },
+  {
+   "module": "sympy.utilities.mathml",
+   "name": "_add_mathml_headers",
+   "loops": 0,
+   "functions": 1,
+   "calls": 1,
+   "samples": 1,
+   "lines": 5
+  },
+  {
+   "module": "sympy.utilities.misc",
+   "name": "ordinal",
+   "loops": 0,
+   "functions": 1,
+   "calls": 45,
+   "samples": 45,
+   "lines": 17
+  }
+ ],
+ "refused": [
+  [
+   "the tests pass values that are not plain",
+   2518,
+   [
+    "quaternion._check_norm",
+    "ask._ask_recursive",
+    "ask._ask_single_fact",
+    "ask._extract_all_facts",
+    "ask._normalize_applied_predicates",
+    "ask._normalize_expr",
+    "ask._normalize_relations",
+    "ask.ask",
+    "cnf.distribute_AND_over_OR",
+    "cnf.to_NNF",
+    "facts.ask_full_inference",
+    "facts.generate_known_facts_dict"
+   ]
+  ],
+  [
+   "this call is not supported; use a function from this file or a listed outside fu",
+   104,
+   [
+    "group_numbers.groups_count",
+    "group_numbers.is_abelian_number",
+    "group_numbers.is_cyclic_number",
+    "group_numbers.is_nilpotent_number",
+    "partitions.random_integer_partition",
+    "assumptions.common_assumptions",
+    "intfunc.trailing",
+    "numbers._literal_float",
+    "crypto.decipher_railfence",
+    "crypto.encipher_railfence",
+    "mpmath.repr_dps",
+    "ntheory._lucas_sequence"
+   ]
+  ],
+  [
+   "the tests mix types: int and",
+   93,
+   [
+    "util._strip_af",
+    "evalf.add_terms",
+    "evalf.complex_accuracy",
+    "evalf.fastlog",
+    "evalf.iszero",
+    "random._randint",
+    "intpoly.is_vertex",
+    "factor_.smoothness_p",
+    "densearith.dmp_abs",
+    "densearith.dmp_add",
+    "densearith.dmp_add_mul",
+    "densearith.dmp_add_term"
+   ]
+  ],
+  [
+   "the tests mix types:",
+   50,
+   [
+    "graycode.get_subset_from_bitstring",
+    "partitions.RGS_rank",
+    "logic.fuzzy_xor",
+    "crypto.check_and_join",
+    "boolalg.term_to_integer",
+    "modular.crt",
+    "qexpr.__qsympify_sequence_helper",
+    "densearith.dmp_add_ground",
+    "densearith.dmp_exquo_ground",
+    "densearith.dmp_l2_norm_squared",
+    "densearith.dmp_max_norm",
+    "densearith.dmp_pexquo"
+   ]
+  ],
+  [
+   "the tests never show what is in this list or optional value",
+   46,
+   [
+    "tensor_can._dumx_remove",
+    "numbers.seterr",
+    "random.seed",
+    "crypto.decipher_affine",
+    "crypto.decipher_atbash",
+    "crypto.decipher_rot13",
+    "crypto.decipher_shift",
+    "crypto.decode_morse",
+    "crypto.dh_private_key",
+    "crypto.elgamal_private_key",
+    "crypto.encipher_atbash",
+    "crypto.encipher_bg"
+   ]
+  ],
+  [
+   "_ is not defined once in this file",
+   20,
+   [
+    "calculus._",
+    "common._",
+    "matrices._",
+    "ntheory._",
+    "order._",
+    "sets._",
+    "sathandlers._",
+    "add._",
+    "functions._",
+    "intersection._",
+    "issubset._",
+    "mul._"
+   ]
+  ],
+  [
+   "the tests mix types: int and float",
+   11,
+   [
+    "matrixbase._has_matrix_shape",
+    "matrixbase._has_rows_cols",
+    "factor_.dra",
+    "factor_.drm",
+    "residue_ntheory.is_quad_residue",
+    "utils.fresnel_coefficients",
+    "wigner.racah",
+    "frv_types.BetaBinomial",
+    "frv_types.Binomial",
+    "frv_types.Die",
+    "random_matrix_models.GaussianEnsemble"
+   ]
+  ],
+  [
+   "can't loop over str",
+   10,
+   [
+    "crypto._prep",
+    "crypto.decipher_bifid",
+    "crypto.decipher_bifid5",
+    "crypto.decipher_bifid6",
+    "crypto.decipher_vigenere",
+    "crypto.encipher_affine",
+    "crypto.encipher_bifid",
+    "crypto.encipher_bifid5",
+    "crypto.encipher_bifid6",
+    "crypto.encipher_vigenere"
+   ]
+  ],
+  [
+   "return needs a value",
+   10,
+   [
+    "ntheory._is_strong_prp",
+    "ntheory.bit_scan0",
+    "ntheory.bit_scan1",
+    "ntheory.is_bpsw_prp",
+    "ntheory.is_strong_bpsw_prp",
+    "ntheory.is_strong_lucas_prp",
+    "ntheory.is_strong_prp",
+    "ntheory.kronecker",
+    "ntheory.remove",
+    "diophantine.prime_as_sum_of_two_squares"
+   ]
+  ],
+  [
+   "Try statements are not supported",
+   9,
+   [
+    "crypto.padded_key",
+    "ntheory.invert",
+    "euclidtools.dup_gcd",
+    "euclidtools.dup_inner_gcd",
+    "sqfreetools.dmp_gff_list",
+    "sqfreetools.dup_gff_list",
+    "sqfreetools.dup_sqf_p",
+    "sqfreetools.dup_sqf_part",
+    "pretty_symbology.U"
+   ]
+  ],
+  [
+   "FunctionDef statements are not supported",
+   8,
+   [
+    "crypto._encipher_decipher_rsa",
+    "crypto.decipher_rsa",
+    "crypto.encipher_rsa",
+    "session.int_to_Integer",
+    "densetools.dup_sign_variations",
+    "normalforms._smith_normal_decomp",
+    "polyutils._sort_factors_multiple",
+    "tree.pprint_nodes"
+   ]
+  ],
+  [
+   "give an empty list a type, such as `rows: list[int] =",
+   8,
+   [
+    "digits.digits",
+    "digits.is_palindromic",
+    "euclidtools._dup_rr_trivial_gcd",
+    "euclidtools.dup_rr_prs_gcd",
+    "euclidtools.dup_zz_heu_gcd",
+    "rootisolation.dup_step_refine_real_root",
+    "sqfreetools.dup_sqf_list",
+    "sqfreetools.dup_sqf_list_include"
+   ]
+  ],
+  [
+   "unknown type hint",
+   8,
+   [
+    "densebasic.dmp_ground",
+    "densebasic.dmp_nth",
+    "densebasic.dmp_one",
+    "densebasic.dmp_zero",
+    "densetools.dup_real_imag",
+    "euclidtools.dup_lcm",
+    "euclidtools.dup_rr_lcm",
+    "sparsetools._smp_symmetric_poly"
+   ]
+  ],
+  [
+   "sieve is not defined on every path to here",
+   7,
+   [
+    "character_table._dixon_prime",
+    "generate._nextprime",
+    "generate._primepi",
+    "generate.composite",
+    "generate.compositepi",
+    "generate.nextprime",
+    "generate.primorial"
+   ]
+  ],
+  [
+   "the tests mix types: str and",
+   7,
+   [
+    "sympify.kernS",
+    "numbers._multiset_histogram",
+    "mathematica.parse_mathematica_to_fullformlist",
+    "pretty_symbology.xobj",
+    "iterables.is_palindromic",
+    "lambdify._get_namespace",
+    "misc.translate"
+   ]
+  ],
+  [
+   "this operator is not supported for these types",
+   7,
+   [
+    "crypto.decipher_bg",
+    "ntheory._is_selfridge_prp",
+    "ntheory._is_strong_selfridge_prp",
+    "ntheory.is_selfridge_prp",
+    "ntheory.is_square",
+    "ntheory.is_strong_selfridge_prp",
+    "primetest.is_mersenne_prime"
+   ]
+  ],
+  [
+   "Assert statements are not supported",
+   7,
+   [
+    "euclidtools._dup_discriminant_explicit",
+    "euclidtools.dup_discriminant",
+    "factortools.dup_cyclotomic_p",
+    "factortools.dup_factor_list",
+    "factortools.dup_factor_list_include",
+    "factortools.dup_irreducible_p",
+    "factortools.dup_zz_factor"
+   ]
+  ],
+  [
+   "this gives a second name to a list or dictionary that is changed in place; use l",
+   7,
+   [
+    "galoistools.gf_Qmatrix",
+    "galoistools.gf_berlekamp",
+    "galoistools.gf_ddf_zassenhaus",
+    "galoistools.gf_edf_zassenhaus",
+    "galoistools.gf_frobenius_monomial_base",
+    "galoistools.gf_irred_p_ben_or",
+    "galoistools.gf_zassenhaus"
+   ]
+  ],
+  [
+   "_eval_is_eq is not defined once in this file",
+   6,
+   [
+    "numbers._eval_is_eq",
+    "relational._eval_is_eq",
+    "integers._eval_is_eq",
+    "matexpr._eval_is_eq",
+    "rootoftools._eval_is_eq",
+    "comparison._eval_is_eq"
+   ]
+  ],
+  [
+   "s is not defined on every path to here",
+   6,
+   [
+    "crypto.bg_private_key",
+    "crypto.bg_public_key",
+    "factor_.find_carmichael_numbers_in_range",
+    "factor_.find_first_n_carmichaels",
+    "residue_ntheory.is_primitive_root",
+    "residue_ntheory.primitive_root"
+   ]
+  ],
+  [
+   "math is not defined on every path to here",
+   6,
+   [
+    "factor_._divisor_sigma",
+    "factor_.abundance",
+    "factor_.antidivisor_count",
+    "factor_.divisor_count",
+    "factor_.is_amicable",
+    "factor_.proper_divisor_count"
+   ]
+  ],
+  [
+   "the tests mix types: bool and int",
+   5,
+   [
+    "tensor_can.get_symmetric_group_sgs",
+    "numbers.stirling",
+    "factor_.is_carmichael",
+    "series._set_discretization_points",
+    "diophantine._can_do_sum_of_squares"
+   ]
+  ],
+  [
+   "give an empty dictionary a type, or match one TypedDict exactly",
+   5,
+   [
+    "crypto.encipher_substitution",
+    "boolalg._rem_redundancy",
+    "qs.qs_factor",
+    "_parse_latex_antlr.parse_latex",
+    "utils._get_mapping_from_sub_ndim_list"
+   ]
+  ],
+  [
+   "the tests mix types: int and str",
+   5,
+   [
+    "numbers.nC",
+    "cartan_matrix.CartanMatrix",
+    "dynkin_diagram.DynkinDiagram",
+    "dot.attrprint",
+    "stochastic_process_types._sym_sympify"
+   ]
+  ],
+  [
+   "can't combine opt[int] and int",
+   5,
+   [
+    "ringpython._unify_prec",
+    "ringpython._useries",
+    "ringpython._useries_add",
+    "ringpython._useries_equality",
+    "ringpython._useries_mul"
+   ]
+  ],
+  [
+   "can't index str",
+   4,
+   [
+    "graycode.bin_to_gray",
+    "graycode.gray_to_bin",
+    "conventions.split_super_sub",
+    "pretty_symbology.center_accent"
+   ]
+  ],
+  [
+   "_use_unicode is not defined on every path to here",
+   4,
+   [
+    "pretty_symbology.annotated",
+    "pretty_symbology.hobj",
+    "pretty_symbology.pretty_symbol",
+    "pretty_symbology.vobj"
+   ]
+  ],
+  [
+   "slices with a step other than",
+   3,
+   [
+    "tensor_can.dummy_sgs",
+    "densebasic.dup_deflate",
+    "densebasic.dup_multi_deflate"
+   ]
+  ],
+  [
+   "MERSENNE_PRIME_EXPONENTS is not defined on every path to here",
+   3,
+   [
+    "factor_.is_abundant",
+    "factor_.is_deficient",
+    "factor_.is_perfect"
+   ]
+  ],
+  [
+   "Assign statements are not supported",
+   3,
+   [
+    "multinomial.binomial_coefficients",
+    "multinomial.binomial_coefficients_list",
+    "multinomial.multinomial_coefficients"
+   ]
+  ],
+  [
+   "`in` is supported for dictionaries only",
+   3,
+   [
+    "mathematica.named_characters_to_unicode",
+    "sympy_parser._token_splittable",
+    "qasm.trim"
+   ]
+  ],
+  [
+   "a function that changes nested values must store copies, such as list(...)",
+   3,
+   [
+    "densetools._dup_decompose",
+    "densetools._dup_left_decompose",
+    "densetools.dup_decompose"
+   ]
+  ],
+  [
+   "a function that calls itself needs a return type",
+   3,
+   [
+    "densetools._dup_series_compose",
+    "densetools.dup_series_compose",
+    "ringpython._useries_compose"
+   ]
+  ],
+  [
+   "gf_sqf_list: parameter f is changed in place; copy it first",
+   3,
+   [
+    "galoistools.gf_factor",
+    "galoistools.gf_sqf_list",
+    "galoistools.gf_sqf_part"
+   ]
+  ],
+  [
+   "EXRAW is not defined on every path to here",
+   3,
+   [
+    "rootconditions._dup_schur_conditions",
+    "rootconditions.dup_routh_hurwitz",
+    "rootconditions.dup_schur_conditions"
+   ]
+  ],
+  [
+   "can't combine int and opt[int]",
+   3,
+   [
+    "ringpython._useries_mul_ground",
+    "ringpython._useries_neg",
+    "ringpython._useries_pos"
+   ]
+  ],
+  [
+   "ZZ is not defined on every path to here",
+   3,
+   [
+    "zippel.from_newt_to_poly",
+    "zippel.incremental_newton_interp",
+    "zippel.lag_basis"
+   ]
+  ],
+  [
+   "_: decorators are not supported",
+   3,
+   [
+    "crv_types._",
+    "random_matrix_models._",
+    "rv._"
+   ]
+  ],
+  [
+   "_eval_is_ge is not defined once in this file",
+   2,
+   [
+    "accumulationbounds._eval_is_ge",
+    "indexed._eval_is_ge"
+   ]
+  ],
+  [
+   "random is not defined on every path to here",
+   2,
+   [
+    "graycode.random_bitstring",
+    "densebasic.dup_random"
+   ]
+  ],
+  [
+   "_eval_is_eq: decorators are not supported",
+   2,
+   [
+    "permutations._eval_is_eq",
+    "immutable._eval_is_eq"
+   ]
+  ],
+  [
+   "sorted is supported on lists of int, str or float",
+   2,
+   [
+    "tensor_can._lift_sgens",
+    "tensor_can.transversal2coset"
+   ]
+  ],
+  [
+   "expected int, got opt[int]",
+   2,
+   [
+    "tensor_can._min_dummies",
+    "residue_ntheory._discrete_log_trial_mul"
+   ]
+  ],
+  [
+   "expected list[int], got opt[?]",
+   2,
+   [
+    "tensor_can._trace_D",
+    "tensor_can._trace_S"
+   ]
+  ],
+  [
+   "a call on its own line must be append, extend or setdefault",
+   2,
+   [
+    "testutil.graph_certificate",
+    "factor_._check_termination"
+   ]
+  ],
+  [
+   "fzero is not defined on every path to here",
+   2,
+   [
+    "evalf.finalize_complex",
+    "numbers.mpf_norm"
+   ]
+  ],
+  [
+   "hermite_normal_form: only plain parameters are supported",
+   2,
+   [
+    "normalforms.hermite_normal_form",
+    "normalforms.hermite_normal_form"
+   ]
+  ],
+  [
+   "the tests mix types: bool and",
+   2,
+   [
+    "factor_._perfect_power",
+    "rootisolation._traverse_quadrants"
+   ]
+  ],
+  [
+   "dup_series_mul and _dup_series_mul_karatsuba call each other; that is not suppor",
+   2,
+   [
+    "densearith.dup_series_mul",
+    "densearith.dup_series_sqr"
+   ]
+  ],
+  [
+   "expected list[list[int]], got list[int]",
+   2,
+   [
+    "densebasic.dmp_to_raw_dict",
+    "euclidtools.dmp_qq_collins_resultant"
+   ]
+  ],
+  [
+   "expected tuple[int, int, int], got seq[int]",
+   2,
+   [
+    "monomials.monomial_gcd",
+    "monomials.monomial_pow"
+   ]
+  ],
+  [
+   "expected seq, got seq[int]",
+   2,
+   [
+    "sparsetools._smp_term_div",
+    "zippel.smp_LC_wrt_last"
+   ]
+  ],
+  [
+   "can't combine str and int",
+   2,
+   [
+    "pretty_symbology.center",
+    "pretty_symbology.center_pad"
+   ]
+  ],
+  [
+   "str is not defined on every path to here",
+   1,
+   [
+    "quaternion._is_extrinsic"
+   ]
+  ],
+  [
+   "get_all_known_facts: decorators are not supported",
+   1,
+   [
+    "ask_generated.get_all_known_facts"
+   ]
+  ],
+  [
+   "get_all_known_matrix_facts: decorators are not supported",
+   1,
+   [
+    "ask_generated.get_all_known_matrix_facts"
+   ]
+  ],
+  [
+   "get_all_known_number_facts: decorators are not supported",
+   1,
+   [
+    "ask_generated.get_all_known_number_facts"
+   ]
+  ],
+  [
+   "get_known_facts_dict: decorators are not supported",
+   1,
+   [
+    "ask_generated.get_known_facts_dict"
+   ]
+  ],
+  [
+   "refine is not defined once in this file",
+   1,
+   [
+    "refine.refine"
+   ]
+  ],
+  [
+   "newtons_method: only plain parameters are supported",
+   1,
+   [
+    "algorithms.newtons_method"
+   ]
+  ],
+  [
+   "_exp2: only plain parameters are supported",
+   1,
+   [
+    "numpy_nodes._exp2"
+   ]
+  ],
+  [
+   "_lb: only plain parameters are supported",
+   1,
+   [
+    "numpy_nodes._lb"
+   ]
+  ],
+  [
+   "_logaddexp: only plain parameters are supported",
+   1,
+   [
+    "numpy_nodes._logaddexp"
+   ]
+  ],
+  [
+   "_logaddexp2: only plain parameters are supported",
+   1,
+   [
+    "numpy_nodes._logaddexp2"
+   ]
+  ],
+  [
+   "create_expand_pow_optimization: only plain parameters are supported",
+   1,
+   [
+    "rewriting.create_expand_pow_optimization"
+   ]
+  ],
+  [
+   "_cosm1: only plain parameters are supported",
+   1,
+   [
+    "scipy_nodes._cosm1"
+   ]
+  ],
+  [
+   "_powm1: only plain parameters are supported",
+   1,
+   [
+    "scipy_nodes._powm1"
+   ]
+  ],
+  [
+   "sort is supported on lists of int or str",
+   1,
+   [
+    "character_table._sort_characters"
+   ]
+  ],
+  [
+   "free_group: decorators are not supported",
+   1,
+   [
+    "free_groups.free_group"
+   ]
+  ],
+  [
+   "expected int, got list[int]",
+   1,
+   [
+    "permutations._merge"
+   ]
+  ],
+  [
+   "the tests mix types: int and bool",
+   1,
+   [
+    "tensor_can.perm_af_direct_product"
+   ]
+  ],
+  [
+   "_expand_delta: decorators are not supported",
+   1,
+   [
+    "delta._expand_delta"
+   ]
+  ],
+  [
+   "_extract_delta: decorators are not supported",
+   1,
+   [
+    "delta._extract_delta"
+   ]
+  ],
+  [
+   "_has_simple_delta: decorators are not supported",
+   1,
+   [
+    "delta._has_simple_delta"
+   ]
+  ],
+  [
+   "_is_simple_delta: decorators are not supported",
+   1,
+   [
+    "delta._is_simple_delta"
+   ]
+  ],
+  [
+   "_remove_multiple_delta: decorators are not supported",
+   1,
+   [
+    "delta._remove_multiple_delta"
+   ]
+  ],
+  [
+   "_simplify_delta: decorators are not supported",
+   1,
+   [
+    "delta._simplify_delta"
+   ]
+  ],
+  [
+   "deltaproduct: decorators are not supported",
+   1,
+   [
+    "delta.deltaproduct"
+   ]
+  ],
+  [
+   "deltasummation: decorators are not supported",
+   1,
+   [
+    "delta.deltasummation"
+   ]
+  ],
+  [
+   "find_simple_recurrence: decorators are not supported",
+   1,
+   [
+    "guess.find_simple_recurrence"
+   ]
+  ],
+  [
+   "find_simple_recurrence_vector: decorators are not supported",
+   1,
+   [
+    "guess.find_simple_recurrence_vector"
+   ]
+  ],
+  [
+   "guess: decorators are not supported",
+   1,
+   [
+    "guess.guess"
+   ]
+  ],
+  [
+   "guess_generating_function: decorators are not supported",
+   1,
+   [
+    "guess.guess_generating_function"
+   ]
+  ],
+  [
+   "guess_generating_function_rational: decorators are not supported",
+   1,
+   [
+    "guess.guess_generating_function_rational"
+   ]
+  ],
+  [
+   "rationalize: decorators are not supported",
+   1,
+   [
+    "guess.rationalize"
+   ]
+  ],
+  [
+   "check_disabled: decorators are not supported",
+   1,
+   [
+    "conftest.check_disabled"
+   ]
+  ],
+  [
+   "file_clear_cache: decorators are not supported",
+   1,
+   [
+    "conftest.file_clear_cache"
+   ]
+  ],
+  [
+   "can't combine str and str",
+   1,
+   [
+    "assumptions.as_property"
+   ]
+  ],
+  [
+   "_get_postprocessors: decorators are not supported",
+   1,
+   [
+    "basic._get_postprocessors"
+   ]
+  ],
+  [
+   "_get_postprocessors_for_type: decorators are not supported",
+   1,
+   [
+    "basic._get_postprocessors_for_type"
+   ]
+  ],
+  [
+   "scaled_zero is not defined once in this file",
+   1,
+   [
+    "evalf.scaled_zero"
+   ]
+  ],
+  [
+   "expected bool, got int",
+   1,
+   [
+    "logic.fuzzy_nand"
+   ]
+  ],
+  [
+   "_eval_is_ge: decorators are not supported",
+   1,
+   [
+    "relational._eval_is_ge"
+   ]
+  ],
+  [
+   "sympify is not defined once in this file",
+   1,
+   [
+    "sympify.sympify"
+   ]
+  ],
+  [
+   "uppercase is not defined on every path to here",
+   1,
+   [
+    "crypto.AZ"
+   ]
+  ],
+  [
+   "solve_congruence: only plain parameters are supported",
+   1,
+   [
+    "crypto._decipher_rsa_crt"
+   ]
+  ],
+  [
+   "Lambda expressions are not supported",
+   1,
+   [
+    "crypto.decipher_gm"
+   ]
+  ],
+  [
+   "keep the text of an exception simple",
+   1,
+   [
+    "crypto.dh_shared_key"
+   ]
+  ],
+  [
+   "lfsr_sequence: decorators are not supported",
+   1,
+   [
+    "crypto.lfsr_sequence"
+   ]
+  ],
+  [
+   "_component_re is not defined on every path to here",
+   1,
+   [
+    "importtools.version_tuple"
+   ]
+  ],
+  [
+   "_AOP_product: decorators are not supported",
+   1,
+   [
+    "numbers._AOP_product"
+   ]
+  ],
+  [
+   "_harmonic_block: decorators are not supported",
+   1,
+   [
+    "numbers._harmonic_block"
+   ]
+  ],
+  [
+   "_harmonic_stem: decorators are not supported",
+   1,
+   [
+    "numbers._harmonic_stem"
+   ]
+  ],
+  [
+   "_harmonic_tree: decorators are not supported",
+   1,
+   [
+    "numbers._harmonic_tree"
+   ]
+  ],
+  [
+   "_nP: decorators are not supported",
+   1,
+   [
+    "numbers._nP"
+   ]
+  ],
+  [
+   "_nT: decorators are not supported",
+   1,
+   [
+    "numbers._nT"
+   ]
+  ],
+  [
+   "_stirling1: decorators are not supported",
+   1,
+   [
+    "numbers._stirling1"
+   ]
+  ],
+  [
+   "_stirling2: decorators are not supported",
+   1,
+   [
+    "numbers._stirling2"
+   ]
+  ],
+  [
+   "nD: only plain parameters are supported",
+   1,
+   [
+    "numbers.nD"
+   ]
+  ],
+  [
+   "the tests mix types: str and int",
+   1,
+   [
+    "numbers.nP"
+   ]
+  ],
+  [
+   "_log_atan_table: decorators are not supported",
+   1,
+   [
+    "exponential._log_atan_table"
+   ]
+  ],
+  [
+   "_acosh_table: decorators are not supported",
+   1,
+   [
+    "hyperbolic._acosh_table"
+   ]
+  ],
+  [
+   "_acsch_table: decorators are not supported",
+   1,
+   [
+    "hyperbolic._acsch_table"
+   ]
+  ],
+  [
+   "_asech_table: decorators are not supported",
+   1,
+   [
+    "hyperbolic._asech_table"
+   ]
+  ],
+  [
+   "piecewise_exclusive: only plain parameters are supported",
+   1,
+   [
+    "piecewise.piecewise_exclusive"
+   ]
+  ],
+  [
+   "piecewise_fold is not defined once in this file",
+   1,
+   [
+    "piecewise.piecewise_fold"
+   ]
+  ],
+  [
+   "_table2: decorators are not supported",
+   1,
+   [
+    "trigonometric._table2"
+   ]
+  ],
+  [
+   "_bspline_basis_set: decorators are not supported",
+   1,
+   [
+    "bsplines._bspline_basis_set"
+   ]
+  ],
+  [
+   "bspline_basis: decorators are not supported",
+   1,
+   [
+    "bsplines.bspline_basis"
+   ]
+  ],
+  [
+   "_dilogtable: decorators are not supported",
+   1,
+   [
+    "zeta_functions._dilogtable"
+   ]
+  ],
+  [
+   "intersection_sets: decorators are not supported",
+   1,
+   [
+    "entity.intersection_sets"
+   ]
+  ],
+  [
+   "union_sets: decorators are not supported",
+   1,
+   [
+    "entity.union_sets"
+   ]
+  ],
+  [
+   "decompose: only plain parameters are supported",
+   1,
+   [
+    "intpoly.decompose"
+   ]
+  ],
+  [
+   "polytope_integrate: only plain parameters are supported",
+   1,
+   [
+    "intpoly.polytope_integrate"
+   ]
+  ],
+  [
+   "_inverse_laplace_apply_prog_rules: decorators are not supported",
+   1,
+   [
+    "laplace._inverse_laplace_apply_prog_rules"
+   ]
+  ],
+  [
+   "_inverse_laplace_apply_simple_rules: decorators are not supported",
+   1,
+   [
+    "laplace._inverse_laplace_apply_simple_rules"
+   ]
+  ],
+  [
+   "_inverse_laplace_build_rules: decorators are not supported",
+   1,
+   [
+    "laplace._inverse_laplace_build_rules"
+   ]
+  ],
+  [
+   "_inverse_laplace_diff: decorators are not supported",
+   1,
+   [
+    "laplace._inverse_laplace_diff"
+   ]
+  ],
+  [
+   "_inverse_laplace_early_prog_rules: decorators are not supported",
+   1,
+   [
+    "laplace._inverse_laplace_early_prog_rules"
+   ]
+  ],
+  [
+   "_inverse_laplace_expand: decorators are not supported",
+   1,
+   [
+    "laplace._inverse_laplace_expand"
+   ]
+  ],
+  [
+   "_inverse_laplace_freq_shift: decorators are not supported",
+   1,
+   [
+    "laplace._inverse_laplace_freq_shift"
+   ]
+  ],
+  [
+   "_inverse_laplace_irrational: decorators are not supported",
+   1,
+   [
+    "laplace._inverse_laplace_irrational"
+   ]
+  ],
+  [
+   "_inverse_laplace_laplace: decorators are not supported",
+   1,
+   [
+    "laplace._inverse_laplace_laplace"
+   ]
+  ],
+  [
+   "_inverse_laplace_rational: decorators are not supported",
+   1,
+   [
+    "laplace._inverse_laplace_rational"
+   ]
+  ],
+  [
+   "_inverse_laplace_time_diff: decorators are not supported",
+   1,
+   [
+    "laplace._inverse_laplace_time_diff"
+   ]
+  ],
+  [
+   "_inverse_laplace_time_shift: decorators are not supported",
+   1,
+   [
+    "laplace._inverse_laplace_time_shift"
+   ]
+  ],
+  [
+   "_inverse_laplace_transform: decorators are not supported",
+   1,
+   [
+    "laplace._inverse_laplace_transform"
+   ]
+  ],
+  [
+   "_laplace_apply_prog_rules: decorators are not supported",
+   1,
+   [
+    "laplace._laplace_apply_prog_rules"
+   ]
+  ],
+  [
+   "_laplace_apply_simple_rules: decorators are not supported",
+   1,
+   [
+    "laplace._laplace_apply_simple_rules"
+   ]
+  ],
+  [
+   "_laplace_build_rules: decorators are not supported",
+   1,
+   [
+    "laplace._laplace_build_rules"
+   ]
+  ],
+  [
+   "_laplace_deep_collect: decorators are not supported",
+   1,
+   [
+    "laplace._laplace_deep_collect"
+   ]
+  ],
+  [
+   "_laplace_expand: decorators are not supported",
+   1,
+   [
+    "laplace._laplace_expand"
+   ]
+  ],
+  [
+   "_laplace_rule_delta: decorators are not supported",
+   1,
+   [
+    "laplace._laplace_rule_delta"
+   ]
+  ],
+  [
+   "_laplace_rule_diff: decorators are not supported",
+   1,
+   [
+    "laplace._laplace_rule_diff"
+   ]
+  ],
+  [
+   "_laplace_rule_exp: decorators are not supported",
+   1,
+   [
+    "laplace._laplace_rule_exp"
+   ]
+  ],
+  [
+   "_laplace_rule_heaviside: decorators are not supported",
+   1,
+   [
+    "laplace._laplace_rule_heaviside"
+   ]
+  ],
+  [
+   "_laplace_rule_sdiff: decorators are not supported",
+   1,
+   [
+    "laplace._laplace_rule_sdiff"
+   ]
+  ],
+  [
+   "_laplace_rule_timescale: decorators are not supported",
+   1,
+   [
+    "laplace._laplace_rule_timescale"
+   ]
+  ],
+  [
+   "_laplace_rule_trig: decorators are not supported",
+   1,
+   [
+    "laplace._laplace_rule_trig"
+   ]
+  ],
+  [
+   "_laplace_transform: decorators are not supported",
+   1,
+   [
+    "laplace._laplace_transform"
+   ]
+  ],
+  [
+   "_laplace_transform_integration: decorators are not supported",
+   1,
+   [
+    "laplace._laplace_transform_integration"
+   ]
+  ],
+  [
+   "_laplace_trig_expsum: decorators are not supported",
+   1,
+   [
+    "laplace._laplace_trig_expsum"
+   ]
+  ],
+  [
+   "_laplace_trig_ltex: decorators are not supported",
+   1,
+   [
+    "laplace._laplace_trig_ltex"
+   ]
+  ],
+  [
+   "_laplace_trig_split: decorators are not supported",
+   1,
+   [
+    "laplace._laplace_trig_split"
+   ]
+  ],
+  [
+   "laplace_correspondence: only plain parameters are supported",
+   1,
+   [
+    "laplace.laplace_correspondence"
+   ]
+  ],
+  [
+   "laplace_initial_conds: only plain parameters are supported",
+   1,
+   [
+    "laplace.laplace_initial_conds"
+   ]
+  ],
+  [
+   "heaviside_pattern: decorators are not supported",
+   1,
+   [
+    "manualintegrate.heaviside_pattern"
+   ]
+  ],
+  [
+   "_meijerint_definite_4: decorators are not supported",
+   1,
+   [
+    "meijerint._meijerint_definite_4"
+   ]
+  ],
+  [
+   "_rewrite_single: decorators are not supported",
+   1,
+   [
+    "meijerint._rewrite_single"
+   ]
+  ],
+  [
+   "meijerint_definite: decorators are not supported",
+   1,
+   [
+    "meijerint.meijerint_definite"
+   ]
+  ],
+  [
+   "_fourier_transform: decorators are not supported",
+   1,
+   [
+    "transforms._fourier_transform"
+   ]
+  ],
+  [
+   "_hankel_transform: decorators are not supported",
+   1,
+   [
+    "transforms._hankel_transform"
+   ]
+  ],
+  [
+   "_inverse_mellin_transform: decorators are not supported",
+   1,
+   [
+    "transforms._inverse_mellin_transform"
+   ]
+  ],
+  [
+   "_mellin_transform: decorators are not supported",
+   1,
+   [
+    "transforms._mellin_transform"
+   ]
+  ],
+  [
+   "_sine_cosine_transform: decorators are not supported",
+   1,
+   [
+    "transforms._sine_cosine_transform"
+   ]
+  ],
+  [
+   "_pat_sincos: decorators are not supported",
+   1,
+   [
+    "trigonometry._pat_sincos"
+   ]
+  ],
+  [
+   "_simplify_patterns_and: decorators are not supported",
+   1,
+   [
+    "boolalg._simplify_patterns_and"
+   ]
+  ],
+  [
+   "_simplify_patterns_and3: decorators are not supported",
+   1,
+   [
+    "boolalg._simplify_patterns_and3"
+   ]
+  ],
+  [
+   "_simplify_patterns_or: decorators are not supported",
+   1,
+   [
+    "boolalg._simplify_patterns_or"
+   ]
+  ],
+  [
+   "_simplify_patterns_xor: decorators are not supported",
+   1,
+   [
+    "boolalg._simplify_patterns_xor"
+   ]
+  ],
+  [
+   "__det_laplace: decorators are not supported",
+   1,
+   [
+    "determinant.__det_laplace"
+   ]
+  ],
+  [
+   "_jordan_form is not defined once in this file",
+   1,
+   [
+    "eigen._jordan_form"
+   ]
+  ],
+  [
+   "num_mat_mul: decorators are not supported",
+   1,
+   [
+    "kind.num_mat_mul"
+   ]
+  ],
+  [
+   "_unify_with_other is not defined once in this file",
+   1,
+   [
+    "matrixbase._unify_with_other"
+   ]
+  ],
+  [
+   "_echelon_form is not defined once in this file",
+   1,
+   [
+    "reductions._echelon_form"
+   ]
+  ],
+  [
+   "_rref is not defined once in this file",
+   1,
+   [
+    "reductions._rref"
+   ]
+  ],
+  [
+   "_gauss_jordan_solve is not defined once in this file",
+   1,
+   [
+    "solvers._gauss_jordan_solve"
+   ]
+  ],
+  [
+   "_dotprodsimp is not defined once in this file",
+   1,
+   [
+    "utilities._dotprodsimp"
+   ]
+  ],
+  [
+   "_get_intermediate_simp: the default of deffunc must be a plain constant",
+   1,
+   [
+    "utilities._get_intermediate_simp_bool"
+   ]
+  ],
+  [
+   "antidivisors is not defined once in this file",
+   1,
+   [
+    "factor_.antidivisors"
+   ]
+  ],
+  [
+   "divisor_sigma: decorators are not supported",
+   1,
+   [
+    "factor_.divisor_sigma"
+   ]
+  ],
+  [
+   "divisors is not defined once in this file",
+   1,
+   [
+    "factor_.divisors"
+   ]
+  ],
+  [
+   "factorrat is not defined once in this file",
+   1,
+   [
+    "factor_.factorrat"
+   ]
+  ],
+  [
+   "NUM_ORDERED_MERSENNE_PRIMES is not defined on every path to here",
+   1,
+   [
+    "factor_.mersenne_prime_exponent"
+   ]
+  ],
+  [
+   "primenu: decorators are not supported",
+   1,
+   [
+    "factor_.primenu"
+   ]
+  ],
+  [
+   "primeomega: decorators are not supported",
+   1,
+   [
+    "factor_.primeomega"
+   ]
+  ],
+  [
+   "proper_divisors is not defined once in this file",
+   1,
+   [
+    "factor_.proper_divisors"
+   ]
+  ],
+  [
+   "reduced_totient: decorators are not supported",
+   1,
+   [
+    "factor_.reduced_totient"
+   ]
+  ],
+  [
+   "totient: decorators are not supported",
+   1,
+   [
+    "factor_.totient"
+   ]
+  ],
+  [
+   "udivisor_sigma: decorators are not supported",
+   1,
+   [
+    "factor_.udivisor_sigma"
+   ]
+  ],
+  [
+   "udivisors is not defined once in this file",
+   1,
+   [
+    "factor_.udivisors"
+   ]
+  ],
+  [
+   "primepi: decorators are not supported",
+   1,
+   [
+    "generate.primepi"
+   ]
+  ],
+  [
+   "fone is not defined on every path to here",
+   1,
+   [
+    "partitions_._a"
+   ]
+  ],
+  [
+   "_partition_rec is not defined on every path to here",
+   1,
+   [
+    "partitions_._partition"
+   ]
+  ],
+  [
+   "_partition_rec: decorators are not supported",
+   1,
+   [
+    "partitions_._partition_rec"
+   ]
+  ],
+  [
+   "npartitions: decorators are not supported",
+   1,
+   [
+    "partitions_.npartitions"
+   ]
+  ],
+  [
+   "jacobi_symbol: decorators are not supported",
+   1,
+   [
+    "residue_ntheory.jacobi_symbol"
+   ]
+  ],
+  [
+   "legendre_symbol: decorators are not supported",
+   1,
+   [
+    "residue_ntheory.legendre_symbol"
+   ]
+  ],
+  [
+   "mobius: decorators are not supported",
+   1,
+   [
+    "residue_ntheory.mobius"
+   ]
+  ],
+  [
+   "nthroot_mod is not defined once in this file",
+   1,
+   [
+    "residue_ntheory.nthroot_mod"
+   ]
+  ],
+  [
+   "int is not defined on every path to here",
+   1,
+   [
+    "residue_ntheory.quadratic_congruence"
+   ]
+  ],
+  [
+   "sqrt_mod is not defined once in this file",
+   1,
+   [
+    "residue_ntheory.sqrt_mod"
+   ]
+  ],
+  [
+   "parse_latex: decorators are not supported",
+   1,
+   [
+    "latex.parse_latex"
+   ]
+  ],
+  [
+   "Import statements are not supported",
+   1,
+   [
+    "mathematica._literal_character_ranges"
+   ]
+  ],
+  [
+   "this exception is not supported",
+   1,
+   [
+    "sympy_parser._add_factorial_tokens"
+   ]
+  ],
+  [
+   "mdft: decorators are not supported",
+   1,
+   [
+    "matrices.mdft"
+   ]
+  ],
+  [
+   "can't combine str and tuple[str, int]",
+   1,
+   [
+    "circuitplot.labeller"
+   ]
+  ],
+  [
+   "render_label: the default of inits must be a plain constant",
+   1,
+   [
+    "circuitplot.render_label"
+   ]
+  ],
+  [
+   "_mul_number_bra_kind: decorators are not supported",
+   1,
+   [
+    "kind._mul_number_bra_kind"
+   ]
+  ],
+  [
+   "_mul_number_ket_kind: decorators are not supported",
+   1,
+   [
+    "kind._mul_number_ket_kind"
+   ]
+  ],
+  [
+   "_mul_operator_kind: decorators are not supported",
+   1,
+   [
+    "kind._mul_operator_kind"
+   ]
+  ],
+  [
+   "find_number__ket_kind: decorators are not supported",
+   1,
+   [
+    "tensorproduct.find_number__ket_kind"
+   ]
+  ],
+  [
+   "find_number_bra_kind: decorators are not supported",
+   1,
+   [
+    "tensorproduct.find_number_bra_kind"
+   ]
+  ],
+  [
+   "find_op_number_kind: decorators are not supported",
+   1,
+   [
+    "tensorproduct.find_op_number_kind"
+   ]
+  ],
+  [
+   "_transform_bra_ket: decorators are not supported",
+   1,
+   [
+    "transforms._transform_bra_ket"
+   ]
+  ],
+  [
+   "_transform_bra_op: decorators are not supported",
+   1,
+   [
+    "transforms._transform_bra_op"
+   ]
+  ],
+  [
+   "_transform_bra_tp: decorators are not supported",
+   1,
+   [
+    "transforms._transform_bra_tp"
+   ]
+  ],
+  [
+   "_transform_expr: decorators are not supported",
+   1,
+   [
+    "transforms._transform_expr"
+   ]
+  ],
+  [
+   "_transform_ket_bra: decorators are not supported",
+   1,
+   [
+    "transforms._transform_ket_bra"
+   ]
+  ],
+  [
+   "_transform_ket_tp: decorators are not supported",
+   1,
+   [
+    "transforms._transform_ket_tp"
+   ]
+  ],
+  [
+   "_transform_op_ket: decorators are not supported",
+   1,
+   [
+    "transforms._transform_op_ket"
+   ]
+  ],
+  [
+   "_transform_op_op: decorators are not supported",
+   1,
+   [
+    "transforms._transform_op_op"
+   ]
+  ],
+  [
+   "_transform_tp_bra: decorators are not supported",
+   1,
+   [
+    "transforms._transform_tp_bra"
+   ]
+  ],
+  [
+   "_transform_tp_ket: decorators are not supported",
+   1,
+   [
+    "transforms._transform_tp_ket"
+   ]
+  ],
+  [
+   "_transform_tp_tp: decorators are not supported",
+   1,
+   [
+    "transforms._transform_tp_tp"
+   ]
+  ],
+  [
+   "_get_contractions: decorators are not supported",
+   1,
+   [
+    "secondquant._get_contractions"
+   ]
+  ],
+  [
+   "can't combine opt[str] and str",
+   1,
+   [
+    "series._get_wrapper_for_expr"
+   ]
+  ],
+  [
+   "andre_poly: decorators are not supported",
+   1,
+   [
+    "appellseqs.andre_poly"
+   ]
+  ],
+  [
+   "bernoulli_c_poly: decorators are not supported",
+   1,
+   [
+    "appellseqs.bernoulli_c_poly"
+   ]
+  ],
+  [
+   "bernoulli_poly: decorators are not supported",
+   1,
+   [
+    "appellseqs.bernoulli_poly"
+   ]
+  ],
+  [
+   "euler_poly: decorators are not supported",
+   1,
+   [
+    "appellseqs.euler_poly"
+   ]
+  ],
+  [
+   "genocchi_poly: decorators are not supported",
+   1,
+   [
+    "appellseqs.genocchi_poly"
+   ]
+  ],
+  [
+   "_dup_series_mul_karatsuba and dup_series_mul call each other; that is not suppor",
+   1,
+   [
+    "densearith._dup_series_mul_karatsuba"
+   ]
+  ],
+  [
+   "dictionary keys must be int, str, bool or a tuple of those",
+   1,
+   [
+    "densebasic.dmp_permute"
+   ]
+  ],
+  [
+   "f changes type from list[list[int]] to list[int]; start float totals with 0.0",
+   1,
+   [
+    "densebasic.dmp_true_LT"
+   ]
+  ],
+  [
+   "dmp_validate: only plain parameters are supported",
+   1,
+   [
+    "densebasic.dmp_validate"
+   ]
+  ],
+  [
+   "dup_pretty: only plain parameters are supported",
+   1,
+   [
+    "densebasic.dup_pretty"
+   ]
+  ],
+  [
+   "dup_mirror: f is changed while the loop reads it",
+   1,
+   [
+    "densetools.dup_mirror"
+   ]
+  ],
+  [
+   "dmp_cancel is not defined once in this file",
+   1,
+   [
+    "euclidtools.dmp_cancel"
+   ]
+  ],
+  [
+   "dmp_resultant is not defined once in this file",
+   1,
+   [
+    "euclidtools.dmp_resultant"
+   ]
+  ],
+  [
+   "dup_cancel is not defined once in this file",
+   1,
+   [
+    "euclidtools.dup_cancel"
+   ]
+  ],
+  [
+   "the two sides have different types: tuple[int, list[list[int]]] and int",
+   1,
+   [
+    "euclidtools.dup_resultant"
+   ]
+  ],
+  [
+   "_sort_factors: only plain parameters are supported",
+   1,
+   [
+    "factortools.dup_trial_division"
+   ]
+  ],
+  [
+   "ImportFrom statements are not supported",
+   1,
+   [
+    "factortools.dup_zz_irreducible_p"
+   ]
+  ],
+  [
+   "expected list[int], got seq[int]",
+   1,
+   [
+    "fglmtools._incr_k"
+   ]
+  ],
+  [
+   "field: decorators are not supported",
+   1,
+   [
+    "fields.field"
+   ]
+  ],
+  [
+   "vfield: decorators are not supported",
+   1,
+   [
+    "fields.vfield"
+   ]
+  ],
+  [
+   "root_zero is not defined on every path to here",
+   1,
+   [
+    "galoistools.csolve_prime"
+   ]
+  ],
+  [
+   "i is not defined on every path to here",
+   1,
+   [
+    "galoistools.gf_Qbasis"
+   ]
+  ],
+  [
+   "SetComp expressions are not supported",
+   1,
+   [
+    "galoistools.gf_irred_p_rabin"
+   ]
+  ],
+  [
+   "DomainMatrix is not defined on every path to here",
+   1,
+   [
+    "domainmatrix.DM"
+   ]
+  ],
+  [
+   "_dm_rref: only plain parameters are supported",
+   1,
+   [
+    "rref._dm_rref"
+   ]
+  ],
+  [
+   "_dm_rref_choose_method: only plain parameters are supported",
+   1,
+   [
+    "rref._dm_rref_choose_method"
+   ]
+  ],
+  [
+   "_dm_rref_choose_method_QQ: only plain parameters are supported",
+   1,
+   [
+    "rref._dm_rref_choose_method_QQ"
+   ]
+  ],
+  [
+   "_dm_rref_choose_method_ZZ: only plain parameters are supported",
+   1,
+   [
+    "rref._dm_rref_choose_method_ZZ"
+   ]
+  ],
+  [
+   "_dm_rref_den: only plain parameters are supported",
+   1,
+   [
+    "rref._dm_rref_den"
+   ]
+  ],
+  [
+   "round_two: decorators are not supported",
+   1,
+   [
+    "basis.round_two"
+   ]
+  ],
+  [
+   "minimal_polynomial: decorators are not supported",
+   1,
+   [
+    "minpoly.minimal_polynomial"
+   ]
+  ],
+  [
+   "minpoly: decorators are not supported",
+   1,
+   [
+    "minpoly.minpoly"
+   ]
+  ],
+  [
+   "prime_decomp: decorators are not supported",
+   1,
+   [
+    "primes.prime_decomp"
+   ]
+  ],
+  [
+   "prime_valuation: decorators are not supported",
+   1,
+   [
+    "primes.prime_valuation"
+   ]
+  ],
+  [
+   "field_isomorphism: decorators are not supported",
+   1,
+   [
+    "subfield.field_isomorphism"
+   ]
+  ],
+  [
+   "primitive_element: decorators are not supported",
+   1,
+   [
+    "subfield.primitive_element"
+   ]
+  ],
+  [
+   "to_number_field: decorators are not supported",
+   1,
+   [
+    "subfield.to_number_field"
+   ]
+  ],
+  [
+   "extract_fundamental_discriminant: decorators are not supported",
+   1,
+   [
+    "utilities.extract_fundamental_discriminant"
+   ]
+  ],
+  [
+   "isolate: decorators are not supported",
+   1,
+   [
+    "utilities.isolate"
+   ]
+  ],
+  [
+   "monomial_key is not defined once in this file",
+   1,
+   [
+    "orderings.monomial_key"
+   ]
+  ],
+  [
+   "chebyshevt_poly: decorators are not supported",
+   1,
+   [
+    "orthopolys.chebyshevt_poly"
+   ]
+  ],
+  [
+   "chebyshevu_poly: decorators are not supported",
+   1,
+   [
+    "orthopolys.chebyshevu_poly"
+   ]
+  ],
+  [
+   "hermite_poly: decorators are not supported",
+   1,
+   [
+    "orthopolys.hermite_poly"
+   ]
+  ],
+  [
+   "hermite_prob_poly: decorators are not supported",
+   1,
+   [
+    "orthopolys.hermite_prob_poly"
+   ]
+  ],
+  [
+   "jacobi_poly: decorators are not supported",
+   1,
+   [
+    "orthopolys.jacobi_poly"
+   ]
+  ],
+  [
+   "laguerre_poly: decorators are not supported",
+   1,
+   [
+    "orthopolys.laguerre_poly"
+   ]
+  ],
+  [
+   "legendre_poly: decorators are not supported",
+   1,
+   [
+    "orthopolys.legendre_poly"
+   ]
+  ],
+  [
+   "assemble_partfrac_list: decorators are not supported",
+   1,
+   [
+    "partfrac.assemble_partfrac_list"
+   ]
+  ],
+  [
+   "query is not defined once in this file",
+   1,
+   [
+    "polyconfig.query"
+   ]
+  ],
+  [
+   "the tests mix types: bool and str",
+   1,
+   [
+    "polyconfig.setup"
+   ]
+  ],
+  [
+   "interpolate: decorators are not supported",
+   1,
+   [
+    "polyfuncs.interpolate"
+   ]
+  ],
+  [
+   "rational_interpolate: decorators are not supported",
+   1,
+   [
+    "polyfuncs.rational_interpolate"
+   ]
+  ],
+  [
+   "all_roots: decorators are not supported",
+   1,
+   [
+    "polytools.all_roots"
+   ]
+  ],
+  [
+   "count_roots: decorators are not supported",
+   1,
+   [
+    "polytools.count_roots"
+   ]
+  ],
+  [
+   "degree: decorators are not supported",
+   1,
+   [
+    "polytools.degree"
+   ]
+  ],
+  [
+   "intervals: decorators are not supported",
+   1,
+   [
+    "polytools.intervals"
+   ]
+  ],
+  [
+   "nroots: decorators are not supported",
+   1,
+   [
+    "polytools.nroots"
+   ]
+  ],
+  [
+   "real_roots: decorators are not supported",
+   1,
+   [
+    "polytools.real_roots"
+   ]
+  ],
+  [
+   "refine_root: decorators are not supported",
+   1,
+   [
+    "polytools.refine_root"
+   ]
+  ],
+  [
+   "this built-in is supported with one plain argument",
+   1,
+   [
+    "polyutils._sort_factors_single"
+   ]
+  ],
+  [
+   "expected list[int], got int",
+   1,
+   [
+    "puiseux._div_monom"
+   ]
+  ],
+  [
+   "puiseux_ring: only plain parameters are supported",
+   1,
+   [
+    "puiseux.puiseux_ring"
+   ]
+  ],
+  [
+   "together: decorators are not supported",
+   1,
+   [
+    "rationaltools.together"
+   ]
+  ],
+  [
+   "ring: decorators are not supported",
+   1,
+   [
+    "rings.ring"
+   ]
+  ],
+  [
+   "vring: decorators are not supported",
+   1,
+   [
+    "rings.vring"
+   ]
+  ],
+  [
+   "xring: decorators are not supported",
+   1,
+   [
+    "rings.xring"
+   ]
+  ],
+  [
+   "rootof: decorators are not supported",
+   1,
+   [
+    "rootoftools.rootof"
+   ]
+  ],
+  [
+   "series_pprint: only plain parameters are supported",
+   1,
+   [
+    "base.series_pprint"
+   ]
+  ],
+  [
+   "power_series_ring is not defined once in this file",
+   1,
+   [
+    "ring.power_series_ring"
+   ]
+  ],
+  [
+   "this change to a list or dictionary is not supported",
+   1,
+   [
+    "ringpython._useries_derivative"
+   ]
+  ],
+  [
+   "_power_series_ring is not defined once in this file",
+   1,
+   [
+    "tring._power_series_ring"
+   ]
+  ],
+  [
+   "Delete statements are not supported",
+   1,
+   [
+    "sparsetools.smp_iadd_monom"
+   ]
+  ],
+  [
+   "cyclotomic_poly: decorators are not supported",
+   1,
+   [
+    "specialpolys.cyclotomic_poly"
+   ]
+  ],
+  [
+   "interpolating_poly: decorators are not supported",
+   1,
+   [
+    "specialpolys.interpolating_poly"
+   ]
+  ],
+  [
+   "random_poly: decorators are not supported",
+   1,
+   [
+    "specialpolys.random_poly"
+   ]
+  ],
+  [
+   "swinnerton_dyer_poly: decorators are not supported",
+   1,
+   [
+    "specialpolys.swinnerton_dyer_poly"
+   ]
+  ],
+  [
+   "max of one list is supported for int only",
+   1,
+   [
+    "zippel.smp_gf_gcd"
+   ]
+  ],
+  [
+   "tex_greek_dictionary is not defined on every path to here",
+   1,
+   [
+    "latex.translate"
+   ]
+  ],
+  [
+   "_remove_combining is not defined on every path to here",
+   1,
+   [
+    "pretty_symbology.is_combining"
+   ]
+  ],
+  [
+   "Global statements are not supported",
+   1,
+   [
+    "pretty_symbology.pretty_use_unicode"
+   ]
+  ],
+  [
+   "_xsym is not defined on every path to here",
+   1,
+   [
+    "pretty_symbology.xsym"
+   ]
+  ],
+  [
+   "pade_approximant: decorators are not supported",
+   1,
+   [
+    "approximants.pade_approximant"
+   ]
+  ],
+  [
+   "pade_approximant_gcdex: decorators are not supported",
+   1,
+   [
+    "approximants.pade_approximant_gcdex"
+   ]
+  ],
+  [
+   "limitinf: decorators are not supported",
+   1,
+   [
+    "gruntz.limitinf"
+   ]
+  ],
+  [
+   "mrv: decorators are not supported",
+   1,
+   [
+    "gruntz.mrv"
+   ]
+  ],
+  [
+   "mrv_leadterm: decorators are not supported",
+   1,
+   [
+    "gruntz.mrv_leadterm"
+   ]
+  ],
+  [
+   "rewrite: decorators are not supported",
+   1,
+   [
+    "gruntz.rewrite"
+   ]
+  ],
+  [
+   "sign: decorators are not supported",
+   1,
+   [
+    "gruntz.sign"
+   ]
+  ],
+  [
+   "residue: decorators are not supported",
+   1,
+   [
+    "residues.residue"
+   ]
+  ],
+  [
+   "combsimp: decorators are not supported",
+   1,
+   [
+    "combsimp.combsimp"
+   ]
+  ],
+  [
+   "opt_cse: only plain parameters are supported",
+   1,
+   [
+    "cse_main.opt_cse"
+   ]
+  ],
+  [
+   "tree_cse: only plain parameters are supported",
+   1,
+   [
+    "cse_main.tree_cse"
+   ]
+  ],
+  [
+   "TR0 is not defined once in this file",
+   1,
+   [
+    "fu.TR0"
+   ]
+  ],
+  [
+   "TR1 is not defined once in this file",
+   1,
+   [
+    "fu.TR1"
+   ]
+  ],
+  [
+   "TR10 is not defined once in this file",
+   1,
+   [
+    "fu.TR10"
+   ]
+  ],
+  [
+   "TR11 is not defined once in this file",
+   1,
+   [
+    "fu.TR11"
+   ]
+  ],
+  [
+   "TR111 is not defined once in this file",
+   1,
+   [
+    "fu.TR111"
+   ]
+  ],
+  [
+   "TR12 is not defined once in this file",
+   1,
+   [
+    "fu.TR12"
+   ]
+  ],
+  [
+   "TR12i is not defined once in this file",
+   1,
+   [
+    "fu.TR12i"
+   ]
+  ],
+  [
+   "TR13 is not defined once in this file",
+   1,
+   [
+    "fu.TR13"
+   ]
+  ],
+  [
+   "TR14 is not defined once in this file",
+   1,
+   [
+    "fu.TR14"
+   ]
+  ],
+  [
+   "TR15 is not defined once in this file",
+   1,
+   [
+    "fu.TR15"
+   ]
+  ],
+  [
+   "TR16 is not defined once in this file",
+   1,
+   [
+    "fu.TR16"
+   ]
+  ],
+  [
+   "TR2 is not defined once in this file",
+   1,
+   [
+    "fu.TR2"
+   ]
+  ],
+  [
+   "TR22 is not defined once in this file",
+   1,
+   [
+    "fu.TR22"
+   ]
+  ],
+  [
+   "TR2i is not defined once in this file",
+   1,
+   [
+    "fu.TR2i"
+   ]
+  ],
+  [
+   "TR3 is not defined once in this file",
+   1,
+   [
+    "fu.TR3"
+   ]
+  ],
+  [
+   "TR4 is not defined once in this file",
+   1,
+   [
+    "fu.TR4"
+   ]
+  ],
+  [
+   "TR5 is not defined once in this file",
+   1,
+   [
+    "fu.TR5"
+   ]
+  ],
+  [
+   "TR6 is not defined once in this file",
+   1,
+   [
+    "fu.TR6"
+   ]
+  ],
+  [
+   "TR7 is not defined once in this file",
+   1,
+   [
+    "fu.TR7"
+   ]
+  ],
+  [
+   "TR8 is not defined once in this file",
+   1,
+   [
+    "fu.TR8"
+   ]
+  ],
+  [
+   "TR9 is not defined once in this file",
+   1,
+   [
+    "fu.TR9"
+   ]
+  ],
+  [
+   "TRmorrie is not defined once in this file",
+   1,
+   [
+    "fu.TRmorrie"
+   ]
+  ],
+  [
+   "_ROOT2: decorators are not supported",
+   1,
+   [
+    "fu._ROOT2"
+   ]
+  ],
+  [
+   "_ROOT3: decorators are not supported",
+   1,
+   [
+    "fu._ROOT3"
+   ]
+  ],
+  [
+   "_invROOT3: decorators are not supported",
+   1,
+   [
+    "fu._invROOT3"
+   ]
+  ],
+  [
+   "dotprodsimp is not defined once in this file",
+   1,
+   [
+    "simplify.dotprodsimp"
+   ]
+  ],
+  [
+   "nsimplify is not defined once in this file",
+   1,
+   [
+    "simplify.nsimplify"
+   ]
+  ],
+  [
+   "__trigsimp: decorators are not supported",
+   1,
+   [
+    "trigsimp.__trigsimp"
+   ]
+  ],
+  [
+   "bivariate_type: only plain parameters are supported",
+   1,
+   [
+    "bivariate.bivariate_type"
+   ]
+  ],
+  [
+   "is_random: decorators are not supported",
+   1,
+   [
+    "rv.is_random"
+   ]
+  ],
+  [
+   "do_sample_numpy: decorators are not supported",
+   1,
+   [
+    "sample_numpy.do_sample_numpy"
+   ]
+  ],
+  [
+   "_array2matrix: decorators are not supported",
+   1,
+   [
+    "from_array_to_matrix._array2matrix"
+   ]
+  ],
+  [
+   "_remove_trivial_dims: decorators are not supported",
+   1,
+   [
+    "from_array_to_matrix._remove_trivial_dims"
+   ]
+  ],
+  [
+   "tensorhead: decorators are not supported",
+   1,
+   [
+    "tensor.tensorhead"
+   ]
+  ],
+  [
+   "CppCompilerRunner is not defined on every path to here",
+   1,
+   [
+    "compilation.any_cplus_src"
+   ]
+  ],
+  [
+   "FortranCompilerRunner is not defined on every path to here",
+   1,
+   [
+    "compilation.any_fortran_src"
+   ]
+  ],
+  [
+   "os is not defined on every path to here",
+   1,
+   [
+    "util.get_abspath"
+   ]
+  ],
+  [
+   "expected unknown, got str",
+   1,
+   [
+    "util.unique_list"
+   ]
+  ],
+  [
+   "_lang_lookup is not defined on every path to here",
+   1,
+   [
+    "autowrap._infer_language"
+   ]
+  ],
+  [
+   "deprecated: only plain parameters are supported",
+   1,
+   [
+    "decorator.deprecated"
+   ]
+  ],
+  [
+   "sympy_deprecation_warning: only plain parameters are supported",
+   1,
+   [
+    "exceptions.sympy_deprecation_warning"
+   ]
+  ],
+  [
+   "group is not defined once in this file",
+   1,
+   [
+    "iterables.group"
+   ]
+  ],
+  [
+   "ibin is not defined once in this file",
+   1,
+   [
+    "iterables.ibin"
+   ]
+  ],
+  [
+   "interactive_traversal: decorators are not supported",
+   1,
+   [
+    "iterables.interactive_traversal"
+   ]
+  ],
+  [
+   "is_sequence is not defined once in this file",
+   1,
+   [
+    "iterables.is_sequence"
+   ]
+  ],
+  [
+   "postorder_traversal: decorators are not supported",
+   1,
+   [
+    "iterables.postorder_traversal"
+   ]
+  ],
+  [
+   "lambdify: decorators are not supported",
+   1,
+   [
+    "lambdify.lambdify"
+   ]
+  ],
+  [
+   "add_mathml_headers: decorators are not supported",
+   1,
+   [
+    "mathml.add_mathml_headers"
+   ]
+  ],
+  [
+   "as_int is not defined once in this file",
+   1,
+   [
+    "misc.as_int"
+   ]
+  ],
+  [
+   "num_vec_mul: decorators are not supported",
+   1,
+   [
+    "kind.num_vec_mul"
+   ]
+  ],
+  [
+   "parametric_region_list: decorators are not supported",
+   1,
+   [
+    "parametricregion.parametric_region_list"
+   ]
+  ]
+ ]
+}

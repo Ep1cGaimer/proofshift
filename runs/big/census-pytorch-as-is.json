@@ -1,0 +1,493 @@
+{
+ "module_level": 17636,
+ "methods_and_nested": 29797,
+ "readable": [
+  {
+   "file": "torch/_functorch/_aot_autograd/codegen.py",
+   "name": "_format_runtime_wrapper_sources",
+   "loops": 1
+  },
+  {
+   "file": "torch/_inductor/codegen/cuda/compile_utils.py",
+   "name": "_cutlass_paths",
+   "loops": 0
+  },
+  {
+   "file": "torch/_inductor/codegen/cuda/compile_utils.py",
+   "name": "_nvcc_host_compiler_options",
+   "loops": 0
+  },
+  {
+   "file": "torch/_inductor/codegen/rocm/rocm_kernel.py",
+   "name": "_normalize_idx",
+   "loops": 0
+  },
+  {
+   "file": "torch/_inductor/cpp_builder.py",
+   "name": "_use_custom_generated_macros",
+   "loops": 0
+  },
+  {
+   "file": "torch/_inductor/fx_passes/bucketing.py",
+   "name": "bucket_cap_mb_by_bucket_idx_default",
+   "loops": 0
+  },
+  {
+   "file": "torch/_inductor/fx_passes/graph_view.py",
+   "name": "_is_root",
+   "loops": 0
+  },
+  {
+   "file": "torch/_inductor/fx_passes/node_runtime_estimation.py",
+   "name": "_format_csv",
+   "loops": 2
+  },
+  {
+   "file": "torch/_inductor/heuristics/template/nv_universal_gemm.py",
+   "name": "_logical_nvfp4_k",
+   "loops": 0
+  },
+  {
+   "file": "torch/_inductor/runtime/runtime_utils.py",
+   "name": "ceildiv",
+   "loops": 0
+  },
+  {
+   "file": "torch/_inductor/runtime/runtime_utils.py",
+   "name": "get_max_y_grid",
+   "loops": 0
+  },
+  {
+   "file": "torch/_jit_internal.py",
+   "name": "is_scripting",
+   "loops": 0
+  },
+  {
+   "file": "torch/_meta_registrations.py",
+   "name": "kai_roundup",
+   "loops": 0
+  },
+  {
+   "file": "torch/_native/ops/norm/flydsl_rmsnorm_fwd.py",
+   "name": "_forward_block_threads",
+   "loops": 0
+  },
+  {
+   "file": "torch/_native/ops/norm/flydsl_rmsnorm_impl.py",
+   "name": "_fused_rms_norm_fwd_perf_wins",
+   "loops": 0
+  },
+  {
+   "file": "torch/_native/ops/quantize_tensor/blockscaled_tma/blockscaled_tma_plan.py",
+   "name": "_ceil_div",
+   "loops": 0
+  },
+  {
+   "file": "torch/_native/ops/reductions/cutedsl_impl.py",
+   "name": "_normalize_dim",
+   "loops": 0
+  },
+  {
+   "file": "torch/_native/ops/reductions/inner_tree_plan.py",
+   "name": "_ceil_div",
+   "loops": 0
+  },
+  {
+   "file": "torch/_native/ops/reductions/inner_tree_plan.py",
+   "name": "vec_size",
+   "loops": 0
+  },
+  {
+   "file": "torch/_native/ops/scatter_add/cutedsl_impl.py",
+   "name": "_normalize_dim",
+   "loops": 0
+  },
+  {
+   "file": "torch/_native/ops/scatter_add/tma_kernel.py",
+   "name": "_round_up",
+   "loops": 0
+  },
+  {
+   "file": "torch/_native/ops/scatter_add/tma_kernel.py",
+   "name": "_plan_grid",
+   "loops": 0
+  },
+  {
+   "file": "torch/_refs/__init__.py",
+   "name": "_get_tril_sizes",
+   "loops": 0
+  },
+  {
+   "file": "torch/_refs/__init__.py",
+   "name": "_get_triu_sizes",
+   "loops": 0
+  },
+  {
+   "file": "torch/_strobelight/cli_function_profiler.py",
+   "name": "_command_to_string",
+   "loops": 0
+  },
+  {
+   "file": "torch/_subclasses/fake_impls.py",
+   "name": "_spdiags_max_nnz_per_diag",
+   "loops": 0
+  },
+  {
+   "file": "torch/_utils_internal.py",
+   "name": "export_training_ir_rollout_check",
+   "loops": 0
+  },
+  {
+   "file": "torch/_utils_internal.py",
+   "name": "full_aoti_runtime_assert",
+   "loops": 0
+  },
+  {
+   "file": "torch/_utils_internal.py",
+   "name": "justknobs_getval_int",
+   "loops": 0
+  },
+  {
+   "file": "torch/_utils_internal.py",
+   "name": "is_fb_unit_test",
+   "loops": 0
+  },
+  {
+   "file": "torch/_utils_internal.py",
+   "name": "get_mast_job_name_version",
+   "loops": 0
+  },
+  {
+   "file": "torch/_utils_internal.py",
+   "name": "find_compile_subproc_binary",
+   "loops": 0
+  },
+  {
+   "file": "torch/ao/nn/sparse/quantized/utils.py",
+   "name": "_is_valid_linear_block_sparse_pattern",
+   "loops": 0
+  },
+  {
+   "file": "torch/compiler/__init__.py",
+   "name": "is_dynamo_compiling",
+   "loops": 0
+  },
+  {
+   "file": "torch/cpu/__init__.py",
+   "name": "is_available",
+   "loops": 0
+  },
+  {
+   "file": "torch/cpu/__init__.py",
+   "name": "device_count",
+   "loops": 0
+  },
+  {
+   "file": "torch/cpu/__init__.py",
+   "name": "current_device",
+   "loops": 0
+  },
+  {
+   "file": "torch/cpu/__init__.py",
+   "name": "is_initialized",
+   "loops": 0
+  },
+  {
+   "file": "torch/cuda/memory.py",
+   "name": "_get_current_allocator",
+   "loops": 0
+  },
+  {
+   "file": "torch/distributed/checkpoint/utils.py",
+   "name": "_element_wise_add",
+   "loops": 1
+  },
+  {
+   "file": "torch/distributed/checkpoint/utils.py",
+   "name": "_element_wise_sub",
+   "loops": 1
+  },
+  {
+   "file": "torch/distributed/checkpoint/utils.py",
+   "name": "_normalize_device_info",
+   "loops": 0
+  },
+  {
+   "file": "torch/distributed/elastic/utils/log_level.py",
+   "name": "get_log_level",
+   "loops": 0
+  },
+  {
+   "file": "torch/distributed/flight_recorder/components/utils.py",
+   "name": "format_frame",
+   "loops": 0
+  },
+  {
+   "file": "torch/distributed/optim/named_optimizer.py",
+   "name": "_gen_param_group_key",
+   "loops": 0
+  },
+  {
+   "file": "torch/distributed/tensor/_ops/utils.py",
+   "name": "normalize_dim",
+   "loops": 0
+  },
+  {
+   "file": "torch/distributed/tensor/examples/flex_attention_cp.py",
+   "name": "get_device_type",
+   "loops": 0
+  },
+  {
+   "file": "torch/foreach/__init__.py",
+   "name": "_result_doc",
+   "loops": 0
+  },
+  {
+   "file": "torch/fx/_utils.py",
+   "name": "_format_graph_code",
+   "loops": 0
+  },
+  {
+   "file": "torch/jit/_pickle.py",
+   "name": "build_intlist",
+   "loops": 0
+  },
+  {
+   "file": "torch/jit/_pickle.py",
+   "name": "build_doublelist",
+   "loops": 0
+  },
+  {
+   "file": "torch/jit/_pickle.py",
+   "name": "build_boollist",
+   "loops": 0
+  },
+  {
+   "file": "torch/jit/_shape_functions.py",
+   "name": "check_non_negative",
+   "loops": 1
+  },
+  {
+   "file": "torch/jit/_shape_functions.py",
+   "name": "conv_forwards",
+   "loops": 1
+  },
+  {
+   "file": "torch/jit/_shape_functions.py",
+   "name": "_conv_forwards",
+   "loops": 0
+  },
+  {
+   "file": "torch/jit/_shape_functions.py",
+   "name": "_shape_as_tensor",
+   "loops": 0
+  },
+  {
+   "file": "torch/nn/attention/__init__.py",
+   "name": "_get_flash_version",
+   "loops": 0
+  },
+  {
+   "file": "torch/onnx/_internal/exporter/_reporting.py",
+   "name": "_status_emoji",
+   "loops": 0
+  },
+  {
+   "file": "torch/onnx/_internal/exporter/_reporting.py",
+   "name": "_format_export_status",
+   "loops": 0
+  },
+  {
+   "file": "torch/profiler/_cuspy/trace.py",
+   "name": "_gpu_counter_process",
+   "loops": 0
+  },
+  {
+   "file": "torch/utils/_strobelight/cli_function_profiler.py",
+   "name": "_command_to_string",
+   "loops": 0
+  },
+  {
+   "file": "torch/utils/cpp_extension.py",
+   "name": "_windows_nvcc_host_preprocessor_flags",
+   "loops": 0
+  },
+  {
+   "file": "torch/utils/data/datapipes/gen_pyi.py",
+   "name": "__dir__",
+   "loops": 0
+  },
+  {
+   "file": "torch/utils/data/graph.py",
+   "name": "_stub_unpickler",
+   "loops": 0
+  },
+  {
+   "file": "torch/xpu/memory.py",
+   "name": "_get_current_allocator",
+   "loops": 0
+  }
+ ],
+ "refused": [
+  [
+   "unknown type hint",
+   9571
+  ],
+  [
+   "decorators are not supported",
+   3435
+  ],
+  [
+   "only plain parameters with no defaults are supported",
+   2286
+  ],
+  [
+   "every parameter and return value needs a type hint",
+   1772
+  ],
+  [
+   "this call is not supported; use a function from this file or a listed ",
+   92
+  ],
+  [
+   "torch is not defined on every path to here",
+   64
+  ],
+  [
+   "os is not defined on every path to here",
+   42
+  ],
+  [
+   "ImportFrom statements are not supported",
+   33
+  ],
+  [
+   "Try statements are not supported",
+   21
+  ],
+  [
+   "config is not defined on every path to here",
+   18
+  ],
+  [
+   "Global statements are not supported",
+   13
+  ],
+  [
+   "Import statements are not supported",
+   12
+  ],
+  [
+   "re is not defined on every path to here",
+   12
+  ],
+  [
+   "a call on its own line must be append, extend or setdefault",
+   12
+  ],
+  [
+   "_IS_WINDOWS is not defined on every path to here",
+   9
+  ],
+  [
+   "give an empty list a type, such as `rows: list[int] =",
+   8
+  ],
+  [
+   "`in` is supported for dictionaries only",
+   8
+  ],
+  [
+   "this operator is not supported for these types",
+   7
+  ],
+  [
+   "Raise statements are not supported",
+   6
+  ],
+  [
+   "give an empty dictionary a type, or match one TypedDict exactly",
+   5
+  ],
+  [
+   "math is not defined on every path to here",
+   5
+  ],
+  [
+   "cuda_env is not defined on every path to here",
+   4
+  ],
+  [
+   "While statements are not supported",
+   4
+  ],
+  [
+   "IS_WINDOWS is not defined on every path to here",
+   4
+  ],
+  [
+   "dictionary keys must be int, str, bool or a tuple of those",
+   3
+  ],
+  [
+   "FunctionDef statements are not supported",
+   3
+  ],
+  [
+   "V is not defined on every path to here",
+   3
+  ],
+  [
+   "With statements are not supported",
+   3
+  ],
+  [
+   "sys is not defined on every path to here",
+   2
+  ],
+  [
+   "_heartbeat is not defined on every path to here",
+   2
+  ],
+  [
+   "sorted is supported on lists of str or float",
+   2
+  ],
+  [
+   "Match statements are not supported",
+   2
+  ],
+  [
+   "ROCM_HOME is not defined on every path to here",
+   2
+  ],
+  [
+   "NamedExpr expressions are not supported",
+   2
+  ],
+  [
+   "can't index str",
+   2
+  ],
+  [
+   "_quant_type_to_str is not defined on every path to here",
+   2
+  ],
+  [
+   "_SESSIONS_ACTIVE is not defined on every path to here",
+   2
+  ],
+  [
+   "_capture is not defined on every path to here",
+   2
+  ],
+  [
+   "len got",
+   2
+  ],
+  [
+   "functools is not defined on every path to here",
+   2
+  ]
+ ]
+}

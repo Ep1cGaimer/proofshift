@@ -1,0 +1,71 @@
+{
+ "module_level": 5075,
+ "methods_and_nested": 18878,
+ "readable": [],
+ "refused": [
+  [
+   "every parameter and return value needs a type hint",
+   1964
+  ],
+  [
+   "only plain parameters with no defaults are supported",
+   1207
+  ],
+  [
+   "unknown type hint",
+   1117
+  ],
+  [
+   "decorators are not supported",
+   753
+  ],
+  [
+   "dictionary keys must be int, str, bool or a tuple of those",
+   17
+  ],
+  [
+   "this call is not supported; use a function from this file or a listed ",
+   4
+  ],
+  [
+   "can't index str",
+   2
+  ],
+  [
+   "give an empty list a type, such as `rows: list[int] =",
+   2
+  ],
+  [
+   "can't combine list[int] and int",
+   2
+  ],
+  [
+   "str is not defined on every path to here",
+   1
+  ],
+  [
+   "random is not defined on every path to here",
+   1
+  ],
+  [
+   "_partition_rec is not defined on every path to here",
+   1
+  ],
+  [
+   "this operator is not supported for these types",
+   1
+  ],
+  [
+   "`in` is supported for dictionaries only",
+   1
+  ],
+  [
+   "FunctionDef statements are not supported",
+   1
+  ],
+  [
+   "sorted is supported on lists of str or float",
+   1
+  ]
+ ]
+}
