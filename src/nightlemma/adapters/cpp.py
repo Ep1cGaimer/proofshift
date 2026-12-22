@@ -417,11 +417,11 @@ class Reader:
         if init.get("kind"):
             raise stop(s, "declare the variable before the loop")
         v = item["inner"][0]
-        t = self.type(v)
-        self.bindings(v, t)
         src = self.ex(source["inner"][0]["inner"][0])
         if src["t"][0] != "list":
             raise stop(s, "only a std::vector can be looped over; the order of a map is not part of the model")
+        t = self.type(v, raw=True) or src["t"][1]  # some library versions only name it value_type
+        self.bindings(v, t)
         return {"s": "foreach", "id": v["id"], "name": v.get("name", "parts"), "t": t, "src": src, "body": self.block(body), "line": s.get("line")}
 
     def counted(self, s: Node) -> Node:
