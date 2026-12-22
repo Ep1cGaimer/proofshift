@@ -84,7 +84,7 @@ SIMPLE_OPS = {
     "ipow": "({0} ^ (Int.toNat {1}))", "ishr": "(Int.fdiv {0} (2 ^ (Int.toNat {1})))", "imodlit": "(Int.fmod {0} {1})",
     "iand": "(NL.pyAnd {0} {1})", "ior": "(NL.pyOr {0} {1})", "ixor": "(NL.pyXor {0} {1})", "tobyte": "NL.toByte {0}", "translate": "NL.pyTranslate {0} {1}",
     "slicestep": "(NL.pySliceStep {0} {1} {2} {3})", "sliceset": "(NL.pySliceSet {0} {1} {2} {3})",
-    "setstep": "NL.pySetStep {0} {1} {2} {3} {4}", "setstepbytes": "NL.pySetStepBytes {0} {1} {2} {3} {4}",
+    "setstep": "NL.pySetStep {0} {1} {2} {3} {4}", "setstepbytes": "NL.pySetStepBytes {0} {1} {2} {3} {4}", "setanystepbytes": "NL.pySetAnyStepBytes {0} {1} {2} {3} {4}",
 }  # fmt: skip
 PROPS = {"geq": "{0} = {1}", "listhas": "{1} ∈ {0}", "meq": "{0} = {1}", "mlt": "{0} < {1}", "mle": "{0} ≤ {1}", "ieq": "{0} = {1}", "ilt": "{0} < {1}", "ile": "{0} ≤ {1}", "seq": "{0} = {1}"}
 

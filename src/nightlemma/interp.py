@@ -367,6 +367,13 @@ def _set_step(xs: list[Any], a: int | None, b: int | None, step: int, ys: list[A
     return made
 
 
+def _set_any_step(xs: list[Any], a: int | None, b: int | None, step: int, ys: list[Any]) -> list[Any]:
+    """`xs[a:b:step] = ys` on a bytearray, whatever number the step is."""
+    if step == 0:
+        raise Stop("value")
+    return _slice_set(xs, a, b, ys) if step == 1 else _set_step(xs, a, b, step, ys, octets=True)
+
+
 def _div(a: float, b: float) -> float:
     """IEEE division, as JavaScript does it."""
     try:
@@ -399,7 +406,7 @@ PURE: dict[str, Any] = {
     "ipowv": lambda a, b: _whole("pow", a, b), "ishlv": lambda a, b: _whole("shl", a, b), "ishrv": lambda a, b: _whole("shr", a, b), "popfirst": _pop_first, "insert": _insert,
     "toseq": tuple, "unseq": list, "poplast": _pop, "strlen": len, "ipow": lambda a, b: a**b, "ishr": lambda a, b: a >> b, "imodlit": lambda a, b: a % b,
     "iand": lambda a, b: a & b, "ior": lambda a, b: a | b, "ixor": lambda a, b: a ^ b, "tobyte": _byte, "translate": _translate,
-    "slicestep": lambda xs, a, b, step: xs[a:b:step], "sliceset": _slice_set, "setstep": _set_step, "setstepbytes": lambda *args: _set_step(*args, octets=True),
+    "slicestep": lambda xs, a, b, step: xs[a:b:step], "sliceset": _slice_set, "setstep": _set_step, "setstepbytes": lambda *args: _set_step(*args, octets=True), "setanystepbytes": _set_any_step,
 }  # fmt: skip
 
 

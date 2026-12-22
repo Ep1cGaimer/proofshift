@@ -1,0 +1,336 @@
+{
+ "python": "PyPy 7.3.15, Python 3.9.18",
+ "note": "one run each; 32x128 with 2 bits comes first",
+ "points": [
+  {
+   "width, height, bits, colors": [
+    32,
+    128,
+    2,
+    1
+   ],
+   "old us": 37.95958333322839,
+   "pushed us": 160.30783333083795,
+   "simpler us": 64.53412499733228
+  },
+  {
+   "width, height, bits, colors": [
+    32,
+    128,
+    4,
+    1
+   ],
+   "old us": 53.66518750330821,
+   "pushed us": 33.21702083288377,
+   "simpler us": 35.01543750417113
+  },
+  {
+   "width, height, bits, colors": [
+    32,
+    128,
+    4,
+    3
+   ],
+   "old us": 100.09956250200958,
+   "pushed us": 67.38181249943409,
+   "simpler us": 32.76649999861547
+  },
+  {
+   "width, height, bits, colors": [
+    32,
+    128,
+    1,
+    1
+   ],
+   "old us": 14.321187497519835,
+   "pushed us": 81.85818749476918,
+   "simpler us": 53.30147916045765
+  },
+  {
+   "width, height, bits, colors": [
+    32,
+    128,
+    8,
+    1
+   ],
+   "old us": 28.986395837667562,
+   "pushed us": 15.9577083328107,
+   "simpler us": 13.878687497026476
+  },
+  {
+   "width, height, bits, colors": [
+    64,
+    64,
+    2,
+    1
+   ],
+   "old us": 16.618666667985355,
+   "pushed us": 44.05483333395447,
+   "simpler us": 23.047958336519514
+  },
+  {
+   "width, height, bits, colors": [
+    64,
+    64,
+    4,
+    1
+   ],
+   "old us": 33.754145827439665,
+   "pushed us": 25.305416661088504,
+   "simpler us": 14.549854171264087
+  },
+  {
+   "width, height, bits, colors": [
+    64,
+    64,
+    4,
+    3
+   ],
+   "old us": 63.030874997593855,
+   "pushed us": 48.793437485983304,
+   "simpler us": 28.85337499947127
+  },
+  {
+   "width, height, bits, colors": [
+    64,
+    64,
+    1,
+    1
+   ],
+   "old us": 16.08916666858325,
+   "pushed us": 51.094354167465404,
+   "simpler us": 33.135208335958545
+  },
+  {
+   "width, height, bits, colors": [
+    64,
+    64,
+    8,
+    1
+   ],
+   "old us": 43.64458333346496,
+   "pushed us": 13.010250000888846,
+   "simpler us": 11.12741666512799
+  },
+  {
+   "width, height, bits, colors": [
+    133,
+    133,
+    2,
+    1
+   ],
+   "old us": 66.4930000146507,
+   "pushed us": 118.38099999295082,
+   "simpler us": 59.10763634760356
+  },
+  {
+   "width, height, bits, colors": [
+    133,
+    133,
+    4,
+    1
+   ],
+   "old us": 83.75554547125252,
+   "pushed us": 78.02681817669178,
+   "simpler us": 42.419454530318035
+  },
+  {
+   "width, height, bits, colors": [
+    133,
+    133,
+    4,
+    3
+   ],
+   "old us": 242.8950000042581,
+   "pushed us": 166.89600003398178,
+   "simpler us": 95.66866674504126
+  },
+  {
+   "width, height, bits, colors": [
+    133,
+    133,
+    1,
+    1
+   ],
+   "old us": 55.66545455208556,
+   "pushed us": 132.36163638132646,
+   "simpler us": 84.08945454489599
+  },
+  {
+   "width, height, bits, colors": [
+    133,
+    133,
+    8,
+    1
+   ],
+   "old us": 116.1257272625252,
+   "pushed us": 37.23990911649625,
+   "simpler us": 42.882818185965085
+  },
+  {
+   "width, height, bits, colors": [
+    640,
+    440,
+    2,
+    1
+   ],
+   "old us": 1329.7219998094079,
+   "pushed us": 1370.275000226684,
+   "simpler us": 880.9789997030748
+  },
+  {
+   "width, height, bits, colors": [
+    640,
+    440,
+    4,
+    1
+   ],
+   "old us": 1593.184000284964,
+   "pushed us": 1150.9010000736453,
+   "simpler us": 821.7770000555902
+  },
+  {
+   "width, height, bits, colors": [
+    640,
+    440,
+    4,
+    3
+   ],
+   "old us": 4622.208999990107,
+   "pushed us": 2496.6270002551028,
+   "simpler us": 2493.3870004133496
+  },
+  {
+   "width, height, bits, colors": [
+    640,
+    440,
+    1,
+    1
+   ],
+   "old us": 1164.6120001387317,
+   "pushed us": 1204.6250003550085,
+   "simpler us": 925.6509997612739
+  },
+  {
+   "width, height, bits, colors": [
+    640,
+    440,
+    8,
+    1
+   ],
+   "old us": 2093.1250001012813,
+   "pushed us": 469.58700022514677,
+   "simpler us": 869.7860002939706
+  },
+  {
+   "width, height, bits, colors": [
+    4096,
+    8,
+    2,
+    1
+   ],
+   "old us": 113.40566667665068,
+   "pushed us": 121.33700003384244,
+   "simpler us": 60.31416667913921
+  },
+  {
+   "width, height, bits, colors": [
+    4096,
+    8,
+    4,
+    1
+   ],
+   "old us": 147.88833330688553,
+   "pushed us": 95.11483328121055,
+   "simpler us": 62.981166593090165
+  },
+  {
+   "width, height, bits, colors": [
+    4096,
+    8,
+    4,
+    3
+   ],
+   "old us": 429.134500109285,
+   "pushed us": 276.43199996418844,
+   "simpler us": 173.70549994666362
+  },
+  {
+   "width, height, bits, colors": [
+    4096,
+    8,
+    1,
+    1
+   ],
+   "old us": 95.70000005017694,
+   "pushed us": 122.18050005685654,
+   "simpler us": 61.964833397117516
+  },
+  {
+   "width, height, bits, colors": [
+    4096,
+    8,
+    8,
+    1
+   ],
+   "old us": 198.6250000148478,
+   "pushed us": 59.84916667027088,
+   "simpler us": 59.925833284069085
+  },
+  {
+   "width, height, bits, colors": [
+    1000,
+    1000,
+    2,
+    1
+   ],
+   "old us": 3616.5480000818206,
+   "pushed us": 3429.384999890317,
+   "simpler us": 2823.884999997972
+  },
+  {
+   "width, height, bits, colors": [
+    1000,
+    1000,
+    4,
+    1
+   ],
+   "old us": 4514.853000273433,
+   "pushed us": 2944.4870001498202,
+   "simpler us": 2839.2290000738285
+  },
+  {
+   "width, height, bits, colors": [
+    1000,
+    1000,
+    4,
+    3
+   ],
+   "old us": 13591.073000043252,
+   "pushed us": 8877.124000264303,
+   "simpler us": 9240.730999863445
+  },
+  {
+   "width, height, bits, colors": [
+    1000,
+    1000,
+    1,
+    1
+   ],
+   "old us": 3010.249999988446,
+   "pushed us": 4161.144000136119,
+   "simpler us": 3034.8360000971297
+  },
+  {
+   "width, height, bits, colors": [
+    1000,
+    1000,
+    8,
+    1
+   ],
+   "old us": 6105.770000431221,
+   "pushed us": 2582.8650000221387,
+   "simpler us": 2861.4699999707227
+  }
+ ]
+}

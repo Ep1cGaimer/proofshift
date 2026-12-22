@@ -1,0 +1,6 @@
+as kept: PROVEN; axioms ['propext', 'Classical.choice', 'Quot.sound']; second kernel True
+loses the warning: refused at proof; axioms []; second kernel False
+off by one in the limit: refused at proof; axioms []; second kernel False
+starts one byte late on small pictures: refused at proof; axioms []; second kernel False
+forgets the last byte of a row: refused at proof; axioms []; second kernel False
+swaps the samples of a byte: refused at proof; axioms []; second kernel False

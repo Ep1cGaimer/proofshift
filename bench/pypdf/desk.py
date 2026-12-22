@@ -6,6 +6,7 @@
 
 from __future__ import annotations
 
+import os
 import sys
 from pathlib import Path
 
@@ -17,7 +18,8 @@ from setup import HOME, PYTHON, TARGET, pypdf  # noqa: E402
 from nightlemma.job import Job  # noqa: E402
 
 # The first run, in runs/pypdf itself, was made before a change had to be better on every front.
-RUN = HERE.parents[1] / "runs" / "pypdf" / "every-front"
+# "simpler" is the third version, made after the last check found the second one slower on PyPy at some sizes.
+RUN = HERE.parents[1] / "runs" / "pypdf" / os.environ.get("PYPDF_RUN", "every-front")
 REWRITES, PROOFS = 12, 60
 
 
@@ -27,7 +29,7 @@ def crew(command: str, *args: str) -> None:
         print(one.prompt())
     elif command == "submit":
         kind = "proof" if args[0].endswith(".lean") else "rewrite"
-        entry = one.submit(kind, Path(args[0]).read_text(), by="Claude subagent")
+        entry = one.submit(kind, Path(args[0]).read_text(), by=os.environ.get("PYPDF_BY", "Claude subagent"))
         print(("ACCEPTED" if entry["ok"] else "REFUSED") + f" at the {entry['stage']} check\n{entry['message']}")
         if entry["ok"] and kind == "rewrite":
             print(f"{entry['timing']['speedup']:.2f} times as fast. Now prove it: ./crew prompt")

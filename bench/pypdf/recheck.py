@@ -27,6 +27,11 @@ MISTAKES = {
     "starts one byte late on small pictures": ("data_index = -1", "data_index = 0"),
 }
 
+if RUN.name == "simpler":
+    del MISTAKES["keeps the unused samples of a row"], MISTAKES["swaps the two halves of a byte"]
+    MISTAKES["forgets the last byte of a row"] = ("(samples_per_row - index + samples_per_byte - 1) //", "(samples_per_row - index) //")
+    MISTAKES["swaps the samples of a byte"] = ("8 - bits * (index + 1)", "bits * index")
+
 repo = pypdf()
 one = Job(repo, RUN, TARGET)
 good = one.accepted()

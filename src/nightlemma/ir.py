@@ -144,6 +144,7 @@ OPS: dict[str, tuple[list[Type], Type, bool]] = {
     "sliceset": ([["list", "T"], ["opt", "int"], ["opt", "int"], ["list", "T"]], ["list", "T"], False),
     "setstep": ([["list", "T"], ["opt", "int"], ["opt", "int"], "int", ["list", "T"]], ["list", "T"], True),
     "setstepbytes": ([["list", "u8"], ["opt", "int"], ["opt", "int"], "int", ["list", "u8"]], ["list", "u8"], True),
+    "setanystepbytes": ([["list", "u8"], ["opt", "int"], ["opt", "int"], "int", ["list", "u8"]], ["list", "u8"], True),
 }
 # Fixed-size integer types: (bits, signed).
 MACHINE = {"i32": (32, True), "i64": (64, True), "u32": (32, False), "u64": (64, False), "u8": (8, False)}

@@ -5,6 +5,8 @@ The patch is [`runs/pypdf/every-front/bits2byte.patch`](../../runs/pypdf/every-f
 
 `bits2byte` unpacks pictures that store two or four bits per sample, so that each sample gets a byte of its own. The old version goes through the picture one sample at a time.
 
+**Read [CHECK_RESULTS.md](CHECK_RESULTS.md) before quoting anything from this page.** It has the later check on 1,396 real PDFs, on six Python versions, and of pypdf's rules: the change is right, few PDFs gain from it, and it needs a test. The check also led to a third, simpler version that is not slower on PyPy at the usual bit depth. This page is about the second one.
+
 **This is the second version.** The first was 50 times as fast on big pictures, but nearly four times as slow on 8x8 ones, about 100 times as slow on empty ones, and it needed 1.5 times the memory. Under the rule that a change must be better or equal on every front
 ([bench/fronts](../fronts/PLAN.md)) it fails on 87 of 185 tested shapes for speed and on 158 for memory. It is still in `runs/pypdf/`, and should not be used.
 
@@ -47,12 +49,12 @@ Speed and memory are **measured, not proven**, on one machine with Python 3.13.
 | **Whole PDF:** A4 scan at 200 dpi, 4-bit gray, opened and extracted | 708 ms | 375 ms | 1.9 times | |
 | **Whole PDF:** 800x600, 4-bit color | 261 ms | 141 ms | 1.9 times | |
 
-Middle value of repeated runs (`runs/pypdf/every-front/measure.json`). The two PDFs were made for this test. The rest of the time goes to other steps, such as saving the picture as PNG.
+Middle value of repeated runs (`runs/pypdf/every-front/measure.json`). The two PDFs were made for this test, so 1.9 is not what a real PDF gets: of the 22 real ones that use the function, the middle one gains 7% and the best is 4.3 times as fast. The rest of the time goes to other steps, such as saving the picture as PNG.
 
 ## What a maintainer may ask
 
-- **More code:** 60 lines come in and 22 go, with two helper functions and two ways through the function. The switch between them is the price of not being slower or hungrier anywhere. A test for both sides of the switch would be a good addition. pypdf's own tests don't aim at it.
-- **How common is this?** Pictures with two or four bits are rare. In the PDFs that come with pypdf, 4 of 135 pictures use the function.
+- **More code:** 60 lines come in and 22 go, with two helper functions and two ways through the function. The switch between them is the price of not being slower or hungrier anywhere. pypdf's own tests never reach the way for large pictures, so a test has to come with it: [`proposed_test.py`](proposed_test.py).
+- **How common is this?** Pictures with two or four bits are rare. In 1,396 PDFs from four whole collections, 22 use the function.
 - **Tests:** pypdf's 2,769 tests that need no download give the same outcome before and after; 43 are skipped on both. Tests that download files were left out. pypdf's own ruff and mypy settings find nothing new.
   The same holds on pypdf's code of commit `e9e5e79`, a few changes later: 2,775 tests pass with and without the change.
 - **Is someone else on it?** On 22 December none of the 98 open pull requests changed this function.

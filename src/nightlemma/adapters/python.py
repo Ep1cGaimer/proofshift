@@ -186,8 +186,10 @@ class Program:
             if name not in self.functions:
                 raise Unsupported(f"{name} is not a function in this file, a known outside function or a supported built-in")
             active.append(name)
-            result = Function(self, self.functions[name], visit, name).build()
-            active.pop()
+            try:
+                result = Function(self, self.functions[name], visit, name).build()
+            finally:
+                active.pop()
             done[name] = result
             order.append(name)
             return result
@@ -727,7 +729,8 @@ class Function:
         items = self.octets(value, env) if kind == BYTEARRAY else self.iterable(value, env, kind)
         if items["t"] != kind:
             raise fail(value, f"expected {show_type(kind)}, got {show_type(items['t'])}")
-        bounds, step = self.bounds(part, env)
+        any_step = kind == BYTEARRAY and part.step is not None and not isinstance(part.step, (ast.Constant, ast.UnaryOp))
+        bounds, step = self.bounds(ast.Slice(part.lower, part.upper) if any_step else part, env)
         first: list[Stmt] = []
         if failures(items):
             name = self.fresh("items")
@@ -735,6 +738,8 @@ class Function:
         root, change = self.path(target.value, env)
 
         def put(old: Expr) -> Expr:
+            if any_step:
+                return op("setanystepbytes", old, *bounds, self.expr(part.step, env, "int"), items)
             if step == 1:
                 return op("sliceset", old, *bounds, items)
             return op("setstepbytes" if kind == BYTEARRAY else "setstep", old, *bounds, lit(step), items)

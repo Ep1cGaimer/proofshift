@@ -73,6 +73,31 @@ def pySetStepBytes (xs : List UInt8) (a b : Option Int) (step : Int) (ys : List 
     .ok ((xs.zipIdx.filter fun p => !onStep (pyStart xs.length a) (pyStop xs.length b) step.toNat p.2).map Prod.fst)
   else pySetStep xs a b step ys
 
+/-- One end of a slice with a negative step. Such a slice starts at the last item, and -1 stands for the place in front of the first. -/
+def pyBack (n : Nat) (e : Option Int) (open_end : Int) : Int :=
+  match e with
+  | none => open_end
+  | some i => if i < 0 then max (i + n) (-1) else min i ((n : Int) - 1)
+
+/-- Whether position `i` belongs to a slice that goes down from `hi` in steps of `step` and stops above `lo`. -/
+def onBack (hi lo : Int) (step i : Nat) : Bool := decide (lo < (i : Int) ∧ (i : Int) ≤ hi ∧ (hi - i).toNat % step = 0)
+
+/-- Python `xs[a:b:-step] = ys` on a `bytearray`. -/
+def pySetBackBytes (xs : List UInt8) (a b : Option Int) (step : Nat) (ys : List UInt8) : Res (List UInt8) :=
+  let hi := pyBack xs.length a ((xs.length : Int) - 1)
+  let lo := pyBack xs.length b (-1)
+  if ys = [] then .ok ((xs.zipIdx.filter fun p => !onBack hi lo step p.2).map Prod.fst)
+  else if ys.length = ((hi - lo).toNat + step - 1) / step then
+    .ok (xs.zipIdx.map fun p => if onBack hi lo step p.2 then ys[(hi - p.2).toNat / step]?.getD p.1 else p.1)
+  else .error .value
+
+/-- Python `xs[a:b:step] = ys` on a `bytearray`, whatever number the step is. -/
+def pySetAnyStepBytes (xs : List UInt8) (a b : Option Int) (step : Int) (ys : List UInt8) : Res (List UInt8) :=
+  if step = 0 then .error .value
+  else if step = 1 then .ok (pySliceSet xs a b ys)
+  else if 0 < step then pySetStepBytes xs a b step ys
+  else pySetBackBytes xs a b (-step).toNat ys
+
 end Slices
 
 end NL
