@@ -1,0 +1,67 @@
+{
+ "target": "slice",
+ "language": "python",
+ "origin": "torch.jit._shape_functions",
+ "stage": "done",
+ "outcome": "proven",
+ "proof_gate": true,
+ "style": "rewrite_plain",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [
+  {
+   "file": "01-rewrite.py",
+   "number": 1,
+   "kind": "rewrite",
+   "by": "as in the run",
+   "ok": true,
+   "stage": "translation",
+   "message": "",
+   "timing": {
+    "old_ms": 0.00962,
+    "new_ms": 0.00786,
+    "speedup": 1.22,
+    "low": 1.213,
+    "high": 1.236,
+    "rounds": 21,
+    "faster": true
+   }
+  },
+  {
+   "number": 2,
+   "kind": "proof",
+   "by": "the proof of the run",
+   "answer_seconds": null,
+   "file": "02-proof.lean",
+   "at": "2026-12-22T14:59:46+00:00",
+   "ok": false,
+   "stage": "proof",
+   "message": "Proof.lean:167:8: error: Type mismatch\n  congrArg (fun z => pyModify self dim fun x => pyFloorDiv z step) ?m.274\nhas type\n  (pyModify self dim fun x => pyFloorDiv ?m.268 step) = pyModify self dim fun x => pyFloorDiv ?m.269 step\nbut is expected to have type\n  (do\n      let u'12 \u2190\n        pyFloorDiv\n            (((if\n                      (if en < 0 then en + size else en) <\n                        if (if st = 9223372036854775807 then 0 else st) < 0 then\n                          if 0 < (if st = 9223372036854775807 then 0 else st) + size then\n                            (if st = 9223372036854775807 then 0 else st) + size\n                          else 0\n                        else\n                          if size < if st = 9223372036854775807 then 0 else st then size\n                          else if st = 9223372036854775807 then 0 else st then\n                    if (if st = 9223372036854775807 then 0 else st) < 0 then\n                      if 0 < (if st = 9223372036854775807 then 0 else st) + size then\n                        (if st = 9223372036854775807 then 0 else st) + size\n                      else 0\n                    else\n                      if size < if st = 9223372036854775807 then 0 else st then size\n                      else if st = 9223372036854775807 then 0 else st\n                  else if size < if en < 0 then en + size else en then size else if en < 0 then en + size else en) -\n                  if (if st = 9223372036854775807 then 0 else st) < 0 then\n                    if 0 < (if st = 9223372036854775807 then 0 else st) + size then\n                      (if st = 9223372036854775807 then 0 else st) + size\n                    else 0\n                  else\n                    if size < if st = 9223372036854775807 then 0 else st then size\n                    else if st = 9223372036854775807 then 0 else st) +\n                step -\n              1)\n            step\n      pyModify self dim fun cell'7 => Except.ok u'12) =\n    do\n    let u'12 \u2190\n      pyFloorDiv\n          (((if\n                    (if en < 0 then en + size else en) <\n                      if\n                          (if (if st = 9223372036854775807 then 0 else st) < 0 then\n                              (if st = 9223372036854775807 then 0 else st) + size\n                            else if st = 9223372036854775807 then 0 else st) <\n                            0 then\n                        0\n                      else\n                        if\n                            size <\n                              if (if st = 9223372036854775807 then 0 else st) < 0 then\n                                (if st = 9223372036854775807 then 0 else st) + size\n                              else if st = 9223372036854775807 then 0 else st then\n                          size\n                        else\n                          if (if st = 9223372036854775807 then 0 else st) < 0 then\n                            (if st = 9223372036854775807 then 0 else st) + size\n                          else if st = 9223372036854775807 then 0 else st then\n                  if\n                      (if (if st = 9223372036854775807 then 0 else st) < 0 then\n                          (if st = 9223372036854775807 then 0 else st) + size\n                        else if st = 9223372036854775807 then 0 else st) <\n                        0 then\n                    0\n                  else\n                    if\n                        size <\n                          if (if st = 9223372036854775807 then 0 else st) < 0 then\n                            (if st = 9223372036854775807 then 0 else st) + size\n                          else if st = 9223372036854775807 then 0 else st then\n                      size\n                    else\n                      if (if st = 9223372036854775807 then 0 else st) < 0 then\n                        (if st = 9223372036854775807 then 0 else st) + size\n                      else if st = 9223372036854775807 then 0 else st\n                else if size \u2264 if en < 0 then en + size else en then size else if en < 0 then en + size else en) -\n                if\n                    (if (if st = 9223372036854775807 then 0 else st) < 0 then\n                        (if st = 9223372036854775807 then 0 else st) + size\n                      else if st = 9223372036854775807 then 0 else st) <\n                      0 then\n                  0\n                else\n                  if\n                      size <\n                        if (if st = 9223372036854775807 then 0 else st) < 0 then\n                          (if st = 9223372036854775807 then 0 else st) + size\n                        else if st = 9223372036854775807 then 0 else st then\n                    size\n                  else\n                    if (if st = 9223372036854775807 then 0 else st) < 0 then\n                      (if st = 9223372036854775807 then 0 else st) + size\n                    else if st = 9223372036854775807 then 0 else st) +\n              step -\n            1)\n          step\n    pyModify self dim fun cell'7 => Except.ok u'12",
+   "axioms": [],
+   "second_kernel": false,
+   "check_seconds": 3.06
+  },
+  {
+   "number": 3,
+   "kind": "proof",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "03-proof.lean",
+   "at": "2026-12-22T15:14:46+00:00",
+   "ok": true,
+   "stage": "proven",
+   "message": "",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "second_kernel": true,
+   "check_seconds": 3.95
+  }
+ ],
+ "rewrite": 1,
+ "why": ""
+}

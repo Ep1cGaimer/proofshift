@@ -1,0 +1,67 @@
+{
+ "target": "gf_pow_mod",
+ "language": "python",
+ "origin": "sympy.polys.galoistools",
+ "stage": "done",
+ "outcome": "proven",
+ "proof_gate": true,
+ "style": "rewrite_plain",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [
+  {
+   "file": "01-rewrite.py",
+   "number": 1,
+   "kind": "rewrite",
+   "by": "as in the run",
+   "ok": true,
+   "stage": "translation",
+   "message": "",
+   "timing": {
+    "old_ms": 0.84423,
+    "new_ms": 0.68879,
+    "speedup": 1.226,
+    "low": 1.222,
+    "high": 1.23,
+    "rounds": 21,
+    "faster": true
+   }
+  },
+  {
+   "number": 2,
+   "kind": "proof",
+   "by": "the proof of the run",
+   "answer_seconds": null,
+   "file": "02-proof.lean",
+   "at": "2026-12-22T14:58:14+00:00",
+   "ok": false,
+   "stage": "proof",
+   "message": "Proof.lean:160:2: error: 'change' tactic failed, pattern\n  List.foldlM (bO g (len f - 1) (len g - 1) inv p) f (pyRange 0 (len f - 1 + 1)) >>= ?m.111 = ?m.113\nis not definitionally equal to target\n  (do\n      let a \u2190\n        List.foldlM\n            (fun st'4 i => do\n              let u'6 \u2190 pyGet st'4 i\n              let st'8 \u2190\n                List.foldlM\n                    (fun st'7 j => do\n                      let u'9 \u2190 pyGet st'4 (i + j - (len g - 1))\n                      let u'10 \u2190 pyGet g (len g - 1 - j)\n                      Except.ok (st'7 - u'9 * u'10))\n                    u'6 (pyRange (max 0 (len g - 1 - i)) (min (len f - 1 - i) (len g - 1 - 1) + 1))\n              let u'12 \u2190 pyMod (if i \u2264 len f - 1 - (len g - 1) then st'8 * inv else st'8) p\n              pyModify st'4 i fun cell'3 => Except.ok u'12)\n            f (pyRange 0 (len f - 1 + 1))\n      Shared.gf_strip E (pySlice a (some (len f - 1 - (len g - 1) + 1)) none)) =\n    do\n    let h \u2190 List.foldlM (bN1 g (len g - 1) inv p) f (pyRange 0 (len f - 1 - (len g - 1) + 1))\n    let h \u2190\n      List.foldlM (bN2 g (len f - 1 - (len g - 1)) (len g - 1) p) h\n          (pyRange (len f - 1 - (len g - 1) + 1) (len f - 1 + 1))\n    Shared.gf_strip E (pySlice h (some (len f - 1 - (len g - 1) + 1)) none)\nProof.lean:172:2: error: Tactic `rfl` failed: The left-hand side\n  do\n    let st'4 \u2190\n      if \u00acknown = true then do\n          let u'2 \u2190 pyGet g 0\n          E.ring_invert u'2 p\n        else Except.ok inv\n    let st'6 \u2190\n      List.foldlM\n          (fun st'5 i => do\n            let u'7 \u2190 pyGet st'5 i\n            let st'9 \u2190\n              List.foldlM\n                  (fun st'8 j => do\n                    let u'10 \u2190 pyGet st'5 j\n                    let u'11 \u2190 pyGet g (i - j)\n                    Except.ok (st'8 - u'10 * u'11))\n                  u'7 (pyRange (if len g - 1 < i then i - (len g - 1) else 0) i)\n            let u'12 \u2190 pyMod (st'9 * st'4) p\n            pyModify st'5 i fun cell'2 => Except.ok u'12)\n          f (pyRange 0 (len f - 1 - (len g - 1) + 1))\n    let st'15 \u2190\n      List.foldlM\n          (fun st'14 i => do\n            let u'16 \u2190 pyGet st'14 i\n            let st'18 \u2190\n              List.foldlM\n                  (fun st'17 j => do\n                    let u'19 \u2190 pyGet st'14 j\n                    let u'20 \u2190 pyGet g (i - j)\n                    Except.ok (st'17 - u'19 * u'20))\n                  u'16 (pyRange (if len g - 1 < i then i - (len g - 1) else 0) (len f - 1 - (len g - 1) + 1))\n            let u'21 \u2190 pyMod st'18 p\n            pyModify st'14 i fun cell'4 => Except.ok u'21)\n          st'6 (pyRange (len f - 1 - (len g - 1) + 1) (len f - 1 + 1))\n    let u'23 \u2190 Shared.gf_strip E (pySlice st'15 (some (len f - 1 - (len g - 1) + 1)) none)\n    Except.ok (u'23, st'4, true)\nis not definitionally equal to the right-hand side\n  do\n    let inv \u2190\n      if \u00acknown = true then do\n          let u'2 \u2190 pyGet g 0\n          E.ring_invert u'2 p\n        else Except.ok inv\n    let a \u2190 List.foldlM (bN1 g (len g - 1) inv p) f (pyRange 0 (len f - 1 - (len g - 1) + 1))\n    let a \u2190\n      List.foldlM (bN2 g (len f - 1 - (len g - 1)) (len g - 1) p) a\n          (pyRange (len f - 1 - (len g - 1) + 1) (len f - 1 + 1))\n    let r \u2190 Shared.gf_strip E (pySlice a (some (len f - 1 - (len g - 1) + 1)) none)\n    Except.ok (r, inv, true)\n\nF : Type\ninst\u271d : Flt F\nE : Ext F\nf g : List Int\ninv : Int\nknown : Bool\np : Int\nK : Unit\nhg : \u00aclen g = 0\nhd : \u00aclen f - 1 < len g - 1\nhg' : (len g = 0) = False\nhd' : (len f - 1 < len g - 1) = False\n\u22a2 (do\n      let st'4 \u2190\n        if \u00acknown = true then do\n            let u'2 \u2190 pyGet g 0\n            E.ring_invert u'2 p\n          else Except.ok inv\n      let st'6 \u2190\n        List.foldlM\n            (fun st'5 i => do\n              let u'7 \u2190 pyGet st'5 i\n              let st'9 \u2190\n                List.foldlM\n                    (fun st'8 j => do\n                      let u'10 \u2190 pyGet st'5 j\n                      let u'11 \u2190 pyGet g (i - j)\n                      Except.ok (st'8 - u'10 * u'11))\n                    u'7 (pyRange (if len g - 1 < i then i - (len g - 1) else 0) i)\n              let u'12 \u2190 pyMod (st'9 * st'4) p\n              pyModify st'5 i fun cell'2 => Except.ok u'12)\n            f (pyRange 0 (len f - 1 - (len g - 1) + 1))\n      let st'15 \u2190\n        List.foldlM\n            (fun st'14 i => do\n              let u'16 \u2190 pyGet st'14 i\n              let st'18 \u2190\n                List.foldlM\n                    (fun st'17 j => do\n                      let u'19 \u2190 pyGet st'14 j\n                      let u'20 \u2190 pyGet g (i - j)\n                      Except.ok (st'17 - u'19 * u'20))\n                    u'16 (pyRange (if len g - 1 < i then i - (len g - 1) else 0) (len f - 1 - (len g - 1) + 1))\n              let u'21 \u2190 pyMod st'18 p\n              pyModify st'14 i fun cell'4 => Except.ok u'21)\n            st'6 (pyRange (len f - 1 - (len g - 1) + 1) (len f - 1 + 1))\n      let u'23 \u2190 Shared.gf_strip E (pySlice st'15 (some (len f - 1 - (len g - 1) + 1)) none)\n      Except.ok (u'23, st'4, true)) =\n    do\n    let inv \u2190\n      if \u00acknown = true then do\n          let u'2 \u2190 pyGet g 0\n          E.ring_invert u'2 p\n        else Except.ok inv\n    let a \u2190 List.foldlM (bN1 g (len g - 1) inv p) f (pyRange 0 (len f - 1 - (len g - 1) + 1))\n    let a \u2190\n      List.foldlM (bN2 g (len f - 1 - (len g - 1)) (len g - 1) p) a\n          (pyRange (len f - 1 - (len g - 1) + 1) (len f - 1 + 1))\n    let r \u2190 Shared.gf_strip E (pySlice a (some (len f - 1 - (len g - 1) + 1)) none)\n    Except.ok (r, inv, true)",
+   "axioms": [],
+   "second_kernel": false,
+   "check_seconds": 156.24
+  },
+  {
+   "number": 3,
+   "kind": "proof",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "03-proof.lean",
+   "at": "2026-12-22T15:18:46+00:00",
+   "ok": true,
+   "stage": "proven",
+   "message": "",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "second_kernel": true,
+   "check_seconds": 1.8
+  }
+ ],
+ "rewrite": 1,
+ "why": ""
+}

@@ -39,7 +39,7 @@ class Worker:
     def __init__(self, language: str, cwd: Path, python: str = sys.executable) -> None:
         script = {
             "python": lambda: [python, "-m", "nightlemma.workers.worker"],
-            "typescript": lambda: ["node", str(HERE / "workers" / "worker.mjs")],
+            "typescript": lambda: ["node", "--expose-gc", str(HERE / "workers" / "worker.mjs")],
             "java": lambda: ["java", "-cp", str(java.classes()), "Worker"],
             "cpp": lambda: [sys.executable, "-m", "nightlemma.workers.cpp_worker"],
         }[language]()
@@ -263,6 +263,30 @@ class Runner:
 
     def bench(self, cases: list[list[Any]], rounds: int, floor_ms: float, timeout: float = 240) -> list[list[int]]:
         return self.worker.ask({"op": "bench", "cases": cases, "rounds": rounds, "floor_ms": int(floor_ms)}, timeout)
+
+    # For the check on every front; see fronts.py.
+
+    def trial(self, cases: list[list[Any]], seconds: float, domain: str | None = None) -> list[bool]:
+        """On which inputs does the original give a value in time?"""
+        if self.project.targets[self.target]["language"] == "python":
+            return self.worker.ask({"op": "trial", "cases": cases, "seconds": seconds, "domain": domain}, 60 + seconds * len(cases))
+        return ["ok" in r for r in self.calls("old", cases)]
+
+    def warm(self, cases: list[list[Any]]) -> None:
+        """Let the engine of TypeScript or Java compile both versions first."""
+        if self.project.targets[self.target]["language"] in ("typescript", "java"):
+            self.worker.ask({"op": "bench", "cases": cases, "rounds": 1, "floor_ms": 1}, 240)
+
+    def at_point(self, case: list[Any], rounds: int, floor_ms: float, domain: str | None = None) -> list[list[float]]:
+        """Times of old and new on one input, in nanoseconds with three decimals."""
+        found = self.worker.ask({"op": "bench", "cases": [case], "rounds": rounds, "floor_ms": floor_ms, "warm_ms": 60, "fine": 1000, "domain": domain}, 240)
+        return [[old / 1000, new / 1000] for old, new in found]
+
+    def memory(self, cases: list[list[Any]]) -> dict[str, Any]:
+        """For every [input, domain], what a call needs with the old and the new version."""
+        if self.project.targets[self.target]["language"] == "python":
+            self.load("again", None)
+        return self.worker.ask({"op": "memory", "cases": cases}, 600)
 
     def oracle(self, name: str, values: list[Any]) -> Any:
         """Ask the real language what an outside function gives."""

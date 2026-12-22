@@ -26,13 +26,15 @@ class Timing:
     high: float
     rounds: int
 
+    least: float = MIN_SPEEDUP
+
     @property
     def faster(self) -> bool:
-        """Kept only when even the low end of the range is at least 10% faster."""
-        return self.low >= MIN_SPEEDUP
+        """Kept only when even the low end of the range is this much faster."""
+        return self.low >= self.least
 
     def as_dict(self) -> dict[str, Any]:
-        return {**asdict(self), "faster": self.faster}
+        return {**{k: v for k, v in asdict(self).items() if k != "least"}, "faster": self.faster}
 
 
 @contextmanager

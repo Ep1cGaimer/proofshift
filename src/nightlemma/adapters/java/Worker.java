@@ -67,7 +67,11 @@ public final class Worker {
             case "ask":
                 return ask((String) request.get("name"), (List<?>) request.get("args"));
             default:
-                return bench((List<?>) request.get("cases"), ((Long) request.get("rounds")).intValue(), (Long) request.get("floor_ms"));
+                long warm = request.get("warm_ms") == null ? 1500 : (Long) request.get("warm_ms");
+                long fine = request.get("fine") == null ? 1 : (Long) request.get("fine");
+                return bench((List<?>) request.get("cases"), ((Long) request.get("rounds")).intValue(), ((Number) request.get("floor_ms")).doubleValue(), warm, fine);
+            case "memory":
+                return memory((List<?>) request.get("cases"));
         }
     }
 
@@ -267,12 +271,36 @@ public final class Worker {
         return System.nanoTime() - start;
     }
 
-    private static Object bench(List<?> cases, int rounds, long floorMs) throws Exception {
+    /** What one call allocates, garbage included. Java doesn't say what the peak was. */
+    private static Object memory(List<?> cases) throws Exception {
+        com.sun.management.ThreadMXBean counter = (com.sun.management.ThreadMXBean) java.lang.management.ManagementFactory.getThreadMXBean();
+        long me = Thread.currentThread().threadId();
+        Slot[] slots = {SLOTS.get("old"), SLOTS.get("new")};
+        List<Object> peaks = new ArrayList<>();
+        for (Object row : cases) {
+            List<Object> found = new ArrayList<>();
+            for (Slot slot : slots) {
+                Object[] args = slot.args((List<?>) ((List<?>) row).get(0));
+                for (int i = 0; i < 3000; i++) sink = slot.method.invoke(null, args);
+                long least = Long.MAX_VALUE;
+                for (int i = 0; i < 5; i++) {
+                    long before = counter.getThreadAllocatedBytes(me);
+                    sink = slot.method.invoke(null, args);
+                    least = Math.min(least, counter.getThreadAllocatedBytes(me) - before);
+                }
+                found.add(least);
+            }
+            peaks.add(found);
+        }
+        return one("peaks", peaks);
+    }
+
+    private static Object bench(List<?> cases, int rounds, double floorMs, long warmMs, long fine) throws Exception {
         Slot[] slots = {SLOTS.get("old"), SLOTS.get("new")};
         Object[][][] prepared = new Object[2][cases.size()][];
         for (int s = 0; s < 2; s++) for (int i = 0; i < cases.size(); i++) prepared[s][i] = slots[s].args((List<?>) cases.get(i));
         // Let the compiler optimise both before anything is measured.
-        for (long start = System.nanoTime(); System.nanoTime() - start < 1_500_000_000L; ) {
+        for (long start = System.nanoTime(); System.nanoTime() - start < warmMs * 1_000_000L; ) {
             once(slots[0], prepared[0], 1);
             once(slots[1], prepared[1], 1);
         }
@@ -280,11 +308,11 @@ public final class Worker {
         int repeat = (int) (floorMs * 1_000_000 / slowest) + 1;
         List<Object> samples = new ArrayList<>();
         for (int n = 0; n < rounds; n++) {
-            System.gc();
+            if (fine == 1 || n % 20 == 0) System.gc();
             long[] taken = new long[2];
             for (int k = 0; k < 2; k++) {
                 int s = n % 2 == 0 ? k : 1 - k;
-                taken[s] = once(slots[s], prepared[s], repeat) / repeat;
+                taken[s] = once(slots[s], prepared[s], repeat) * fine / repeat;
             }
             samples.add(List.of(taken[0], taken[1]));
         }

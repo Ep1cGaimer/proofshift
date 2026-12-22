@@ -1,0 +1,67 @@
+{
+ "target": "gf_rem",
+ "language": "python",
+ "origin": "sympy.polys.galoistools",
+ "stage": "done",
+ "outcome": "proven",
+ "proof_gate": true,
+ "style": "rewrite_plain",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [
+  {
+   "file": "01-rewrite.py",
+   "number": 1,
+   "kind": "rewrite",
+   "by": "as in the run",
+   "ok": true,
+   "stage": "translation",
+   "message": "",
+   "timing": {
+    "old_ms": 0.14797,
+    "new_ms": 0.10755,
+    "speedup": 1.22,
+    "low": 1.172,
+    "high": 1.275,
+    "rounds": 21,
+    "faster": true
+   }
+  },
+  {
+   "number": 2,
+   "kind": "proof",
+   "by": "the proof of the run",
+   "answer_seconds": null,
+   "file": "02-proof.lean",
+   "at": "2026-12-22T14:57:10+00:00",
+   "ok": false,
+   "stage": "proof",
+   "message": "Proof.lean:491:61: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  pyModify ?m.589 ?m.590 ?m.591\nin the target expression\n  (do\n      let u'12 \u2190\n        pyMod\n            (if \u2191k \u2264 \u2191(n + dg) - 1 - \u2191dg then\n              (RL FF (gd g) inv p n k k - SS (fun t => RL FF (gd g) inv p n k t * gd g (k - t)) (min k n)) * inv\n            else RL FF (gd g) inv p n k k - SS (fun t => RL FF (gd g) inv p n k t * gd g (k - t)) (min k n))\n            p\n      pyModify (List.map (RL FF (gd g) inv p n k) (List.range (n + dg))) \u2191k fun cell'3 => Except.ok u'12) =\n    Except.ok (List.map (RL FF (gd g) inv p n (k + 1)) (List.range (n + dg)))\n\ncase refine_2\nF : Type\ninst\u271d : Flt F\nE : Ext F\nf g : List Int\np inv : Int\nK : Unit\nn dg : Nat\nhg : g.length = dg + 1\nhf : f.length = n + dg\nhn : 1 \u2264 n\nhp : \u00acp = 0\nhi : E.ring_invert (gd g 0) p = Except.ok inv\nlf : len f = \u2191f.length\nlg : len g = \u2191g.length\na1 : len g - 1 = \u2191dg\na2 : len f - 1 = \u2191(n + dg) - 1\na3 : \u00aclen g = 0\na4 : \u00ac\u2191(n + dg) - 1 < \u2191dg\na5 : \u2191(n + dg) - 1 + 1 = \u2191(n + dg)\na6 : \u2191(n + dg) - 1 - \u2191dg + 1 = \u2191n\nFF : Nat \u2192 Int\nhF : gd f = FF\ne0 : f = (fun k => List.map (RL FF (gd g) inv p n k) (List.range (n + dg))) 0\nk : Nat\nhk : k < n + dg\n\u22a2 (do\n      let u'12 \u2190\n        pyMod\n            (if \u2191k \u2264 \u2191(n + dg) - 1 - \u2191dg then\n              (RL FF (gd g) inv p n k k - SS (fun t => RL FF (gd g) inv p n k t * gd g (k - t)) (min k n)) * inv\n            else RL FF (gd g) inv p n k k - SS (fun t => RL FF (gd g) inv p n k t * gd g (k - t)) (min k n))\n            p\n      pyModify (List.map (RL FF (gd g) inv p n k) (List.range (n + dg))) \u2191k fun cell'3 => Except.ok u'12) =\n    Except.ok (List.map (RL FF (gd g) inv p n (k + 1)) (List.range (n + dg)))\nProof.lean:491:81: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  e \u2264 -1\n  d \u2264 -1\n  c \u2265 0\n  b \u2265 1\n  a \u2265 0\n  a - b \u2265 0\n  a - c \u2265 1\nwhere\n a := len f\n b := len g\n c := \u2191k\n d := ?m.590\n e := p\nProof.lean:533:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  pyModify ?m.246 ?m.247 ?m.248\nin the target expression\n  (do\n      let u'12 \u2190\n        pyMod\n            (if 0 \u2264 \u2191(n + dg) - 1 - \u2191dg then (FF 0 - SS (fun t => FF t * gd g (0 - t)) (min 0 n)) * inv\n            else FF 0 - SS (fun t => FF t * gd g (0 - t)) (min 0 n))\n            0\n      pyModify (List.map FF (List.range (n + dg))) 0 fun cell'3 => Except.ok u'12) =\n    Except.error Err.zeroDiv\n\ncase h\nF : Type\ninst\u271d : Flt F\nE : Ext F\nf g : List Int\ninv : Int\nK : Unit\nn dg : Nat\nhg : g.length = dg + 1\nhf : f.length = n + dg\nhn : 1 \u2264 n\nhi : E.ring_invert (gd g 0) 0 = Except.ok inv\nlf : len f = \u2191f.length\nlg : len g = \u2191g.length\na1 : len g - 1 = \u2191dg\na2 : len f - 1 = \u2191(n + dg) - 1\na3 : \u00aclen g = 0\na4 : \u00ac\u2191(n + dg) - 1 < \u2191dg\nFF : Nat \u2192 Int\ne0 : f = List.map FF (List.range (n + dg))\nq :\n  List.foldlM\n      (fun s j => do\n        let a \u2190 pyGet (List.map FF (List.range (n + dg))) (0 + j - \u2191dg)\n        let b \u2190 pyGet g (\u2191dg - j)\n        Except.ok (s - a * b))\n      (FF 0) (pyRange (max 0 (\u2191dg - 0)) (min (\u2191(n + dg) - 1 - 0) (\u2191dg - 1) + 1)) =\n    Except.ok (FF 0 - SS (fun t => FF t * gd g (0 - t)) (min 0 n))\n\u22a2 (do\n      let u'12 \u2190\n        pyMod\n            (if 0 \u2264 \u2191(n + dg) - 1 - \u2191dg then (FF 0 - SS (fun t => FF t * gd g (0 - t)) (min 0 n)) * inv\n            else FF 0 - SS (fun t => FF t * gd g (0 - t)) (min 0 n))\n            0\n      pyModify (List.map FF (List.range (n + dg))) 0 fun cell'3 => Except.ok u'12) =\n    Except.error Err.zeroDiv\nProof.lean:533:26: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  c \u2264 -1\n  b \u2265 1\n  a \u2265 0\n  a - b \u2265 0\nwhere\n a := len f\n b := len g\n c := ?m.247",
+   "axioms": [],
+   "second_kernel": false,
+   "check_seconds": 8.89
+  },
+  {
+   "number": 3,
+   "kind": "proof",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "03-proof.lean",
+   "at": "2026-12-22T15:18:12+00:00",
+   "ok": true,
+   "stage": "proven",
+   "message": "",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "second_kernel": true,
+   "check_seconds": 6.62
+  }
+ ],
+ "rewrite": 1,
+ "why": ""
+}

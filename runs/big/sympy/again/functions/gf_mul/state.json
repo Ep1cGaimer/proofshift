@@ -1,0 +1,67 @@
+{
+ "target": "gf_mul",
+ "language": "python",
+ "origin": "sympy.polys.galoistools",
+ "stage": "done",
+ "outcome": "proven",
+ "proof_gate": true,
+ "style": "rewrite_plain",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [
+  {
+   "file": "01-rewrite.py",
+   "number": 1,
+   "kind": "rewrite",
+   "by": "as in the run",
+   "ok": true,
+   "stage": "translation",
+   "message": "",
+   "timing": {
+    "old_ms": 0.22457,
+    "new_ms": 0.13794,
+    "speedup": 1.637,
+    "low": 1.559,
+    "high": 1.727,
+    "rounds": 21,
+    "faster": true
+   }
+  },
+  {
+   "number": 2,
+   "kind": "proof",
+   "by": "the proof of the run",
+   "answer_seconds": null,
+   "file": "02-proof.lean",
+   "at": "2026-12-22T14:58:10+00:00",
+   "ok": false,
+   "stage": "proof",
+   "message": "Proof.lean:407:43: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  pyModify ?m.226 ?m.227 ?m.228\nin the target expression\n  (do\n      let u'7 \u2190 pyMod (co f (gd g) k) p\n      pyModify\n          (List.map (fun k_1 => if k_1 < k then (co f (gd g) k_1).fmod p else 0) (List.range (f.length + g.length - 1)))\n          \u2191k fun cell'2 => Except.ok u'7) =\n    Except.ok\n      (List.map (fun k_1 => if k_1 < k + 1 then (co f (gd g) k_1).fmod p else 0) (List.range (f.length + g.length - 1)))\n\ncase h\nF : Type\ninst\u271d : Flt F\nE : Ext F\nf g : List Int\np : Int\nK : Unit\nhf : 0 < f.length\nhg : 0 < g.length\nhp : \u00acp = 0\nlf : len f = \u2191f.length\nlg : len g = \u2191g.length\ne : len f - 1 + (len g - 1) + 1 = \u2191(f.length + g.length - 1)\nr :\n  List.replicate (\u2191(f.length + g.length - 1)).toNat 0 =\n    (fun n => List.map (fun k => if k < n then (co f (gd g) k).fmod p else 0) (List.range (f.length + g.length - 1))) 0\nk : Nat\nhk : k < f.length + g.length - 1\n\u22a2 (do\n      let u'7 \u2190 pyMod (co f (gd g) k) p\n      pyModify\n          (List.map (fun k_1 => if k_1 < k then (co f (gd g) k_1).fmod p else 0) (List.range (f.length + g.length - 1)))\n          \u2191k fun cell'2 => Except.ok u'7) =\n    Except.ok\n      (List.map (fun k_1 => if k_1 < k + 1 then (co f (gd g) k_1).fmod p else 0) (List.range (f.length + g.length - 1)))\nProof.lean:407:63: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  h \u2264 -1\n  d \u2264 -1\n  c \u2265 0\n  b \u2265 0\n  b - c \u2265 1\n  a \u2265 1\n  a - b \u2264 0\nwhere\n a := len g\n b := \u2191(f.length + g.length - 1)\n c := \u2191k\n d := ?m.227\n h := p\nProof.lean:431:23: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  pyModify ?m.70 ?m.71 ?m.72\nin the target expression\n  (do\n      let u'7 \u2190 pyMod (co f (gd g) 0) 0\n      pyModify (List.replicate (len f - 1 + (len g - 1) + 1).toNat 0) 0 fun cell'2 => Except.ok u'7) =\n    Except.error Err.zeroDiv\n\ncase h\nF : Type\ninst\u271d : Flt F\nE : Ext F\nf g : List Int\nK : Unit\nhf : 0 < f.length\nhg : 0 < g.length\nlf : len f = \u2191f.length\nlg : len g = \u2191g.length\nthis :\n  List.foldlM\n      (fun s j => do\n        let a \u2190 pyGet f j\n        let b \u2190 pyGet g (0 - j)\n        Except.ok (s + a * b))\n      0 (pyRange (max 0 (0 - (len g - 1))) (min 0 (len f - 1) + 1)) =\n    Except.ok (co f (gd g) 0)\n\u22a2 (do\n      let u'7 \u2190 pyMod (co f (gd g) 0) 0\n      pyModify (List.replicate (len f - 1 + (len g - 1) + 1).toNat 0) 0 fun cell'2 => Except.ok u'7) =\n    Except.error Err.zeroDiv\nProof.lean:431:43: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  c \u2264 -1\n  b \u2265 1\n  a \u2265 1\nwhere\n a := len f\n b := len g\n c := ?m.71",
+   "axioms": [],
+   "second_kernel": false,
+   "check_seconds": 3.89
+  },
+  {
+   "number": 3,
+   "kind": "proof",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "03-proof.lean",
+   "at": "2026-12-22T15:17:34+00:00",
+   "ok": true,
+   "stage": "proven",
+   "message": "",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "second_kernel": true,
+   "check_seconds": 4.39
+  }
+ ],
+ "rewrite": 1,
+ "why": ""
+}

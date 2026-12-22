@@ -44,7 +44,7 @@ def unit(request: dict[str, Any]) -> str:
 
 class Slot:
     def __init__(self, request: dict[str, Any]) -> None:
-        folder = Path(request["dir"])
+        self.folder = folder = Path(request["dir"])
         (folder / "unit.cpp").write_text(unit(request))
         builds = [(name, subprocess.Popen([*COMMON, *flags, "unit.cpp", "-o", f"{name}.so"], cwd=folder, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)) for name, flags in (("checked", CHECKED), ("fast", FAST))]  # noqa: S603  # fmt: skip
         for name, build in builds:
@@ -90,7 +90,7 @@ def ask(name: str, wire: list[Any], library: Any) -> dict[str, Any]:
     return {"ok": "nan" if answer != answer else float_hex(answer)}
 
 
-def bench(old: Any, new: Any, cases: list[list[Any]], rounds: int, floor_ms: float) -> list[list[int]]:
+def bench(old: Any, new: Any, cases: list[list[Any]], rounds: int, floor_ms: float, fine: int = 1) -> list[list[int]]:
     """Time both versions in turn. Each round gives [old, new] in nanoseconds for the same work."""
     libraries = [old.fast, new.fast]
     text = json.dumps(cases, ensure_ascii=False).encode()
@@ -103,9 +103,38 @@ def bench(old: Any, new: Any, cases: list[list[Any]], rounds: int, floor_ms: flo
     for number in range(rounds):
         taken = [0, 0]
         for index in (0, 1) if number % 2 == 0 else (1, 0):
-            taken[index] = libraries[index].nl_run(repeat) // repeat
+            taken[index] = libraries[index].nl_run(repeat) * fine // repeat
         samples.append(taken)
     return samples
+
+
+def memory(old: Slot, new: Slot, cases: list[Any]) -> dict[str, Any]:
+    """The peak of what `new` hands out in one call. A fresh process does it, so that the counter is there before the C++ library."""
+    folder = old.folder
+    counter = folder / "counter.so"
+    subprocess.run(["clang++", "-std=c++20", "-O2", "-shared", "-fPIC", str(HERE / "counter.cpp"), "-o", str(counter)], check=True, capture_output=True, timeout=120)  # noqa: S603, S607
+    command = [sys.executable, str(Path(__file__).resolve()), "--count", str(counter), str(old.folder / "fast.so"), str(new.folder / "fast.so")]
+    run = subprocess.run(command, input=json.dumps(cases, ensure_ascii=False), capture_output=True, text=True, timeout=300, check=True)  # noqa: S603
+    return json.loads(run.stdout)
+
+
+def count(counter: str, *files: str) -> None:
+    counting = ctypes.CDLL(counter, mode=ctypes.RTLD_GLOBAL)
+    counting.nl_count_used.restype = counting.nl_count_peak.restype = ctypes.c_longlong
+    libraries = [ctypes.CDLL(f) for f in files]
+    peaks = []
+    for case, _ in json.loads(sys.stdin.read()):
+        row = []
+        for library in libraries:
+            library.nl_run.restype = ctypes.c_longlong
+            library.nl_prepare(json.dumps([case], ensure_ascii=False).encode())
+            library.nl_run(1)
+            before = counting.nl_count_used()
+            counting.nl_count_start()
+            library.nl_run(1)
+            row.append(counting.nl_count_peak() - before)
+        peaks.append(row)
+    print(json.dumps({"peaks": peaks}))
 
 
 def main() -> None:
@@ -124,7 +153,9 @@ def main() -> None:
             elif kind == "ask":
                 answer = ask(request["name"], request["args"], next(iter(slots.values())).fast)  # type: ignore[attr-defined]
             elif kind == "bench":
-                answer = bench(slots["old"], slots["new"], request["cases"], request["rounds"], request["floor_ms"])
+                answer = bench(slots["old"], slots["new"], request["cases"], request["rounds"], request["floor_ms"], request.get("fine", 1))
+            elif kind == "memory":
+                answer = memory(slots["old"], slots["new"], request["cases"])
             reply = {"answer": answer}
         except Exception as error:
             reply = {"error": f"{type(error).__name__}: {error}"[:600]}
@@ -133,4 +164,4 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    count(*sys.argv[2:]) if sys.argv[1:2] == ["--count"] else main()

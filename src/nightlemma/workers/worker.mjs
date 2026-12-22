@@ -97,7 +97,32 @@ async function makeOracle(request) {
   };
 }
 
-function bench(old, next, cases, rounds, floorMs) {
+// What one call allocates, garbage included, because V8 doesn't say what the peak was. No garbage collection may fall in between.
+function memory(old, next, cases) {
+  let sink = 0;
+  const work = cases.map(([wire]) => [old, next].map((slot) => ({ slot, args: slot.args(wire) })));
+  const start = process.hrtime.bigint();
+  while (process.hrtime.bigint() - start < 2_000_000_000n) for (const pair of work) for (const { slot, args } of pair) sink += slot.fn(...args) === undefined ? 1 : 0;
+  const cost = ({ slot, args }) => {
+    const found = [];
+    let repeat = 1;
+    for (let i = 0; i < 6; i++) {
+      globalThis.gc();
+      const before = process.memoryUsage().heapUsed;
+      for (let r = 0; r < repeat; r++) sink += slot.fn(...args) === undefined ? 1 : 0;
+      const used = process.memoryUsage().heapUsed - before;
+      if (i > 0) found.push(used / repeat);
+      else repeat = Math.max(1, Math.min(1000, Math.floor(8e6 / Math.max(used, 1))));
+    }
+    return Math.round(Math.min(...found.filter((v) => v >= 0)));
+  };
+  // The engine compiles a function again now and then, and that changes what it allocates. So go over all inputs a few times and keep the least.
+  const passes = [0, 1, 2, 3].map(() => work.map((pair) => pair.map(cost)));
+  const peaks = work.map((_, i) => [0, 1].map((s) => Math.min(...passes.map((p) => p[i][s]))));
+  return sink < 0 ? {} : { peaks };
+}
+
+function bench(old, next, cases, rounds, floorMs, warmMs = 300, fine = 1) {
   const work = [old, next].map((slot) => ({ fn: slot.fn, prepared: cases.map(slot.args) }));
   let sink = 0;
   const once = (index, repeat) => {
@@ -108,12 +133,12 @@ function bench(old, next, cases, rounds, floorMs) {
   };
   // Let the engine optimise both before anything is measured.
   const warm = process.hrtime.bigint();
-  while (process.hrtime.bigint() - warm < 300_000_000n) { once(0, 1); once(1, 1); }
+  while (process.hrtime.bigint() - warm < BigInt(warmMs) * 1_000_000n) { once(0, 1); once(1, 1); }
   const repeat = Math.max(1, Math.floor((floorMs * 1e6) / Math.max(once(0, 1), once(1, 1), 1)) + 1);
   const samples = [];
   for (let n = 0; n < rounds; n++) {
     const taken = [0, 0];
-    for (const index of n % 2 === 0 ? [0, 1] : [1, 0]) taken[index] = Math.floor(once(index, repeat) / repeat);
+    for (const index of n % 2 === 0 ? [0, 1] : [1, 0]) taken[index] = Math.floor((once(index, repeat) * fine) / repeat);
     samples.push(taken);
   }
   return sink < 0 ? [] : samples;
@@ -130,7 +155,8 @@ for await (const line of createInterface({ input: process.stdin })) {
     else if (request.op === "oracle") oracle = await makeOracle(request);
     else if (request.op === "calls") answer = request.cases.map((c) => slots[request.slot].call(c));
     else if (request.op === "ask") answer = oracle(request.name, request.args);
-    else answer = bench(slots.old, slots.new, request.cases, request.rounds, request.floor_ms);
+    else if (request.op === "memory") answer = memory(slots.old, slots.new, request.cases);
+    else answer = bench(slots.old, slots.new, request.cases, request.rounds, request.floor_ms, request.warm_ms, request.fine);
     reply = { answer };
   } catch (error) {
     reply = { error: String(error).slice(0, 600) };

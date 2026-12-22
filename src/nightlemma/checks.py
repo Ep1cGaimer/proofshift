@@ -1,6 +1,6 @@
 """The checks one attempt goes through. Each gives a plain verdict that can be shown to a model.
 
-    rewrite:  readers -> form -> tests -> timing -> translation
+    rewrite:  readers -> form -> tests -> the repo's tests -> timing -> fronts -> translation
     proof:    Lean's kernel, axioms, a second kernel (see gate.py)
 """
 
@@ -10,12 +10,13 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
+from . import fronts
 from .conformance import compare, lean_check
 from .gate import Verdict, judge, write_statement
 from .ir import Unsupported
 from .lean import emit
 from .project import Project, Runner, WorkerError
-from .timing import measure
+from .timing import MIN_SPEEDUP, measure
 
 LEAN_CASES = 6
 
@@ -90,14 +91,22 @@ def tests(runner: Runner, text: str, cases: list[list[Any]]) -> Check:
     return Check(True, "tests", f"{len(pairs)} tests pass")
 
 
-def timing(runner: Runner, cases: list[list[Any]]) -> Check:
+def every_front(project: Project, target: str, work: Path, text: str, rewrite: str) -> Check:
+    """Not slower and no more memory at any size of the grid. See fronts.py."""
+    found = fronts.check(project, target, work, text, rewrite)
+    return Check(found.ok, "fronts", found.message(), found.as_dict())
+
+
+def timing(runner: Runner, cases: list[list[Any]], least: float = MIN_SPEEDUP) -> Check:
+    """`least` is 1.10 where only speed on larger inputs counts. With the check on every front, a small gain is enough when it is beyond the noise."""
     try:
         result = measure(runner, cases)
+        result.least = least
     except WorkerError as error:
         return Check(False, "timing", str(error))
     text = f"{result.speedup:.2f} times as fast (95% range {result.low:.2f} to {result.high:.2f})"
     if not result.faster:
-        text += "; the low end must reach 1.10"
+        text += f"; the low end must reach {least:.2f}"
     return Check(result.faster, "timing", text, result.as_dict())
 
 

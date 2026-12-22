@@ -1,0 +1,67 @@
+{
+ "target": "squeeze_dims",
+ "language": "python",
+ "origin": "torch.jit._shape_functions",
+ "stage": "done",
+ "outcome": "proven",
+ "proof_gate": true,
+ "style": "rewrite_plain",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [
+  {
+   "file": "01-rewrite.py",
+   "number": 1,
+   "kind": "rewrite",
+   "by": "as in the run",
+   "ok": true,
+   "stage": "translation",
+   "message": "",
+   "timing": {
+    "old_ms": 0.00166,
+    "new_ms": 0.00112,
+    "speedup": 1.493,
+    "low": 1.449,
+    "high": 1.514,
+    "rounds": 21,
+    "faster": true
+   }
+  },
+  {
+   "number": 2,
+   "kind": "proof",
+   "by": "the proof of the run",
+   "answer_seconds": null,
+   "file": "02-proof.lean",
+   "at": "2026-12-22T14:59:53+00:00",
+   "ok": false,
+   "stage": "proof",
+   "message": "Proof.lean:216:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  List.foldlM\n    (fun w i =>\n      pyModify w i fun x => do\n        let u \u2190 pyGet w i\n        Shared.maybe_wrap_dim E u (len li) true)\n    dims (pyRange 0 (len dims))\nin the target expression\n  (do\n      List.foldlM\n          (fun st'1 dim => do\n            if dim < -len li \u2228 len li \u2264 dim then do\n                let _ \u2190 Shared.maybe_wrap_dim E dim (len li) true\n                Except.ok ()\n              else Except.ok ()\n            Except.ok ())\n          () dims\n      Except.ok\n          (List.foldl\n            (fun st'5 item'2 =>\n              if \u00acitem'2.snd = 1 \u2228 \u00acitem'2.fst \u2208 dims \u2227 \u00acitem'2.fst - len li \u2208 dims then st'5 ++ [item'2.snd] else st'5)\n            [] (pyEnum li))) =\n    do\n    let st'2 \u2190\n      List.foldlM\n          (fun st'1 i => do\n            let u'3 \u2190 pyGet st'1 i\n            let u'4 \u2190 Shared.maybe_wrap_dim E u'3 (len li) true\n            pyModify st'1 i fun cell'2 => Except.ok u'4)\n          dims (pyRange 0 (len dims))\n    List.foldlM\n        (fun st'6 i => do\n          let u'8 \u2190 pyGet li i\n          if u'8 = 1 then\n              if \u00aci \u2208 st'2 then do\n                let u'9 \u2190 pyGet li i\n                Except.ok (st'6 ++ [u'9])\n              else Except.ok st'6\n            else do\n              let u'9 \u2190 pyGet li i\n              Except.ok (st'6 ++ [u'9]))\n        [] (pyRange 0 (len li))\n\ncase neg\nF : Type\ninst\u271d : Flt F\nE : Ext F\nli dims : List Int\nhd : \u00aclen dims = 0\nm :\n  List.foldlM\n      (fun w i =>\n        pyModify w i fun x => do\n          let u \u2190 pyGet w i\n          Shared.maybe_wrap_dim E u (len li) true)\n      dims (pyRange 0 (len dims)) =\n    List.mapM (fun u => Shared.maybe_wrap_dim E u (len li) true) dims\n\u22a2 (do\n      List.foldlM\n          (fun st'1 dim => do\n            if dim < -len li \u2228 len li \u2264 dim then do\n                let _ \u2190 Shared.maybe_wrap_dim E dim (len li) true\n                Except.ok ()\n              else Except.ok ()\n            Except.ok ())\n          () dims\n      Except.ok\n          (List.foldl\n            (fun st'5 item'2 =>\n              if \u00acitem'2.snd = 1 \u2228 \u00acitem'2.fst \u2208 dims \u2227 \u00acitem'2.fst - len li \u2208 dims then st'5 ++ [item'2.snd] else st'5)\n            [] (pyEnum li))) =\n    do\n    let st'2 \u2190\n      List.foldlM\n          (fun st'1 i => do\n            let u'3 \u2190 pyGet st'1 i\n            let u'4 \u2190 Shared.maybe_wrap_dim E u'3 (len li) true\n            pyModify st'1 i fun cell'2 => Except.ok u'4)\n          dims (pyRange 0 (len dims))\n    List.foldlM\n        (fun st'6 i => do\n          let u'8 \u2190 pyGet li i\n          if u'8 = 1 then\n              if \u00aci \u2208 st'2 then do\n                let u'9 \u2190 pyGet li i\n                Except.ok (st'6 ++ [u'9])\n              else Except.ok st'6\n            else do\n              let u'9 \u2190 pyGet li i\n              Except.ok (st'6 ++ [u'9]))\n        [] (pyRange 0 (len li))",
+   "axioms": [],
+   "second_kernel": false,
+   "check_seconds": 3.57
+  },
+  {
+   "number": 3,
+   "kind": "proof",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "03-proof.lean",
+   "at": "2026-12-22T15:14:58+00:00",
+   "ok": true,
+   "stage": "proven",
+   "message": "",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "second_kernel": true,
+   "check_seconds": 1.74
+  }
+ ],
+ "rewrite": 1,
+ "why": ""
+}

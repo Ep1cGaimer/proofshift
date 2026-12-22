@@ -12,7 +12,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-from . import checks
+from . import checks, fronts
 from .conformance import compare
 from .ir import Unsupported
 from .project import Project, WorkerError
@@ -36,9 +36,10 @@ def write_json(path: Path, value: Any) -> None:
 
 
 class Job:
-    """`proof=False` is the crew without the proof gate; the A/B test uses it."""
+    """`proof=False` is the crew without the proof gate; the A/B test uses it. `every_front=False` lets a change be slower or hungrier somewhere, as
+    all runs before the evening of Dec 22 did."""
 
-    def __init__(self, project: Project, run: Path, target: str, *, proof: bool = True, rewrites: int = REWRITES, proofs: int = PROOFS, style: str = "rewrite") -> None:
+    def __init__(self, project: Project, run: Path, target: str, *, proof: bool = True, rewrites: int = REWRITES, proofs: int = PROOFS, style: str = "rewrite", every_front: bool = True) -> None:
         self.project = project
         self.target = target
         self.language = project.targets[target]["language"]
@@ -52,7 +53,7 @@ class Job:
             self.state = json.loads(self.file.read_text())
         else:
             self.state = {"target": target, "language": self.language, "origin": project.targets[target].get("origin", ""),
-                          "stage": "scout", "outcome": None, "proof_gate": proof, "style": style, "limits": {"rewrite": rewrites, "proof": proofs}, "attempts": []}  # fmt: skip
+                          "stage": "scout", "outcome": None, "proof_gate": proof, "every_front": every_front, "style": style, "limits": {"rewrite": rewrites, "proof": proofs}, "attempts": []}  # fmt: skip
             self.save()
 
     def save(self) -> None:
@@ -145,17 +146,21 @@ class Job:
             steps.append({"stage": check.stage, "ok": check.ok, "message": check.message, "data": check.data})
             return check.ok
 
+        strict = self.state.get("every_front", False)
         hands_off = checks.readers(self.project, self.target)
         check, new_file = checks.form(self.project, self.target, text) if hands_off.ok else (hands_off, None)
         if add(check) and new_file is not None:
             with self.project.runner(self.target, self.work) as runner:
                 cases = self.golden(runner)
-                passed = add(checks.tests(runner, new_file, cases)) and add(checks.own_tests(self.project, self.target, new_file)) and add(checks.timing(runner, self.bench(runner)))
+                passed = add(checks.tests(runner, new_file, cases)) and add(checks.own_tests(self.project, self.target, new_file)) and add(checks.timing(runner, self.bench(runner), *([1 + fronts.TOLERANCE] if strict else [])))
+                if passed and strict:
+                    passed = add(checks.every_front(self.project, self.target, self.work, new_file, text))
                 if passed and self.state["proof_gate"]:
                     add(checks.translation(runner, self.target, new_file, cases, self.lean_folder(number)))
         last = steps[-1]
         timing = next((s["data"] for s in steps if s["stage"] == "timing"), None)
-        return {"ok": last["ok"], "stage": last["stage"], "message": last["message"], "timing": timing}
+        measured = next((s["data"] for s in steps if s["stage"] == "fronts"), None)
+        return {"ok": last["ok"], "stage": last["stage"], "message": last["message"], "timing": timing, **({"fronts": measured} if strict else {})}
 
     def judge_proof(self, text: str) -> dict[str, Any]:
         self.restore_statement()

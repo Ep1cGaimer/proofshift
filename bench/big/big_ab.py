@@ -3,6 +3,7 @@
     big_ab.py setup REPO                       time every chosen function; the first side's queue
     big_ab.py desk REPO SIDE FOLDER [T...]     a folder with a `crew` command for whoever plays the model
     big_ab.py fork REPO                        the second side: the same accepted rewrites, now to be proven
+    big_ab.py again REPO                       kept changes whose proof no longer passes since the checker was corrected, to be proven once more
     big_ab.py judge REPO                       the hidden judge, on every change either side kept
     big_ab.py tree REPO                        write the second side's tree from the proven changes
 """
@@ -49,7 +50,7 @@ def tree(which: str, side: str) -> Path:
 def open_repo(which: str, side: str) -> Repo:
     """`tests` works in its growing tree. `proof` proves against the code as it was, and tries tests in a spare copy."""
     repo = OPEN[which](tree(which, "tests" if side == "tests" else "start"))
-    if side == "proof":
+    if side in ("proof", "again"):
         repo.test_tree = tree(which, "spare")
     else:
         repo.typed_by = OPEN[which](tree(which, "start"))
@@ -61,7 +62,7 @@ def open_repo(which: str, side: str) -> Repo:
 
 
 def job(repo: Repo, which: str, side: str, target: str) -> Job:
-    return Job(repo, RUNS / which / side, target, proof=side == "proof", rewrites=REWRITES, proofs=PROOFS, style="rewrite_plain")
+    return Job(repo, RUNS / which / side, target, proof=side != "tests", rewrites=REWRITES, proofs=PROOFS, style="rewrite_plain")
 
 
 def setup(which: str) -> None:
@@ -77,7 +78,7 @@ def desk(which: str, side: str, folder: Path, targets: list[str]) -> None:
     (folder / "crew").write_text(DESK.format(help=usage, python=sys.executable, script=HERE / "big_ab.py", repo=which, side=side))
     (folder / "crew").chmod(0o755)
     names = {"repo": {"sympy": "SymPy", "pytorch": "PyTorch"}[which], "count": len(rows(which)), "desk": folder.resolve(), "tries": REWRITES, "proofs": PROOFS, "tree": tree(which, "tests"), "python": f"PYTHONPATH={tree(which, 'tests')} {PYTHON}"}
-    (folder / "task.md").write_text((HERE / "prompts" / ("rewriter.md" if side == "tests" else "prover.md")).read_text().format(**names) + ((HERE / "prompts" / "supported.md").read_text() if side == "proof" else ""))
+    (folder / "task.md").write_text((HERE / "prompts" / ("rewriter.md" if side == "tests" else "prover.md")).read_text().format(**names) + ((HERE / "prompts" / "supported.md").read_text() if side != "tests" else "") + ((HERE / "prompts" / "again.md").read_text() if side == "again" else ""))
     if targets:
         (folder / "functions.txt").write_text("\n".join(targets) + "\n")
 
@@ -129,7 +130,7 @@ def crew(which: str, side: str, command: str, *args: str) -> None:
             s = states.get(n)
             if s:
                 used = {k: sum(a["kind"] == k for a in s["attempts"]) for k in ("rewrite", "proof")}
-                print(f"{n}: {s['stage']}{', ' + s['outcome'] if s['outcome'] else ''}; {s['limits']['rewrite'] - used['rewrite']} rewrites" + (f", {s['limits']['proof'] - used['proof']} proofs left" if side == "proof" else " left"))
+                print(f"{n}: {s['stage']}{', ' + s['outcome'] if s['outcome'] else ''}; {s['limits']['rewrite'] - used['rewrite']} rewrites" + (f", {s['limits']['proof'] - used['proof']} proofs left" if side != "tests" else " left"))
         return
     one = job(repo, which, side, args[0])
     if command == "show":
@@ -167,6 +168,27 @@ def fork(which: str) -> None:
         if state["outcome"] == "accepted without proof":
             enter_proof(repo, one, state["rewrite"])
         print(row["name"], one.state["stage"], one.state["outcome"], one.state["attempts"][-1]["message"][:160].replace("\n", " ") if one.state["attempts"] else "", flush=True)
+
+
+def again(which: str) -> None:
+    """The model of `xs[i] = v` was corrected after the run. The runs stay as they were. A change whose old proof fails the corrected
+    statement gets a new folder on the side `again`: the same rewrite, the old proof with its new error, and a fresh set of proof tries."""
+    repo = open_repo(which, "again")
+    for row in rows(which):
+        source, goal = (RUNS / which / side / "functions" / row["name"] for side in ("proof", "again"))
+        state = json.loads((source / "state.json").read_text()) if source.exists() else {}
+        if state.get("outcome") != "proven" or goal.exists():
+            continue
+        last = state["attempts"][-1]
+        one = Job(repo, Path(os.environ.get("TMPDIR", "/tmp")) / "again" / which, row["name"], proof=True, rewrites=REWRITES, proofs=PROOFS, style="rewrite_plain")
+        enter = {"file": "01-rewrite.py", "number": 1, "kind": "rewrite", "by": "as in the run", "ok": True, "stage": "translation", "message": "", "timing": state["attempts"][state["rewrite"] - 1]["timing"]}
+        (one.folder / "01-rewrite.py").write_text((source / state["attempts"][state["rewrite"] - 1]["file"]).read_text())
+        one.state |= {"stage": "prove", "outcome": None, "attempts": [enter], "rewrite": 1}
+        one.save()
+        verdict = one.submit("proof", (source / last["file"]).read_text(), by="the proof of the run")
+        print(row["name"], "still proven" if verdict["ok"] else "to be proven again", flush=True)
+        if not verdict["ok"]:
+            shutil.copytree(one.folder, goal)
 
 
 def enter_proof(repo: Repo, one: Job, number: int) -> None:
@@ -243,4 +265,4 @@ if __name__ == "__main__":
     elif what == "crew":
         crew(which_, *rest)
     else:
-        {"setup": setup, "fork": fork, "judge": judge, "tree": write_tree}[what](which_)
+        {"setup": setup, "fork": fork, "again": again, "judge": judge, "tree": write_tree}[what](which_)

@@ -1,0 +1,67 @@
+{
+ "target": "gf_from_dict",
+ "language": "python",
+ "origin": "sympy.polys.galoistools",
+ "stage": "done",
+ "outcome": "proven",
+ "proof_gate": true,
+ "style": "rewrite_plain",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [
+  {
+   "file": "01-rewrite.py",
+   "number": 1,
+   "kind": "rewrite",
+   "by": "as in the run",
+   "ok": true,
+   "stage": "translation",
+   "message": "",
+   "timing": {
+    "old_ms": 0.02266,
+    "new_ms": 0.01495,
+    "speedup": 1.49,
+    "low": 1.409,
+    "high": 1.626,
+    "rounds": 21,
+    "faster": true
+   }
+  },
+  {
+   "number": 2,
+   "kind": "proof",
+   "by": "the proof of the run",
+   "answer_seconds": null,
+   "file": "02-proof.lean",
+   "at": "2026-12-22T15:12:08+00:00",
+   "ok": false,
+   "stage": "proof",
+   "message": "Proof.lean:173:29: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  List.foldlM\n    (fun h k =>\n      if 0 \u2264 k then\n        pyModify h (n - k) fun x => do\n          let a \u2190 dictGet f k\n          pyMod a p\n      else Except.ok h)\n    (List.map (fun x => 0) (List.range (n + 1).toNat)) (List.map Prod.fst f)\nin the target expression\n  (do\n      let st'4 \u2190\n        List.foldlM\n            (fun st'3 k =>\n              if 0 \u2264 k then do\n                let u'5 \u2190 dictGet f k\n                let u'6 \u2190 pyMod u'5 p\n                pyModify st'3 (n - k) fun cell'2 => Except.ok u'6\n              else Except.ok st'3)\n            (List.map (fun x => 0) (List.range (n + 1).toNat)) (List.map Prod.fst f)\n      let u'9 \u2190 pyGet st'4 0\n      if \u00acu'9 = 0 then Except.ok st'4 else Shared.gf_strip E st'4) =\n    do\n    let st'4 \u2190\n      List.foldlM\n          (fun st'3 k => do\n            let u'5 \u2190 pyMod ((dictGet? f k).getD 0) p\n            Except.ok (st'3 ++ [u'5]))\n          [] (List.map (fun k => n - \u2191k) (List.range (n + 1).toNat))\n    let u'2 \u2190 List.mapM (fun a => pyMod a p) st'4\n    Shared.gf_strip E u'2\n\ncase neg\nF : Type\ninst\u271d : Flt F\nE : Ext F\nf : Dict Int Int\np : Int\nK : Unit\nn : Int\nhn : pyMaxInts (List.map Prod.fst f) = Except.ok n\nhmax : \u2200 (x : Int), x \u2208 List.map Prod.fst f \u2192 x \u2264 n\nhr : pyRangeStep n (-1) (-1) = Except.ok (List.map (fun k => n - \u2191k) (List.range (n + 1).toNat))\nhneg : \u00acn < 0\nM : Nat\nhM : (n + 1).toNat = M + 1\nhp : \u00acp = 0\nh1 :\n  List.foldlM\n      (fun h k =>\n        if 0 \u2264 k then\n          pyModify h (n - k) fun x => do\n            let a \u2190 dictGet f k\n            pyMod a p\n        else Except.ok h)\n      (List.map (fun x => 0) (List.range (n + 1).toNat)) (List.map Prod.fst f) =\n    Except.ok\n      (List.map (fun j => if n - \u2191j \u2208 List.map Prod.fst f then ((dictGet? f (n - \u2191j)).getD 0).fmod p else 0)\n        (List.range (n + 1).toNat))\nhz : pyMod 0 p = Except.ok 0\nhrep : List.replicate (n + 1).toNat 0 = List.map (fun x => 0) (List.range (n + 1).toNat)\n\u22a2 (do\n      let st'4 \u2190\n        List.foldlM\n            (fun st'3 k =>\n              if 0 \u2264 k then do\n                let u'5 \u2190 dictGet f k\n                let u'6 \u2190 pyMod u'5 p\n                pyModify st'3 (n - k) fun cell'2 => Except.ok u'6\n              else Except.ok st'3)\n            (List.map (fun x => 0) (List.range (n + 1).toNat)) (List.map Prod.fst f)\n      let u'9 \u2190 pyGet st'4 0\n      if \u00acu'9 = 0 then Except.ok st'4 else Shared.gf_strip E st'4) =\n    do\n    let st'4 \u2190\n      List.foldlM\n          (fun st'3 k => do\n            let u'5 \u2190 pyMod ((dictGet? f k).getD 0) p\n            Except.ok (st'3 ++ [u'5]))\n          [] (List.map (fun k => n - \u2191k) (List.range (n + 1).toNat))\n    let u'2 \u2190 List.mapM (fun a => pyMod a p) st'4\n    Shared.gf_strip E u'2",
+   "axioms": [],
+   "second_kernel": false,
+   "check_seconds": 2.32
+  },
+  {
+   "number": 3,
+   "kind": "proof",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "03-proof.lean",
+   "at": "2026-12-22T15:17:13+00:00",
+   "ok": true,
+   "stage": "proven",
+   "message": "",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "second_kernel": true,
+   "check_seconds": 2.42
+  }
+ ],
+ "rewrite": 1,
+ "why": ""
+}

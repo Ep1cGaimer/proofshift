@@ -15,6 +15,7 @@ import signal
 import sys
 import tempfile
 import time
+import tracemalloc
 import types
 from pathlib import Path
 from typing import Any
@@ -93,6 +94,9 @@ class Slot:
     def build(self, name: str, fields: dict[str, Any]) -> Any:
         return self.find(name)(**fields)
 
+    def ready(self, wire: list[Any], domain: str | None) -> list[Any]:
+        return self.args(wire)
+
     def args(self, wire: list[Any]) -> list[Any]:
         return [decode(v, t, self.structs, self.build) for v, t in zip(wire, self.types, strict=True)]
 
@@ -139,6 +143,7 @@ class RepoSlot(Slot):
             file.write(request["text"])
         atexit.register(Path(file.name).unlink, missing_ok=True)
         exec(compile(request["text"], file.name, "exec"), fresh.__dict__)  # noqa: S102 - the code under test
+        self.fresh = fresh
         self.structs = request["structs"]
         self.types = request["types"]
         self.ret = request["ret"]
@@ -159,6 +164,20 @@ class RepoSlot(Slot):
             return {"crash": f"no answer after {self.limit} s"}
         finally:
             signal.setitimer(signal.ITIMER_REAL, 0)
+
+    def ready(self, wire: list[Any], domain: str | None) -> list[Any]:
+        """Arguments for a measurement. Warnings go nowhere then. In another domain than ZZ, the numbers inside the lists are of that domain."""
+        for name in self.says:
+            setattr(self.fresh, name, lambda *_, **__: None)
+        args = self.args(wire)
+        if domain is None:
+            return args
+        other = getattr(importlib.import_module("sympy.polys.domains"), domain)
+
+        def turn(value: Any) -> Any:
+            return [other(v) if type(v) is int else turn(v) for v in value] if isinstance(value, list) else tuple(map(turn, value)) if isinstance(value, tuple) else value
+
+        return [other if t == "ZZ" else turn(a) for a, t in zip(args, self.types, strict=True)]
 
     def build(self, name: str, fields: dict[str, Any]) -> Any:
         if name == "ZZ":
@@ -210,9 +229,61 @@ class Oracle:
         }[name]
 
 
-def bench(old: Slot, new: Slot, cases: list[list[Any]], rounds: int, floor_ms: float) -> list[list[int]]:
-    """Time both versions in turn. Each round gives [old, new] in nanoseconds for the same work."""
-    work = [(slot.function, [slot.args(c) for c in cases]) for slot in (old, new)]
+def trial(slot: Slot, cases: list[list[Any]], seconds: float, domain: str | None) -> list[bool]:
+    """On which inputs the function gives a value in time."""
+    signal.signal(signal.SIGALRM, too_long)
+    out = []
+    for case in cases:
+        signal.setitimer(signal.ITIMER_REAL, seconds)
+        try:
+            slot.function(*slot.ready(case, domain))
+            out.append(True)
+        except (Exception, TooLong):
+            out.append(False)
+        finally:
+            signal.setitimer(signal.ITIMER_REAL, 0)
+    return out
+
+
+def memory(old: Slot, again: Slot, new: Slot, cases: list[Any]) -> dict[str, Any]:
+    """The peak of every call, and what is still allocated after all calls. `again` is a fresh copy of the original."""
+
+    def in_use() -> int:
+        gc.collect()
+        return tracemalloc.get_traced_memory()[0]
+
+    def grow(slot: Slot) -> int:
+        """What the first calls leave behind, such as a cache."""
+        prepared = [slot.ready(c, d) for c, d in cases]
+        before = in_use()
+        for args in prepared:
+            slot.function(*args)
+        return in_use() - before
+
+    def peak(slot: Slot, args: list[Any]) -> int:
+        found = []
+        slot.function(*args)
+        for _ in range(3):
+            before = in_use()
+            tracemalloc.reset_peak()
+            result = slot.function(*args)
+            found.append(tracemalloc.get_traced_memory()[1] - before)
+            del result
+        return min(found)
+
+    for case, domain in cases * 2:  # fill the caches that belong to the rest of the code
+        old.function(*old.ready(case, domain))
+    tracemalloc.start()
+    try:
+        lasting = [grow(again), grow(new)]
+        return {"lasting": lasting, "peaks": [[peak(slot, slot.ready(c, d)) for slot in (old, new)] for c, d in cases]}
+    finally:
+        tracemalloc.stop()
+
+
+def bench(old: Slot, new: Slot, cases: list[list[Any]], rounds: int, floor_ms: float, fine: int = 1, domain: str | None = None) -> list[list[int]]:
+    """Time both versions in turn. Each round gives [old, new] for the same work, in nanoseconds divided by `fine`."""
+    work = [(slot.function, [slot.ready(c, domain) if fine > 1 else slot.args(c) for c in cases]) for slot in (old, new)]
 
     def once(index: int, repeat: int) -> int:
         function, prepared = work[index]
@@ -225,7 +296,7 @@ def bench(old: Slot, new: Slot, cases: list[list[Any]], rounds: int, floor_ms: f
     once(0, 1), once(1, 1)
     slowest = max(once(0, 1), once(1, 1), 1)
     repeat = max(1, int(floor_ms * 1e6 / slowest) + 1)
-    samples = []
+    samples: list[list[int]] = []
     gc.collect()
     gc.disable()
     try:
@@ -233,9 +304,10 @@ def bench(old: Slot, new: Slot, cases: list[list[Any]], rounds: int, floor_ms: f
             order = (0, 1) if number % 2 == 0 else (1, 0)
             taken = [0, 0]
             for index in order:
-                taken[index] = once(index, repeat) // repeat
+                taken[index] = once(index, repeat) * fine // repeat
             samples.append(taken)
-            gc.collect()
+            if fine == 1 or number % 20 == 19:
+                gc.collect()
     finally:
         gc.enable()
     return samples
@@ -267,8 +339,12 @@ def main() -> None:
             elif kind == "ask":
                 assert oracle is not None
                 answer = oracle.ask(request["name"], request["args"])
+            elif kind == "trial":
+                answer = trial(slots["old"], request["cases"], request["seconds"], request["domain"])
+            elif kind == "memory":
+                answer = memory(slots["old"], slots["again"], slots["new"], request["cases"])
             else:
-                answer = bench(slots["old"], slots["new"], request["cases"], request["rounds"], request["floor_ms"])
+                answer = bench(slots["old"], slots["new"], request["cases"], request["rounds"], request["floor_ms"], request.get("fine", 1), request.get("domain"))
             reply = {"answer": answer}
         except Exception as error:
             reply = {"error": f"{type(error).__name__}: {error}"[:600]}

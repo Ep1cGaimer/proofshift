@@ -1,0 +1,67 @@
+{
+ "target": "_gf_pow_pnm1d2",
+ "language": "python",
+ "origin": "sympy.polys.galoistools",
+ "stage": "done",
+ "outcome": "proven",
+ "proof_gate": true,
+ "style": "rewrite_plain",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [
+  {
+   "file": "01-rewrite.py",
+   "number": 1,
+   "kind": "rewrite",
+   "by": "as in the run",
+   "ok": true,
+   "stage": "translation",
+   "message": "",
+   "timing": {
+    "old_ms": 3.38145,
+    "new_ms": 2.58959,
+    "speedup": 1.175,
+    "low": 1.157,
+    "high": 1.237,
+    "rounds": 21,
+    "faster": true
+   }
+  },
+  {
+   "number": 2,
+   "kind": "proof",
+   "by": "the proof of the run",
+   "answer_seconds": null,
+   "file": "02-proof.lean",
+   "at": "2026-12-22T15:01:08+00:00",
+   "ok": false,
+   "stage": "proof",
+   "message": "Proof.lean:955:2: error: Type mismatch\n  congrArg\n    (fun r => do\n      let c \u2190 r\n      pyModify h i fun x => pyMod c p)\n    key\nhas type\n  (do\n      let c \u2190\n        List.foldlM\n            (fun c j => do\n              let u \u2190 pyGet f j\n              let v \u2190 pyGet g (i - j)\n              Except.ok (c + u * v))\n            0 (pyRange (max 0 (i - (len g - 1))) (min i (len f - 1) + 1))\n      pyModify h i fun x => pyMod c p) =\n    do\n    let c \u2190 Except.ok (C f g i)\n    pyModify h i fun x => pyMod c p\nbut is expected to have type\n  (do\n      let st'4 \u2190\n        List.foldlM\n            (fun st'3 j => do\n              let u'5 \u2190 pyGet f j\n              let u'6 \u2190 pyGet g (i - j)\n              Except.ok (st'3 + u'5 * u'6))\n            0 (pyRange (max 0 (i - (len g - 1))) (min i (len f - 1) + 1))\n      let u'7 \u2190 pyMod st'4 p\n      pyModify h i fun cell'2 => Except.ok u'7) =\n    pyModify h i fun x => pyMod (C f g i) p\nProof.lean:1288:20: error: Application type mismatch: The argument\n  key\nhas type\n  (do\n      let h \u2190 List.foldlM (odStep g (len f - 1) (len g - 1) inv p) f (pyRange 0 (len f - 1 + 1))\n      let R \u2190 Shared.gf_strip E (pySlice h (some (len f - len g + 1)) none)\n      Except.ok (pySlice h none (some (len f - len g + 1)), R)) =\n    do\n    let st \u2190 List.foldlM (elStep (pySlice g (some 1) none) inv p) (f, 0) (pyRange 0 (len f - len g + 1))\n    let r \u2190 List.mapM (fun a => pyMod a p) (pySlice st.fst (some (len f - len g + 1)) none)\n    let R \u2190 Shared.gf_strip E r\n    Except.ok (pySlice st.fst none (some (len f - len g + 1)), R)\nbut is expected to have type\n  (do\n      let st'5 \u2190\n        List.foldlM\n            (fun st'4 i => do\n              let u'6 \u2190 pyGet st'4 i\n              let st'8 \u2190\n                List.foldlM\n                    (fun st'7 j => do\n                      let u'9 \u2190 pyGet st'4 (i + j - (len g - 1))\n                      let u'10 \u2190 pyGet g (len g - 1 - j)\n                      Except.ok (st'7 - u'9 * u'10))\n                    u'6 (pyRange (max 0 (len g - 1 - i)) (min (len f - 1 - i) (len g - 1 - 1) + 1))\n              let u'12 \u2190 pyMod (if i \u2264 len f - 1 - (len g - 1) then st'8 * inv else st'8) p\n              pyModify st'4 i fun cell'3 => Except.ok u'12)\n            f (pyRange 0 (len f - 1 + 1))\n      let u'14 \u2190 Shared.gf_strip E (pySlice st'5 (some (len f - len g + 1)) none)\n      Except.ok (pySlice st'5 none (some (len f - len g + 1)), u'14)) =\n    ?m.222\nin the application\n  Eq.trans key\nProof.lean:1335:4: error: Type mismatch\n  sq_pass f i h0 (Decidable.byContradiction fun a => gf_sqr_dense_eq._proof_1_4 f i h1 a)\n    (fun c => pyModify h i fun x => pyMod c p)\n    (fun c j => do\n      let u \u2190 pyGet f j\n      let v \u2190 pyGet f (i - j)\n      Except.ok (c + u * v))\n    fun c j => rfl\nhas type\n  (do\n      let q \u2190 pyFloorDiv (min i (len f - 1) - max 0 (i - (len f - 1)) + 1) 2\n      let c \u2190\n        List.foldlM\n            (fun c j => do\n              let u \u2190 pyGet f j\n              let v \u2190 pyGet f (i - j)\n              Except.ok (c + u * v))\n            0 (pyRange (max 0 (i - (len f - 1))) (max 0 (i - (len f - 1)) + q - 1 + 1))\n      let c \u2190\n        if \u00ac(min i (len f - 1) - max 0 (i - (len f - 1)) + 1).fmod 2 = 0 then do\n            let e \u2190 pyGet f (max 0 (i - (len f - 1)) + q - 1 + 1)\n            Except.ok (c + c + e ^ Int.toNat 2)\n          else Except.ok (c + c)\n      pyModify h i fun x => pyMod c p) =\n    pyModify h i fun x => pyMod (C f f i) p\nbut is expected to have type\n  (do\n      let u'3 \u2190 pyFloorDiv (min i (len f - 1) - max 0 (i - (len f - 1)) + 1) 2\n      let st'5 \u2190\n        List.foldlM\n            (fun st'4 j => do\n              let u'6 \u2190 pyGet f j\n              let u'7 \u2190 pyGet f (i - j)\n              Except.ok (st'4 + u'6 * u'7))\n            0 (pyRange (max 0 (i - (len f - 1))) (max 0 (i - (len f - 1)) + u'3 - 1 + 1))\n      let st'9 \u2190\n        if \u00ac(min i (len f - 1) - max 0 (i - (len f - 1)) + 1).fmod 2 = 0 then do\n            let u'8 \u2190 pyGet f (max 0 (i - (len f - 1)) + u'3 - 1 + 1)\n            Except.ok (st'5 + st'5 + u'8 ^ Int.toNat 2)\n          else Except.ok (st'5 + st'5)\n      let u'10 \u2190 pyMod st'9 p\n      pyModify h i fun cell'2 => Except.ok u'10) =\n    pyModify h i fun x => pyMod (C f f i) p",
+   "axioms": [],
+   "second_kernel": false,
+   "check_seconds": 127.26
+  },
+  {
+   "number": 3,
+   "kind": "proof",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "03-proof.lean",
+   "at": "2026-12-22T15:19:18+00:00",
+   "ok": true,
+   "stage": "proven",
+   "message": "",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "second_kernel": true,
+   "check_seconds": 6.84
+  }
+ ],
+ "rewrite": 1,
+ "why": ""
+}

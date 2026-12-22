@@ -1,0 +1,67 @@
+{
+ "target": "gf_div",
+ "language": "python",
+ "origin": "sympy.polys.galoistools",
+ "stage": "done",
+ "outcome": "proven",
+ "proof_gate": true,
+ "style": "rewrite_plain",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [
+  {
+   "file": "01-rewrite.py",
+   "number": 1,
+   "kind": "rewrite",
+   "by": "as in the run",
+   "ok": true,
+   "stage": "translation",
+   "message": "",
+   "timing": {
+    "old_ms": 0.10041,
+    "new_ms": 0.07888,
+    "speedup": 1.275,
+    "low": 1.264,
+    "high": 1.28,
+    "rounds": 21,
+    "faster": true
+   }
+  },
+  {
+   "number": 2,
+   "kind": "proof",
+   "by": "the proof of the run",
+   "answer_seconds": null,
+   "file": "02-proof.lean",
+   "at": "2026-12-22T14:57:04+00:00",
+   "ok": false,
+   "stage": "proof",
+   "message": "Proof.lean:125:4: error: 'change' tactic failed, pattern\n  (List.foldlM (bN1 g (len g - 1) inv p) f (pyRange 0 (len f - 1 - (len g - 1) + 1)) >>= fun h =>\n      List.foldlM (bN2 g (len f - 1 - (len g - 1)) (len g - 1) p) h\n          (pyRange (len f - 1 - (len g - 1) + 1) (len f - 1 + 1)) >>=\n        ?m.216 h) =\n    List.foldlM (bO g (len f - 1) (len g - 1) inv p) f (pyRange 0 (len f - 1 + 1)) >>= ?m.252\nis not definitionally equal to target\n  (do\n      let st'5 \u2190\n        List.foldlM\n            (fun st'4 i => do\n              let u'6 \u2190 pyGet st'4 i\n              let st'8 \u2190\n                List.foldlM\n                    (fun st'7 j => do\n                      let u'9 \u2190 pyGet st'4 j\n                      let u'10 \u2190 pyGet g (i - j)\n                      Except.ok (st'7 - u'9 * u'10))\n                    u'6 (pyRange (if len g - 1 < i then i - (len g - 1) else 0) i)\n              let u'11 \u2190 pyMod (st'8 * inv) p\n              pyModify st'4 i fun cell'2 => Except.ok u'11)\n            f (pyRange 0 (len f - 1 - (len g - 1) + 1))\n      let st'14 \u2190\n        List.foldlM\n            (fun st'13 i => do\n              let u'15 \u2190 pyGet st'13 i\n              let st'17 \u2190\n                List.foldlM\n                    (fun st'16 j => do\n                      let u'18 \u2190 pyGet st'13 j\n                      let u'19 \u2190 pyGet g (i - j)\n                      Except.ok (st'16 - u'18 * u'19))\n                    u'15 (pyRange (if len g - 1 < i then i - (len g - 1) else 0) (len f - 1 - (len g - 1) + 1))\n              let u'20 \u2190 pyMod st'17 p\n              pyModify st'13 i fun cell'4 => Except.ok u'20)\n            st'5 (pyRange (len f - 1 - (len g - 1) + 1) (len f - 1 + 1))\n      let u'22 \u2190 Shared.gf_strip E (pySlice st'14 (some (len f - 1 - (len g - 1) + 1)) none)\n      Except.ok (pySlice st'14 none (some (len f - 1 - (len g - 1) + 1)), u'22)) =\n    do\n    let st'14 \u2190\n      List.foldlM\n          (fun st'4 i => do\n            let u'6 \u2190 pyGet st'4 i\n            let st'8 \u2190\n              List.foldlM\n                  (fun st'7 j => do\n                    let u'9 \u2190 pyGet st'4 (i + j - (len g - 1))\n                    let u'10 \u2190 pyGet g (len g - 1 - j)\n                    Except.ok (st'7 - u'9 * u'10))\n                  u'6 (pyRange (max 0 (len g - 1 - i)) (min (len f - 1 - i) (len g - 1 - 1) + 1))\n            let u'12 \u2190 pyMod (if i \u2264 len f - 1 - (len g - 1) then st'8 * inv else st'8) p\n            pyModify st'4 i fun cell'3 => Except.ok u'12)\n          f (pyRange 0 (len f - 1 + 1))\n    let u'22 \u2190 Shared.gf_strip E (pySlice st'14 (some (len f - 1 - (len g - 1) + 1)) none)\n    Except.ok (pySlice st'14 none (some (len f - 1 - (len g - 1) + 1)), u'22)",
+   "axioms": [],
+   "second_kernel": false,
+   "check_seconds": 5.78
+  },
+  {
+   "number": 3,
+   "kind": "proof",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "03-proof.lean",
+   "at": "2026-12-22T15:17:54+00:00",
+   "ok": true,
+   "stage": "proven",
+   "message": "",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "second_kernel": true,
+   "check_seconds": 1.46
+  }
+ ],
+ "rewrite": 1,
+ "why": ""
+}
