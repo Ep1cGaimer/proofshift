@@ -1,0 +1,2 @@
+{"name": "java-samples", "about": "One small method for each part of Java that the adapter supports", "cases": "cases.py",
+ "languages": {"java": {"root": ".", "files": ["Samples.java"]}}, "targets": []}

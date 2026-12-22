@@ -9,7 +9,7 @@ from __future__ import annotations
 import json
 from typing import Any
 
-from .ir import OPS, Expr, Stmt, Type, Unsupported, is_partial, partial_functions, walk, walk_body
+from .ir import MACHINE, OPS, Expr, Stmt, Type, Unsupported, is_partial, partial_functions, walk, walk_body
 
 # Every word Lean 4.37.1 treats as a token, read from its own parser, plus names the generator uses.
 KEYWORDS = set(
@@ -60,8 +60,15 @@ SIMPLE_OPS = {
     "dictget?": "(NL.dictGet? {0} {1})", "dictget": "NL.dictGet {0} {1}", "dicthas": "(NL.dictHas {0} {1})",
     "dictset": "(NL.dictSet {0} {1} {2})", "dictsetdefault": "(NL.dictSetDefault {0} {1} {2})",
     "dictitems": "{0}", "dictkeys": "(List.map Prod.fst {0})", "dictvalues": "(List.map Prod.snd {0})", "dictlen": "(NL.len {0})",
+    "madd": "({0} + {1})", "msub": "({0} - {1})", "mmul": "({0} * {1})", "mneg": "(-{0})",
+    "mand": "({0} &&& {1})", "mor": "({0} ||| {1})", "mxor": "({0} ^^^ {1})", "mnot": "(~~~{0})", "mmax": "(max {0} {1})", "mmin": "(min {0} {1})",
+    "mshl": "({0} <<< {1})", "mshr": "({0} >>> {1})", "mushr": "(NL.jUShr {bits} {0} {1})",
+    "cadd": "NL.cAdd {0} {1}", "csub": "NL.cSub {0} {1}", "cmul": "NL.cMul {0} {1}", "cneg": "NL.cNeg {0}",
+    "cdiv": "NL.cDiv {0} {1}", "crem": "NL.cRem {0} {1}", "cshl": "NL.cShl {bits} {0} {1}", "cshr": "NL.cShr {bits} {0} {1}",
+    "jdiv": "NL.jDiv {0} {1}", "jrem": "NL.jRem {0} {1}", "mrange": "(NL.mRange {0} {1})", "mrangedown": "(NL.mRangeDown {0} {1})",
+    "msorted": "(NL.mSorted {0})", "csortf": "NL.cSortF {0}", "filled": "NL.filled {0} {1}",
 }  # fmt: skip
-PROPS = {"ieq": "{0} = {1}", "ilt": "{0} < {1}", "ile": "{0} ≤ {1}", "seq": "{0} = {1}"}
+PROPS = {"meq": "{0} = {1}", "mlt": "{0} < {1}", "mle": "{0} ≤ {1}", "ieq": "{0} = {1}", "ilt": "{0} < {1}", "ile": "{0} ≤ {1}", "seq": "{0} = {1}"}
 
 
 def ident(name: str) -> str:
@@ -71,7 +78,7 @@ def ident(name: str) -> str:
 
 def lean_type(t: Type) -> str:
     if isinstance(t, str):
-        return {"int": "Int", "float": "F", "bool": "Bool", "str": "String"}[t]
+        return {"int": "Int", "float": "F", "bool": "Bool", "str": "String", "i32": "Int32", "i64": "Int64", "u32": "UInt32", "u64": "UInt64"}[t]
     if t[0] == "rec":
         return f"({ident(t[1])} F)"
     if t[0] == "tuple":
@@ -292,7 +299,7 @@ class FunctionEmitter:
             return "true" if v else "false"
         if e["t"] == "str":
             return lean_string(v)
-        return f"({v} : Int)"
+        return f"({v} : {lean_type(e['t'])})"
 
     def k_none(self, e: Expr, binds: list[str]) -> str:
         return f"(none : {lean_type(e['t'])})"
@@ -333,8 +340,24 @@ class FunctionEmitter:
             return f"(decide ({self.prop(e, binds)}))"
         if name == "not" or name in PROPS:
             return f"(decide ({self.prop(e, binds)}))"
-        text = SIMPLE_OPS[name].format(*(self.term(a, binds) for a in e["as"]))
+        bits = MACHINE.get(e["t"], (0,))[0] if isinstance(e["t"], str) else 0
+        text = SIMPLE_OPS[name].format(*(self.term(a, binds) for a in e["as"]), bits=bits)
         return self.bind(text, binds) if OPS[name][2] else text
+
+    def k_conv(self, e: Expr, binds: list[str]) -> str:
+        value = self.term(e["e"], binds)
+        if e["t"] == "int":
+            return f"(NL.Machine.toInt {value})"
+        return f"({'NL.Machine.ofInt' if e['e']['t'] == 'int' else 'NL.conv'} {value} : {lean_type(e['t'])})"
+
+    def k_fail(self, e: Expr, binds: list[str]) -> str:
+        return self.bind(f"(.error .{e['kind']} : NL.Res {lean_type(e['t'])})", binds)
+
+    def k_idx(self, e: Expr, binds: list[str]) -> str:
+        return self.bind(f"NL.idx .{e['kind']} {self.term(e['e'], binds)} {self.term(e['i'], binds)}", binds)
+
+    def k_idxmodify(self, e: Expr, binds: list[str]) -> str:
+        return self.change(f"NL.idxModify .{e['kind']}", e, binds)
 
     def k_ext(self, e: Expr, binds: list[str]) -> str:
         text = f"E.{ident(e['n'])} " + " ".join(self.term(a, binds) for a in e["as"])
@@ -368,7 +391,9 @@ class FunctionEmitter:
     def choice(self, head: str, arms: list[tuple[str, Expr]], binds: list[str], t: Type) -> str:
         sides = [(label, *self.scoped(e)) for label, e in arms]
         if any(partial for _, partial, _ in sides):
-            body = " ".join(f"{label} {text if partial else f'pure {text}'}" for label, partial, text in sides)
+            # The arms of a match must start in one column, and an arm that can fail takes several lines.
+            between = "\n  " if head.startswith("match") else " "
+            body = between.lstrip(" ") + between.join(f"{label} {text if partial else f'pure {text}'}" for label, partial, text in sides)
             return self.bind(f"({head} {body} : NL.Res {lean_type(t)})", binds)
         return f"({head} {' '.join(f'{label} {text}' for label, _, text in sides)})"
 
@@ -380,6 +405,8 @@ class FunctionEmitter:
             partial, fallback = self.scoped(e["none"])
             if not partial:
                 return f"(({self.term(e['e'], binds)}).getD {fallback})"
+            if e["none"]["k"] == "fail":
+                return self.bind(f"NL.need .{e['none']['kind']} {self.term(e['e'], binds)}", binds)
         head = f"match {self.term(e['e'], binds)} with"
         return self.choice(head, [(f"| some {ident(e['v'])} =>", e["some"]), ("| none =>", e["none"])], binds, e["t"])
 
@@ -487,6 +514,32 @@ def used_structs(modules: list[dict[str, Any]]) -> dict[str, list[list[Any]]]:
     return {n: structs[n] for n in structs if n in keep}
 
 
+# The longest list a program can hold.
+LONGEST = {"java": 2147483647, "cpp": 9223372036854775807}
+
+
+def fits(t: Type, name: str, longest: int, structs: dict[str, list[list[Any]]], depth: int = 0) -> str | None:
+    """A proposition that every list inside a value is short enough to exist, or None when it holds no list."""
+    if isinstance(t, str):
+        return None
+    if t[0] == "list":
+        item = f"x'{depth}"
+        inner = fits(t[1], item, longest, structs, depth + 1)
+        return f"(NL.len {name} ≤ {longest}" + (f" ∧ ∀ {item} ∈ {name}, {inner})" if inner else ")")
+    if t[0] == "opt":
+        item = f"x'{depth}"
+        inner = fits(t[1], item, longest, structs, depth + 1)
+        return f"(∀ {item}, {name} = some {item} → {inner})" if inner else None
+    if t[0] == "rec":
+        parts = [fits(ft, f"{name}.{ident(f)}", longest, structs, depth) for f, ft in structs[t[1]]]
+    elif t[0] == "tuple":
+        parts = [fits(ft, tuple_part(name, i, len(t) - 1), longest, structs, depth) for i, ft in enumerate(t[1:])]
+    else:
+        return None
+    found = [p for p in parts if p]
+    return "(" + " ∧ ".join(found) + ")" if found else None
+
+
 def emit(old: dict[str, Any], new: dict[str, Any]) -> str:
     """The whole statement file for one rewrite."""
     if old["lang"] != new["lang"]:
@@ -542,7 +595,15 @@ def emit(old: dict[str, Any], new: dict[str, Any]) -> str:
     args = " ".join(ident(n) for n, _ in a["params"])
     left, right = f"New.{ident(target)} E {args}", f"Old.{ident(target)} E {args}"
     fail_new, fail_old = target in failing_new, target in failing_old
-    if old["lang"] == "python":
+    premises: list[str] = []
+    if old["lang"] in LONGEST:
+        for name, t in a["params"]:
+            size = fits(t, ident(name), LONGEST[old["lang"]], structs)
+            if size:
+                premises.append(size)
+    if old["lang"] == "cpp" and fail_old:
+        premises.append(f"{right} ≠ .error .ub")
+    if old["lang"] != "typescript":
         if fail_new and not fail_old:
             goal = f"{left} = .ok ({right})"
         elif fail_old and not fail_new:
@@ -552,10 +613,14 @@ def emit(old: dict[str, Any], new: dict[str, Any]) -> str:
     else:
         lift = [f"({s})" if f else f"(.ok ({s}) : NL.Res _)" for s, f in ((left, fail_new), (right, fail_old))]
         goal = f"{lift[0]} = {lift[1]} ∧ {lift[1]} ≠ .error .undef"
+    limits = {
+        "java": " Java arrays and lists hold at most 2147483647 items.",
+        "cpp": " C++ vectors hold fewer than 2^63 items, and where the old code has undefined behaviour the new code may do anything.",
+    }
     out += [
         "/-- For every kind of float, every behaviour of the outside functions and every input, the new version",
-        "gives exactly what the old one gives, errors included. -/",
-        f"def Statement : Prop :=\n  ∀ (F : Type) [NL.Flt F] {'[NL.JsNum F] [NL.JsLaws F] ' if script else ''}(E : Ext F) {params},\n    {goal}",
+        f"gives exactly what the old one gives, errors included.{limits.get(old['lang'], '')} -/",
+        f"def Statement : Prop :=\n  ∀ (F : Type) [NL.Flt F] {'[NL.JsNum F] [NL.JsLaws F] ' if script else ''}(E : Ext F) {params},\n    {' → '.join([*premises, goal]) if premises else goal}",
         "",
         "end Prog",
         "",

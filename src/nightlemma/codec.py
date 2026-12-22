@@ -30,7 +30,7 @@ def encode(value: Any, t: Type, structs: Structs) -> Any:
             return "nan" if value != value else float_hex(value)
         return {"odd": repr(value)}
     if isinstance(t, str):
-        wanted = {"int": int, "bool": bool, "str": str}[t]
+        wanted = {"bool": bool, "str": str}.get(t, int)
         return value if type(value) is wanted else {"odd": repr(value)}
     if t[0] == "opt":
         return None if value is None else [encode(value, t[1], structs)]

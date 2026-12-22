@@ -14,6 +14,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
+from .adapters import cpp, java, typed
 from .adapters.python import Program
 from .codec import decode, encode
 from .ir import Unsupported
@@ -35,7 +36,12 @@ class Worker:
     """One process that runs real code. It gets a small environment and no secrets."""
 
     def __init__(self, language: str, cwd: Path) -> None:
-        script = ["node", str(HERE / "workers" / "worker.mjs")] if language == "typescript" else [sys.executable, "-m", "nightlemma.workers.worker"]
+        script = {
+            "python": lambda: [sys.executable, "-m", "nightlemma.workers.worker"],
+            "typescript": lambda: ["node", str(HERE / "workers" / "worker.mjs")],
+            "java": lambda: ["java", "-cp", str(java.classes()), "Worker"],
+            "cpp": lambda: [sys.executable, "-m", "nightlemma.workers.cpp_worker"],
+        }[language]()
         env = {k: v for k, v in os.environ.items() if k in KEEP}
         env |= {"PYTHONPATH": str(HERE.parent), "PYTHONHASHSEED": "0", "PYTHONDONTWRITEBYTECODE": "1", "NODE_NO_WARNINGS": "1"}
         self.process = subprocess.Popen(script, cwd=cwd, env=env, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)  # noqa: S603
@@ -81,7 +87,8 @@ class Project:
     def __init__(self, root: Path) -> None:
         self.root = root.resolve()
         self.config = json.loads((root / "nightlemma.json").read_text())
-        self.externs = json.loads((root / "externs.json").read_text())
+        externs = root / "externs.json"
+        self.externs = json.loads(externs.read_text()) if externs.exists() else {}
         self.targets = {t["name"]: t for t in self.config["targets"]}
         self._cases: Any = None
 
@@ -106,6 +113,10 @@ class Project:
                 return Program([s["text"] for s in sources], self.externs["python"]).translate(target)
             except SyntaxError as error:
                 raise Unsupported(f"syntax error: {error}") from error
+        if language == "java":
+            return typed.Program(java.program(sources, target)).translate(target)
+        if language == "cpp":
+            return typed.Program(cpp.Reader(cpp.Unit(sources)).program(target)).translate(target)
         return self._typescript({"sources": sources, "externs": self.externs["typescript"], "target": target})
 
     @staticmethod
@@ -121,16 +132,24 @@ class Project:
     def original(self, target: str) -> str:
         """The target's source text as it stands in the repo."""
         file = next(s for s in self.sources(target) if s["name"] == self.targets[target]["file"])
-        if self.targets[target]["language"] == "typescript":
+        language = self.targets[target]["language"]
+        if language == "typescript":
             return self._typescript({"file": file, "target": target})
+        if language == "java":
+            return java.original(self.sources(target), target)
+        if language == "cpp":
+            return cpp.original(self.sources(target), target)[1]
         return ast.get_source_segment(file["text"], _python_function(file["text"], target)) or ""
 
     def splice(self, target: str, rewrite: str) -> str:
         """The target's file with the rewrite in it. Only new functions may come along."""
         sources = self.sources(target)
         file = next(s for s in sources if s["name"] == self.targets[target]["file"])
-        if self.targets[target]["language"] == "typescript":
+        language = self.targets[target]["language"]
+        if language == "typescript":
             return self._typescript({"sources": sources, "file": file, "target": target, "rewrite": rewrite})
+        if language in ("java", "cpp"):
+            return {"java": java, "cpp": cpp}[language].splice(sources, target, rewrite)
         try:
             added = ast.parse(rewrite).body
         except SyntaxError as error:
@@ -205,7 +224,7 @@ class Runner:
         self.worker.ask(
             {
                 "op": "load", "slot": slot, "dir": str(folder), "files": language["files"], "target": self.target,
-                "structs": self.structs, "types": self.types, "ret": self.ret,
+                "structs": self.structs, "types": self.types, "ret": self.ret, "space": self.module.get("space"),
                 "undef": self.module.get("undef", []), "undefParams": self.module.get("undefParams", []),
             }
         )  # fmt: skip
@@ -220,13 +239,13 @@ class Runner:
         return self.worker.ask({"op": "calls", "slot": slot, "cases": cases}, timeout)
 
     def bench(self, cases: list[list[Any]], rounds: int, floor_ms: float, timeout: float = 240) -> list[list[int]]:
-        return self.worker.ask({"op": "bench", "cases": cases, "rounds": rounds, "floor_ms": floor_ms}, timeout)
+        return self.worker.ask({"op": "bench", "cases": cases, "rounds": rounds, "floor_ms": int(floor_ms)}, timeout)
 
     def oracle(self, name: str, values: list[Any]) -> Any:
         """Ask the real language what an outside function gives."""
         language = self.project.targets[self.target]["language"]
-        specs = {s["name"]: s for s in self.project.externs[language]}
-        if not self.oracle_ready:
+        specs = {s["name"]: s for s in self.project.externs.get(language, [])}
+        if not self.oracle_ready and language in ("python", "typescript"):
             root = self.project.root / self.project.language(self.target)["root"]
             self.worker.ask({"op": "oracle", "dir": str(root), "imports": self.project.externs["imports"][language], "externs": self.project.externs[language]})
             self.oracle_ready = True
@@ -239,9 +258,11 @@ class Runner:
 
 def _builtin(name: str, count: int) -> tuple[list[Any], Any]:
     floats = ["list", "float"]
-    if name.startswith(("py:", "js:")):
+    if name.startswith(("java:d2", "cpp:i", "cpp:u")):
+        return ["float"], "int"
+    if name.startswith(("py:", "js:", "java:", "cpp:")):
         return ["float"], "str"
-    if name.startswith("Math."):
+    if name.startswith(("Math.", "StrictMath.", "std::")):
         return ["float"] * count, "float"
     if name == "round" and count == 2:
         return ["float", "int"], "float"

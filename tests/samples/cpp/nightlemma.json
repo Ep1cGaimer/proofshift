@@ -1,0 +1,2 @@
+{"name": "cpp-samples", "about": "One small function for each part of C++ that the adapter supports", "cases": "cases.py",
+ "languages": {"cpp": {"root": ".", "files": ["types.hpp", "samples.hpp"]}}, "targets": []}

@@ -1,6 +1,6 @@
 """The shared form every language is translated into, before it becomes Lean.
 
-Types are strings ("int", "float", "bool", "str") or lists: ["opt", T], ["list", T],
+Types are strings ("int", "float", "bool", "str", and the fixed-size "i32", "i64", "u32", "u64") or lists: ["opt", T], ["list", T],
 ["tuple", T, ...], ["dict", K, V], ["rec", name].
 
 Expressions and statements are plain dicts, so an adapter in any language can produce them as JSON.
@@ -10,6 +10,7 @@ Expression kinds ("k"):
   lit(v)  var(n)  none  some(e)  field(e, f)  rec(r, fs)  upd(e, f, v)
   tup(es)  proj(e, i)  list(es)  op(op, as)  ext(n, as)  call(n, as)
   if(c, a, b)  match(e, v, some, none)  let(n, e, b)
+  conv(e): between integer types  fail(kind): always fails  idx(e, i, kind)  idxmodify(e, i, x, body, kind)
   map(x, src, body)  filter(x, src, body)  flat(x, src, body)  any(x, src, body)  all(x, src, body)
 Statement kinds ("s"):
   let(n, e)  if(c, a, b)  match(e, v, a, b)  for(x, src, body)  ret(e)  cont  break
@@ -99,7 +100,24 @@ OPS: dict[str, tuple[list[Type], Type, bool]] = {
     "dictkeys": ([["dict", "K", "V"]], ["list", "K"], False),
     "dictvalues": ([["dict", "K", "V"]], ["list", "V"], False),
     "dictlen": ([["dict", "K", "V"]], "int", False),
+    # Fixed-size integers. "m" wraps around, "c" is signed C++, where overflow is undefined, "j" is Java.
+    **{name: (["T", "T"], "T", False) for name in ("madd", "msub", "mmul", "mand", "mor", "mxor", "mmax", "mmin", "mshl", "mshr", "mushr")},
+    **{name: (["T"], "T", False) for name in ("mneg", "mnot")},
+    **{name: (["T", "T"], "T", True) for name in ("cadd", "csub", "cmul", "cdiv", "crem", "jdiv", "jrem")},
+    "cneg": (["T"], "T", True),
+    "cshl": (["T", "int"], "T", True),
+    "cshr": (["T", "int"], "T", True),
+    "meq": (["T", "T"], "bool", False),
+    "mlt": (["T", "T"], "bool", False),
+    "mle": (["T", "T"], "bool", False),
+    "mrange": (["T", "T"], ["list", "T"], False),
+    "mrangedown": (["T", "T"], ["list", "T"], False),
+    "msorted": ([["list", "T"]], ["list", "T"], False),
+    "csortf": ([["list", "float"]], ["list", "float"], True),
+    "filled": (["int", "T"], ["list", "T"], True),
 }
+# Fixed-size integer types: (bits, signed).
+MACHINE = {"i32": (32, True), "i64": (64, True), "u32": (32, False), "u64": (64, False)}
 # These take a function as last argument: {"k": "modify", ...} is handled on its own.
 
 
@@ -205,4 +223,15 @@ def is_partial(node: Any, module: dict[str, Any], failing: set[str]) -> bool:
         return module["externs"][node["n"]]["raises"]
     if kind == "call":
         return node["n"] in failing
-    return kind in ("modify", "dictmodify", "toint", "fnr")
+    return kind in ("modify", "dictmodify", "toint", "fnr", "fail", "idx", "idxmodify")
+
+
+def limits(type_: str) -> tuple[int, int]:
+    """The smallest and largest value of a fixed-size integer type."""
+    bits, signed = MACHINE[type_]
+    return (-(1 << bits - 1), (1 << bits - 1) - 1) if signed else (0, (1 << bits) - 1)
+
+
+def wrap(value: int, type_: str) -> int:
+    low, high = limits(type_)
+    return (value - low) % (high - low + 1) + low

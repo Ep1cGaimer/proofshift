@@ -19,6 +19,10 @@ inductive Err where
   | value
   /-- JavaScript read past the end and got `undefined`. The JavaScript theorem forbids this. -/
   | undef
+  /-- C++ undefined behaviour, such as signed overflow. The C++ theorem only covers runs of the old code without it. -/
+  | ub
+  /-- Java used `null` as an object (`NullPointerException`). -/
+  | null
   deriving DecidableEq, Repr
 
 abbrev Res := Except Err

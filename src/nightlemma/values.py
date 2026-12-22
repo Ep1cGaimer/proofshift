@@ -10,7 +10,7 @@ import math
 from dataclasses import dataclass
 from typing import Any
 
-from .ir import Type, bits_float, float_bits
+from .ir import MACHINE, Type, bits_float, float_bits, limits
 from .lean import ident, lean_string, lean_type
 
 
@@ -39,8 +39,10 @@ def plain(value: Any, t: Type, structs: dict[str, list[list[Any]]]) -> Any:
     if t == "float":
         return float(value)
     if isinstance(t, str):
-        expected = {"int": int, "bool": bool, "str": str}[t]
-        if not isinstance(value, expected) or (t == "int" and isinstance(value, bool)):
+        expected = {"bool": bool, "str": str}.get(t, int)
+        if not isinstance(value, expected) or (expected is int and isinstance(value, bool)):
+            raise TypeError(f"expected {t}, got {value!r}")
+        if t in MACHINE and not limits(t)[0] <= value <= limits(t)[1]:
             raise TypeError(f"expected {t}, got {value!r}")
         return value
     if t[0] == "opt":
@@ -62,7 +64,7 @@ def ser(value: Any, t: Type, structs: dict[str, list[list[Any]]]) -> str:
         return f"E:{value.kind}"
     if t == "float":
         return "f:nan" if math.isnan(value) else f"f:{float_bits(value)}"
-    if t == "int":
+    if t == "int" or (isinstance(t, str) and t in MACHINE):
         return f"i:{value}"
     if t == "bool":
         return "b:1" if value else "b:0"
@@ -87,8 +89,8 @@ def lean_value(value: Any, t: Type, structs: dict[str, list[list[Any]]]) -> str:
     """A Lean term for a value, with floats as `Float`."""
     if t == "float":
         return f"(Float.ofBits {float_bits(value)})"
-    if t == "int":
-        return f"({value} : Int)"
+    if t == "int" or (isinstance(t, str) and t in MACHINE):
+        return f"({value} : {lean_type(t)})"
     if t == "bool":
         return "true" if value else "false"
     if t == "str":

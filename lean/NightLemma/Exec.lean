@@ -1,4 +1,4 @@
-import NightLemma.Core
+import NightLemma.Machine
 /-!
 # A runnable meaning for the core language
 
@@ -17,6 +17,10 @@ def serFloat (x : Float) : String := if x.isNaN then "f:nan" else s!"f:{x.toBits
 
 instance : Ser Float := ⟨serFloat⟩
 instance : Ser Int := ⟨fun i => s!"i:{i}"⟩
+instance : Ser Int32 := ⟨fun i => s!"i:{i.toInt}"⟩
+instance : Ser Int64 := ⟨fun i => s!"i:{i.toInt}"⟩
+instance : Ser UInt32 := ⟨fun i => s!"i:{i.toNat}"⟩
+instance : Ser UInt64 := ⟨fun i => s!"i:{i.toNat}"⟩
 instance : Ser Bool := ⟨fun b => if b then "b:1" else "b:0"⟩
 instance : Ser String := ⟨fun s => "s:" ++ toString s.utf8ByteSize ++ ":" ++ s⟩
 instance [Ser α] [Ser β] : Ser (α × β) := ⟨fun p => "(" ++ ser p.1 ++ "," ++ ser p.2 ++ ")"⟩
@@ -29,6 +33,8 @@ def errName : Err → String
   | .key => "key"
   | .value => "value"
   | .undef => "undef"
+  | .ub => "ub"
+  | .null => "null"
 
 instance [Ser α] : Ser (Res α) := ⟨fun | .ok x => ser x | .error e => "E:" ++ errName e⟩
 

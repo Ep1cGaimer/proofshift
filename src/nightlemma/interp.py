@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from .ir import Expr, Stmt, bits_float
+from .ir import MACHINE, Expr, Stmt, bits_float, limits, wrap
 from .values import Failed, ser
 
 FLOAT = "float"
@@ -174,6 +174,28 @@ class Interpreter:
         items[key] = self.ev(e["body"], {**scope, e["x"]: items[key]})
         return list(items.items())
 
+    def k_conv(self, e: Expr, scope: dict[str, Any]) -> Any:
+        value = self.ev(e["e"], scope)
+        return value if e["t"] == "int" else wrap(value, e["t"])
+
+    def k_fail(self, e: Expr, scope: dict[str, Any]) -> Any:
+        raise Stop(e["kind"])
+
+    def k_idx(self, e: Expr, scope: dict[str, Any]) -> Any:
+        xs = self.ev(e["e"], scope)
+        i = self.ev(e["i"], scope)
+        if not 0 <= i < len(xs):
+            raise Stop(e["kind"])
+        return xs[i]
+
+    def k_idxmodify(self, e: Expr, scope: dict[str, Any]) -> Any:
+        items = list(self.ev(e["e"], scope))
+        i = self.ev(e["i"], scope)
+        if not 0 <= i < len(items):
+            raise Stop(e["kind"])
+        items[i] = self.ev(e["body"], {**scope, e["x"]: items[i]})
+        return items
+
     def k_ext(self, e: Expr, scope: dict[str, Any]) -> Any:
         values = [self.ev(a, scope) for a in e["as"]]
         key = "".join(ser(v, a["t"], self.structs) for v, a in zip(values, e["as"], strict=True))
@@ -226,6 +248,12 @@ class Interpreter:
         if name in asked:
             table, text, types = asked[name]
             return self.ask(table, text, args, types, "plain")
+        if name in FIXED:
+            return FIXED[name](e["as"][0]["t"], *args)
+        if name == "csortf":
+            if any(x != x for x in args[0]):
+                raise Stop("ub")
+            return self.ask("ls", "sorted", args, [["list", "float"]], "plain")
         return PURE[name](*args)
 
 
@@ -296,4 +324,55 @@ PURE: dict[str, Any] = {
     "dictget?": lambda d, k: dict(d).get(k), "dictget": _lookup, "dicthas": lambda d, k: k in dict(d), "dictset": _set,
     "dictsetdefault": lambda d, k, v: d if k in dict(d) else _set(d, k, v),
     "dictitems": list, "dictkeys": lambda d: [k for k, _ in d], "dictvalues": lambda d: [v for _, v in d], "dictlen": len,
+}  # fmt: skip
+
+
+def _exact(value: int, t: str) -> int:
+    """Signed C++ arithmetic: undefined when the result doesn't fit."""
+    low, high = limits(t)
+    if not low <= value <= high:
+        raise Stop("ub")
+    return value
+
+
+def _toward_zero(a: int, b: int, kind: str) -> tuple[int, int]:
+    if b == 0:
+        raise Stop(kind)
+    q = abs(a) // abs(b)
+    q = q if (a < 0) == (b < 0) else -q
+    return q, a - b * q
+
+
+def _shift(t: str, a: int, n: int, left: bool) -> int:
+    if not 0 <= n < MACHINE[t][0]:
+        raise Stop("ub")
+    return wrap(a << n, t) if left else a >> n
+
+
+def _filled(n: int, x: Any) -> list[Any]:
+    if n < 0:
+        raise Stop("value")
+    return [x] * n
+
+
+def _c_rem(t: str, a: int, b: int) -> int:
+    q, r = _toward_zero(a, b, "ub")
+    _exact(q, t)
+    return r
+
+
+# Fixed-size integers. The first argument is the type of the first operand.
+FIXED: dict[str, Any] = {
+    "madd": lambda t, a, b: wrap(a + b, t), "msub": lambda t, a, b: wrap(a - b, t), "mmul": lambda t, a, b: wrap(a * b, t),
+    "mneg": lambda t, a: wrap(-a, t), "mand": lambda t, a, b: a & b, "mor": lambda t, a, b: a | b, "mxor": lambda t, a, b: a ^ b,
+    "mnot": lambda t, a: wrap(~a, t), "mmax": lambda t, a, b: max(a, b), "mmin": lambda t, a, b: min(a, b),
+    "mshl": lambda t, a, b: wrap(a << b % MACHINE[t][0], t), "mshr": lambda t, a, b: a >> b % MACHINE[t][0],
+    "mushr": lambda t, a, b: wrap(a % (1 << MACHINE[t][0]) >> b % MACHINE[t][0], t),
+    "cadd": lambda t, a, b: _exact(a + b, t), "csub": lambda t, a, b: _exact(a - b, t), "cmul": lambda t, a, b: _exact(a * b, t),
+    "cneg": lambda t, a: _exact(-a, t), "cdiv": lambda t, a, b: _exact(_toward_zero(a, b, "ub")[0], t), "crem": _c_rem,
+    "cshl": lambda t, a, n: _shift(t, a, n, True), "cshr": lambda t, a, n: _shift(t, a, n, False),
+    "jdiv": lambda t, a, b: wrap(_toward_zero(a, b, "zeroDiv")[0], t), "jrem": lambda t, a, b: _toward_zero(a, b, "zeroDiv")[1],
+    "meq": lambda t, a, b: a == b, "mlt": lambda t, a, b: a < b, "mle": lambda t, a, b: a <= b,
+    "mrange": lambda t, a, b: list(range(a, b)), "mrangedown": lambda t, a, b: list(range(a, b, -1)),
+    "msorted": lambda t, xs: sorted(xs), "filled": lambda t, n, x: _filled(n, x),
 }  # fmt: skip
