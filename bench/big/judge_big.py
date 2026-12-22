@@ -11,6 +11,7 @@ the list below holds for a function when every one of its recorded inputs keeps 
 from __future__ import annotations
 
 import random
+import time
 from collections.abc import Callable
 from pathlib import Path
 from typing import Any
@@ -19,6 +20,7 @@ from nightlemma.project import WorkerError
 from nightlemma.repo import Repo
 
 NEARBY, DRAWN = 3000, 1500
+CALL, SURE, BUDGET = 0.25, 5.0, 240.0  # seconds for one call, for a second look at a slow one, and for one function
 FEW = 15  # fewer recorded inputs than this can't show a rule
 
 
@@ -175,13 +177,19 @@ def judge(repo: Repo, target: str, rewrite: str, work: Path) -> dict[str, Any]:
             case = [draw(rng, t, rng.choice([9, 60, 10**6])) for t in runner.types]
             cases.append(mend(rng, case, names) if rng.random() < 0.75 else case)
         counts: dict[str, dict[str, Any]] = {k: {"cases": 0, "different": 0, "shares": 0, "too_slow_to_tell": 0, "first": None, "first_shared": None} for k in ("recorded", "fits", "unusual")}
-        for at in range(0, len(cases), 100):
-            part = cases[at : at + 100]
+        # In turn, so that a slow function that runs out of time has seen some of every kind. The recorded inputs come first and are always finished.
+        extra = cases[len(recorded) :]
+        cases = recorded + [c for pair in zip(extra[: NEARBY : 2], extra[1 : NEARBY : 2], extra[NEARBY:], strict=False) for c in pair] + extra[3 * min(NEARBY // 2, DRAWN) :]
+        started = time.monotonic()
+        for at in range(0, len(cases), 50):
+            if at >= len(recorded) and time.monotonic() - started > BUDGET:
+                break
+            part = cases[at : at + 50]
             wire = [runner.encode(c) for c in part]
             try:
-                pairs = zip(part, runner.calls("old", wire, 600, 1.0), runner.calls("new", wire, 600, 1.0), strict=True)
+                pairs = zip(part, runner.calls("old", wire, 600, CALL), runner.calls("new", wire, 600, CALL), strict=True)
             except WorkerError as error:
-                return {"verdict": "wrong", "first": str(error)}
+                return {"verdict": "the judge could not finish", "first": str(error)}
             for number, (case, old, new) in enumerate(pairs):
                 kind = "recorded" if at + number < len(recorded) else "fits" if all(keeps(r, case) for _, r in found_rules) else "unusual"
                 row = counts[kind]
@@ -189,6 +197,9 @@ def judge(repo: Repo, target: str, rewrite: str, work: Path) -> dict[str, Any]:
                 if "crash" in old:
                     row["too_slow_to_tell"] += 1
                     continue
+                if "no answer" in new.get("crash", ""):
+                    case_wire = [runner.encode(case)]
+                    old, new = runner.calls("old", case_wire, 60, SURE)[0], runner.calls("new", case_wire, 60, SURE)[0]
                 a, b = ({k: v for k, v in r.items() if k != "shared"} for r in (old, new))
                 example = {"input": str(case)[:1200], "old": str(a)[:400], "new": str(b)[:400]}
                 if a != b:

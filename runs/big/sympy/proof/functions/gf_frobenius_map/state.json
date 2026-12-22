@@ -2,8 +2,8 @@
  "target": "gf_frobenius_map",
  "language": "python",
  "origin": "sympy.polys.galoistools",
- "stage": "rewrite",
- "outcome": null,
+ "stage": "done",
+ "outcome": "proven",
  "proof_gate": true,
  "style": "rewrite_plain",
  "limits": {
@@ -31,11 +31,72 @@
     "faster": true
    },
    "check_seconds": 2.0
+  },
+  {
+   "number": 2,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "02-rewrite.py",
+   "at": "2026-12-22T11:30:02+00:00",
+   "ok": false,
+   "stage": "translation",
+   "message": "your version may return the very list or dictionary that came in as `b`, and the original never does. A caller that changes the result would change its own input. Return a copy",
+   "timing": {
+    "old_ms": 0.50971,
+    "new_ms": 0.3968,
+    "speedup": 1.256,
+    "low": 1.221,
+    "high": 1.296,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 6.31
+  },
+  {
+   "number": 3,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "03-rewrite.py",
+   "at": "2026-12-22T11:31:27+00:00",
+   "ok": true,
+   "stage": "translation",
+   "message": "real code, shared form and Lean agree",
+   "timing": {
+    "old_ms": 0.51109,
+    "new_ms": 0.42407,
+    "speedup": 1.2,
+    "low": 1.195,
+    "high": 1.207,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 10.89
+  },
+  {
+   "number": 4,
+   "kind": "proof",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "04-proof.lean",
+   "at": "2026-12-22T11:35:22+00:00",
+   "ok": true,
+   "stage": "proven",
+   "message": "",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "second_kernel": true,
+   "check_seconds": 1.42
   }
  ],
  "scout": {
   "ms": 0.31864,
   "tests": 150
  },
- "why": ""
+ "why": "",
+ "rewrite": 3
 }

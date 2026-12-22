@@ -23,6 +23,20 @@ The same crew ran with and without the proof step, on 11 functions from an offli
 Proof costs speed and tokens, and the two wrong rewrites fail only on unusual inputs. The full story, with its limits, is in
 [bench/ab/RESULTS.md](bench/ab/RESULTS.md).
 
+## And on a very big codebase?
+
+One AI session went through 60 functions of SymPy and another through 45 of PyTorch, each change building on the last. Then the same changes had to be proven.
+
+| | SymPy, tests only | SymPy, with proof | PyTorch, tests only | PyTorch, with proof |
+| --- | --- | --- | --- | --- |
+| Changes kept | 47 | 41 | 33 | 32 |
+| Wrong on valid inputs | 0 | 0 | 0 | 0 |
+| Different on odd inputs, such as a negative modulus | 6 | 0 | 0 | 0 |
+| **Same values, but harmful** | 0 | 0 | **1** | **1** |
+
+The AI did not break SymPy without proofs. The proofs did rule out six silent changes in behaviour. And one PyTorch change passed every test and its proof and still did harm, because another tool reads that code. Most functions in both
+repos can't be read by Night Lemma at all. See [bench/big/RESULTS.md](bench/big/RESULTS.md).
+
 ## Four languages, one gate
 
 | Language | Read by | What the theorem adds |
@@ -95,7 +109,7 @@ same gate. Until the repository has a `SONAR_TOKEN` secret the scan is skipped, 
 
 ## AI tools used
 
-- **Claude** (Anthropic) wrote most of the code, the tests and these documents, C++ and Java support included, and played the model in the A/B test.
+- **Claude** (Anthropic) wrote most of the code, the tests and these documents, C++ and Java support included, and played the model in all A/B tests.
 - **Tirion** (Sonar) is what the crew calls by default for rewrites and proofs. It has not been used to build this yet. [docs/PROMPTS.md](docs/PROMPTS.md)
   has the prompts for that.
 

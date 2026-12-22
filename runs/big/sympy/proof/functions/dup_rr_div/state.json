@@ -2,8 +2,8 @@
  "target": "dup_rr_div",
  "language": "python",
  "origin": "sympy.polys.densearith",
- "stage": "rewrite",
- "outcome": null,
+ "stage": "done",
+ "outcome": "proven",
  "proof_gate": true,
  "style": "rewrite_plain",
  "limits": {
@@ -31,11 +31,79 @@
     "faster": true
    },
    "check_seconds": 2.15
+  },
+  {
+   "number": 2,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "02-rewrite.py",
+   "at": "2026-12-22T11:20:32+00:00",
+   "ok": true,
+   "stage": "translation",
+   "message": "real code, shared form and Lean agree",
+   "timing": {
+    "old_ms": 0.26645,
+    "new_ms": 0.18117,
+    "speedup": 1.467,
+    "low": 1.446,
+    "high": 1.473,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 7.39
+  },
+  {
+   "number": 3,
+   "kind": "proof",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "03-proof.lean",
+   "at": "2026-12-22T11:25:32+00:00",
+   "ok": false,
+   "stage": "proof",
+   "message": "Proof.lean:151:12: error: Tactic `split` failed: Could not split an `if` or `match` expression in the type\n  (if len r' - 1 < len (b :: g) - 1 then Except.ok (Step.stop (q', r', len r' - 1))\n    else\n      if \u00aclen r' - 1 < dr then Except.error (Err.other \"PolynomialDivisionFailed\")\n      else Except.ok (Step.next (q', r', len r' - 1))) =\n    Except.ok (Step.next s')\nof `h`\nProof.lean:164:2: error: `simp` made no progress",
+   "axioms": [],
+   "second_kernel": false,
+   "check_seconds": 1.04
+  },
+  {
+   "number": 4,
+   "kind": "proof",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "04-proof.lean",
+   "at": "2026-12-22T11:26:03+00:00",
+   "ok": false,
+   "stage": "proof",
+   "message": "Proof.lean:152:18: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  if len r' - 1 < len (b :: g) - 1 then ?m.421 else ?m.422\nin the target expression\n  (if len r' - 1 < len (b :: g) - 1 then Except.ok (Step.stop (q', r', len r' - 1))\n    else\n      if \u00aclen r' - 1 < dr then Except.error (Err.other \"PolynomialDivisionFailed\")\n      else Except.ok (Step.next (q', r', len r' - 1))) =\n    Except.ok (Step.next s')\n\ncase pos\nF : Type\ninst\u271d : Flt F\nE : Ext F\nf : List Int\nK : Unit\nb : Int\ng : List Int\nhd : \u00aclen f - 1 < len (b :: g) - 1\nq : List Int\ndr : Int\nh2 : len (b :: g) - 1 \u2264 dr\na : Int\nr : List Int\nh1 : len (a :: r) = dr + 1\nhl : g.length \u2264 r.length\nhj : dr - (len (b :: g) - 1) = \u2191r.length - \u2191g.length\nsub :\n  \u2200 (c : Int),\n    Old.dup_sub E (a :: r) (Old.dup_mul_term E (b :: g) c (dr - (len (b :: g) - 1)) K) K =\n      if \u00acc = 0 then New._dup_rr_div_step E (a :: r) (b :: g) c K else Except.ok (a :: r)\ns' : List Int \u00d7 List Int \u00d7 Int\nh\u271d\u2074 :\n  (do\n      let u'6 \u2190 pyMod a b\n      if \u00acu'6 = 0 then Except.ok (Step.stop (q, a :: r, dr))\n        else do\n          let u'7 \u2190 E.ring_exquo a b\n          let u'8 \u2190 Shared.dup_add_term E q u'7 (dr - (len (b :: g) - 1)) K\n          let u'9 \u2190 if \u00acu'7 = 0 then New._dup_rr_div_step E (a :: r) (b :: g) u'7 K else Except.ok (a :: r)\n          if len u'9 - 1 < len (b :: g) - 1 then Except.ok (Step.stop (u'8, u'9, len u'9 - 1))\n            else\n              if \u00aclen u'9 - 1 < dr then Except.error (Err.other \"PolynomialDivisionFailed\")\n              else Except.ok (Step.next (u'8, u'9, len u'9 - 1))) =\n    Except.ok (Step.next s')\nu : Int\nleft\u271d\u00b3 : pyMod a b = Except.ok u\nh\u271d\u00b3 : \u00ac\u00acu = 0\nh\u271d\u00b2 :\n  (do\n      let u'7 \u2190 E.ring_exquo a b\n      let u'8 \u2190 Shared.dup_add_term E q u'7 (dr - (len (b :: g) - 1)) K\n      let u'9 \u2190 if \u00acu'7 = 0 then New._dup_rr_div_step E (a :: r) (b :: g) u'7 K else Except.ok (a :: r)\n      if len u'9 - 1 < len (b :: g) - 1 then Except.ok (Step.stop (u'8, u'9, len u'9 - 1))\n        else\n          if \u00aclen u'9 - 1 < dr then Except.error (Err.other \"PolynomialDivisionFailed\")\n          else Except.ok (Step.next (u'8, u'9, len u'9 - 1))) =\n    Except.ok (Step.next s')\nc : Int\nleft\u271d\u00b2 : E.ring_exquo a b = Except.ok c\nh\u271d\u00b9 :\n  (do\n      let u'8 \u2190 Shared.dup_add_term E q c (dr - (len (b :: g) - 1)) K\n      let u'9 \u2190 if \u00acc = 0 then New._dup_rr_div_step E (a :: r) (b :: g) c K else Except.ok (a :: r)\n      if len u'9 - 1 < len (b :: g) - 1 then Except.ok (Step.stop (u'8, u'9, len u'9 - 1))\n        else\n          if \u00aclen u'9 - 1 < dr then Except.error (Err.other \"PolynomialDivisionFailed\")\n          else Except.ok (Step.next (u'8, u'9, len u'9 - 1))) =\n    Except.ok (Step.next s')\nq' : List Int\nleft\u271d\u00b9 : Shared.dup_add_term E q c (dr - (len (b :: g) - 1)) K = Except.ok q'\nh\u271d :\n  (do\n      let u'9 \u2190 if \u00acc = 0 then New._dup_rr_div_step E (a :: r) (b :: g) c K else Except.ok (a :: r)\n      if len u'9 - 1 < len (b :: g) - 1 then Except.ok (Step.stop (q', u'9, len u'9 - 1))\n        else\n          if \u00aclen u'9 - 1 < dr then Except.error (Err.other \"PolynomialDivisionFailed\")\n          else Except.ok (Step.next (q', u'9, len u'9 - 1))) =\n    Except.ok (Step.next s')\nr' : List Int\nleft\u271d : (if \u00acc = 0 then New._dup_rr_div_step E (a :: r) (b :: g) c K else Except.ok (a :: r)) = Except.ok r'\nh :\n  (if len r' - 1 < len (b :: g) - 1 then Except.ok (Step.stop (q', r', len r' - 1))\n    else\n      if \u00aclen r' - 1 < dr then Except.error (Err.other \"PolynomialDivisionFailed\")\n      else Except.ok (Step.next (q', r', len r' - 1))) =\n    Except.ok (Step.next s')\nh3 : len r' - 1 < len (b :: g) - 1\n\u22a2 len s'.snd.fst = s'.snd.snd + 1 \u2227 len (b :: g) - 1 \u2264 s'.snd.snd\nProof.lean:154:18: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  if len r' - 1 < len (b :: g) - 1 then ?m.426 else ?m.427\nin the target expression\n  (if len r' - 1 < len (b :: g) - 1 then Except.ok (Step.stop (q', r', len r' - 1))\n    else\n      if \u00aclen r' - 1 < dr then Except.error (Err.other \"PolynomialDivisionFailed\")\n      else Except.ok (Step.next (q', r', len r' - 1))) =\n    Except.ok (Step.next s')\n\ncase neg\nF : Type\ninst\u271d : Flt F\nE : Ext F\nf : List Int\nK : Unit\nb : Int\ng : List Int\nhd : \u00aclen f - 1 < len (b :: g) - 1\nq : List Int\ndr : Int\nh2 : len (b :: g) - 1 \u2264 dr\na : Int\nr : List Int\nh1 : len (a :: r) = dr + 1\nhl : g.length \u2264 r.length\nhj : dr - (len (b :: g) - 1) = \u2191r.length - \u2191g.length\nsub :\n  \u2200 (c : Int),\n    Old.dup_sub E (a :: r) (Old.dup_mul_term E (b :: g) c (dr - (len (b :: g) - 1)) K) K =\n      if \u00acc = 0 then New._dup_rr_div_step E (a :: r) (b :: g) c K else Except.ok (a :: r)\ns' : List Int \u00d7 List Int \u00d7 Int\nh\u271d\u2074 :\n  (do\n      let u'6 \u2190 pyMod a b\n      if \u00acu'6 = 0 then Except.ok (Step.stop (q, a :: r, dr))\n        else do\n          let u'7 \u2190 E.ring_exquo a b\n          let u'8 \u2190 Shared.dup_add_term E q u'7 (dr - (len (b :: g) - 1)) K\n          let u'9 \u2190 if \u00acu'7 = 0 then New._dup_rr_div_step E (a :: r) (b :: g) u'7 K else Except.ok (a :: r)\n          if len u'9 - 1 < len (b :: g) - 1 then Except.ok (Step.stop (u'8, u'9, len u'9 - 1))\n            else\n              if \u00aclen u'9 - 1 < dr then Except.error (Err.other \"PolynomialDivisionFailed\")\n              else Except.ok (Step.next (u'8, u'9, len u'9 - 1))) =\n    Except.ok (Step.next s')\nu : Int\nleft\u271d\u00b3 : pyMod a b = Except.ok u\nh\u271d\u00b3 : \u00ac\u00acu = 0\nh\u271d\u00b2 :\n  (do\n      let u'7 \u2190 E.ring_exquo a b\n      let u'8 \u2190 Shared.dup_add_term E q u'7 (dr - (len (b :: g) - 1)) K\n      let u'9 \u2190 if \u00acu'7 = 0 then New._dup_rr_div_step E (a :: r) (b :: g) u'7 K else Except.ok (a :: r)\n      if len u'9 - 1 < len (b :: g) - 1 then Except.ok (Step.stop (u'8, u'9, len u'9 - 1))\n        else\n          if \u00aclen u'9 - 1 < dr then Except.error (Err.other \"PolynomialDivisionFailed\")\n          else Except.ok (Step.next (u'8, u'9, len u'9 - 1))) =\n    Except.ok (Step.next s')\nc : Int\nleft\u271d\u00b2 : E.ring_exquo a b = Except.ok c\nh\u271d\u00b9 :\n  (do\n      let u'8 \u2190 Shared.dup_add_term E q c (dr - (len (b :: g) - 1)) K\n      let u'9 \u2190 if \u00acc = 0 then New._dup_rr_div_step E (a :: r) (b :: g) c K else Except.ok (a :: r)\n      if len u'9 - 1 < len (b :: g) - 1 then Except.ok (Step.stop (u'8, u'9, len u'9 - 1))\n        else\n          if \u00aclen u'9 - 1 < dr then Except.error (Err.other \"PolynomialDivisionFailed\")\n          else Except.ok (Step.next (u'8, u'9, len u'9 - 1))) =\n    Except.ok (Step.next s')\nq' : List Int\nleft\u271d\u00b9 : Shared.dup_add_term E q c (dr - (len (b :: g) - 1)) K = Except.ok q'\nh\u271d :\n  (do\n      let u'9 \u2190 if \u00acc = 0 then New._dup_rr_div_step E (a :: r) (b :: g) c K else Except.ok (a :: r)\n      if len u'9 - 1 < len (b :: g) - 1 then Except.ok (Step.stop (q', u'9, len u'9 - 1))\n        else\n          if \u00aclen u'9 - 1 < dr then Except.error (Err.other \"PolynomialDivisionFailed\")\n          else Except.ok (Step.next (q', u'9, len u'9 - 1))) =\n    Except.ok (Step.next s')\nr' : List Int\nleft\u271d : (if \u00acc = 0 then New._dup_rr_div_step E (a :: r) (b :: g) c K else Except.ok (a :: r)) = Except.ok r'\nh :\n  (if len r' - 1 < len (b :: g) - 1 then Except.ok (Step.stop (q', r', len r' - 1))\n    else\n      if \u00aclen r' - 1 < dr then Except.error (Err.other \"PolynomialDivisionFailed\")\n      else Except.ok (Step.next (q', r', len r' - 1))) =\n    Except.ok (Step.next s')\nh3 : \u00aclen r' - 1 < len (b :: g) - 1\n\u22a2 len s'.snd.fst = s'.snd.snd + 1 \u2227 len (b :: g) - 1 \u2264 s'.snd.snd",
+   "axioms": [],
+   "second_kernel": false,
+   "check_seconds": 1.52
+  },
+  {
+   "number": 5,
+   "kind": "proof",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "05-proof.lean",
+   "at": "2026-12-22T11:26:41+00:00",
+   "ok": true,
+   "stage": "proven",
+   "message": "",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "second_kernel": true,
+   "check_seconds": 3.9
   }
  ],
  "scout": {
   "ms": 0.30316,
   "tests": 150
  },
- "why": ""
+ "why": "",
+ "rewrite": 2
 }

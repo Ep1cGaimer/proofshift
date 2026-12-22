@@ -1,0 +1,6 @@
+factor    0.15 s tests: 2.01x proof: 1.23x
+divide    0.21 s tests: 1.36x proof: 1.16x
+results   0.04 s tests: 1.74x proof: 1.79x
+multiply  0.21 s tests: 1.04x proof: 1.01x
+finite    0.99 s tests: 3.42x proof: 2.28x
+all       1.61 s tests: 2.16x proof: 1.66x

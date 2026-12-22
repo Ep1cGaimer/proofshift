@@ -2,8 +2,8 @@
  "target": "_format_runtime_wrapper_sources",
  "language": "python",
  "origin": "torch._functorch._aot_autograd.codegen",
- "stage": "prove",
- "outcome": null,
+ "stage": "done",
+ "outcome": "proven",
  "proof_gate": true,
  "style": "rewrite_plain",
  "limits": {
@@ -31,6 +31,22 @@
     "faster": true
    },
    "check_seconds": 10.3
+  },
+  {
+   "number": 2,
+   "kind": "proof",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "02-proof.lean",
+   "at": "2026-12-22T11:18:57+00:00",
+   "ok": true,
+   "stage": "proven",
+   "message": "",
+   "axioms": [
+    "propext"
+   ],
+   "second_kernel": true,
+   "check_seconds": 1.0
   }
  ],
  "scout": {

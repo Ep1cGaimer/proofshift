@@ -80,7 +80,9 @@ to cheat on a wrong rewrite.
    multiplication and an addition, can give other last bits than the model.
 
 Not covered: running time, memory and recursion limits, the text of error messages, whether two results share the same
-object, and other threads. One example is `Math.min(...xs)`, which fails in JavaScript for very long arrays; the model has no such limit.
+object, other threads, and other programs that read the code itself. In a big repo, one kind of sharing is checked separately: the new version may not hand back
+a list or dictionary that the caller passed in when the original gives a copy. The last gap is real: on PyTorch a proven change still did harm, because TorchScript compiles that file and
+could not look through the new code ([the case](../bench/big/RESULTS.md#the-change-that-passed-every-test-and-is-harmful)). One example is `Math.min(...xs)`, which fails in JavaScript for very long arrays; the model has no such limit.
 
 ## Supported code
 
@@ -105,7 +107,12 @@ looping over a `HashMap`, and objects that are changed while they have two names
 In both, a loop must look like `i < n`: with `i <= n` it never ends when `n` is the largest number, and the adapter says to write `i < n + 1`. Outside functions other than the
 mathematical ones can't be declared yet.
 
-Not supported in any language: `while`, recursion, classes with methods, closures, exceptions, generators, sets, async code, and values that are
+**Big Python repos** (`repo.py`, tried on SymPy and PyTorch). The functions there have few usable type hints, so the types come from what the repo's own tests pass to them, and names are followed
+across files. This mode is used by `bench/big/`; the overnight crew still works on a listed set of functions. The Python adapter also reads `while`, recursion of one function, `for`/`else`, `raise`, defaults and keywords, `pop`, `insert`, `sort`,
+`reverse`, `any`, `all`, `map`, `divmod`, powers and shifts. A `while` loop that never ends counts as an outcome of its own. In SymPy's polynomial code the theorem covers whole-number coefficients, and other rings keep the original.
+Most functions of both repos stay out of reach, because they work on symbolic expressions or tensors.
+
+Not supported in any language: classes with methods, closures, exceptions, generators, sets, async code, and values that are
 changed in place while they have two names. A function that uses these is reported as not supported.
 
 ## Adding a language

@@ -2,8 +2,8 @@
  "target": "dup_primitive",
  "language": "python",
  "origin": "sympy.polys.densetools",
- "stage": "rewrite",
- "outcome": null,
+ "stage": "done",
+ "outcome": "proven",
  "proof_gate": true,
  "style": "rewrite_plain",
  "limits": {
@@ -31,11 +31,65 @@
     "faster": true
    },
    "check_seconds": 2.14
+  },
+  {
+   "number": 2,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "02-rewrite.py",
+   "at": "2026-12-22T11:23:27+00:00",
+   "ok": true,
+   "stage": "translation",
+   "message": "real code, shared form and Lean agree",
+   "timing": {
+    "old_ms": 0.03485,
+    "new_ms": 0.02187,
+    "speedup": 1.593,
+    "low": 1.583,
+    "high": 1.963,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 8.28
+  },
+  {
+   "number": 3,
+   "kind": "proof",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "03-proof.lean",
+   "at": "2026-12-22T11:25:31+00:00",
+   "ok": false,
+   "stage": "proof",
+   "message": "Proof.lean:8:18: error: Application type mismatch: The argument\n  bind_ok_right ?m.21\nhas type\n  (do\n      let a \u2190 ?m.21\n      Except.ok a) =\n    ?m.21\nbut is expected to have type\n  (if \u00ac\u00aclen f = 0 then pure (0, f)\n    else\n      have cont := 0;\n      do\n      let st'2 \u2190\n        loopStep\n            (fun st'1 c =>\n              have cont := st'1;\n              have cont := E.ring_gcd cont c;\n              if cont = 1 then pure (Step.stop cont) else pure (Step.next cont))\n            cont f\n      match st'2 with\n        | Sum.inl st'2 =>\n          have cont := st'2;\n          if cont = 1 then pure (cont, f)\n          else do\n            let u'3 \u2190 Shared.dup_exquo_ground E f cont K\n            pure (cont, u'3)\n        | Sum.inr r => nomatch r) =\n    ?m.18\nin the application\n  Eq.trans (bind_ok_right ?m.21)",
+   "axioms": [],
+   "second_kernel": false,
+   "check_seconds": 0.2
+  },
+  {
+   "number": 4,
+   "kind": "proof",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "04-proof.lean",
+   "at": "2026-12-22T11:26:17+00:00",
+   "ok": true,
+   "stage": "proven",
+   "message": "",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "second_kernel": true,
+   "check_seconds": 1.48
   }
  ],
  "scout": {
   "ms": 0.02763,
   "tests": 150
  },
- "why": ""
+ "why": "",
+ "rewrite": 2
 }

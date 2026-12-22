@@ -2,8 +2,8 @@
  "target": "gf_from_dict",
  "language": "python",
  "origin": "sympy.polys.galoistools",
- "stage": "prove",
- "outcome": null,
+ "stage": "done",
+ "outcome": "proven",
  "proof_gate": true,
  "style": "rewrite_plain",
  "limits": {
@@ -31,12 +31,65 @@
     "faster": true
    },
    "check_seconds": 1.91
+  },
+  {
+   "number": 2,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "02-rewrite.py",
+   "at": "2026-12-22T11:19:06+00:00",
+   "ok": true,
+   "stage": "translation",
+   "message": "real code, shared form and Lean agree",
+   "timing": {
+    "old_ms": 0.02266,
+    "new_ms": 0.01495,
+    "speedup": 1.49,
+    "low": 1.409,
+    "high": 1.626,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 6.21
+  },
+  {
+   "number": 3,
+   "kind": "proof",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "03-proof.lean",
+   "at": "2026-12-22T11:20:24+00:00",
+   "ok": false,
+   "stage": "proof",
+   "message": "Proof.lean:136:8: error: unsolved goals\ncase pos\nf : Dict Int Int\np n : Int\nN : Nat\nhN : \u2191N = n + 1\nhp : \u00acp = 0\nk : Int\nks : List Int\nih :\n  (\u2200 (k : Int), k \u2208 ks \u2192 k \u2264 n \u2227 k \u2208 List.map Prod.fst f) \u2192\n    \u2200 (c : Nat \u2192 Int),\n      List.foldlM\n          (fun h k =>\n            if 0 \u2264 k then\n              pyModify h (n - k) fun x => do\n                let a \u2190 dictGet f k\n                pyMod a p\n            else Except.ok h)\n          (List.map c (List.range N)) ks =\n        Except.ok\n          (List.map (fun j => if n - \u2191j \u2208 ks then ((dictGet? f (n - \u2191j)).getD 0).fmod p else c j) (List.range N))\nhks : \u2200 (k_1 : Int), k_1 \u2208 k :: ks \u2192 k_1 \u2264 n \u2227 k_1 \u2208 List.map Prod.fst f\nc : Nat \u2192 Int\nhk : k \u2264 n \u2227 k \u2208 List.map Prod.fst f\nh0 : 0 \u2264 k\nv : Int\nhv : dictGet? f k = some v\ne :\n  (List.map c (List.range N)).set (n - k).toNat (v.fmod p) =\n    List.map (fun j => if j = (n - k).toNat then v.fmod p else c j) (List.range N)\nih' :\n  \u2200 (c : Nat \u2192 Int),\n    List.foldlM\n        (fun h k =>\n          if 0 \u2264 k then\n            pyModify h (n - k) fun x => do\n              let a \u2190\n                match dictGet? f k with\n                  | some v => Except.ok v\n                  | none => Except.error Err.key\n              Except.ok (a.fmod p)\n          else Except.ok h)\n        (List.map c (List.range N)) ks =\n      Except.ok (List.map (fun j => if n - \u2191j \u2208 ks then ((dictGet? f (n - \u2191j)).getD 0).fmod p else c j) (List.range N))\nj : Nat\nhj : j \u2208 List.range N\nhm : \u00acn - \u2191j \u2208 ks\nhj2 : n - \u2191j = k\nthis : j = (n - k).toNat\n\u22a2 (if k \u2208 ks then v.fmod p else v.fmod p) = v.fmod p\nProof.lean:155:66: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  a - b \u2265 0\nwhere\n a := n\n b := (n - -1 + - -1 - 1) / - -1",
+   "axioms": [],
+   "second_kernel": false,
+   "check_seconds": 1.62
+  },
+  {
+   "number": 4,
+   "kind": "proof",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "04-proof.lean",
+   "at": "2026-12-22T11:20:43+00:00",
+   "ok": true,
+   "stage": "proven",
+   "message": "",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "second_kernel": true,
+   "check_seconds": 2.74
   }
  ],
  "scout": {
   "ms": 0.01373,
   "tests": 150
  },
- "rewrite": 1,
+ "rewrite": 2,
  "why": ""
 }

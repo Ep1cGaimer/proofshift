@@ -2,8 +2,8 @@
  "target": "gf_diff",
  "language": "python",
  "origin": "sympy.polys.galoistools",
- "stage": "prove",
- "outcome": null,
+ "stage": "done",
+ "outcome": "proven",
  "proof_gate": true,
  "style": "rewrite_plain",
  "limits": {
@@ -31,6 +31,38 @@
     "faster": true
    },
    "check_seconds": 2.09
+  },
+  {
+   "number": 2,
+   "kind": "proof",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "02-proof.lean",
+   "at": "2026-12-22T11:19:20+00:00",
+   "ok": false,
+   "stage": "proof",
+   "message": "Proof.lean:126:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  List.mapM\n    (fun i => do\n      let u \u2190 pyGet (xs ++ [z]) i\n      pyMod ((len xs - i) * u) p)\n    (pyRange 0 (len xs))\nin the target expression\n  (do\n      let u'3 \u2190\n        List.mapM\n            (fun i => do\n              let u'1 \u2190 pyGet (xs.concat z) i\n              pyMod ((len (xs.concat z) - 1 - i) * u'1) p)\n            (pyRange 0 (len (xs.concat z) - 1))\n      let u'5 \u2190\n        if \u00ac\u00aclen u'3 = 0 then Except.ok true\n          else do\n            let u'4 \u2190 pyGet u'3 0\n            Except.ok (decide \u00acu'4 = 0)\n      if u'5 = true then Except.ok u'3 else Shared.gf_strip E u'3) =\n    do\n    let st'2 \u2190\n      List.foldlM\n          (fun st'1 coeff => do\n            let u'3 \u2190 pyMod (coeff * st'1.snd) p\n            let st'5 \u2190\n              if \u00acu'3 = 0 then pyModify st'1.fst (len (xs.concat z) - 1 - st'1.snd) fun cell'2 => Except.ok u'3\n                else Except.ok st'1.fst\n            Except.ok (st'5, st'1.snd - 1))\n          (List.replicate (len (xs.concat z) - 1).toNat 0, len (xs.concat z) - 1)\n          (pySlice (xs.concat z) none (some (-1)))\n    Shared.gf_strip E st'2.fst\n\ncase inr\nF : Type\ninst\u271d : Flt F\nE : Ext F\np : Int\nK : Unit\nxs : List Int\nz : Int\nhn : len (xs ++ [z]) - 1 = len xs\nhget : \u2200 (q : Int \u00d7 Int), q \u2208 pyEnum xs \u2192 pyGet (xs ++ [z]) q.fst = Except.ok q.snd\nhnew :\n  List.mapM\n      (fun i => do\n        let u \u2190 pyGet (xs ++ [z]) i\n        pyMod ((len xs - i) * u) p)\n      (pyRange 0 (len xs)) =\n    spec p (len xs) xs\n\u22a2 (do\n      let u'3 \u2190\n        List.mapM\n            (fun i => do\n              let u'1 \u2190 pyGet (xs.concat z) i\n              pyMod ((len (xs.concat z) - 1 - i) * u'1) p)\n            (pyRange 0 (len (xs.concat z) - 1))\n      let u'5 \u2190\n        if \u00ac\u00aclen u'3 = 0 then Except.ok true\n          else do\n            let u'4 \u2190 pyGet u'3 0\n            Except.ok (decide \u00acu'4 = 0)\n      if u'5 = true then Except.ok u'3 else Shared.gf_strip E u'3) =\n    do\n    let st'2 \u2190\n      List.foldlM\n          (fun st'1 coeff => do\n            let u'3 \u2190 pyMod (coeff * st'1.snd) p\n            let st'5 \u2190\n              if \u00acu'3 = 0 then pyModify st'1.fst (len (xs.concat z) - 1 - st'1.snd) fun cell'2 => Except.ok u'3\n                else Except.ok st'1.fst\n            Except.ok (st'5, st'1.snd - 1))\n          (List.replicate (len (xs.concat z) - 1).toNat 0, len (xs.concat z) - 1)\n          (pySlice (xs.concat z) none (some (-1)))\n    Shared.gf_strip E st'2.fst",
+   "axioms": [],
+   "second_kernel": false,
+   "check_seconds": 0.81
+  },
+  {
+   "number": 3,
+   "kind": "proof",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "03-proof.lean",
+   "at": "2026-12-22T11:19:39+00:00",
+   "ok": true,
+   "stage": "proven",
+   "message": "",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "second_kernel": true,
+   "check_seconds": 1.74
   }
  ],
  "scout": {

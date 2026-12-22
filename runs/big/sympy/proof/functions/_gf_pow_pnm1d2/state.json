@@ -2,8 +2,8 @@
  "target": "_gf_pow_pnm1d2",
  "language": "python",
  "origin": "sympy.polys.galoistools",
- "stage": "rewrite",
- "outcome": null,
+ "stage": "done",
+ "outcome": "proven",
  "proof_gate": true,
  "style": "rewrite_plain",
  "limits": {
@@ -31,11 +31,65 @@
     "faster": true
    },
    "check_seconds": 1.84
+  },
+  {
+   "number": 2,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "02-rewrite.py",
+   "at": "2026-12-22T11:33:43+00:00",
+   "ok": true,
+   "stage": "translation",
+   "message": "real code, shared form and Lean agree",
+   "timing": {
+    "old_ms": 3.38145,
+    "new_ms": 2.58959,
+    "speedup": 1.175,
+    "low": 1.157,
+    "high": 1.237,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 128.28
+  },
+  {
+   "number": 3,
+   "kind": "proof",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "03-proof.lean",
+   "at": "2026-12-22T11:46:07+00:00",
+   "ok": false,
+   "stage": "proof",
+   "message": "Proof.lean:892:75: error(lean.invalidField): Invalid field `toNat`: The environment does not contain `Nat.toNat`, so it is not possible to project the field `toNat` from an expression\n  i\nof type `Nat`\nProof.lean:902:43: error: Application type mismatch: The argument\n  lo\nhas type\n  Int\nbut is expected to have type\n  Nat\nin the application\n  hstep h lo\nProof.lean:927:20: error: Application type mismatch: The argument\n  h0\nhas type\n  (0 : Nat) \u2264 i\nbut is expected to have type\n  (0 : Int) \u2264 \u2191i\nin the application\n  hstep h (\u2191i) h0\nProof.lean:925:88: error: unsolved goals\nf g : List Int\np : Int\nstep : List Int \u2192 Int \u2192 Res (List Int)\nn : Int\nhf : 1 \u2264 \u2191f.length\nhg : 1 \u2264 \u2191g.length\nhn : n = len f + len g - 1\nhstep : \u2200 (h : List Int) (i : Int), 0 \u2264 i \u2192 i < len f + len g - 1 \u2192 step h i = pyModify h i fun x => pyMod (C f g i) p\nhlen : n.toNat = f.length + g.length - 1\nhcl : (conv f g).length = f.length + g.length - 1\nhp : \u00acp = 0\nh : List Int\ni : Nat\nhl : h.length = n.toNat\nh0 : 0 \u2264 i\nh1 : i < n.toNat\n\u22a2 step h \u2191i = Except.ok (h.set sorry ((C f g \u2191i).fmod p))\nProof.lean:1073:80: error: unsolved goals\nh\u271d : List Int\ninv p i x : Int\nhp : \u00acp = 0\nh0\u271d : 0 \u2264 i\nhi : i.toNat < h\u271d.length\nei : \u2191i.toNat = i\na : Int\nt : List Int\nhg : 1 \u2264 len (a :: t)\nh1\u271d : i + (len t + 1) \u2264 len h\u271d\nht : 0 \u2264 len t\nq : Int\nhq : \u00acq = 0\nh : List Int\nk b : Int\nh0 : 0 \u2264 k\nh1 : k < len h\n\u22a2 (do\n      let h \u2190\n        pyModify h k fun x => do\n            let u \u2190 pyGet h k\n            Except.ok (u + -(q * b))\n      Except.ok (h, k + 1)) =\n    Except.ok (h.set k.toNat (G h k + -(q * b)), k + 1)\nProof.lean:1083:6: error: unsolved goals\ncase neg.refine_4\nh : List Int\ninv p i x : Int\nhp : \u00acp = 0\nh0 : 0 \u2264 i\nhi : i.toNat < h.length\nei : \u2191i.toNat = i\na : Int\nt : List Int\nhg : 1 \u2264 len (a :: t)\nh1 : i + (len t + 1) \u2264 len h\nht : 0 \u2264 len t\nq : Int\nhq : \u00acq = 0\nh' : List Int\nk' : Int\nrun : List.foldlM (elInner q) (h.set i.toNat q, i + 1) t = Except.ok (h', k')\nhl : h'.length = (h.set i.toNat q).length\nhv : \u2200 (j : Int), G h' j = G (h.set i.toNat q) j + -q * G t (j - (i + 1))\nrun' : List.foldlM (elInner q) (h.set i.toNat q, i + 1) t = Except.ok (h', k')\nj : Int\nhj : i < j\n\u22a2 G h j + -(q * G t (j - i + -1)) = G h j - q * G t (j - i + -1)",
+   "axioms": [],
+   "second_kernel": false,
+   "check_seconds": 3.46
+  },
+  {
+   "number": 4,
+   "kind": "proof",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "04-proof.lean",
+   "at": "2026-12-22T11:46:27+00:00",
+   "ok": true,
+   "stage": "proven",
+   "message": "",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "second_kernel": true,
+   "check_seconds": 7.1
   }
  ],
  "scout": {
   "ms": 2.70625,
   "tests": 150
  },
- "why": ""
+ "why": "",
+ "rewrite": 2
 }

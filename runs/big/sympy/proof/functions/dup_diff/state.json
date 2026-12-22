@@ -2,8 +2,8 @@
  "target": "dup_diff",
  "language": "python",
  "origin": "sympy.polys.densetools",
- "stage": "prove",
- "outcome": null,
+ "stage": "done",
+ "outcome": "proven",
  "proof_gate": true,
  "style": "rewrite_plain",
  "limits": {
@@ -31,6 +31,38 @@
     "faster": true
    },
    "check_seconds": 2.17
+  },
+  {
+   "number": 2,
+   "kind": "proof",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "02-proof.lean",
+   "at": "2026-12-22T11:18:25+00:00",
+   "ok": false,
+   "stage": "proof",
+   "message": "Proof.lean:24:48: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  List.mapM ?f []\nin the target expression\n  (do\n      let y \u2190 f y\n      let ys \u2190 Except.ok []\n      Except.ok (y :: ys)) =\n    do\n    let l \u2190 Except.ok []\n    let z \u2190 f y\n    Except.ok (l ++ [z])\n\ncase nil\n\u03b1 \u03b2 : Type\nf : \u03b1 \u2192 Res \u03b2\ny : \u03b1\n\u22a2 (do\n      let y \u2190 f y\n      let ys \u2190 Except.ok []\n      Except.ok (y :: ys)) =\n    do\n    let l \u2190 Except.ok []\n    let z \u2190 f y\n    Except.ok (l ++ [z])",
+   "axioms": [],
+   "second_kernel": false,
+   "check_seconds": 1.07
+  },
+  {
+   "number": 3,
+   "kind": "proof",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "03-proof.lean",
+   "at": "2026-12-22T11:19:37+00:00",
+   "ok": true,
+   "stage": "proven",
+   "message": "",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "second_kernel": true,
+   "check_seconds": 1.83
   }
  ],
  "scout": {

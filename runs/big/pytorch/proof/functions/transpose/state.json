@@ -2,8 +2,8 @@
  "target": "transpose",
  "language": "python",
  "origin": "torch.jit._shape_functions",
- "stage": "prove",
- "outcome": null,
+ "stage": "done",
+ "outcome": "proven",
  "proof_gate": true,
  "style": "rewrite_plain",
  "limits": {
@@ -31,6 +31,38 @@
     "faster": true
    },
    "check_seconds": 53.6
+  },
+  {
+   "number": 2,
+   "kind": "proof",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "02-proof.lean",
+   "at": "2026-12-22T11:23:32+00:00",
+   "ok": false,
+   "stage": "proof",
+   "message": "Proof.lean:69:8: error: unsolved goals\ncase pos\nxs : List Int\na : Nat\nha : a < xs.length\nk : Nat\nhk : k < xs.length\nh3 : \u00ack = a\nhb : k < xs.length\nhab : a \u2260 k\nh1 :\n  k <\n    (List.map (fun i => if i = \u2191a then xs.getD k 0 else if i = \u2191k then xs.getD a 0 else xs.getD i.toNat 0)\n        (pyRange 0 (len xs))).length\nh2 : k < ((xs.set a (xs.getD k 0)).set k (xs.getD a 0)).length\n\u22a2 \u2191k = \u2191a \u2192 xs[k]?.getD 0 = xs[a]?.getD 0\nProof.lean:71:8: error: unsolved goals\ncase neg\nxs : List Int\na b : Nat\nha : a < xs.length\nhb : b < xs.length\nhab : a \u2260 b\nk : Nat\nh1 :\n  k <\n    (List.map (fun i => if i = \u2191a then xs.getD b 0 else if i = \u2191b then xs.getD a 0 else xs.getD i.toNat 0)\n        (pyRange 0 (len xs))).length\nh2 : k < ((xs.set a (xs.getD b 0)).set b (xs.getD a 0)).length\nhk : k < xs.length\nh3 : \u00ack = a\nh4 : \u00ack = b\n\u22a2 (if \u2191k = \u2191a then xs[b]?.getD 0 else if \u2191k = \u2191b then xs[a]?.getD 0 else xs[k]) = xs[k]",
+   "axioms": [],
+   "second_kernel": false,
+   "check_seconds": 0.98
+  },
+  {
+   "number": 3,
+   "kind": "proof",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "03-proof.lean",
+   "at": "2026-12-22T11:24:45+00:00",
+   "ok": true,
+   "stage": "proven",
+   "message": "",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "second_kernel": true,
+   "check_seconds": 2.3
   }
  ],
  "scout": {

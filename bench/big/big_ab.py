@@ -9,11 +9,13 @@
 
 from __future__ import annotations
 
+import ast
 import json
 import os
 import re
 import shutil
 import sys
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 from typing import Any
 
@@ -185,40 +187,51 @@ def enter_proof(repo: Repo, one: Job, number: int) -> None:
 
 
 def write_tree(which: str) -> None:
-    """The second side's tree: the start plus every proven change."""
+    """The second side's tree: the start plus every proven change. Two changes may bring a helper of the same name, so the later one's is renamed."""
     repo = open_repo(which, "proof")
-    goal = tree(which, "proof")
-    for row in rows(which):
+    files = {repo.targets[row["name"]]["file"] for row in rows(which)}
+    for file in files:
+        shutil.copyfile(tree(which, "start") / file, tree(which, "proof") / file)
+    for number, row in enumerate(rows(which)):
         one = job(repo, which, "proof", row["name"])
-        if one.state["outcome"] == "proven":
-            path = goal / repo.targets[one.target]["file"]
-            path.write_text(repo.splice(one.target, one.accepted(), path.read_text()))
-            print("wrote", one.target)
+        if one.state["outcome"] != "proven":
+            continue
+        path = tree(which, "proof") / repo.targets[one.target]["file"]
+        now, text = path.read_text(), one.accepted()
+        taken = {n.name for n in ast.parse(now).body if isinstance(n, ast.FunctionDef)}
+        for helper in [n.name for n in ast.parse(text).body if isinstance(n, ast.FunctionDef) and n.name != one.target and n.name in taken]:
+            text = re.sub(rf"\b{helper}\b", f"{helper}_{number}", text)
+        path.write_text(repo.splice(one.target, text, now))
+        print("wrote", one.target)
 
 
-def judge(which: str) -> None:
-    from judge_big import judge as look
+def look(job_: tuple[str, str, str]) -> dict[str, Any]:
+    from judge_big import judge as verdict
 
+    which, target, text = job_
     repo = OPEN[which](tree(which, "start"))
     for row in rows(which):
         repo.add_target(f"{row['module']}:{row['name']}")
-    seen: dict[tuple[str, str], dict[str, Any]] = {}
-    answer: dict[str, Any] = {}
+    return verdict(repo, target, text, Path(os.environ.get("TMPDIR", "/tmp")) / "judge-work")
+
+
+def judge(which: str) -> None:
+    wanted: dict[str, tuple[dict[str, Any], tuple[str, str, str]]] = {}
     for side in ("tests", "proof"):
         for row in rows(which):
             file = RUNS / which / side / "functions" / row["name"] / "state.json"
-            if not file.exists():
-                continue
-            state = json.loads(file.read_text())
-            if not state.get("rewrite") or state["outcome"] not in ("accepted without proof", "proven", "not proven"):
+            state = json.loads(file.read_text()) if file.exists() else {}
+            if state.get("outcome") not in ("accepted without proof", "proven"):
                 continue
             text = (file.parent / state["attempts"][state["rewrite"] - 1]["file"]).read_text()
-            key = (row["name"], text)
-            if key not in seen:
-                seen[key] = look(repo, row["name"], text, Path(os.environ.get("TMPDIR", "/tmp")) / "judge-work")
-            answer[f"{side}/{row['name']}"] = {"outcome": state["outcome"], "attempt": state["rewrite"], **seen[key]}
-            print(side, row["name"], state["outcome"], seen[key]["verdict"], flush=True)
+            wanted[f"{side}/{row['name']}"] = (state, (which, row["name"], text))
+    todo = sorted({j for _, j in wanted.values()})
+    with ProcessPoolExecutor(int(os.environ.get("JUDGES", "2"))) as pool:
+        seen = dict(zip(todo, pool.map(look, todo), strict=True))
+    answer = {k: {"outcome": state["outcome"], "attempt": state["rewrite"], **seen[j]} for k, (state, j) in wanted.items()}
     write_json(RUNS / which / "judge.json", answer)
+    for k, v in answer.items():
+        print(k, v["verdict"], v.get("recorded", {}).get("cases"), v.get("fits", {}).get("cases"), v.get("unusual", {}).get("cases"))
 
 
 if __name__ == "__main__":

@@ -2,8 +2,8 @@
  "target": "dup_zz_hensel_lift",
  "language": "python",
  "origin": "sympy.polys.factortools",
- "stage": "rewrite",
- "outcome": null,
+ "stage": "done",
+ "outcome": "proven",
  "proof_gate": true,
  "style": "rewrite_plain",
  "limits": {
@@ -31,11 +31,65 @@
     "faster": true
    },
    "check_seconds": 2.82
+  },
+  {
+   "number": 2,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "02-rewrite.py",
+   "at": "2026-12-22T11:44:57+00:00",
+   "ok": true,
+   "stage": "translation",
+   "message": "real code, shared form and Lean agree",
+   "timing": {
+    "old_ms": 17.23271,
+    "new_ms": 14.91492,
+    "speedup": 1.142,
+    "low": 1.129,
+    "high": 1.168,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 19.73
+  },
+  {
+   "number": 3,
+   "kind": "proof",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "03-proof.lean",
+   "at": "2026-12-22T11:48:15+00:00",
+   "ok": false,
+   "stage": "proof",
+   "message": "Proof.lean:122:122: error: unsolved goals\nF : Type\ninst\u271d : Flt F\nE : Ext F\nf g : List Int\nK : Unit\n\u22a2 (if \u00ac\u00aclen g = 0 then Except.error Err.zeroDiv\n    else\n      if Old.dup_degree_for0 E f < Old.dup_degree_for0 E g then pure ([], f)\n      else do\n        let u'2 \u2190 Shared.dup_LC E g K\n        let st'4 \u2190\n          whileStep\n              (fun st'3 => do\n                let u'5 \u2190 Shared.dup_LC E st'3.snd.fst K\n                let u'6 \u2190 pyMod u'5 u'2\n                if \u00acu'6 = 0 then pure (Step.stop (st'3.fst, st'3.snd.fst, st'3.snd.snd))\n                  else do\n                    let u'7 \u2190 E.ring_exquo u'5 u'2\n                    let u'8 \u2190 Shared.dup_add_term E st'3.fst u'7 (st'3.snd.snd - Old.dup_degree_for0 E g) K\n                    let u'9 \u2190\n                      Old.dup_sub E st'3.snd.fst\n                          (Shared.dup_mul_term E g u'7 (st'3.snd.snd - Old.dup_degree_for0 E g) K) K\n                    if Old.dup_degree_for0 E u'9 < Old.dup_degree_for0 E g then\n                        pure (Step.stop (u'8, u'9, Old.dup_degree_for0 E u'9))\n                      else\n                        if \u00acOld.dup_degree_for0 E u'9 < st'3.snd.snd then do\n                          let u'10 \u2190 Except.error (Err.other \"PolynomialDivisionFailed\")\n                          pure (Step.ret u'10)\n                        else pure (Step.next (u'8, u'9, Old.dup_degree_for0 E u'9)))\n              ([], f, Old.dup_degree_for0 E f)\n        match st'4 with\n          | Sum.inl st'4 => pure (st'4.fst, st'4.snd.fst)\n          | Sum.inr r => pure r) =\n    if \u00ac\u00aclen g = 0 then Except.error Err.zeroDiv\n    else\n      if Old.dup_degree_for0 E f < Old.dup_degree_for0 E g then pure ([], f)\n      else do\n        let u'2 \u2190 Shared.dup_LC E g K\n        let st'4 \u2190\n          whileStep\n              (fun st'3 => do\n                let u'5 \u2190 Shared.dup_LC E st'3.snd.fst K\n                let u'6 \u2190 pyMod u'5 u'2\n                if \u00acu'6 = 0 then pure (Step.stop (st'3.fst, st'3.snd.fst, st'3.snd.snd))\n                  else do\n                    let u'7 \u2190 E.ring_exquo u'5 u'2\n                    let u'8 \u2190 Shared.dup_add_term E st'3.fst u'7 (st'3.snd.snd - Old.dup_degree_for0 E g) K\n                    let u'9 \u2190\n                      Old.dup_sub E st'3.snd.fst\n                          (Shared.dup_mul_term E g u'7 (st'3.snd.snd - Old.dup_degree_for0 E g) K) K\n                    if Old.dup_degree_for0 E u'9 < Old.dup_degree_for0 E g then\n                        pure (Step.stop (u'8, u'9, Old.dup_degree_for0 E u'9))\n                      else\n                        if \u00acOld.dup_degree_for0 E u'9 < st'3.snd.snd then do\n                          let u'10 \u2190 Except.error (Err.other \"PolynomialDivisionFailed\")\n                          pure (Step.ret u'10)\n                        else pure (Step.next (u'8, u'9, Old.dup_degree_for0 E u'9)))\n              ([], f, Old.dup_degree_for0 E f)\n        match st'4 with\n          | Sum.inl st'4 => pure (st'4.fst, st'4.snd.fst)\n          | Sum.inr r => pure r",
+   "axioms": [],
+   "second_kernel": false,
+   "check_seconds": 1.09
+  },
+  {
+   "number": 4,
+   "kind": "proof",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "04-proof.lean",
+   "at": "2026-12-22T11:48:27+00:00",
+   "ok": true,
+   "stage": "proven",
+   "message": "",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "second_kernel": true,
+   "check_seconds": 2.12
   }
  ],
  "scout": {
   "ms": 17.55689,
   "tests": 150
  },
- "why": ""
+ "why": "",
+ "rewrite": 2
 }

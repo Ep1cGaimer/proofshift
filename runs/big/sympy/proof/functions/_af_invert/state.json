@@ -2,8 +2,8 @@
  "target": "_af_invert",
  "language": "python",
  "origin": "sympy.combinatorics.permutations",
- "stage": "prove",
- "outcome": null,
+ "stage": "done",
+ "outcome": "proven",
  "proof_gate": true,
  "style": "rewrite_plain",
  "limits": {
@@ -31,6 +31,38 @@
     "faster": true
    },
    "check_seconds": 1.93
+  },
+  {
+   "number": 2,
+   "kind": "proof",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "02-proof.lean",
+   "at": "2026-12-22T11:16:38+00:00",
+   "ok": false,
+   "stage": "proof",
+   "message": "Proof.lean:5:115: error: unsolved goals\n\u03b1 : Type\nxs : List \u03b1\nk : Nat\nx : \u03b1\nh : xs[k]? = some x\nhk : k < xs.length\n\u22a2 xs[k] = x",
+   "axioms": [],
+   "second_kernel": false,
+   "check_seconds": 0.65
+  },
+  {
+   "number": 3,
+   "kind": "proof",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "03-proof.lean",
+   "at": "2026-12-22T11:17:07+00:00",
+   "ok": true,
+   "stage": "proven",
+   "message": "",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "second_kernel": true,
+   "check_seconds": 1.92
   }
  ],
  "scout": {

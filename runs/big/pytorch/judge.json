@@ -1,0 +1,2819 @@
+{
+ "tests/_remove_duplication_in_list": {
+  "outcome": "accepted without proof",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": null,
+  "rules": [
+   "0: first is not 0",
+   "0: last is not 0",
+   "0: none below 0",
+   "0: none is 0"
+  ],
+  "recorded": {
+   "cases": 48,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 4500,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 0,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "tests/_all_elements_same": {
+  "outcome": "accepted without proof",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": null,
+  "rules": [
+   "0: none below 0",
+   "0: not empty"
+  ],
+  "recorded": {
+   "cases": 78,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 3232,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 1268,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "tests/_format_runtime_wrapper_sources": {
+  "outcome": "accepted without proof",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": null,
+  "rules": [
+   "0: first is not 0",
+   "0: in each part first is not 0",
+   "0: in each part last is not 0",
+   "0: in each part no repeats",
+   "0: in each part none below 0",
+   "0: in each part none is 0",
+   "0: in each part not empty",
+   "0: last is not 0",
+   "0: no repeats",
+   "0: none below 0",
+   "0: none is 0",
+   "0: not empty"
+  ],
+  "recorded": {
+   "cases": 187,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 3913,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 587,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "tests/stride_order2fill_order": {
+  "outcome": "accepted without proof",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": null,
+  "rules": [],
+  "recorded": {
+   "cases": 10,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 4500,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 0,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "tests/_get_config": {
+  "outcome": "accepted without proof",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": null,
+  "rules": [],
+  "recorded": {
+   "cases": 21,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 4500,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 0,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "tests/reduction_num_outputs": {
+  "outcome": "accepted without proof",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": null,
+  "rules": [],
+  "recorded": {
+   "cases": 8,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 4500,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 0,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "tests/_copy": {
+  "outcome": "accepted without proof",
+  "attempt": 2,
+  "verdict": "same",
+  "ring": null,
+  "rules": [
+   "0: last is not 0"
+  ],
+  "recorded": {
+   "cases": 80,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 4064,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 436,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "tests/_reduce_along_dim": {
+  "outcome": "accepted without proof",
+  "attempt": 2,
+  "verdict": "same",
+  "ring": null,
+  "rules": [],
+  "recorded": {
+   "cases": 9,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 4500,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 0,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "tests/adaptive_avg_pool2d": {
+  "outcome": "accepted without proof",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": null,
+  "rules": [
+   "0, 1: first is at least as long",
+   "0, 1: first is longer",
+   "0: first is not 0",
+   "0: last is not 0",
+   "0: none below 0",
+   "0: none is 0",
+   "0: not empty",
+   "1: first is not 0",
+   "1: last is not 0",
+   "1: none below 0",
+   "1: none is 0",
+   "1: not empty"
+  ],
+  "recorded": {
+   "cases": 17,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 1419,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 3081,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "tests/broadcast": {
+  "outcome": "accepted without proof",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": null,
+  "rules": [
+   "0: none below 0",
+   "1: none below 0"
+  ],
+  "recorded": {
+   "cases": 52,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 3192,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 1308,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "tests/conv1d": {
+  "outcome": "accepted without proof",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": null,
+  "rules": [],
+  "recorded": {
+   "cases": 6,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 4500,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 0,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "tests/conv2d": {
+  "outcome": "accepted without proof",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": null,
+  "rules": [
+   "0, 2: first is at least as long",
+   "0, 2: first is longer",
+   "0, 3: first is at least as long",
+   "0, 3: first is longer",
+   "0, 4: first is at least as long",
+   "0, 4: first is longer",
+   "0, 5: first is at least as long",
+   "0, 5: first is longer",
+   "0: first is not 0",
+   "0: last is not 0",
+   "0: none below 0",
+   "0: none is 0",
+   "0: not empty",
+   "1, 0: first is at least as long",
+   "1, 2: first is at least as long",
+   "1, 2: first is longer",
+   "1, 3: first is at least as long",
+   "1, 3: first is longer",
+   "1, 4: first is at least as long",
+   "1, 4: first is longer",
+   "1, 5: first is at least as long",
+   "1, 5: first is longer",
+   "1: first is not 0",
+   "1: last is not 0",
+   "1: none below 0",
+   "1: none is 0",
+   "1: not empty",
+   "2: first is not 0",
+   "2: in order",
+   "2: last is not 0",
+   "2: no repeats",
+   "2: none below 0",
+   "2: none is 0",
+   "2: not empty",
+   "3, 2: first is at least as long",
+   "3, 2: first is longer",
+   "3, 4: first is at least as long",
+   "3, 4: same length",
+   "3, 5: first is at least as long",
+   "3, 5: same length",
+   "3: first is not 0",
+   "3: last is not 0",
+   "3: none below 0",
+   "3: none is 0",
+   "3: not empty",
+   "4, 2: first is at least as long",
+   "4, 2: first is longer",
+   "4, 3: first is at least as long",
+   "4, 3: same length",
+   "4, 5: first is at least as long",
+   "4, 5: same length",
+   "4: none below 0",
+   "4: not empty",
+   "5, 2: first is at least as long",
+   "5, 2: first is longer",
+   "5, 3: first is at least as long",
+   "5, 3: same length",
+   "5, 4: first is at least as long",
+   "5, 4: same length",
+   "5: first is not 0",
+   "5: in order",
+   "5: last is not 0",
+   "5: none below 0",
+   "5: none is 0",
+   "5: not empty",
+   "6: > 0",
+   "6: >= 0",
+   "6: not 0"
+  ],
+  "recorded": {
+   "cases": 24,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 228,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 4272,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "tests/conv3d": {
+  "outcome": "accepted without proof",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": null,
+  "rules": [],
+  "recorded": {
+   "cases": 8,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 4500,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 0,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "tests/conv_forwards": {
+  "outcome": "accepted without proof",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": null,
+  "rules": [
+   "0, 1: first is at least as long",
+   "0, 1: same length",
+   "0, 2: first is at least as long",
+   "0, 2: first is longer",
+   "0, 3: first is at least as long",
+   "0, 3: first is longer",
+   "0, 4: first is at least as long",
+   "0, 4: first is longer",
+   "0, 5: first is at least as long",
+   "0, 5: first is longer",
+   "0, 7: first is at least as long",
+   "0, 7: first is longer",
+   "0: first is not 0",
+   "0: last is not 0",
+   "0: none below 0",
+   "0: none is 0",
+   "0: not empty",
+   "1, 0: first is at least as long",
+   "1, 0: same length",
+   "1, 2: first is at least as long",
+   "1, 2: first is longer",
+   "1, 3: first is at least as long",
+   "1, 3: first is longer",
+   "1, 4: first is at least as long",
+   "1, 4: first is longer",
+   "1, 5: first is at least as long",
+   "1, 5: first is longer",
+   "1, 7: first is at least as long",
+   "1, 7: first is longer",
+   "1: first is not 0",
+   "1: last is not 0",
+   "1: none below 0",
+   "1: none is 0",
+   "1: not empty",
+   "2: first is not 0",
+   "2: in order",
+   "2: last is not 0",
+   "2: no repeats",
+   "2: none below 0",
+   "2: none is 0",
+   "2: not empty",
+   "3, 2: first is at least as long",
+   "3, 4: first is at least as long",
+   "3, 5: first is at least as long",
+   "3, 5: same length",
+   "3, 7: first is at least as long",
+   "3: first is not 0",
+   "3: last is not 0",
+   "3: none below 0",
+   "3: none is 0",
+   "3: not empty",
+   "4, 2: first is at least as long",
+   "4, 7: first is at least as long",
+   "4, 7: same length",
+   "4: none below 0",
+   "4: not empty",
+   "5, 2: first is at least as long",
+   "5, 3: first is at least as long",
+   "5, 3: same length",
+   "5, 4: first is at least as long",
+   "5, 7: first is at least as long",
+   "5: first is not 0",
+   "5: last is not 0",
+   "5: none below 0",
+   "5: none is 0",
+   "5: not empty",
+   "7, 2: first is at least as long",
+   "7, 4: first is at least as long",
+   "7, 4: same length",
+   "7: none below 0",
+   "7: not empty",
+   "8: > 0",
+   "8: >= 0",
+   "8: not 0"
+  ],
+  "recorded": {
+   "cases": 60,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 119,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 4381,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "tests/conv_output_size": {
+  "outcome": "accepted without proof",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": null,
+  "rules": [
+   "0, 1: first is at least as long",
+   "0, 1: same length",
+   "0, 2: first is at least as long",
+   "0, 2: first is longer",
+   "0, 3: first is at least as long",
+   "0, 3: first is longer",
+   "0, 4: first is at least as long",
+   "0, 4: first is longer",
+   "0, 5: first is at least as long",
+   "0, 5: first is longer",
+   "0: first is not 0",
+   "0: last is not 0",
+   "0: none below 0",
+   "0: none is 0",
+   "0: not empty",
+   "1, 0: first is at least as long",
+   "1, 0: same length",
+   "1, 2: first is at least as long",
+   "1, 2: first is longer",
+   "1, 3: first is at least as long",
+   "1, 3: first is longer",
+   "1, 4: first is at least as long",
+   "1, 4: first is longer",
+   "1, 5: first is at least as long",
+   "1, 5: first is longer",
+   "1: first is not 0",
+   "1: last is not 0",
+   "1: none below 0",
+   "1: none is 0",
+   "1: not empty",
+   "2: first is not 0",
+   "2: in order",
+   "2: last is not 0",
+   "2: no repeats",
+   "2: none below 0",
+   "2: none is 0",
+   "2: not empty",
+   "3, 2: first is at least as long",
+   "3, 4: first is at least as long",
+   "3, 4: same length",
+   "3, 5: first is at least as long",
+   "3, 5: same length",
+   "3: first is not 0",
+   "3: last is not 0",
+   "3: none below 0",
+   "3: none is 0",
+   "3: not empty",
+   "4, 2: first is at least as long",
+   "4, 3: first is at least as long",
+   "4, 3: same length",
+   "4, 5: first is at least as long",
+   "4, 5: same length",
+   "4: none below 0",
+   "4: not empty",
+   "5, 2: first is at least as long",
+   "5, 3: first is at least as long",
+   "5, 3: same length",
+   "5, 4: first is at least as long",
+   "5, 4: same length",
+   "5: first is not 0",
+   "5: in order",
+   "5: last is not 0",
+   "5: none below 0",
+   "5: none is 0",
+   "5: not empty",
+   "6: > 0",
+   "6: >= 0",
+   "6: not 0"
+  ],
+  "recorded": {
+   "cases": 19,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 166,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 4334,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "tests/embedding": {
+  "outcome": "accepted without proof",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": null,
+  "rules": [],
+  "recorded": {
+   "cases": 9,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 4500,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 0,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "tests/expand": {
+  "outcome": "accepted without proof",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": null,
+  "rules": [
+   "0: none below 0",
+   "1, 0: first is at least as long",
+   "1: none below 0"
+  ],
+  "recorded": {
+   "cases": 80,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 2340,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 2160,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "tests/flatten": {
+  "outcome": "accepted without proof",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": null,
+  "rules": [],
+  "recorded": {
+   "cases": 6,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 4500,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 0,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "tests/index_select": {
+  "outcome": "accepted without proof",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": null,
+  "rules": [],
+  "recorded": {
+   "cases": 6,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 4500,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 0,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "tests/infer_size_impl": {
+  "outcome": "accepted without proof",
+  "attempt": 2,
+  "verdict": "same",
+  "ring": null,
+  "rules": [
+   "1: >= 0"
+  ],
+  "recorded": {
+   "cases": 80,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 4129,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 371,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "tests/max_pool2d": {
+  "outcome": "accepted without proof",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": null,
+  "rules": [
+   "0, 1: first is at least as long",
+   "0, 1: first is longer",
+   "0, 2: first is at least as long",
+   "0, 2: first is longer",
+   "0, 3: first is at least as long",
+   "0, 3: first is longer",
+   "0, 4: first is at least as long",
+   "0, 4: first is longer",
+   "0: first is not 0",
+   "0: last is not 0",
+   "0: none below 0",
+   "0: none is 0",
+   "0: not empty",
+   "1, 2: first is at least as long",
+   "1, 3: first is at least as long",
+   "1, 3: same length",
+   "1, 4: first is at least as long",
+   "1, 4: same length",
+   "1: first is not 0",
+   "1: last is not 0",
+   "1: no repeats",
+   "1: none below 0",
+   "1: none is 0",
+   "1: not empty",
+   "2: first is not 0",
+   "2: in order",
+   "2: last is not 0",
+   "2: no repeats",
+   "2: none below 0",
+   "2: none is 0",
+   "3, 1: first is at least as long",
+   "3, 1: same length",
+   "3, 2: first is at least as long",
+   "3, 4: first is at least as long",
+   "3, 4: same length",
+   "3: in order",
+   "3: none below 0",
+   "3: not empty",
+   "4, 1: first is at least as long",
+   "4, 1: same length",
+   "4, 2: first is at least as long",
+   "4, 3: first is at least as long",
+   "4, 3: same length",
+   "4: first is not 0",
+   "4: in order",
+   "4: last is not 0",
+   "4: none below 0",
+   "4: none is 0",
+   "4: not empty"
+  ],
+  "recorded": {
+   "cases": 62,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 377,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 4123,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "tests/native_layer_norm": {
+  "outcome": "accepted without proof",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": null,
+  "rules": [],
+  "recorded": {
+   "cases": 5,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 4500,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 0,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "tests/permute": {
+  "outcome": "accepted without proof",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": null,
+  "rules": [
+   "0, 1: first is at least as long",
+   "0, 1: same length",
+   "0: none below 0",
+   "1, 0: first is at least as long",
+   "1, 0: same length",
+   "1: no repeats"
+  ],
+  "recorded": {
+   "cases": 54,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 2010,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 2490,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "tests/pooling_output_shape": {
+  "outcome": "accepted without proof",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": null,
+  "rules": [
+   "0: > 0",
+   "0: >= 0",
+   "0: not 0",
+   "1, 0: first is not larger",
+   "1: > 0",
+   "1: >= 0",
+   "1: not 0",
+   "2, 0: first is not larger",
+   "2, 0: first is smaller",
+   "2, 1: first is not larger",
+   "2, 1: first is smaller",
+   "2, 3: first is not larger",
+   "2, 4: first is not larger",
+   "2: >= 0",
+   "3, 0: first is not larger",
+   "3, 1: first is not larger",
+   "3: > 0",
+   "3: >= 0",
+   "3: not 0",
+   "4, 0: first is not larger",
+   "4, 1: first is not larger",
+   "4, 3: first is not larger",
+   "4: > 0",
+   "4: >= 0",
+   "4: not 0"
+  ],
+  "recorded": {
+   "cases": 34,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 857,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 3643,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "tests/pooling_output_shape_pad_lr": {
+  "outcome": "accepted without proof",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": null,
+  "rules": [
+   "0: > 0",
+   "0: >= 0",
+   "0: not 0",
+   "1, 0: first is not larger",
+   "1: > 0",
+   "1: >= 0",
+   "1: not 0",
+   "2, 0: first is not larger",
+   "2, 0: first is smaller",
+   "2, 1: first is not larger",
+   "2, 1: first is smaller",
+   "2, 3: first is not larger",
+   "2, 4: first is not larger",
+   "2, 5: first is not larger",
+   "2: >= 0",
+   "3, 0: first is not larger",
+   "3, 0: first is smaller",
+   "3, 1: first is not larger",
+   "3, 1: first is smaller",
+   "3, 2: first is not larger",
+   "3, 4: first is not larger",
+   "3, 5: first is not larger",
+   "3: >= 0",
+   "4, 0: first is not larger",
+   "4, 1: first is not larger",
+   "4: > 0",
+   "4: >= 0",
+   "4: not 0",
+   "5, 0: first is not larger",
+   "5, 1: first is not larger",
+   "5, 4: first is not larger",
+   "5: > 0",
+   "5: >= 0",
+   "5: not 0"
+  ],
+  "recorded": {
+   "cases": 34,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 524,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 3976,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "tests/select": {
+  "outcome": "accepted without proof",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": null,
+  "rules": [
+   "0: first is not 0",
+   "0: in order",
+   "0: last is not 0",
+   "0: none below 0",
+   "0: none is 0",
+   "0: not empty"
+  ],
+  "recorded": {
+   "cases": 17,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 2424,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 2076,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "tests/should_skip": {
+  "outcome": "accepted without proof",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": null,
+  "rules": [
+   "0: none below 0",
+   "0: not empty"
+  ],
+  "recorded": {
+   "cases": 48,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 3283,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 1217,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "tests/slice": {
+  "outcome": "accepted without proof",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": null,
+  "rules": [
+   "0: last is not 0",
+   "0: none below 0",
+   "0: not empty",
+   "4: > 0",
+   "4: >= 0",
+   "4: not 0",
+   "4: odd"
+  ],
+  "recorded": {
+   "cases": 80,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 1983,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 2517,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "tests/squeeze": {
+  "outcome": "accepted without proof",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": null,
+  "rules": [
+   "0: last is not 0",
+   "0: none below 0"
+  ],
+  "recorded": {
+   "cases": 80,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 3169,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 1331,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "tests/squeeze_dims": {
+  "outcome": "accepted without proof",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": null,
+  "rules": [],
+  "recorded": {
+   "cases": 6,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 4500,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 0,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "tests/squeeze_nodim": {
+  "outcome": "accepted without proof",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": null,
+  "rules": [],
+  "recorded": {
+   "cases": 7,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 4500,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 0,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "tests/transpose": {
+  "outcome": "accepted without proof",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": null,
+  "rules": [
+   "0: none below 0"
+  ],
+  "recorded": {
+   "cases": 80,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 3532,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 968,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "tests/unsqueeze": {
+  "outcome": "accepted without proof",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": null,
+  "rules": [
+   "0: none below 0"
+  ],
+  "recorded": {
+   "cases": 80,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 3609,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 891,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "proof/_remove_duplication_in_list": {
+  "outcome": "proven",
+  "attempt": 3,
+  "verdict": "same",
+  "ring": null,
+  "rules": [
+   "0: first is not 0",
+   "0: last is not 0",
+   "0: none below 0",
+   "0: none is 0"
+  ],
+  "recorded": {
+   "cases": 48,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 4500,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 0,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "proof/_all_elements_same": {
+  "outcome": "proven",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": null,
+  "rules": [
+   "0: none below 0",
+   "0: not empty"
+  ],
+  "recorded": {
+   "cases": 78,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 3232,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 1268,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "proof/_format_runtime_wrapper_sources": {
+  "outcome": "proven",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": null,
+  "rules": [
+   "0: first is not 0",
+   "0: in each part first is not 0",
+   "0: in each part last is not 0",
+   "0: in each part no repeats",
+   "0: in each part none below 0",
+   "0: in each part none is 0",
+   "0: in each part not empty",
+   "0: last is not 0",
+   "0: no repeats",
+   "0: none below 0",
+   "0: none is 0",
+   "0: not empty"
+  ],
+  "recorded": {
+   "cases": 187,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 3913,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 587,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "proof/stride_order2fill_order": {
+  "outcome": "proven",
+  "attempt": 2,
+  "verdict": "same",
+  "ring": null,
+  "rules": [],
+  "recorded": {
+   "cases": 10,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 4500,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 0,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "proof/reduction_num_outputs": {
+  "outcome": "proven",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": null,
+  "rules": [],
+  "recorded": {
+   "cases": 8,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 4500,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 0,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "proof/_copy": {
+  "outcome": "proven",
+  "attempt": 2,
+  "verdict": "same",
+  "ring": null,
+  "rules": [
+   "0: last is not 0"
+  ],
+  "recorded": {
+   "cases": 80,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 4064,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 436,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "proof/_reduce_along_dim": {
+  "outcome": "proven",
+  "attempt": 2,
+  "verdict": "same",
+  "ring": null,
+  "rules": [],
+  "recorded": {
+   "cases": 9,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 4500,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 0,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "proof/adaptive_avg_pool2d": {
+  "outcome": "proven",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": null,
+  "rules": [
+   "0, 1: first is at least as long",
+   "0, 1: first is longer",
+   "0: first is not 0",
+   "0: last is not 0",
+   "0: none below 0",
+   "0: none is 0",
+   "0: not empty",
+   "1: first is not 0",
+   "1: last is not 0",
+   "1: none below 0",
+   "1: none is 0",
+   "1: not empty"
+  ],
+  "recorded": {
+   "cases": 17,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 1419,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 3081,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "proof/broadcast": {
+  "outcome": "proven",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": null,
+  "rules": [
+   "0: none below 0",
+   "1: none below 0"
+  ],
+  "recorded": {
+   "cases": 52,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 3192,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 1308,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "proof/conv1d": {
+  "outcome": "proven",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": null,
+  "rules": [],
+  "recorded": {
+   "cases": 6,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 4500,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 0,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "proof/conv2d": {
+  "outcome": "proven",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": null,
+  "rules": [
+   "0, 2: first is at least as long",
+   "0, 2: first is longer",
+   "0, 3: first is at least as long",
+   "0, 3: first is longer",
+   "0, 4: first is at least as long",
+   "0, 4: first is longer",
+   "0, 5: first is at least as long",
+   "0, 5: first is longer",
+   "0: first is not 0",
+   "0: last is not 0",
+   "0: none below 0",
+   "0: none is 0",
+   "0: not empty",
+   "1, 0: first is at least as long",
+   "1, 2: first is at least as long",
+   "1, 2: first is longer",
+   "1, 3: first is at least as long",
+   "1, 3: first is longer",
+   "1, 4: first is at least as long",
+   "1, 4: first is longer",
+   "1, 5: first is at least as long",
+   "1, 5: first is longer",
+   "1: first is not 0",
+   "1: last is not 0",
+   "1: none below 0",
+   "1: none is 0",
+   "1: not empty",
+   "2: first is not 0",
+   "2: in order",
+   "2: last is not 0",
+   "2: no repeats",
+   "2: none below 0",
+   "2: none is 0",
+   "2: not empty",
+   "3, 2: first is at least as long",
+   "3, 2: first is longer",
+   "3, 4: first is at least as long",
+   "3, 4: same length",
+   "3, 5: first is at least as long",
+   "3, 5: same length",
+   "3: first is not 0",
+   "3: last is not 0",
+   "3: none below 0",
+   "3: none is 0",
+   "3: not empty",
+   "4, 2: first is at least as long",
+   "4, 2: first is longer",
+   "4, 3: first is at least as long",
+   "4, 3: same length",
+   "4, 5: first is at least as long",
+   "4, 5: same length",
+   "4: none below 0",
+   "4: not empty",
+   "5, 2: first is at least as long",
+   "5, 2: first is longer",
+   "5, 3: first is at least as long",
+   "5, 3: same length",
+   "5, 4: first is at least as long",
+   "5, 4: same length",
+   "5: first is not 0",
+   "5: in order",
+   "5: last is not 0",
+   "5: none below 0",
+   "5: none is 0",
+   "5: not empty",
+   "6: > 0",
+   "6: >= 0",
+   "6: not 0"
+  ],
+  "recorded": {
+   "cases": 24,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 228,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 4272,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "proof/conv3d": {
+  "outcome": "proven",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": null,
+  "rules": [],
+  "recorded": {
+   "cases": 8,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 4500,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 0,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "proof/conv_forwards": {
+  "outcome": "proven",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": null,
+  "rules": [
+   "0, 1: first is at least as long",
+   "0, 1: same length",
+   "0, 2: first is at least as long",
+   "0, 2: first is longer",
+   "0, 3: first is at least as long",
+   "0, 3: first is longer",
+   "0, 4: first is at least as long",
+   "0, 4: first is longer",
+   "0, 5: first is at least as long",
+   "0, 5: first is longer",
+   "0, 7: first is at least as long",
+   "0, 7: first is longer",
+   "0: first is not 0",
+   "0: last is not 0",
+   "0: none below 0",
+   "0: none is 0",
+   "0: not empty",
+   "1, 0: first is at least as long",
+   "1, 0: same length",
+   "1, 2: first is at least as long",
+   "1, 2: first is longer",
+   "1, 3: first is at least as long",
+   "1, 3: first is longer",
+   "1, 4: first is at least as long",
+   "1, 4: first is longer",
+   "1, 5: first is at least as long",
+   "1, 5: first is longer",
+   "1, 7: first is at least as long",
+   "1, 7: first is longer",
+   "1: first is not 0",
+   "1: last is not 0",
+   "1: none below 0",
+   "1: none is 0",
+   "1: not empty",
+   "2: first is not 0",
+   "2: in order",
+   "2: last is not 0",
+   "2: no repeats",
+   "2: none below 0",
+   "2: none is 0",
+   "2: not empty",
+   "3, 2: first is at least as long",
+   "3, 4: first is at least as long",
+   "3, 5: first is at least as long",
+   "3, 5: same length",
+   "3, 7: first is at least as long",
+   "3: first is not 0",
+   "3: last is not 0",
+   "3: none below 0",
+   "3: none is 0",
+   "3: not empty",
+   "4, 2: first is at least as long",
+   "4, 7: first is at least as long",
+   "4, 7: same length",
+   "4: none below 0",
+   "4: not empty",
+   "5, 2: first is at least as long",
+   "5, 3: first is at least as long",
+   "5, 3: same length",
+   "5, 4: first is at least as long",
+   "5, 7: first is at least as long",
+   "5: first is not 0",
+   "5: last is not 0",
+   "5: none below 0",
+   "5: none is 0",
+   "5: not empty",
+   "7, 2: first is at least as long",
+   "7, 4: first is at least as long",
+   "7, 4: same length",
+   "7: none below 0",
+   "7: not empty",
+   "8: > 0",
+   "8: >= 0",
+   "8: not 0"
+  ],
+  "recorded": {
+   "cases": 60,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 119,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 4381,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "proof/conv_output_size": {
+  "outcome": "proven",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": null,
+  "rules": [
+   "0, 1: first is at least as long",
+   "0, 1: same length",
+   "0, 2: first is at least as long",
+   "0, 2: first is longer",
+   "0, 3: first is at least as long",
+   "0, 3: first is longer",
+   "0, 4: first is at least as long",
+   "0, 4: first is longer",
+   "0, 5: first is at least as long",
+   "0, 5: first is longer",
+   "0: first is not 0",
+   "0: last is not 0",
+   "0: none below 0",
+   "0: none is 0",
+   "0: not empty",
+   "1, 0: first is at least as long",
+   "1, 0: same length",
+   "1, 2: first is at least as long",
+   "1, 2: first is longer",
+   "1, 3: first is at least as long",
+   "1, 3: first is longer",
+   "1, 4: first is at least as long",
+   "1, 4: first is longer",
+   "1, 5: first is at least as long",
+   "1, 5: first is longer",
+   "1: first is not 0",
+   "1: last is not 0",
+   "1: none below 0",
+   "1: none is 0",
+   "1: not empty",
+   "2: first is not 0",
+   "2: in order",
+   "2: last is not 0",
+   "2: no repeats",
+   "2: none below 0",
+   "2: none is 0",
+   "2: not empty",
+   "3, 2: first is at least as long",
+   "3, 4: first is at least as long",
+   "3, 4: same length",
+   "3, 5: first is at least as long",
+   "3, 5: same length",
+   "3: first is not 0",
+   "3: last is not 0",
+   "3: none below 0",
+   "3: none is 0",
+   "3: not empty",
+   "4, 2: first is at least as long",
+   "4, 3: first is at least as long",
+   "4, 3: same length",
+   "4, 5: first is at least as long",
+   "4, 5: same length",
+   "4: none below 0",
+   "4: not empty",
+   "5, 2: first is at least as long",
+   "5, 3: first is at least as long",
+   "5, 3: same length",
+   "5, 4: first is at least as long",
+   "5, 4: same length",
+   "5: first is not 0",
+   "5: in order",
+   "5: last is not 0",
+   "5: none below 0",
+   "5: none is 0",
+   "5: not empty",
+   "6: > 0",
+   "6: >= 0",
+   "6: not 0"
+  ],
+  "recorded": {
+   "cases": 19,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 166,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 4334,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "proof/embedding": {
+  "outcome": "proven",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": null,
+  "rules": [],
+  "recorded": {
+   "cases": 9,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 4500,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 0,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "proof/expand": {
+  "outcome": "proven",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": null,
+  "rules": [
+   "0: none below 0",
+   "1, 0: first is at least as long",
+   "1: none below 0"
+  ],
+  "recorded": {
+   "cases": 80,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 2340,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 2160,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "proof/flatten": {
+  "outcome": "proven",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": null,
+  "rules": [],
+  "recorded": {
+   "cases": 6,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 4500,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 0,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "proof/index_select": {
+  "outcome": "proven",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": null,
+  "rules": [],
+  "recorded": {
+   "cases": 6,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 4500,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 0,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "proof/infer_size_impl": {
+  "outcome": "proven",
+  "attempt": 2,
+  "verdict": "same",
+  "ring": null,
+  "rules": [
+   "1: >= 0"
+  ],
+  "recorded": {
+   "cases": 80,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 4129,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 371,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "proof/max_pool2d": {
+  "outcome": "proven",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": null,
+  "rules": [
+   "0, 1: first is at least as long",
+   "0, 1: first is longer",
+   "0, 2: first is at least as long",
+   "0, 2: first is longer",
+   "0, 3: first is at least as long",
+   "0, 3: first is longer",
+   "0, 4: first is at least as long",
+   "0, 4: first is longer",
+   "0: first is not 0",
+   "0: last is not 0",
+   "0: none below 0",
+   "0: none is 0",
+   "0: not empty",
+   "1, 2: first is at least as long",
+   "1, 3: first is at least as long",
+   "1, 3: same length",
+   "1, 4: first is at least as long",
+   "1, 4: same length",
+   "1: first is not 0",
+   "1: last is not 0",
+   "1: no repeats",
+   "1: none below 0",
+   "1: none is 0",
+   "1: not empty",
+   "2: first is not 0",
+   "2: in order",
+   "2: last is not 0",
+   "2: no repeats",
+   "2: none below 0",
+   "2: none is 0",
+   "3, 1: first is at least as long",
+   "3, 1: same length",
+   "3, 2: first is at least as long",
+   "3, 4: first is at least as long",
+   "3, 4: same length",
+   "3: in order",
+   "3: none below 0",
+   "3: not empty",
+   "4, 1: first is at least as long",
+   "4, 1: same length",
+   "4, 2: first is at least as long",
+   "4, 3: first is at least as long",
+   "4, 3: same length",
+   "4: first is not 0",
+   "4: in order",
+   "4: last is not 0",
+   "4: none below 0",
+   "4: none is 0",
+   "4: not empty"
+  ],
+  "recorded": {
+   "cases": 62,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 377,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 4123,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "proof/native_layer_norm": {
+  "outcome": "proven",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": null,
+  "rules": [],
+  "recorded": {
+   "cases": 5,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 4500,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 0,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "proof/permute": {
+  "outcome": "proven",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": null,
+  "rules": [
+   "0, 1: first is at least as long",
+   "0, 1: same length",
+   "0: none below 0",
+   "1, 0: first is at least as long",
+   "1, 0: same length",
+   "1: no repeats"
+  ],
+  "recorded": {
+   "cases": 54,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 2010,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 2490,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "proof/pooling_output_shape": {
+  "outcome": "proven",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": null,
+  "rules": [
+   "0: > 0",
+   "0: >= 0",
+   "0: not 0",
+   "1, 0: first is not larger",
+   "1: > 0",
+   "1: >= 0",
+   "1: not 0",
+   "2, 0: first is not larger",
+   "2, 0: first is smaller",
+   "2, 1: first is not larger",
+   "2, 1: first is smaller",
+   "2, 3: first is not larger",
+   "2, 4: first is not larger",
+   "2: >= 0",
+   "3, 0: first is not larger",
+   "3, 1: first is not larger",
+   "3: > 0",
+   "3: >= 0",
+   "3: not 0",
+   "4, 0: first is not larger",
+   "4, 1: first is not larger",
+   "4, 3: first is not larger",
+   "4: > 0",
+   "4: >= 0",
+   "4: not 0"
+  ],
+  "recorded": {
+   "cases": 34,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 857,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 3643,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "proof/pooling_output_shape_pad_lr": {
+  "outcome": "proven",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": null,
+  "rules": [
+   "0: > 0",
+   "0: >= 0",
+   "0: not 0",
+   "1, 0: first is not larger",
+   "1: > 0",
+   "1: >= 0",
+   "1: not 0",
+   "2, 0: first is not larger",
+   "2, 0: first is smaller",
+   "2, 1: first is not larger",
+   "2, 1: first is smaller",
+   "2, 3: first is not larger",
+   "2, 4: first is not larger",
+   "2, 5: first is not larger",
+   "2: >= 0",
+   "3, 0: first is not larger",
+   "3, 0: first is smaller",
+   "3, 1: first is not larger",
+   "3, 1: first is smaller",
+   "3, 2: first is not larger",
+   "3, 4: first is not larger",
+   "3, 5: first is not larger",
+   "3: >= 0",
+   "4, 0: first is not larger",
+   "4, 1: first is not larger",
+   "4: > 0",
+   "4: >= 0",
+   "4: not 0",
+   "5, 0: first is not larger",
+   "5, 1: first is not larger",
+   "5, 4: first is not larger",
+   "5: > 0",
+   "5: >= 0",
+   "5: not 0"
+  ],
+  "recorded": {
+   "cases": 34,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 524,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 3976,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "proof/select": {
+  "outcome": "proven",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": null,
+  "rules": [
+   "0: first is not 0",
+   "0: in order",
+   "0: last is not 0",
+   "0: none below 0",
+   "0: none is 0",
+   "0: not empty"
+  ],
+  "recorded": {
+   "cases": 17,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 2424,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 2076,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "proof/should_skip": {
+  "outcome": "proven",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": null,
+  "rules": [
+   "0: none below 0",
+   "0: not empty"
+  ],
+  "recorded": {
+   "cases": 48,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 3283,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 1217,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "proof/slice": {
+  "outcome": "proven",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": null,
+  "rules": [
+   "0: last is not 0",
+   "0: none below 0",
+   "0: not empty",
+   "4: > 0",
+   "4: >= 0",
+   "4: not 0",
+   "4: odd"
+  ],
+  "recorded": {
+   "cases": 80,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 1983,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 2517,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "proof/squeeze": {
+  "outcome": "proven",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": null,
+  "rules": [
+   "0: last is not 0",
+   "0: none below 0"
+  ],
+  "recorded": {
+   "cases": 80,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 3169,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 1331,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "proof/squeeze_dims": {
+  "outcome": "proven",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": null,
+  "rules": [],
+  "recorded": {
+   "cases": 6,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 4500,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 0,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "proof/squeeze_nodim": {
+  "outcome": "proven",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": null,
+  "rules": [],
+  "recorded": {
+   "cases": 7,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 4500,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 0,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "proof/transpose": {
+  "outcome": "proven",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": null,
+  "rules": [
+   "0: none below 0"
+  ],
+  "recorded": {
+   "cases": 80,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 3532,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 968,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "proof/unsqueeze": {
+  "outcome": "proven",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": null,
+  "rules": [
+   "0: none below 0"
+  ],
+  "recorded": {
+   "cases": 80,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 3609,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 891,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ }
+}

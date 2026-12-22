@@ -2,8 +2,8 @@
  "target": "dup_sqr",
  "language": "python",
  "origin": "sympy.polys.densearith",
- "stage": "rewrite",
- "outcome": null,
+ "stage": "done",
+ "outcome": "proven",
  "proof_gate": true,
  "style": "rewrite_plain",
  "limits": {
@@ -31,11 +31,107 @@
     "faster": true
    },
    "check_seconds": 2.73
+  },
+  {
+   "number": 2,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "02-rewrite.py",
+   "at": "2026-12-22T11:25:44+00:00",
+   "ok": false,
+   "stage": "translation",
+   "message": "line 944: this operator is not supported for these types [x & mask]",
+   "timing": {
+    "old_ms": 1.00929,
+    "new_ms": 0.52107,
+    "speedup": 1.412,
+    "low": 1.403,
+    "high": 1.45,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 6.44
+  },
+  {
+   "number": 3,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "03-rewrite.py",
+   "at": "2026-12-22T11:26:40+00:00",
+   "ok": false,
+   "stage": "translation",
+   "message": "the model of the new code doesn't match the real code: case 0: Lean gave [i:2433119363750004137412761331630903996186624,i:-25932582296778576324795039744,i:14598716182500024824476567989785423977119744,i:9732477480518751986051303645023920850993152,i:38929909871037537077756390620193183131238400,i:102074942153918785901363183380070400,i:155719639280000331774360592426215824621568000,i:133957572923025283601179607040,i:622878556629744777304460899291847294192713728,i:-980512563711805261135174363636039680,i:2491514226518979096626364710564581988309139456,i:-3922050280167339191145769336628576256,i:9966056906075912152070332917236777035593940992,i:-15688209589544475333966195414980886528,i:39864227624303648608559383567240035598136770560,i:-62752838363231094018900752216879529984,i:159456910622720271142705567253747664900029153280,i:-13553485794297323702051143680,i:637827642490881084553013117930118756302121861120,i:-89836066969491767997557637120,i:2551310567533808473128370454659814304981508423680,i:-4859431730526639113472671281662460428288,i:10205242270135233892513436876357967300788078247936,i:-19437726922106914260712008512439757307904,i:40820969080540935569996093995882355897040028827648,i:-77750907688542968042673905444492276662272,i:163283876322163742279982740366510616901709998325760,i:-311003630754175143404733235150869340618752,i:653135505288654969120236412944304616301399340220416,i:-1244014523016089670662408643214358668640256,i:2612542021154619876664724908949165535173482496655360,i:-4976058091696800168305740432921664403013632,i:10450168084618479506666535309396833805550494865686528,i:-19904232366771929326022618401973527853924352,i:41800672338473918026666032060151329875881434154008576,i:-79616929467087935658962484300535202033172480,i:167202689353895672106688288757398622472423639657480192,i:-318467717868303421602263331264345002049798144,i:668810757415582688426753411821466442539467226996539392,i:-1273870871473213172825309419757834671465955328,i:2675243032210072496654108339989422161995799890847858688,i:1336694105875104644523279859580928,i:10700972128840289986616292369770667511611199479298916352,i:5064796049458145834092951253286912,i:42803888515361159946455041974031069752108522363961737216,i:4174094631994663820698545291264,i:171215554061444639785820159547935015019106448058756366336]",
+   "timing": {
+    "old_ms": 0.87264,
+    "new_ms": 0.70973,
+    "speedup": 1.309,
+    "low": 1.237,
+    "high": 1.319,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 7.81
+  },
+  {
+   "number": 4,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "04-rewrite.py",
+   "at": "2026-12-22T11:30:14+00:00",
+   "ok": true,
+   "stage": "translation",
+   "message": "real code, shared form and Lean agree",
+   "timing": {
+    "old_ms": 0.85485,
+    "new_ms": 0.6413,
+    "speedup": 1.331,
+    "low": 1.267,
+    "high": 1.388,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 7.1
+  },
+  {
+   "number": 5,
+   "kind": "proof",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "05-proof.lean",
+   "at": "2026-12-22T11:41:58+00:00",
+   "ok": false,
+   "stage": "proof",
+   "message": "Proof.lean:562:87: error: Type mismatch\n  rfl\nhas type\n  ?m.235 = ?m.235\nbut is expected to have type\n  ?m.230 (x, h) a =\n    Except.ok\n      ((x + 2 ^ (w - 1).toNat).fdiv (2 ^ w.toNat),\n        h ++ [x + 2 ^ (w - 1).toNat - (x + 2 ^ (w - 1).toNat).fdiv (2 ^ w.toNat) * 2 ^ w.toNat - 2 ^ (w - 1).toNat])\nProof.lean:635:6: error: `simp` made no progress\nProof.lean:665:36: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  ?a * 0\nin the target expression\n  G h j = G h j + ((if j = 2 * i then 0 else 0) + 0 * G r (j - 2 * i - 1))\n\ncase pos\nf h : List Int\ni : Int\nr : List Int\nh0 : 0 \u2264 i\nh1 : 2 * i + 1 + len r \u2264 len h\nhr : 0 \u2264 len r\nhd : List.drop i.toNat f = 0 :: r\nj : Int\n\u22a2 G h j = G h j + ((if j = 2 * i then 0 else 0) + 0 * G r (j - 2 * i - 1))",
+   "axioms": [],
+   "second_kernel": false,
+   "check_seconds": 2.16
+  },
+  {
+   "number": 6,
+   "kind": "proof",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "06-proof.lean",
+   "at": "2026-12-22T11:42:23+00:00",
+   "ok": true,
+   "stage": "proven",
+   "message": "",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "second_kernel": true,
+   "check_seconds": 4.34
   }
  ],
  "scout": {
   "ms": 0.73004,
   "tests": 150
  },
- "why": ""
+ "why": "",
+ "rewrite": 4
 }

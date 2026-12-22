@@ -2,8 +2,8 @@
  "target": "gf_quo_ground",
  "language": "python",
  "origin": "sympy.polys.galoistools",
- "stage": "prove",
- "outcome": null,
+ "stage": "done",
+ "outcome": "not proven",
  "proof_gate": true,
  "style": "rewrite_plain",
  "limits": {
@@ -31,6 +31,27 @@
     "faster": true
    },
    "check_seconds": 2.0
+  },
+  {
+   "number": 2,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "02-rewrite.py",
+   "at": "2026-12-22T11:18:44+00:00",
+   "ok": false,
+   "stage": "timing",
+   "message": "1.01 times as fast (95% range 1.01 to 1.03); the low end must reach 1.10",
+   "timing": {
+    "old_ms": 0.04449,
+    "new_ms": 0.03534,
+    "speedup": 1.013,
+    "low": 1.009,
+    "high": 1.03,
+    "rounds": 21,
+    "faster": false
+   },
+   "check_seconds": 6.04
   }
  ],
  "scout": {
@@ -38,5 +59,5 @@
   "tests": 150
  },
  "rewrite": 1,
- "why": ""
+ "why": "the model stopped: K.invert(a, p) and pow(a, -1, p) are unrelated unknown functions to Lean, so the statement can't be proven (it fails when ring_invert and powmod return different values for the same a, p). The version that keeps K.invert was only 1.01 times as fast, because K.invert takes nearly all the time."
 }

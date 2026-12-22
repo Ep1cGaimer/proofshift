@@ -2,8 +2,8 @@
  "target": "dup_quo",
  "language": "python",
  "origin": "sympy.polys.densearith",
- "stage": "rewrite",
- "outcome": null,
+ "stage": "done",
+ "outcome": "proven",
  "proof_gate": true,
  "style": "rewrite_plain",
  "limits": {
@@ -31,11 +31,79 @@
     "faster": true
    },
    "check_seconds": 1.97
+  },
+  {
+   "number": 2,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "02-rewrite.py",
+   "at": "2026-12-22T11:30:22+00:00",
+   "ok": true,
+   "stage": "translation",
+   "message": "real code, shared form and Lean agree",
+   "timing": {
+    "old_ms": 0.17541,
+    "new_ms": 0.04842,
+    "speedup": 3.639,
+    "low": 3.566,
+    "high": 3.673,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 6.04
+  },
+  {
+   "number": 3,
+   "kind": "proof",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "03-proof.lean",
+   "at": "2026-12-22T11:41:26+00:00",
+   "ok": false,
+   "stage": "proof",
+   "message": "Proof.lean:333:42: error: Type mismatch\n  rfl\nhas type\n  ?m.154 = ?m.154\nbut is expected to have type\n  pyGet (c :: f) 0 = Except.ok c\nProof.lean:449:126: error: Type mismatch\n  rfl\nhas type\n  ?m.143 = ?m.143\nbut is expected to have type\n  Old.dup_quo E f g K = do\n    let u \u2190\n      do\n        let u \u2190 Old.dup_rr_div E f g K\n        pure u\n    pure u.fst\nProof.lean:467:105: error: Type mismatch\n  rfl\nhas type\n  ?m.128 = ?m.128\nbut is expected to have type\n  New.dup_quo E f g K = do\n    let u \u2190 New._dup_quo_ints E f g K\n    pure u\nProof.lean:653:129: error: unsolved goals\nF : Type\ninst\u271d : Flt F\nE : Ext F\ng : List Int\nd m i : Nat\nL qn rest : List Int\nhg : g.length = d + 1\nhL : L.length = m + d + 1\nhc : \u00acgd L 0 = 0 \u2228 i = 0\nh0 : pyGet (List.take (m + 1) L) 0 = Except.ok (gd L 0)\na0 : \u00acgd L 0 = 0 \u2228 \u00ac\u00ac\u2191i = 0\na1 : \u2191(i + m + 1) - \u2191i = \u2191(m + 1)\nu : Int\nhm : pyMod (gd L 0) (gd g 0) = Except.ok u\nhu : \u00acu = 0\nhi : i = 0\nhi' : \u2191i = 0\n\u22a2 (if \u00acgd L 0 = 0 \u2228 True then Except.ok (Step.ret [])\n    else Except.ok (Step.next (pySlice (List.take (m + 1) L) (some 1) none, qn ++ [0]))) =\n    Except.ok (Step.ret [])\nProof.lean:659:159: error: unsolved goals\nF : Type\ninst\u271d : Flt F\nE : Ext F\ng : List Int\nd m i : Nat\nL qn rest : List Int\nhg : g.length = d + 1\nhL : L.length = m + d + 1\nhc : \u00acgd L 0 = 0 \u2228 i = 0\nh0 : pyGet (List.take (m + 1) L) 0 = Except.ok (gd L 0)\na0 : \u00acgd L 0 = 0 \u2228 \u00ac\u00ac\u2191i = 0\na1 : \u2191(i + m + 1) - \u2191i = \u2191(m + 1)\nu : Int\nhm : pyMod (gd L 0) (gd g 0) = Except.ok u\nhu : \u00acu = 0\nhi : \u00aci = 0\nhi' : \u00ac\u2191i = 0\n\u22a2 (if \u00acgd L 0 = 0 \u2228 \u00acTrue then Except.ok (Step.ret (qn ++ List.replicate (m + 1) 0))\n    else Except.ok (Step.next (pySlice (List.take (m + 1) L) (some 1) none, qn ++ [0]))) =\n    Except.ok (Step.ret (qn ++ List.replicate (m + 1) 0))\nProof.lean:723:8: error: `show` tactic failed, pattern\n  Except.ok (Step.next (List.drop 1 (List.take (m + 1) L), ?m.400)) = ?m.402\nis not definitionally equal to target\n  (if \u00acTrue \u2228 \u00ac\u00ac\u2191i = 0 then do\n      let u'6 \u2190 pyMod 0 (gd g 0)\n      if \u00acu'6 = 0 then\n          if \u00ac\u2191i = 0 then Except.ok (Step.ret (qn ++ List.replicate (\u2191n - \u2191i).toNat 0)) else Except.ok (Step.ret [])\n        else do\n          let u'7 \u2190 E.ring_exquo 0 (gd g 0)\n          if \u00ac\u00acTrue \u2228 \u00acu'7 * gd g 0 = 0 then do\n              let u'8 \u2190 Except.error (Err.other \"PolynomialDivisionFailed\")\n              Except.ok (Step.ret u'8)\n            else do\n              let u'11 \u2190\n                List.mapM\n                    (fun j => do\n                      let u'9 \u2190 pyGet (List.take (m + 1) L) j\n                      let u'10 \u2190 pyGet g j\n                      Except.ok (u'9 - u'7 * u'10))\n                    (pyRange 1 (min (\u2191(d + 1)) (\u2191n - \u2191i)))\n              Except.ok\n                  (Step.next (u'11 ++ List.drop (min (\u2191(d + 1)) (\u2191n - \u2191i)).toNat (List.take (m + 1) L), qn ++ [u'7]))\n    else Except.ok (Step.next (pySlice (List.take (m + 1) L) (some 1) none, qn ++ [0]))) =\n    Except.ok (Step.next (List.take m (List.drop 1 L), qn ++ [0]))",
+   "axioms": [],
+   "second_kernel": false,
+   "check_seconds": 2.03
+  },
+  {
+   "number": 4,
+   "kind": "proof",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "04-proof.lean",
+   "at": "2026-12-22T11:41:56+00:00",
+   "ok": false,
+   "stage": "proof",
+   "message": "Proof.lean:450:126: error: unsolved goals\nF : Type\ninst\u271d : Flt F\nE : Ext F\nf g : List Int\nK : Unit\nd : Nat\nhg : g.length = d + 1\nhf : d < f.length\nlf : len f = \u2191f.length\nlg : len g = \u2191g.length\na1 : \u00aclen g = 0\na2 : len g - 1 = \u2191d\na3 : \u00aclen f - 1 < \u2191d\nhLC : Old.dup_LC E g K = Except.ok (gd g 0)\n\u22a2 (do\n      let u'1 \u2190 Old.dup_rr_div E f g K\n      pure u'1.fst) =\n    do\n    let u'1 \u2190\n      do\n        let u \u2190 Old.dup_rr_div E f g K\n        pure u\n    pure u'1.fst\nProof.lean:469:105: error: unsolved goals\nF : Type\ninst\u271d : Flt F\nE : Ext F\nf g : List Int\nK : Unit\nd n : Nat\nhg : g.length = d + 1\nhf : f.length = n + d\nhn : 1 \u2264 n\nlf : len f = \u2191f.length\nlg : len g = \u2191g.length\na1 : \u00aclen g = 0\na2 : len f - len g + 1 = \u2191n\na3 : \u00ac\u2191n < 1\na4 : len g = \u2191(d + 1)\n\u22a2 New._dup_quo_ints E f g K = do\n    let u \u2190 New._dup_quo_ints E f g K\n    pure u",
+   "axioms": [],
+   "second_kernel": false,
+   "check_seconds": 2.36
+  },
+  {
+   "number": 5,
+   "kind": "proof",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "05-proof.lean",
+   "at": "2026-12-22T11:42:16+00:00",
+   "ok": true,
+   "stage": "proven",
+   "message": "",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "second_kernel": true,
+   "check_seconds": 3.77
   }
  ],
  "scout": {
   "ms": 0.18206,
   "tests": 150
  },
- "why": ""
+ "why": "",
+ "rewrite": 2
 }

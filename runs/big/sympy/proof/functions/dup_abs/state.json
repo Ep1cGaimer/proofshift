@@ -2,8 +2,8 @@
  "target": "dup_abs",
  "language": "python",
  "origin": "sympy.polys.densearith",
- "stage": "prove",
- "outcome": null,
+ "stage": "done",
+ "outcome": "proven",
  "proof_gate": true,
  "style": "rewrite_plain",
  "limits": {
@@ -31,6 +31,20 @@
     "faster": true
    },
    "check_seconds": 1.92
+  },
+  {
+   "number": 2,
+   "kind": "proof",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "02-proof.lean",
+   "at": "2026-12-22T11:16:44+00:00",
+   "ok": true,
+   "stage": "proven",
+   "message": "",
+   "axioms": [],
+   "second_kernel": true,
+   "check_seconds": 3.03
   }
  ],
  "scout": {

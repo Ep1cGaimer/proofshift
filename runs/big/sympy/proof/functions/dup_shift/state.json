@@ -2,8 +2,8 @@
  "target": "dup_shift",
  "language": "python",
  "origin": "sympy.polys.densetools",
- "stage": "rewrite",
- "outcome": null,
+ "stage": "done",
+ "outcome": "no faster rewrite",
  "proof_gate": true,
  "style": "rewrite_plain",
  "limits": {
@@ -31,11 +31,74 @@
     "faster": true
    },
    "check_seconds": 2.22
+  },
+  {
+   "number": 2,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "02-rewrite.py",
+   "at": "2026-12-22T11:24:52+00:00",
+   "ok": false,
+   "stage": "translation",
+   "message": "dup_shift: parameter f is changed in place; copy it first",
+   "timing": {
+    "old_ms": 0.21369,
+    "new_ms": 0.18325,
+    "speedup": 1.167,
+    "low": 1.159,
+    "high": 1.462,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 6.45
+  },
+  {
+   "number": 3,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "03-rewrite.py",
+   "at": "2026-12-22T11:26:42+00:00",
+   "ok": false,
+   "stage": "translation",
+   "message": "dup_shift: parameter f is changed in place; copy it first",
+   "timing": {
+    "old_ms": 0.08556,
+    "new_ms": 0.06872,
+    "speedup": 1.238,
+    "low": 1.228,
+    "high": 1.246,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 5.84
+  },
+  {
+   "number": 4,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "04-rewrite.py",
+   "at": "2026-12-22T11:27:10+00:00",
+   "ok": false,
+   "stage": "translation",
+   "message": "dup_shift: parameter f is changed in place; copy it first",
+   "timing": {
+    "old_ms": 0.1203,
+    "new_ms": 0.10139,
+    "speedup": 1.18,
+    "low": 1.144,
+    "high": 1.455,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 6.45
   }
  ],
  "scout": {
   "ms": 0.09849,
   "tests": 150
  },
- "why": ""
+ "why": "the rewrite attempts ran out"
 }

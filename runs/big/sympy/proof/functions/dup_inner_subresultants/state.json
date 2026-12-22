@@ -2,8 +2,8 @@
  "target": "dup_inner_subresultants",
  "language": "python",
  "origin": "sympy.polys.euclidtools",
- "stage": "prove",
- "outcome": null,
+ "stage": "done",
+ "outcome": "proven",
  "proof_gate": true,
  "style": "rewrite_plain",
  "limits": {
@@ -31,12 +31,65 @@
     "faster": true
    },
    "check_seconds": 2.17
+  },
+  {
+   "number": 2,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "02-rewrite.py",
+   "at": "2026-12-22T11:30:44+00:00",
+   "ok": true,
+   "stage": "translation",
+   "message": "real code, shared form and Lean agree",
+   "timing": {
+    "old_ms": 0.56795,
+    "new_ms": 0.17351,
+    "speedup": 3.248,
+    "low": 3.205,
+    "high": 3.293,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 7.18
+  },
+  {
+   "number": 3,
+   "kind": "proof",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "03-proof.lean",
+   "at": "2026-12-22T11:45:52+00:00",
+   "ok": false,
+   "stage": "proof",
+   "message": "Proof.lean:1007:88: error: Tactic `rfl` failed: The left-hand side\n  Except.ok (gd w (gd w 0).toNat)\nis not definitionally equal to the right-hand side\n  Except.ok (gd w 0)\n\nF : Type\ninst\u271d : Flt F\nE : Ext F\nf g w : List Int\nd n i : Nat\nb N : Int\nhw : w.length = d + 1\nh0 : gd w 0 = 0\nhf : f.length = n + d\n\u22a2 Except.ok (gd w (gd w 0).toNat) = Except.ok (gd w 0)\nProof.lean:1115:55: error: unsolved goals\nF : Type\ninst\u271d : Flt F\nE : Ext F\nf g : List Int\nK : Unit\nd : Nat\nhg : g.length = d + 1\nhf : f.length = 2 + d\nhlc : \u00acgd g 0 = 0\nh0 : \u00acgd f 0 = 0\nr : List Int\ne1 : \u2200 (x : Nat), x < 1 + d \u2192 gd r x = gd f (x + 1) * gd g 0 - gd g (x + 1) * gd f 0\nl1 : r.length = 0 + d + 1\nc0 : gd r 0 = gd f (0 + 1) * gd g 0 - gd g (0 + 1) * gd f 0\ncc : gd g 0 * gd f 1 - gd f 0 * gd g 1 = gd r 0\nx : Nat\nhx : x < d\n\u22a2 gd f (x + 2) * (gd g 0 * gd g 0) - gd f 0 * (gd g 0 * gd g (x + 2)) - gd g (x + 1) * gd r 0 =\n    gd g 0 * (gd f (x + 1 + 1) * gd g 0 - gd f 0 * gd g (x + 1 + 1)) - gd g (x + 1) * gd r 0\nProof.lean:1180:11: error: unsolved goals\ncase pos.zero\nF : Type\ninst\u271d : Flt F\nE : Ext F\nf g : List Int\nK : Unit\nlf : len f = \u2191f.length\nlg : len g = \u2191g.length\ng0 : pyGet g 0 = Except.ok (gd g 0)\nf0 : pyGet f 0 = Except.ok (gd f 0)\nkey : New._dup_subresultants_prem E f g K = NPF E f g K\nhlc : \u00acgd g 0 = 0\nh0 : \u00acgd f 0 = 0\nhn : 1 \u2264 2\nh2 t : \u21912 = 2\nhg : g.length = 0 + 1\na2 : len g - 1 = \u21910\na4 : \u00aclen f \u2264 \u21910\nhf : f.length = 2 + 0\na3 : len f - \u21910 = \u21912\nO : Shared.dup_prem E f g K = TP E g K 0 f \u21912\ne : pyRange 2 (\u21910 + 1) = []\n\u22a2 (do\n      let st'27 \u2190\n        List.mapM\n            (fun j => do\n              let u'9 \u2190 pyGet f j\n              let u'10 \u2190 pyGet g j\n              let _ \u2190 pyGet g (j - 1)\n              Except.ok (gd g 0 * gd g 0 * u'9 - gd f 0 * gd g 0 * u'10))\n            (pyRange 2 1)\n      Except.ok (sp st'27)) =\n    Except.ok (sp [])\nProof.lean:1351:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  whileStep (OLB E K)\n    ([f', g'], f', g', len g' - 1, \u2191k, (-1) ^ (k + 1), h2\u271d, gd g' 0, -gd g' 0 ^ (\u2191k).toNat, [1, gd g' 0 ^ (\u2191k).toNat])\nin the target expression\n  (do\n      let st'8 \u2190\n        whileStep (NLB E K)\n            ([f', g'], f', g', len g' - 1, \u2191k, h2\u271d, gd g' 0, -gd g' 0 ^ (\u2191k).toNat, [1, gd g' 0 ^ (\u2191k).toNat])\n      match st'8 with\n        | Sum.inl st'8 => pure (st'8.fst, st'8.snd.snd.snd.snd.snd.snd.snd.snd)\n        | Sum.inr r => nomatch r) =\n    do\n    let u'5 \u2190 Except.ok (gd g' 0 ^ (\u2191k).toNat)\n    let st'7 \u2190 whileStep (OLB E K) ([f', g'], f', g', len g' - 1, \u2191k, (-1) ^ (k + 1), h2\u271d, gd g' 0, -u'5, [1, u'5])\n    match st'7 with\n      | Sum.inl st'7 => pure (st'7.fst, st'7.snd.snd.snd.snd.snd.snd.snd.snd.snd)\n      | Sum.inr r => nomatch r\n\ncase neg.ok.inl\nF : Type\ninst\u271d : Flt F\nE : Ext F\nf g : List Int\nK : Unit\na\u271d : Old.dup_inner_subresultants E f g K \u2260 Except.error (Err.other \"fraction\")\nk1 : Old.dup_inner_subresultants E f g K = OF E f g K\nk2 : New.dup_inner_subresultants E f g K = NF E f g K\nf' g' : List Int\nhT :\n  (if len f - 1 < len g - 1 then (g, f, len g - 1, len f - 1) else (f, g, len f - 1, len g - 1)) =\n    (f', g', len f' - 1, len g' - 1)\nhle : len g' \u2264 len f'\nlf : len f' = \u2191f'.length\nlg : len g' = \u2191g'.length\nhf : \u00aclen f' = 0\nhg : \u00aclen g' = 0\nd : Nat\nhd : g'.length = d + 1\nk : Nat\nhk : f'.length = k + 1 + d\ned : len f' - 1 - (len g' - 1) = \u2191k\ng0 : pyGet g' 0 = Except.ok (gd g' 0)\nek : (\u2191k + 1).toNat = k + 1\nh : List Int\nhp : Shared.dup_prem E f' g' K = Except.ok h\nl : h.length \u2264 d\nm2 : pyMod (\u2191k) 2 = Except.ok ((\u2191k).fmod 2)\nh2\u271d : List Int\nhh2 : (if \u00ac\u00ac(\u2191k).fmod 2 = 0 then List.map (fun a => -a) h else h) = h2\u271d\nl2 : h2\u271d.length = h.length\ns' : SO\nt' : SN\nh1 :\n  whileStep (OLB E K)\n      ([f', g'], f', g', len g' - 1, \u2191k, (-1) ^ (k + 1), h2\u271d, gd g' 0, -gd g' 0 ^ (\u2191k).toNat,\n        [1, gd g' 0 ^ (\u2191k).toNat]) =\n    Except.ok (Sum.inl s')\nh2 :\n  whileStep (NLB E K)\n      (([f', g'], f', g', len g' - 1, \u2191k, (-1) ^ (k + 1), h2\u271d, gd g' 0, -gd g' 0 ^ (\u2191k).toNat,\n            [1, gd g' 0 ^ (\u2191k).toNat]).fst,\n        ([f', g'], f', g', len g' - 1, \u2191k, (-1) ^ (k + 1), h2\u271d, gd g' 0, -gd g' 0 ^ (\u2191k).toNat,\n              [1, gd g' 0 ^ (\u2191k).toNat]).snd.fst,\n        ([f', g'], f', g', len g' - 1, \u2191k, (-1) ^ (k + 1), h2\u271d, gd g' 0, -gd g' 0 ^ (\u2191k).toNat,\n                [1, gd g' 0 ^ (\u2191k).toNat]).snd.snd.fst,\n        ([f', g'], f', g', len g' - 1, \u2191k, (-1) ^ (k + 1), h2\u271d, gd g' 0, -gd g' 0 ^ (\u2191k).toNat,\n                  [1, gd g' 0 ^ (\u2191k).toNat]).snd.snd.snd.fst,\n        ([f', g'], f', g', len g' - 1, \u2191k, (-1) ^ (k + 1), h2\u271d, gd g' 0, -gd g' 0 ^ (\u2191k).toNat,\n                    [1, gd g' 0 ^ (\u2191k).toNat]).snd.snd.snd.snd.fst,\n        ([f', g'], f', g', len g' - 1, \u2191k, (-1) ^ (k + 1), h2\u271d, gd g' 0, -gd g' 0 ^ (\u2191k).toNat,\n                        [1, gd g' 0 ^ (\u2191k).toNat]).snd.snd.snd.snd.snd.snd.fst,\n        ([f', g'], f', g', len g' - 1, \u2191k, (-1) ^ (k + 1), h2\u271d, gd g' 0, -gd g' 0 ^ (\u2191k).toNat,\n                          [1, gd g' 0 ^ (\u2191k).toNat]).snd.snd.snd.snd.snd.snd.snd.fst,\n        ([f', g'], f', g', len g' - 1, \u2191k, (-1) ^ (k + 1), h2\u271d, gd g' 0, -gd g' 0 ^ (\u2191k).toNat,\n                            [1, gd g' 0 ^ (\u2191k).toNat]).snd.snd.snd.snd.snd.snd.snd.snd.fst,\n        ([f', g'], f', g', len g' - 1, \u2191k, (-1) ^ (k + 1), h2\u271d, gd g' 0, -gd g' 0 ^ (\u2191k).toNat,\n                            [1, gd g' 0 ^ (\u2191k).toNat]).snd.snd.snd.snd.snd.snd.snd.snd.snd) =\n    Except.ok (Sum.inl t')\nq1 : s'.fst = t'.fst\nq2 : s'.snd.snd.snd.snd.snd.snd.snd.snd.snd = t'.snd.snd.snd.snd.snd.snd.snd.snd\n\u22a2 (do\n      let st'8 \u2190\n        whileStep (NLB E K)\n            ([f', g'], f', g', len g' - 1, \u2191k, h2\u271d, gd g' 0, -gd g' 0 ^ (\u2191k).toNat, [1, gd g' 0 ^ (\u2191k).toNat])\n      match st'8 with\n        | Sum.inl st'8 => pure (st'8.fst, st'8.snd.snd.snd.snd.snd.snd.snd.snd)\n        | Sum.inr r => nomatch r) =\n    do\n    let u'5 \u2190 Except.ok (gd g' 0 ^ (\u2191k).toNat)\n    let st'7 \u2190 whileStep (OLB E K) ([f', g'], f', g', len g' - 1, \u2191k, (-1) ^ (k + 1), h2\u271d, gd g' 0, -u'5, [1, u'5])\n    match st'7 with\n      | Sum.inl st'7 => pure (st'7.fst, st'7.snd.snd.snd.snd.snd.snd.snd.snd.snd)\n      | Sum.inr r => nomatch r\nProof.lean:1354:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  whileStep (OLB E K)\n    ([f', g'], f', g', len g' - 1, \u2191k, (-1) ^ (k + 1), h2\u271d, gd g' 0, -gd g' 0 ^ (\u2191k).toNat, [1, gd g' 0 ^ (\u2191k).toNat])\nin the target expression\n  (do\n      let st'8 \u2190\n        whileStep (NLB E K)\n            ([f', g'], f', g', len g' - 1, \u2191k, h2\u271d, gd g' 0, -gd g' 0 ^ (\u2191k).toNat, [1, gd g' 0 ^ (\u2191k).toNat])\n      match st'8 with\n        | Sum.inl st'8 => pure (st'8.fst, st'8.snd.snd.snd.snd.snd.snd.snd.snd)\n        | Sum.inr r => nomatch r) =\n    do\n    let u'5 \u2190 Except.ok (gd g' 0 ^ (\u2191k).toNat)\n    let st'7 \u2190 whileStep (OLB E K) ([f', g'], f', g', len g' - 1, \u2191k, (-1) ^ (k + 1), h2\u271d, gd g' 0, -u'5, [1, u'5])\n    match st'7 with\n      | Sum.inl st'7 => pure (st'7.fst, st'7.snd.snd.snd.snd.snd.snd.snd.snd.snd)\n      | Sum.inr r => nomatch r\n\ncase neg.ok.inr.inr\nF : Type\ninst\u271d : Flt F\nE : Ext F\nf g : List Int\nK : Unit\na\u271d : Old.dup_inner_subresultants E f g K \u2260 Except.error (Err.other \"fraction\")\nk1 : Old.dup_inner_subresultants E f g K = OF E f g K\nk2 : New.dup_inner_subresultants E f g K = NF E f g K\nf' g' : List Int\nhT :\n  (if len f - 1 < len g - 1 then (g, f, len g - 1, len f - 1) else (f, g, len f - 1, len g - 1)) =\n    (f', g', len f' - 1, len g' - 1)\nhle : len g' \u2264 len f'\nlf : len f' = \u2191f'.length\nlg : len g' = \u2191g'.length\nhf : \u00aclen f' = 0\nhg : \u00aclen g' = 0\nd : Nat\nhd : g'.length = d + 1\nk : Nat\nhk : f'.length = k + 1 + d\ned : len f' - 1 - (len g' - 1) = \u2191k\ng0 : pyGet g' 0 = Except.ok (gd g' 0)\nek : (\u2191k + 1).toNat = k + 1\nh : List Int\nhp : Shared.dup_prem E f' g' K = Except.ok h\nl : h.length \u2264 d\nm2 : pyMod (\u2191k) 2 = Except.ok ((\u2191k).fmod 2)\nh2\u271d : List Int\nhh2 : (if \u00ac\u00ac(\u2191k).fmod 2 = 0 then List.map (fun a => -a) h else h) = h2\u271d\nl2 : h2\u271d.length = h.length\ne : Err\nh1 :\n  whileStep (OLB E K)\n      ([f', g'], f', g', len g' - 1, \u2191k, (-1) ^ (k + 1), h2\u271d, gd g' 0, -gd g' 0 ^ (\u2191k).toNat,\n        [1, gd g' 0 ^ (\u2191k).toNat]) =\n    Except.error e\nh2 :\n  whileStep (NLB E K)\n      (([f', g'], f', g', len g' - 1, \u2191k, (-1) ^ (k + 1), h2\u271d, gd g' 0, -gd g' 0 ^ (\u2191k).toNat,\n            [1, gd g' 0 ^ (\u2191k).toNat]).fst,\n        ([f', g'], f', g', len g' - 1, \u2191k, (-1) ^ (k + 1), h2\u271d, gd g' 0, -gd g' 0 ^ (\u2191k).toNat,\n              [1, gd g' 0 ^ (\u2191k).toNat]).snd.fst,\n        ([f', g'], f', g', len g' - 1, \u2191k, (-1) ^ (k + 1), h2\u271d, gd g' 0, -gd g' 0 ^ (\u2191k).toNat,\n                [1, gd g' 0 ^ (\u2191k).toNat]).snd.snd.fst,\n        ([f', g'], f', g', len g' - 1, \u2191k, (-1) ^ (k + 1), h2\u271d, gd g' 0, -gd g' 0 ^ (\u2191k).toNat,\n                  [1, gd g' 0 ^ (\u2191k).toNat]).snd.snd.snd.fst,\n        ([f', g'], f', g', len g' - 1, \u2191k, (-1) ^ (k + 1), h2\u271d, gd g' 0, -gd g' 0 ^ (\u2191k).toNat,\n                    [1, gd g' 0 ^ (\u2191k).toNat]).snd.snd.snd.snd.fst,\n        ([f', g'], f', g', len g' - 1, \u2191k, (-1) ^ (k + 1), h2\u271d, gd g' 0, -gd g' 0 ^ (\u2191k).toNat,\n                        [1, gd g' 0 ^ (\u2191k).toNat]).snd.snd.snd.snd.snd.snd.fst,\n        ([f', g'], f', g', len g' - 1, \u2191k, (-1) ^ (k + 1), h2\u271d, gd g' 0, -gd g' 0 ^ (\u2191k).toNat,\n                          [1, gd g' 0 ^ (\u2191k).toNat]).snd.snd.snd.snd.snd.snd.snd.fst,\n        ([f', g'], f', g', len g' - 1, \u2191k, (-1) ^ (k + 1), h2\u271d, gd g' 0, -gd g' 0 ^ (\u2191k).toNat,\n                            [1, gd g' 0 ^ (\u2191k).toNat]).snd.snd.snd.snd.snd.snd.snd.snd.fst,\n        ([f', g'], f', g', len g' - 1, \u2191k, (-1) ^ (k + 1), h2\u271d, gd g' 0, -gd g' 0 ^ (\u2191k).toNat,\n                            [1, gd g' 0 ^ (\u2191k).toNat]).snd.snd.snd.snd.snd.snd.snd.snd.snd) =\n    Except.error e\n\u22a2 (do\n      let st'8 \u2190\n        whileStep (NLB E K)\n            ([f', g'], f', g', len g' - 1, \u2191k, h2\u271d, gd g' 0, -gd g' 0 ^ (\u2191k).toNat, [1, gd g' 0 ^ (\u2191k).toNat])\n      match st'8 with\n        | Sum.inl st'8 => pure (st'8.fst, st'8.snd.snd.snd.snd.snd.snd.snd.snd)\n        | Sum.inr r => nomatch r) =\n    do\n    let u'5 \u2190 Except.ok (gd g' 0 ^ (\u2191k).toNat)\n    let st'7 \u2190 whileStep (OLB E K) ([f', g'], f', g', len g' - 1, \u2191k, (-1) ^ (k + 1), h2\u271d, gd g' 0, -u'5, [1, u'5])\n    match st'7 with\n      | Sum.inl st'7 => pure (st'7.fst, st'7.snd.snd.snd.snd.snd.snd.snd.snd.snd)\n      | Sum.inr r => nomatch r",
+   "axioms": [],
+   "second_kernel": false,
+   "check_seconds": 2.92
+  },
+  {
+   "number": 4,
+   "kind": "proof",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "04-proof.lean",
+   "at": "2026-12-22T11:46:16+00:00",
+   "ok": true,
+   "stage": "proven",
+   "message": "",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "second_kernel": true,
+   "check_seconds": 4.95
   }
  ],
  "scout": {
   "ms": 0.51861,
   "tests": 150
  },
- "rewrite": 1,
+ "rewrite": 2,
  "why": ""
 }

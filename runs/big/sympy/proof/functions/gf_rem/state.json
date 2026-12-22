@@ -2,8 +2,8 @@
  "target": "gf_rem",
  "language": "python",
  "origin": "sympy.polys.galoistools",
- "stage": "rewrite",
- "outcome": null,
+ "stage": "done",
+ "outcome": "proven",
  "proof_gate": true,
  "style": "rewrite_plain",
  "limits": {
@@ -52,11 +52,86 @@
     "faster": true
    },
    "check_seconds": 1.94
+  },
+  {
+   "number": 3,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "03-rewrite.py",
+   "at": "2026-12-22T11:27:21+00:00",
+   "ok": false,
+   "stage": "translation",
+   "message": "your version may return the very list or dictionary that came in as `f`, and the original never does. A caller that changes the result would change its own input. Return a copy",
+   "timing": {
+    "old_ms": 0.15081,
+    "new_ms": 0.10748,
+    "speedup": 1.229,
+    "low": 1.177,
+    "high": 1.332,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 7.56
+  },
+  {
+   "number": 4,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "04-rewrite.py",
+   "at": "2026-12-22T11:29:26+00:00",
+   "ok": true,
+   "stage": "translation",
+   "message": "real code, shared form and Lean agree",
+   "timing": {
+    "old_ms": 0.14797,
+    "new_ms": 0.10755,
+    "speedup": 1.22,
+    "low": 1.172,
+    "high": 1.275,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 7.28
+  },
+  {
+   "number": 5,
+   "kind": "proof",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "05-proof.lean",
+   "at": "2026-12-22T11:37:49+00:00",
+   "ok": false,
+   "stage": "proof",
+   "message": "Proof.lean:459:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  RL ?F ?G ?inv ?p ?n (?k + 1) ?k\nin the target expression\n  (fun k => RL (gd f) (gd g) inv p n (k + 1) k) k =\n    ((gd f k - SS (fun t => (fun k => RL (gd f) (gd g) inv p n (k + 1) k) t * gd g (k - t)) k) * inv).fmod p\n\ncase refine_1\nF : Type\ninst\u271d : Flt F\nE : Ext F\nf g : List Int\np inv : Int\nK : Unit\nn dg : Nat\nhg : g.length = dg + 1\nhf : f.length = n + dg\nhn : 1 \u2264 n\nhp : \u00acp = 0\nhi : E.ring_invert (gd g 0) p = Except.ok inv\nk : Nat\nhk : k < n\n\u22a2 (fun k => RL (gd f) (gd g) inv p n (k + 1) k) k =\n    ((gd f k - SS (fun t => (fun k => RL (gd f) (gd g) inv p n (k + 1) k) t * gd g (k - t)) k) * inv).fmod p",
+   "axioms": [],
+   "second_kernel": false,
+   "check_seconds": 2.77
+  },
+  {
+   "number": 6,
+   "kind": "proof",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "06-proof.lean",
+   "at": "2026-12-22T11:38:08+00:00",
+   "ok": true,
+   "stage": "proven",
+   "message": "",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "second_kernel": true,
+   "check_seconds": 6.55
   }
  ],
  "scout": {
   "ms": 0.11496,
   "tests": 150
  },
- "why": ""
+ "why": "",
+ "rewrite": 4
 }

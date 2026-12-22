@@ -278,6 +278,11 @@ class FunctionEmitter:
         tup = "(" + ", ".join(ident(n) for n in state) + ")" if state else "()"
         st, out = self.fresh("st"), self.fresh("st")
         opened = [f"let {ident(n)} := {tuple_part(st, i, size)}" for i, n in enumerate(state)]
+        # A loop variable with the name of an earlier variable that the loop also changes: the item must win over the carried value.
+        item = "" if endless else ident(s["x"])
+        if not endless and s["x"] in state:
+            item = self.fresh("item")
+            opened.append(f"let {ident(s['x'])} := {item}")
         early = endless or leaves(s["body"], ("break", "ret"))
         inner_partial = self.partial_body(s["body"]) or early
         inner_scope = scope if endless else [*scope, s["x"]]
@@ -295,7 +300,7 @@ class FunctionEmitter:
         self.later.pop()
         do = " do" if inner_partial else ""
         text = "\n".join("    " + x for part in body for x in part.split("\n"))
-        function = f"(fun {st}{'' if endless else ' ' + ident(s['x'])} =>{do}\n{text})"
+        function = f"(fun {st}{'' if endless else ' ' + item} =>{do}\n{text})"
         if not early:
             name, arrow = ("List.foldlM (m := NL.Res)", "←") if inner_partial else ("List.foldl", ":=")
             lines.append(f"let {out} {arrow} {name} {function} {tup} {source}")

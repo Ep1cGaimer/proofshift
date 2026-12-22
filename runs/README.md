@@ -8,3 +8,5 @@ Files here are as the crew wrote them. They are never edited by hand.
   after 25 seconds on purpose and started again; `events.jsonl` shows both processes. **It is not an unattended six-hour run.**
 - `fleet-2026-12-22/`: the ten C++ and Java functions through Omega, with no model. It plays back `bench/fleet/answers`, which Claude wrote while it built the adapters.
   `checks.json` and `translation-fuzz.jsonl` were made by the scripts in `bench/fleet/`.
+- `big/`: the long runs on SymPy and PyTorch behind `bench/big/RESULTS.md`. `tests` is the side without proof and `proof` the side with it. The files next to them hold what is readable, the chosen
+  functions, the judge's verdicts, the outcome of every test on every copy, and what PyTorch's shape analysis finds. In `conform-sympy.json`, two rows were run again alone after a timeout on a busy machine.

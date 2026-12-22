@@ -1,0 +1,3693 @@
+{
+ "tests/dup_mul": {
+  "outcome": "accepted without proof",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": "K",
+  "rules": [
+   "0: first is not 0",
+   "2: >= 0"
+  ],
+  "recorded": {
+   "cases": 7135,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 4214,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 286,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "tests/dup_sub": {
+  "outcome": "accepted without proof",
+  "attempt": 2,
+  "verdict": "same",
+  "ring": "K",
+  "rules": [
+   "0: first is not 0",
+   "1: first is not 0",
+   "2: >= 0"
+  ],
+  "recorded": {
+   "cases": 7542,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 3992,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 508,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "tests/_check_pair": {
+  "outcome": "accepted without proof",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": null,
+  "rules": [
+   "0, 1: first is at least as long",
+   "0, 1: same length",
+   "0: none below 0",
+   "0: not empty",
+   "1, 0: first is at least as long",
+   "1, 0: same length",
+   "1: none below 0",
+   "1: not empty"
+  ],
+  "recorded": {
+   "cases": 235,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 1763,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 2737,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "tests/gf_div": {
+  "outcome": "accepted without proof",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": null,
+  "rules": [
+   "0, 2: items below the number",
+   "0: first is not 0",
+   "1, 2: items below the number",
+   "1: first is not 0",
+   "2: > 0",
+   "2: > 1",
+   "2: >= 0",
+   "2: not 0",
+   "2: prime",
+   "3, 2: first is not larger",
+   "3, 2: first is smaller",
+   "3: >= 0"
+  ],
+  "recorded": {
+   "cases": 4805,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 2567,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 1933,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "tests/gf_rem": {
+  "outcome": "accepted without proof",
+  "attempt": 2,
+  "verdict": "same",
+  "ring": null,
+  "rules": [
+   "0, 2: items below the number",
+   "0: first is not 0",
+   "1, 2: items below the number",
+   "1, 3: number is a place in it",
+   "1: first is not 0",
+   "1: not empty",
+   "2: > 0",
+   "2: > 1",
+   "2: >= 0",
+   "2: not 0",
+   "2: prime",
+   "3, 2: first is not larger",
+   "3, 2: first is smaller",
+   "3: >= 0"
+  ],
+  "recorded": {
+   "cases": 4739,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 2375,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 2125,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "tests/dup_rr_div": {
+  "outcome": "accepted without proof",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": "K",
+  "rules": [
+   "0: first is not 0",
+   "1: first is not 0",
+   "2: >= 0"
+  ],
+  "recorded": {
+   "cases": 6591,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 3975,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 525,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "tests/dup_div": {
+  "outcome": "accepted without proof",
+  "attempt": 2,
+  "verdict": "same",
+  "ring": "K",
+  "rules": [
+   "0: first is not 0",
+   "1, 2: number is a place in it",
+   "1: first is not 0",
+   "1: not empty",
+   "2: >= 0"
+  ],
+  "recorded": {
+   "cases": 6505,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 3654,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 846,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "tests/gcdext": {
+  "outcome": "accepted without proof",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": null,
+  "rules": [],
+  "recorded": {
+   "cases": 1850,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 4500,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 0,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "tests/dup_zz_hensel_step": {
+  "outcome": "accepted without proof",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": null,
+  "rules": [
+   "0: > 0",
+   "0: > 1",
+   "0: >= 0",
+   "0: not 0",
+   "0: odd",
+   "1, 2: first is at least as long",
+   "1, 2: first is longer",
+   "1, 3: first is at least as long",
+   "1, 3: first is longer",
+   "1, 4: first is at least as long",
+   "1, 4: first is longer",
+   "1, 5: first is at least as long",
+   "1, 5: first is longer",
+   "1, 6: number is a place in it",
+   "1: first is not 0",
+   "1: not empty",
+   "2, 0: items below the number",
+   "2, 5: first is at least as long",
+   "2, 5: first is longer",
+   "2, 6: number is a place in it",
+   "2: first is not 0",
+   "2: not empty",
+   "3, 0: items below the number",
+   "3, 2: first is at least as long",
+   "3, 4: first is at least as long",
+   "3, 4: first is longer",
+   "3, 5: first is at least as long",
+   "3, 5: first is longer",
+   "3, 6: number is a place in it",
+   "3: first is not 0",
+   "3: last is not 0",
+   "3: not empty",
+   "4, 0: items below the number",
+   "4, 5: first is at least as long",
+   "4, 6: number is a place in it",
+   "4: first is not 0",
+   "4: not empty",
+   "5, 0: items below the number",
+   "5, 6: number is a place in it",
+   "5: first is not 0",
+   "5: not empty",
+   "6, 0: first is not larger",
+   "6, 0: first is smaller",
+   "6: >= 0"
+  ],
+  "recorded": {
+   "cases": 4304,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 441,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 4059,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "tests/dup_eval": {
+  "outcome": "accepted without proof",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": "K",
+  "rules": [
+   "2: >= 0"
+  ],
+  "recorded": {
+   "cases": 5451,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 4500,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 0,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "tests/dup_content": {
+  "outcome": "accepted without proof",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": "K",
+  "rules": [
+   "0: first is not 0",
+   "1: >= 0"
+  ],
+  "recorded": {
+   "cases": 5620,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 4209,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 291,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "tests/dup_add_term": {
+  "outcome": "accepted without proof",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": "K",
+  "rules": [
+   "0: first is not 0",
+   "2: >= 0",
+   "3, 2: first is not larger",
+   "3: >= 0"
+  ],
+  "recorded": {
+   "cases": 6262,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 3817,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 23,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 683,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 1,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "tests/dup_sqr": {
+  "outcome": "accepted without proof",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": "K",
+  "rules": [
+   "1: >= 0"
+  ],
+  "recorded": {
+   "cases": 761,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 4500,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 0,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "tests/dup_primitive": {
+  "outcome": "accepted without proof",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": "K",
+  "rules": [
+   "0: first is not 0",
+   "1: >= 0"
+  ],
+  "recorded": {
+   "cases": 4822,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 4196,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 304,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "tests/gf_mul": {
+  "outcome": "accepted without proof",
+  "attempt": 1,
+  "verdict": "wrong on unusual inputs only",
+  "ring": null,
+  "rules": [
+   "0, 2: items below the number",
+   "0: first is not 0",
+   "0: none below 0",
+   "1, 2: items below the number",
+   "1: first is not 0",
+   "2: > 0",
+   "2: > 1",
+   "2: >= 0",
+   "2: not 0",
+   "2: prime",
+   "3, 2: first is not larger",
+   "3, 2: first is smaller",
+   "3: >= 0"
+  ],
+  "recorded": {
+   "cases": 3708,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 2470,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 2030,
+   "different": 12,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": {
+    "input": "[[], [5, 1], 0, 0]",
+    "old": "{'err': 'zeroDiv'}",
+    "new": "{'ok': []}"
+   },
+   "first_shared": null
+  }
+ },
+ "tests/gf_pow_mod": {
+  "outcome": "accepted without proof",
+  "attempt": 1,
+  "verdict": "wrong on unusual inputs only",
+  "ring": null,
+  "rules": [
+   "0, 3: items below the number",
+   "0, 4: number is a place in it",
+   "0: first is not 0",
+   "0: none below 0",
+   "0: not empty",
+   "1: > 0",
+   "1: >= 0",
+   "1: not 0",
+   "2, 3: items below the number",
+   "2, 4: number is a place in it",
+   "2: first is not 0",
+   "2: not empty",
+   "3: > 0",
+   "3: > 1",
+   "3: >= 0",
+   "3: not 0",
+   "3: prime",
+   "4, 1: first is not larger",
+   "4, 1: first is smaller",
+   "4, 3: first is not larger",
+   "4, 3: first is smaller",
+   "4: >= 0"
+  ],
+  "recorded": {
+   "cases": 2407,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 1861,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 2639,
+   "different": 3,
+   "shares": 0,
+   "too_slow_to_tell": 307,
+   "first": {
+    "input": "[[], 3, [1, 4, 2], 0, 0]",
+    "old": "{'ok': []}",
+    "new": "{'err': 'zeroDiv'}"
+   },
+   "first_shared": null
+  }
+ },
+ "tests/dup_sub_mul": {
+  "outcome": "accepted without proof",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": "K",
+  "rules": [
+   "0, 1: first is at least as long",
+   "0, 2: first is at least as long",
+   "0, 2: first is longer",
+   "0, 3: number is a place in it",
+   "0: first is not 0",
+   "0: not empty",
+   "1, 3: number is a place in it",
+   "1: first is not 0",
+   "1: not empty",
+   "2, 3: number is a place in it",
+   "2: first is not 0",
+   "2: last is not 0",
+   "2: not empty",
+   "3: >= 0"
+  ],
+  "recorded": {
+   "cases": 4158,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 1905,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 2595,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "tests/_af_invert": {
+  "outcome": "accepted without proof",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": null,
+  "rules": [
+   "0: a permutation",
+   "0: no repeats",
+   "0: none below 0"
+  ],
+  "recorded": {
+   "cases": 861,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 1879,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 2621,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "tests/gf_monic": {
+  "outcome": "accepted without proof",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": null,
+  "rules": [
+   "0, 1: items below the number",
+   "0: first is not 0",
+   "1: > 0",
+   "1: > 1",
+   "1: >= 0",
+   "1: not 0",
+   "1: prime",
+   "2, 1: first is not larger",
+   "2, 1: first is smaller",
+   "2: >= 0"
+  ],
+  "recorded": {
+   "cases": 2429,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 2866,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 1634,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "tests/dup_quo": {
+  "outcome": "accepted without proof",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": "K",
+  "rules": [
+   "0, 1: first is at least as long",
+   "0, 2: number is a place in it",
+   "0: first is not 0",
+   "0: not empty",
+   "1, 2: number is a place in it",
+   "1: first is not 0",
+   "1: not empty",
+   "2: >= 0"
+  ],
+  "recorded": {
+   "cases": 1884,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 2805,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 1695,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "tests/_gf_pow_pnm1d2": {
+  "outcome": "accepted without proof",
+  "attempt": 1,
+  "verdict": "wrong on unusual inputs only",
+  "ring": null,
+  "rules": [
+   "0, 1: number is a place in it",
+   "0, 4: items below the number",
+   "0, 5: number is a place in it",
+   "0: first is not 0",
+   "0: none below 0",
+   "0: not empty",
+   "1: > 0",
+   "1: >= 0",
+   "1: not 0",
+   "2, 0: first is at least as long",
+   "2, 0: first is longer",
+   "2, 1: number is a place in it",
+   "2, 3: first is at least as long",
+   "2, 3: first is longer",
+   "2, 4: items below the number",
+   "2, 5: number is a place in it",
+   "2: first is not 0",
+   "2: not empty",
+   "3, 0: first is at least as long",
+   "3, 1: number is a place in it",
+   "3, 5: number is a place in it",
+   "3: first is not 0",
+   "3: in each part first is not 0",
+   "3: in each part none below 0",
+   "3: in each part not empty",
+   "3: last is not 0",
+   "3: no repeats",
+   "3: none below 0",
+   "3: none is 0",
+   "3: not empty",
+   "4: > 0",
+   "4: > 1",
+   "4: >= 0",
+   "4: not 0",
+   "4: odd",
+   "4: prime",
+   "5, 1: first is not larger",
+   "5, 1: first is smaller",
+   "5, 4: first is not larger",
+   "5, 4: first is smaller",
+   "5: >= 0"
+  ],
+  "recorded": {
+   "cases": 2429,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 316,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 4184,
+   "different": 10,
+   "shares": 0,
+   "too_slow_to_tell": 374,
+   "first": {
+    "input": "[[2, 0], 37, [2, 1], [[1]], 3, 0]",
+    "old": "{'ok': [2]}",
+    "new": "{'err': 'value'}"
+   },
+   "first_shared": null
+  }
+ },
+ "tests/gf_sub_mul": {
+  "outcome": "accepted without proof",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": null,
+  "rules": [
+   "0, 3: items below the number",
+   "0: first is not 0",
+   "0: none below 0",
+   "1, 3: items below the number",
+   "1: first is not 0",
+   "1: none below 0",
+   "2, 3: items below the number",
+   "2: first is not 0",
+   "2: none below 0",
+   "3: > 0",
+   "3: > 1",
+   "3: >= 0",
+   "3: not 0",
+   "3: prime",
+   "4, 3: first is not larger",
+   "4, 3: first is smaller",
+   "4: >= 0"
+  ],
+  "recorded": {
+   "cases": 1653,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 2294,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 2206,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "tests/gf_sqf_p": {
+  "outcome": "accepted without proof",
+  "attempt": 1,
+  "verdict": "wrong on unusual inputs only",
+  "ring": null,
+  "rules": [
+   "0, 1: items below the number",
+   "0: first is not 0",
+   "0: none below 0",
+   "1: > 0",
+   "1: > 1",
+   "1: >= 0",
+   "1: not 0",
+   "1: odd",
+   "1: prime",
+   "2, 1: first is not larger",
+   "2, 1: first is smaller",
+   "2: >= 0"
+  ],
+  "recorded": {
+   "cases": 1486,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 2270,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 2230,
+   "different": 103,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": {
+    "input": "[[5], -7, 0]",
+    "old": "{'ok': False}",
+    "new": "{'ok': True}"
+   },
+   "first_shared": null
+  }
+ },
+ "tests/dup_max_norm": {
+  "outcome": "accepted without proof",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": "K",
+  "rules": [
+   "0: first is not 0",
+   "1: >= 0"
+  ],
+  "recorded": {
+   "cases": 4759,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 4206,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 294,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "tests/gf_gcdex": {
+  "outcome": "accepted without proof",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": null,
+  "rules": [
+   "0, 2: items below the number",
+   "0: first is not 0",
+   "1, 2: items below the number",
+   "1: first is not 0",
+   "2: > 0",
+   "2: > 1",
+   "2: >= 0",
+   "2: not 0",
+   "2: prime",
+   "3, 2: first is not larger",
+   "3, 2: first is smaller",
+   "3: >= 0"
+  ],
+  "recorded": {
+   "cases": 1459,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 2600,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 1900,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "tests/dup_extract": {
+  "outcome": "accepted without proof",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": null,
+  "rules": [
+   "0: first is not 0",
+   "1: first is not 0",
+   "2: >= 0"
+  ],
+  "recorded": {
+   "cases": 5211,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 3947,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 553,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "tests/dup_shift": {
+  "outcome": "accepted without proof",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": "K",
+  "rules": [
+   "0: first is not 0",
+   "2: >= 0"
+  ],
+  "recorded": {
+   "cases": 2029,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 4222,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 278,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "tests/gf_quo_ground": {
+  "outcome": "accepted without proof",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": null,
+  "rules": [
+   "0, 2: items below the number",
+   "0, 3: number is a place in it",
+   "0: first is not 0",
+   "0: not empty",
+   "1, 2: first is not larger",
+   "1, 2: first is smaller",
+   "1: not 0",
+   "2: > 0",
+   "2: > 1",
+   "2: >= 0",
+   "2: not 0",
+   "2: odd",
+   "2: prime",
+   "3, 2: first is not larger",
+   "3, 2: first is smaller",
+   "3: >= 0"
+  ],
+  "recorded": {
+   "cases": 2041,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 2069,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 2431,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "tests/gf_sqr": {
+  "outcome": "accepted without proof",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": null,
+  "rules": [
+   "0, 1: items below the number",
+   "0: first is not 0",
+   "0: none below 0",
+   "1: > 0",
+   "1: > 1",
+   "1: >= 0",
+   "1: not 0",
+   "1: prime",
+   "2, 1: first is not larger",
+   "2, 1: first is smaller",
+   "2: >= 0"
+  ],
+  "recorded": {
+   "cases": 1848,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 2657,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 1843,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "tests/gf_sub": {
+  "outcome": "accepted without proof",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": null,
+  "rules": [
+   "0, 2: items below the number",
+   "0: first is not 0",
+   "0: none below 0",
+   "1, 2: items below the number",
+   "1: first is not 0",
+   "1: none below 0",
+   "2: > 0",
+   "2: > 1",
+   "2: >= 0",
+   "2: not 0",
+   "2: prime",
+   "3, 2: first is not larger",
+   "3, 2: first is smaller",
+   "3: >= 0"
+  ],
+  "recorded": {
+   "cases": 1785,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 2415,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 2085,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "tests/gf_add": {
+  "outcome": "accepted without proof",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": null,
+  "rules": [
+   "0, 2: items below the number",
+   "0: none below 0",
+   "1, 2: items below the number",
+   "1: first is not 0",
+   "2: > 0",
+   "2: > 1",
+   "2: >= 0",
+   "2: not 0",
+   "2: prime",
+   "3, 2: first is not larger",
+   "3, 2: first is smaller",
+   "3: >= 0"
+  ],
+  "recorded": {
+   "cases": 3778,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 2377,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 2123,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "tests/dup_diff": {
+  "outcome": "accepted without proof",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": "K",
+  "rules": [
+   "0: first is not 0",
+   "1: >= 0",
+   "2, 1: first is not larger",
+   "2: >= 0"
+  ],
+  "recorded": {
+   "cases": 4191,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 3878,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 622,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "tests/dup_abs": {
+  "outcome": "accepted without proof",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": "K",
+  "rules": [
+   "0: first is not 0",
+   "1: >= 0"
+  ],
+  "recorded": {
+   "cases": 5013,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 4171,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 329,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "tests/dup_zz_hensel_lift": {
+  "outcome": "accepted without proof",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": null,
+  "rules": [
+   "0: > 0",
+   "0: > 1",
+   "0: >= 0",
+   "0: not 0",
+   "0: odd",
+   "0: prime",
+   "1, 2: first is at least as long",
+   "1, 2: first is longer",
+   "1, 4: number is a place in it",
+   "1: first is not 0",
+   "1: not empty",
+   "2, 4: number is a place in it",
+   "2: first is not 0",
+   "2: in each part first is not 0",
+   "2: in each part not empty",
+   "2: last is not 0",
+   "2: no repeats",
+   "2: none below 0",
+   "2: none is 0",
+   "2: not empty",
+   "3: > 0",
+   "3: > 1",
+   "3: >= 0",
+   "3: not 0",
+   "4, 0: first is not larger",
+   "4, 0: first is smaller",
+   "4, 3: first is not larger",
+   "4, 3: first is smaller",
+   "4: >= 0"
+  ],
+  "recorded": {
+   "cases": 4011,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 1272,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 31,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 3228,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 77,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "tests/dup_reverse": {
+  "outcome": "accepted without proof",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": "K",
+  "rules": [
+   "1: >= 0"
+  ],
+  "recorded": {
+   "cases": 1921,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 4500,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 0,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "tests/gf_quo": {
+  "outcome": "accepted without proof",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": null,
+  "rules": [
+   "0, 2: items below the number",
+   "0: first is not 0",
+   "1, 2: items below the number",
+   "1: first is not 0",
+   "1: none below 0",
+   "2: > 0",
+   "2: > 1",
+   "2: >= 0",
+   "2: not 0",
+   "2: prime",
+   "3, 2: first is not larger",
+   "3, 2: first is smaller",
+   "3: >= 0"
+  ],
+  "recorded": {
+   "cases": 2140,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 2402,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 2098,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "tests/gf_frobenius_map": {
+  "outcome": "accepted without proof",
+  "attempt": 1,
+  "verdict": "wrong on unusual inputs only",
+  "ring": null,
+  "rules": [
+   "0, 3: items below the number",
+   "0, 4: number is a place in it",
+   "0: first is not 0",
+   "0: none below 0",
+   "0: not empty",
+   "1, 0: first is at least as long",
+   "1, 2: first is at least as long",
+   "1, 2: first is longer",
+   "1, 3: items below the number",
+   "1, 4: number is a place in it",
+   "1: first is not 0",
+   "1: none below 0",
+   "1: not empty",
+   "2, 4: number is a place in it",
+   "2: first is not 0",
+   "2: in each part first is not 0",
+   "2: in each part none below 0",
+   "2: in each part not empty",
+   "2: last is not 0",
+   "2: no repeats",
+   "2: none below 0",
+   "2: none is 0",
+   "2: not empty",
+   "3: > 0",
+   "3: > 1",
+   "3: >= 0",
+   "3: not 0",
+   "3: prime",
+   "4, 3: first is not larger",
+   "4, 3: first is smaller",
+   "4: >= 0"
+  ],
+  "recorded": {
+   "cases": 2957,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 471,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 4029,
+   "different": 342,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": {
+    "input": "[[0, 0, 2], [0, -2, 2, 0], [[7]], 2, 0]",
+    "old": "{'err': 'index'}",
+    "new": "{'ok': [2]}"
+   },
+   "first_shared": null
+  }
+ },
+ "tests/dup_inner_subresultants": {
+  "outcome": "accepted without proof",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": "K",
+  "rules": [
+   "0, 2: number is a place in it",
+   "0: first is not 0",
+   "0: not empty",
+   "1, 2: number is a place in it",
+   "1: first is not 0",
+   "1: not empty",
+   "2: >= 0"
+  ],
+  "recorded": {
+   "cases": 192,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 3483,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 1017,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "tests/gf_to_int_poly": {
+  "outcome": "accepted without proof",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": null,
+  "rules": [
+   "0, 1: items below the number",
+   "0: first is not 0",
+   "0: none below 0",
+   "1: > 0",
+   "1: > 1",
+   "1: >= 0",
+   "1: not 0",
+   "1: odd",
+   "1: prime"
+  ],
+  "recorded": {
+   "cases": 1593,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 2557,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 1943,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "tests/gf_from_int_poly": {
+  "outcome": "accepted without proof",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": null,
+  "rules": [
+   "0: first is not 0",
+   "0: not empty",
+   "1: > 0",
+   "1: > 1",
+   "1: >= 0",
+   "1: not 0",
+   "1: odd",
+   "1: prime"
+  ],
+  "recorded": {
+   "cases": 3260,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 2681,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 1819,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "tests/_af_pow": {
+  "outcome": "accepted without proof",
+  "attempt": 3,
+  "verdict": "wrong on unusual inputs only",
+  "ring": null,
+  "rules": [
+   "0: a permutation",
+   "0: no repeats",
+   "0: none below 0"
+  ],
+  "recorded": {
+   "cases": 623,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 2059,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 2441,
+   "different": 21,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": {
+    "input": "[[-1], 7]",
+    "old": "{'ok': [0]}",
+    "new": "{'ok': [-1]}"
+   },
+   "first_shared": null
+  }
+ },
+ "tests/dup_prem": {
+  "outcome": "accepted without proof",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": "K",
+  "rules": [
+   "0, 1: first is at least as long",
+   "0, 2: number is a place in it",
+   "0: first is not 0",
+   "0: not empty",
+   "1, 2: number is a place in it",
+   "1: first is not 0",
+   "1: not empty",
+   "2: >= 0"
+  ],
+  "recorded": {
+   "cases": 331,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 2814,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 1686,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "tests/_discrete_log_is_smooth": {
+  "outcome": "accepted without proof",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": null,
+  "rules": [
+   "0: > 0",
+   "0: > 1",
+   "0: >= 0",
+   "0: not 0",
+   "1, 0: items below the number",
+   "1: first is not 0",
+   "1: in order",
+   "1: last is not 0",
+   "1: no repeats",
+   "1: none below 0",
+   "1: none is 0",
+   "1: not empty"
+  ],
+  "recorded": {
+   "cases": 80,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 290,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 53,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 1230,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 497,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "tests/dup_monic": {
+  "outcome": "accepted without proof",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": "K",
+  "rules": [
+   "0, 1: number is a place in it",
+   "0: first is not 0",
+   "0: not empty",
+   "1: >= 0"
+  ],
+  "recorded": {
+   "cases": 17,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 3913,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 587,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "tests/gf_diff": {
+  "outcome": "accepted without proof",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": null,
+  "rules": [
+   "0: first is not 0",
+   "1: > 0",
+   "1: > 1",
+   "1: >= 0",
+   "1: not 0",
+   "1: prime",
+   "2, 1: first is not larger",
+   "2, 1: first is smaller",
+   "2: >= 0"
+  ],
+  "recorded": {
+   "cases": 1313,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 3019,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 1481,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "tests/dup_inflate": {
+  "outcome": "accepted without proof",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": "K",
+  "rules": [
+   "0: first is not 0",
+   "1: >= 0",
+   "2, 1: first is not larger",
+   "2: >= 0"
+  ],
+  "recorded": {
+   "cases": 634,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 3885,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 42,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 615,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "tests/gf_from_dict": {
+  "outcome": "accepted without proof",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": null,
+  "rules": [
+   "1: > 0",
+   "1: > 1",
+   "1: >= 0",
+   "1: not 0",
+   "1: prime",
+   "2, 1: first is not larger",
+   "2, 1: first is smaller",
+   "2: >= 0"
+  ],
+  "recorded": {
+   "cases": 250,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 3205,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 11,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 1295,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 1,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "proof/dup_sub": {
+  "outcome": "proven",
+  "attempt": 2,
+  "verdict": "same",
+  "ring": "K",
+  "rules": [
+   "0: first is not 0",
+   "1: first is not 0",
+   "2: >= 0"
+  ],
+  "recorded": {
+   "cases": 7542,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 3992,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 508,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "proof/_check_pair": {
+  "outcome": "proven",
+  "attempt": 2,
+  "verdict": "same",
+  "ring": null,
+  "rules": [
+   "0, 1: first is at least as long",
+   "0, 1: same length",
+   "0: none below 0",
+   "0: not empty",
+   "1, 0: first is at least as long",
+   "1, 0: same length",
+   "1: none below 0",
+   "1: not empty"
+  ],
+  "recorded": {
+   "cases": 235,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 1763,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 2737,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "proof/gf_div": {
+  "outcome": "proven",
+  "attempt": 2,
+  "verdict": "same",
+  "ring": null,
+  "rules": [
+   "0, 2: items below the number",
+   "0: first is not 0",
+   "1, 2: items below the number",
+   "1: first is not 0",
+   "2: > 0",
+   "2: > 1",
+   "2: >= 0",
+   "2: not 0",
+   "2: prime",
+   "3, 2: first is not larger",
+   "3, 2: first is smaller",
+   "3: >= 0"
+  ],
+  "recorded": {
+   "cases": 4805,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 2567,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 1933,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "proof/gf_rem": {
+  "outcome": "proven",
+  "attempt": 4,
+  "verdict": "same",
+  "ring": null,
+  "rules": [
+   "0, 2: items below the number",
+   "0: first is not 0",
+   "1, 2: items below the number",
+   "1, 3: number is a place in it",
+   "1: first is not 0",
+   "1: not empty",
+   "2: > 0",
+   "2: > 1",
+   "2: >= 0",
+   "2: not 0",
+   "2: prime",
+   "3, 2: first is not larger",
+   "3, 2: first is smaller",
+   "3: >= 0"
+  ],
+  "recorded": {
+   "cases": 4739,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 2375,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 2125,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "proof/dup_rr_div": {
+  "outcome": "proven",
+  "attempt": 2,
+  "verdict": "same",
+  "ring": "K",
+  "rules": [
+   "0: first is not 0",
+   "1: first is not 0",
+   "2: >= 0"
+  ],
+  "recorded": {
+   "cases": 6591,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 3975,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 525,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "proof/dup_div": {
+  "outcome": "proven",
+  "attempt": 3,
+  "verdict": "same",
+  "ring": "K",
+  "rules": [
+   "0: first is not 0",
+   "1, 2: number is a place in it",
+   "1: first is not 0",
+   "1: not empty",
+   "2: >= 0"
+  ],
+  "recorded": {
+   "cases": 6505,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 3654,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 846,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "proof/gcdext": {
+  "outcome": "proven",
+  "attempt": 2,
+  "verdict": "same",
+  "ring": null,
+  "rules": [],
+  "recorded": {
+   "cases": 1850,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 4500,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 0,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "proof/dup_eval": {
+  "outcome": "proven",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": "K",
+  "rules": [
+   "2: >= 0"
+  ],
+  "recorded": {
+   "cases": 5451,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 4500,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 0,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "proof/dup_content": {
+  "outcome": "proven",
+  "attempt": 2,
+  "verdict": "same",
+  "ring": "K",
+  "rules": [
+   "0: first is not 0",
+   "1: >= 0"
+  ],
+  "recorded": {
+   "cases": 5620,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 4209,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 291,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "proof/dup_add_term": {
+  "outcome": "proven",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": "K",
+  "rules": [
+   "0: first is not 0",
+   "2: >= 0",
+   "3, 2: first is not larger",
+   "3: >= 0"
+  ],
+  "recorded": {
+   "cases": 6262,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 3817,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 23,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 683,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 1,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "proof/dup_sqr": {
+  "outcome": "proven",
+  "attempt": 4,
+  "verdict": "same",
+  "ring": "K",
+  "rules": [
+   "1: >= 0"
+  ],
+  "recorded": {
+   "cases": 761,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 4500,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 0,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "proof/dup_primitive": {
+  "outcome": "proven",
+  "attempt": 2,
+  "verdict": "same",
+  "ring": "K",
+  "rules": [
+   "0: first is not 0",
+   "1: >= 0"
+  ],
+  "recorded": {
+   "cases": 4822,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 4196,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 304,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "proof/gf_mul": {
+  "outcome": "proven",
+  "attempt": 3,
+  "verdict": "same",
+  "ring": null,
+  "rules": [
+   "0, 2: items below the number",
+   "0: first is not 0",
+   "0: none below 0",
+   "1, 2: items below the number",
+   "1: first is not 0",
+   "2: > 0",
+   "2: > 1",
+   "2: >= 0",
+   "2: not 0",
+   "2: prime",
+   "3, 2: first is not larger",
+   "3, 2: first is smaller",
+   "3: >= 0"
+  ],
+  "recorded": {
+   "cases": 3708,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 2470,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 2030,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "proof/gf_pow_mod": {
+  "outcome": "proven",
+  "attempt": 2,
+  "verdict": "same",
+  "ring": null,
+  "rules": [
+   "0, 3: items below the number",
+   "0, 4: number is a place in it",
+   "0: first is not 0",
+   "0: none below 0",
+   "0: not empty",
+   "1: > 0",
+   "1: >= 0",
+   "1: not 0",
+   "2, 3: items below the number",
+   "2, 4: number is a place in it",
+   "2: first is not 0",
+   "2: not empty",
+   "3: > 0",
+   "3: > 1",
+   "3: >= 0",
+   "3: not 0",
+   "3: prime",
+   "4, 1: first is not larger",
+   "4, 1: first is smaller",
+   "4, 3: first is not larger",
+   "4, 3: first is smaller",
+   "4: >= 0"
+  ],
+  "recorded": {
+   "cases": 2407,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 1861,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 2639,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 307,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "proof/dup_sub_mul": {
+  "outcome": "proven",
+  "attempt": 2,
+  "verdict": "same",
+  "ring": "K",
+  "rules": [
+   "0, 1: first is at least as long",
+   "0, 2: first is at least as long",
+   "0, 2: first is longer",
+   "0, 3: number is a place in it",
+   "0: first is not 0",
+   "0: not empty",
+   "1, 3: number is a place in it",
+   "1: first is not 0",
+   "1: not empty",
+   "2, 3: number is a place in it",
+   "2: first is not 0",
+   "2: last is not 0",
+   "2: not empty",
+   "3: >= 0"
+  ],
+  "recorded": {
+   "cases": 4158,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 1905,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 2595,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "proof/_af_invert": {
+  "outcome": "proven",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": null,
+  "rules": [
+   "0: a permutation",
+   "0: no repeats",
+   "0: none below 0"
+  ],
+  "recorded": {
+   "cases": 861,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 1879,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 2621,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "proof/dup_quo": {
+  "outcome": "proven",
+  "attempt": 2,
+  "verdict": "same",
+  "ring": "K",
+  "rules": [
+   "0, 1: first is at least as long",
+   "0, 2: number is a place in it",
+   "0: first is not 0",
+   "0: not empty",
+   "1, 2: number is a place in it",
+   "1: first is not 0",
+   "1: not empty",
+   "2: >= 0"
+  ],
+  "recorded": {
+   "cases": 1884,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 2805,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 1695,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "proof/_gf_pow_pnm1d2": {
+  "outcome": "proven",
+  "attempt": 2,
+  "verdict": "same",
+  "ring": null,
+  "rules": [
+   "0, 1: number is a place in it",
+   "0, 4: items below the number",
+   "0, 5: number is a place in it",
+   "0: first is not 0",
+   "0: none below 0",
+   "0: not empty",
+   "1: > 0",
+   "1: >= 0",
+   "1: not 0",
+   "2, 0: first is at least as long",
+   "2, 0: first is longer",
+   "2, 1: number is a place in it",
+   "2, 3: first is at least as long",
+   "2, 3: first is longer",
+   "2, 4: items below the number",
+   "2, 5: number is a place in it",
+   "2: first is not 0",
+   "2: not empty",
+   "3, 0: first is at least as long",
+   "3, 1: number is a place in it",
+   "3, 5: number is a place in it",
+   "3: first is not 0",
+   "3: in each part first is not 0",
+   "3: in each part none below 0",
+   "3: in each part not empty",
+   "3: last is not 0",
+   "3: no repeats",
+   "3: none below 0",
+   "3: none is 0",
+   "3: not empty",
+   "4: > 0",
+   "4: > 1",
+   "4: >= 0",
+   "4: not 0",
+   "4: odd",
+   "4: prime",
+   "5, 1: first is not larger",
+   "5, 1: first is smaller",
+   "5, 4: first is not larger",
+   "5, 4: first is smaller",
+   "5: >= 0"
+  ],
+  "recorded": {
+   "cases": 2429,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 316,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 4184,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 372,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "proof/gf_sub_mul": {
+  "outcome": "proven",
+  "attempt": 3,
+  "verdict": "same",
+  "ring": null,
+  "rules": [
+   "0, 3: items below the number",
+   "0: first is not 0",
+   "0: none below 0",
+   "1, 3: items below the number",
+   "1: first is not 0",
+   "1: none below 0",
+   "2, 3: items below the number",
+   "2: first is not 0",
+   "2: none below 0",
+   "3: > 0",
+   "3: > 1",
+   "3: >= 0",
+   "3: not 0",
+   "3: prime",
+   "4, 3: first is not larger",
+   "4, 3: first is smaller",
+   "4: >= 0"
+  ],
+  "recorded": {
+   "cases": 1653,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 2294,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 2206,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "proof/gf_sqf_p": {
+  "outcome": "proven",
+  "attempt": 2,
+  "verdict": "same",
+  "ring": null,
+  "rules": [
+   "0, 1: items below the number",
+   "0: first is not 0",
+   "0: none below 0",
+   "1: > 0",
+   "1: > 1",
+   "1: >= 0",
+   "1: not 0",
+   "1: odd",
+   "1: prime",
+   "2, 1: first is not larger",
+   "2, 1: first is smaller",
+   "2: >= 0"
+  ],
+  "recorded": {
+   "cases": 1486,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 2270,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 2230,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "proof/dup_max_norm": {
+  "outcome": "proven",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": "K",
+  "rules": [
+   "0: first is not 0",
+   "1: >= 0"
+  ],
+  "recorded": {
+   "cases": 4759,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 4206,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 294,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "proof/gf_gcdex": {
+  "outcome": "proven",
+  "attempt": 2,
+  "verdict": "same",
+  "ring": null,
+  "rules": [
+   "0, 2: items below the number",
+   "0: first is not 0",
+   "1, 2: items below the number",
+   "1: first is not 0",
+   "2: > 0",
+   "2: > 1",
+   "2: >= 0",
+   "2: not 0",
+   "2: prime",
+   "3, 2: first is not larger",
+   "3, 2: first is smaller",
+   "3: >= 0"
+  ],
+  "recorded": {
+   "cases": 1459,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 2600,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 1900,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "proof/dup_extract": {
+  "outcome": "proven",
+  "attempt": 2,
+  "verdict": "same",
+  "ring": null,
+  "rules": [
+   "0: first is not 0",
+   "1: first is not 0",
+   "2: >= 0"
+  ],
+  "recorded": {
+   "cases": 5211,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 3947,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 553,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "proof/gf_sqr": {
+  "outcome": "proven",
+  "attempt": 3,
+  "verdict": "same",
+  "ring": null,
+  "rules": [
+   "0, 1: items below the number",
+   "0: first is not 0",
+   "0: none below 0",
+   "1: > 0",
+   "1: > 1",
+   "1: >= 0",
+   "1: not 0",
+   "1: prime",
+   "2, 1: first is not larger",
+   "2, 1: first is smaller",
+   "2: >= 0"
+  ],
+  "recorded": {
+   "cases": 1848,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 2657,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 1843,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "proof/gf_sub": {
+  "outcome": "proven",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": null,
+  "rules": [
+   "0, 2: items below the number",
+   "0: first is not 0",
+   "0: none below 0",
+   "1, 2: items below the number",
+   "1: first is not 0",
+   "1: none below 0",
+   "2: > 0",
+   "2: > 1",
+   "2: >= 0",
+   "2: not 0",
+   "2: prime",
+   "3, 2: first is not larger",
+   "3, 2: first is smaller",
+   "3: >= 0"
+  ],
+  "recorded": {
+   "cases": 1785,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 2415,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 2085,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "proof/gf_add": {
+  "outcome": "proven",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": null,
+  "rules": [
+   "0, 2: items below the number",
+   "0: none below 0",
+   "1, 2: items below the number",
+   "1: first is not 0",
+   "2: > 0",
+   "2: > 1",
+   "2: >= 0",
+   "2: not 0",
+   "2: prime",
+   "3, 2: first is not larger",
+   "3, 2: first is smaller",
+   "3: >= 0"
+  ],
+  "recorded": {
+   "cases": 3778,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 2377,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 2123,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "proof/dup_diff": {
+  "outcome": "proven",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": "K",
+  "rules": [
+   "0: first is not 0",
+   "1: >= 0",
+   "2, 1: first is not larger",
+   "2: >= 0"
+  ],
+  "recorded": {
+   "cases": 4191,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 3878,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 622,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "proof/dup_abs": {
+  "outcome": "proven",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": "K",
+  "rules": [
+   "0: first is not 0",
+   "1: >= 0"
+  ],
+  "recorded": {
+   "cases": 5013,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 4171,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 329,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "proof/dup_zz_hensel_lift": {
+  "outcome": "proven",
+  "attempt": 2,
+  "verdict": "same",
+  "ring": null,
+  "rules": [
+   "0: > 0",
+   "0: > 1",
+   "0: >= 0",
+   "0: not 0",
+   "0: odd",
+   "0: prime",
+   "1, 2: first is at least as long",
+   "1, 2: first is longer",
+   "1, 4: number is a place in it",
+   "1: first is not 0",
+   "1: not empty",
+   "2, 4: number is a place in it",
+   "2: first is not 0",
+   "2: in each part first is not 0",
+   "2: in each part not empty",
+   "2: last is not 0",
+   "2: no repeats",
+   "2: none below 0",
+   "2: none is 0",
+   "2: not empty",
+   "3: > 0",
+   "3: > 1",
+   "3: >= 0",
+   "3: not 0",
+   "4, 0: first is not larger",
+   "4, 0: first is smaller",
+   "4, 3: first is not larger",
+   "4, 3: first is smaller",
+   "4: >= 0"
+  ],
+  "recorded": {
+   "cases": 4011,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 1272,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 31,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 3228,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 77,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "proof/dup_reverse": {
+  "outcome": "proven",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": "K",
+  "rules": [
+   "1: >= 0"
+  ],
+  "recorded": {
+   "cases": 1921,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 4500,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 0,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "proof/gf_quo": {
+  "outcome": "proven",
+  "attempt": 2,
+  "verdict": "same",
+  "ring": null,
+  "rules": [
+   "0, 2: items below the number",
+   "0: first is not 0",
+   "1, 2: items below the number",
+   "1: first is not 0",
+   "1: none below 0",
+   "2: > 0",
+   "2: > 1",
+   "2: >= 0",
+   "2: not 0",
+   "2: prime",
+   "3, 2: first is not larger",
+   "3, 2: first is smaller",
+   "3: >= 0"
+  ],
+  "recorded": {
+   "cases": 2140,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 2402,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 2098,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "proof/gf_frobenius_map": {
+  "outcome": "proven",
+  "attempt": 3,
+  "verdict": "same",
+  "ring": null,
+  "rules": [
+   "0, 3: items below the number",
+   "0, 4: number is a place in it",
+   "0: first is not 0",
+   "0: none below 0",
+   "0: not empty",
+   "1, 0: first is at least as long",
+   "1, 2: first is at least as long",
+   "1, 2: first is longer",
+   "1, 3: items below the number",
+   "1, 4: number is a place in it",
+   "1: first is not 0",
+   "1: none below 0",
+   "1: not empty",
+   "2, 4: number is a place in it",
+   "2: first is not 0",
+   "2: in each part first is not 0",
+   "2: in each part none below 0",
+   "2: in each part not empty",
+   "2: last is not 0",
+   "2: no repeats",
+   "2: none below 0",
+   "2: none is 0",
+   "2: not empty",
+   "3: > 0",
+   "3: > 1",
+   "3: >= 0",
+   "3: not 0",
+   "3: prime",
+   "4, 3: first is not larger",
+   "4, 3: first is smaller",
+   "4: >= 0"
+  ],
+  "recorded": {
+   "cases": 2957,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 471,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 4029,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "proof/dup_inner_subresultants": {
+  "outcome": "proven",
+  "attempt": 2,
+  "verdict": "same",
+  "ring": "K",
+  "rules": [
+   "0, 2: number is a place in it",
+   "0: first is not 0",
+   "0: not empty",
+   "1, 2: number is a place in it",
+   "1: first is not 0",
+   "1: not empty",
+   "2: >= 0"
+  ],
+  "recorded": {
+   "cases": 192,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 3483,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 1017,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "proof/gf_to_int_poly": {
+  "outcome": "proven",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": null,
+  "rules": [
+   "0, 1: items below the number",
+   "0: first is not 0",
+   "0: none below 0",
+   "1: > 0",
+   "1: > 1",
+   "1: >= 0",
+   "1: not 0",
+   "1: odd",
+   "1: prime"
+  ],
+  "recorded": {
+   "cases": 1593,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 2557,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 1943,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "proof/gf_from_int_poly": {
+  "outcome": "proven",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": null,
+  "rules": [
+   "0: first is not 0",
+   "0: not empty",
+   "1: > 0",
+   "1: > 1",
+   "1: >= 0",
+   "1: not 0",
+   "1: odd",
+   "1: prime"
+  ],
+  "recorded": {
+   "cases": 3260,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 2681,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 1819,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "proof/dup_prem": {
+  "outcome": "proven",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": "K",
+  "rules": [
+   "0, 1: first is at least as long",
+   "0, 2: number is a place in it",
+   "0: first is not 0",
+   "0: not empty",
+   "1, 2: number is a place in it",
+   "1: first is not 0",
+   "1: not empty",
+   "2: >= 0"
+  ],
+  "recorded": {
+   "cases": 331,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 2814,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 1686,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "proof/_discrete_log_is_smooth": {
+  "outcome": "proven",
+  "attempt": 2,
+  "verdict": "same",
+  "ring": null,
+  "rules": [
+   "0: > 0",
+   "0: > 1",
+   "0: >= 0",
+   "0: not 0",
+   "1, 0: items below the number",
+   "1: first is not 0",
+   "1: in order",
+   "1: last is not 0",
+   "1: no repeats",
+   "1: none below 0",
+   "1: none is 0",
+   "1: not empty"
+  ],
+  "recorded": {
+   "cases": 80,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 256,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 47,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 1064,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 430,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "proof/dup_monic": {
+  "outcome": "proven",
+  "attempt": 2,
+  "verdict": "same",
+  "ring": "K",
+  "rules": [
+   "0, 1: number is a place in it",
+   "0: first is not 0",
+   "0: not empty",
+   "1: >= 0"
+  ],
+  "recorded": {
+   "cases": 17,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 3913,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 587,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "proof/gf_diff": {
+  "outcome": "proven",
+  "attempt": 1,
+  "verdict": "same",
+  "ring": null,
+  "rules": [
+   "0: first is not 0",
+   "1: > 0",
+   "1: > 1",
+   "1: >= 0",
+   "1: not 0",
+   "1: prime",
+   "2, 1: first is not larger",
+   "2, 1: first is smaller",
+   "2: >= 0"
+  ],
+  "recorded": {
+   "cases": 1313,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 3019,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 1481,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "proof/dup_inflate": {
+  "outcome": "proven",
+  "attempt": 2,
+  "verdict": "same",
+  "ring": "K",
+  "rules": [
+   "0: first is not 0",
+   "1: >= 0",
+   "2, 1: first is not larger",
+   "2: >= 0"
+  ],
+  "recorded": {
+   "cases": 634,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 3885,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 42,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 615,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ },
+ "proof/gf_from_dict": {
+  "outcome": "proven",
+  "attempt": 2,
+  "verdict": "same",
+  "ring": null,
+  "rules": [
+   "1: > 0",
+   "1: > 1",
+   "1: >= 0",
+   "1: not 0",
+   "1: prime",
+   "2, 1: first is not larger",
+   "2, 1: first is smaller",
+   "2: >= 0"
+  ],
+  "recorded": {
+   "cases": 250,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  },
+  "fits": {
+   "cases": 3205,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 3,
+   "first": null,
+   "first_shared": null
+  },
+  "unusual": {
+   "cases": 1295,
+   "different": 0,
+   "shares": 0,
+   "too_slow_to_tell": 0,
+   "first": null,
+   "first_shared": null
+  }
+ }
+}

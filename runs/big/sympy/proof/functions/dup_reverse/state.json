@@ -2,8 +2,8 @@
  "target": "dup_reverse",
  "language": "python",
  "origin": "sympy.polys.densebasic",
- "stage": "prove",
- "outcome": null,
+ "stage": "done",
+ "outcome": "proven",
  "proof_gate": true,
  "style": "rewrite_plain",
  "limits": {
@@ -31,6 +31,38 @@
     "faster": true
    },
    "check_seconds": 2.01
+  },
+  {
+   "number": 2,
+   "kind": "proof",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "02-proof.lean",
+   "at": "2026-12-22T11:17:13+00:00",
+   "ok": false,
+   "stage": "proof",
+   "message": "Proof.lean:7:2: error: No goals to be solved",
+   "axioms": [],
+   "second_kernel": false,
+   "check_seconds": 0.45
+  },
+  {
+   "number": 3,
+   "kind": "proof",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "03-proof.lean",
+   "at": "2026-12-22T11:17:42+00:00",
+   "ok": true,
+   "stage": "proven",
+   "message": "",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "second_kernel": true,
+   "check_seconds": 2.62
   }
  ],
  "scout": {

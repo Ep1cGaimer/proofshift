@@ -2,8 +2,8 @@
  "target": "_discrete_log_is_smooth",
  "language": "python",
  "origin": "sympy.ntheory.residue_ntheory",
- "stage": "rewrite",
- "outcome": null,
+ "stage": "done",
+ "outcome": "proven",
  "proof_gate": true,
  "style": "rewrite_plain",
  "limits": {
@@ -31,6 +31,59 @@
     "faster": true
    },
    "check_seconds": 4.33
+  },
+  {
+   "number": 2,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "02-rewrite.py",
+   "at": "2026-12-22T11:21:42+00:00",
+   "ok": true,
+   "stage": "translation",
+   "message": "real code, shared form and Lean agree",
+   "timing": {
+    "old_ms": 0.02936,
+    "new_ms": 0.02314,
+    "speedup": 1.291,
+    "low": 1.271,
+    "high": 1.3,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 444.47
+  },
+  {
+   "number": 3,
+   "kind": "proof",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "03-proof.lean",
+   "at": "2026-12-22T11:31:18+00:00",
+   "ok": false,
+   "stage": "proof",
+   "message": "Proof.lean:96:23: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  List.map (fun it => it.snd) (pyEnum ?fb)\nin the target expression\n  List.foldlM bodyN n (List.map (fun x => x) fb) = List.foldlM (fun t it => bodyN t it.snd) n (pyEnum fb)\n\nfb : List Int\nn : Int\nfs : List Int\nhf : fs.length = fb.length\n\u22a2 List.foldlM bodyN n (List.map (fun x => x) fb) = List.foldlM (fun t it => bodyN t it.snd) n (pyEnum fb)\nProof.lean:193:0: error: Not a definitional equality: the left-hand side\n  New._discrete_log_is_smooth E n fb\nis not definitionally equal to the right-hand side\n  if 0 \u2208 fb then do\n    let u \u2190 New._discrete_log_exponents_for0 E n fb\n    Except.ok u\n  else do\n    let u \u2190\n      filterR\n          (fun p => do\n            let r \u2190 pyMod n p\n            Except.ok (decide \u00ac\u00acr = 0))\n          fb\n    let m \u2190 List.foldlM bodyN n (List.map (fun p => p) u)\n    if \u00acm = 1 then Except.ok none\n      else do\n        let u \u2190 New._discrete_log_exponents_for0 E n fb\n        Except.ok u\nProof.lean:198:107: error: Type mismatch\n  rfl\nhas type\n  ?m.66 = ?m.66\nbut is expected to have type\n  New._discrete_log_is_smooth E n fb =\n    if 0 \u2208 fb then do\n      let u \u2190 New._discrete_log_exponents_for0 E n fb\n      Except.ok u\n    else do\n      let u \u2190\n        filterR\n            (fun p => do\n              let r \u2190 pyMod n p\n              Except.ok (decide \u00ac\u00acr = 0))\n            fb\n      let m \u2190 List.foldlM bodyN n (List.map (fun p => p) u)\n      if \u00acm = 1 then Except.ok none\n        else do\n          let u \u2190 New._discrete_log_exponents_for0 E n fb\n          Except.ok u",
+   "axioms": [],
+   "second_kernel": false,
+   "check_seconds": 0.51
+  },
+  {
+   "number": 4,
+   "kind": "proof",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "04-proof.lean",
+   "at": "2026-12-22T11:31:48+00:00",
+   "ok": true,
+   "stage": "proven",
+   "message": "",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "second_kernel": true,
+   "check_seconds": 1.67
   }
  ],
  "scout": {
@@ -81,5 +134,6 @@
    }
   ]
  },
- "why": ""
+ "why": "",
+ "rewrite": 2
 }

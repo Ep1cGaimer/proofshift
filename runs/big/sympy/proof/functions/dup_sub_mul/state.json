@@ -2,8 +2,8 @@
  "target": "dup_sub_mul",
  "language": "python",
  "origin": "sympy.polys.densearith",
- "stage": "rewrite",
- "outcome": null,
+ "stage": "done",
+ "outcome": "proven",
  "proof_gate": true,
  "style": "rewrite_plain",
  "limits": {
@@ -31,11 +31,65 @@
     "faster": true
    },
    "check_seconds": 1.74
+  },
+  {
+   "number": 2,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "02-rewrite.py",
+   "at": "2026-12-22T11:31:29+00:00",
+   "ok": true,
+   "stage": "translation",
+   "message": "real code, shared form and Lean agree",
+   "timing": {
+    "old_ms": 0.14807,
+    "new_ms": 0.13016,
+    "speedup": 1.204,
+    "low": 1.148,
+    "high": 1.209,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 9.67
+  },
+  {
+   "number": 3,
+   "kind": "proof",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "03-proof.lean",
+   "at": "2026-12-22T11:43:14+00:00",
+   "ok": false,
+   "stage": "proof",
+   "message": "Proof.lean:770:17: error(lean.unknownIdentifier): Unknown identifier `pyGet_zero`\nProof.lean:767:52: error: unsolved goals\nF : Type\ninst\u271d : Flt F\nE : Ext F\na : Int\nt : List Int\nK : Option Unit\nha : \u00aca = 0\nhl : \u00aclen (a :: t) = 0\n\u22a2 (do\n      let x \u2190 pyGet (a :: t) 0\n      if x = 0 then do\n          let st'4 \u2190\n            loopStep (fun st'3 cf => if cf = 0 then Except.ok (Step.next (st'3 + 1)) else Except.ok (Step.stop st'3)) 0\n                (a :: t)\n          match st'4 with\n            | Sum.inl st'4 => Except.ok (pySlice (a :: t) (some st'4) none)\n            | Sum.inr r => nomatch r\n        else Except.ok (a :: t)) =\n    Except.ok (a :: t)\nProof.lean:817:10: error(lean.unknownIdentifier): Unknown identifier `pyGet_zero`",
+   "axioms": [],
+   "second_kernel": false,
+   "check_seconds": 1.67
+  },
+  {
+   "number": 4,
+   "kind": "proof",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "04-proof.lean",
+   "at": "2026-12-22T11:43:28+00:00",
+   "ok": true,
+   "stage": "proven",
+   "message": "",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "second_kernel": true,
+   "check_seconds": 3.43
   }
  ],
  "scout": {
   "ms": 0.12911,
   "tests": 150
  },
- "why": ""
+ "why": "",
+ "rewrite": 2
 }

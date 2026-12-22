@@ -2,8 +2,8 @@
  "target": "_copy",
  "language": "python",
  "origin": "torch.jit._shape_functions",
- "stage": "prove",
- "outcome": null,
+ "stage": "done",
+ "outcome": "proven",
  "proof_gate": true,
  "style": "rewrite_plain",
  "limits": {
@@ -44,6 +44,37 @@
     "faster": true
    },
    "check_seconds": 52.33
+  },
+  {
+   "number": 3,
+   "kind": "proof",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "03-proof.lean",
+   "at": "2026-12-22T11:20:09+00:00",
+   "ok": false,
+   "stage": "proof",
+   "message": "Proof.lean:7:62: error: unsolved goals\nF : Type\ninst\u271d : Flt F\nE : Ext F\nself : List Int\n\u22a2 self = New._copy E self",
+   "axioms": [],
+   "second_kernel": false,
+   "check_seconds": 0.23
+  },
+  {
+   "number": 4,
+   "kind": "proof",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "04-proof.lean",
+   "at": "2026-12-22T11:20:59+00:00",
+   "ok": true,
+   "stage": "proven",
+   "message": "",
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "second_kernel": true,
+   "check_seconds": 0.79
   }
  ],
  "scout": {

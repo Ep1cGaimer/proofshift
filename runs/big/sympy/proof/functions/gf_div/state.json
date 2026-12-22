@@ -2,8 +2,8 @@
  "target": "gf_div",
  "language": "python",
  "origin": "sympy.polys.galoistools",
- "stage": "rewrite",
- "outcome": null,
+ "stage": "done",
+ "outcome": "proven",
  "proof_gate": true,
  "style": "rewrite_plain",
  "limits": {
@@ -31,11 +31,51 @@
     "faster": true
    },
    "check_seconds": 2.22
+  },
+  {
+   "number": 2,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "02-rewrite.py",
+   "at": "2026-12-22T11:29:59+00:00",
+   "ok": true,
+   "stage": "translation",
+   "message": "real code, shared form and Lean agree",
+   "timing": {
+    "old_ms": 0.10041,
+    "new_ms": 0.07888,
+    "speedup": 1.275,
+    "low": 1.264,
+    "high": 1.28,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 5.76
+  },
+  {
+   "number": 3,
+   "kind": "proof",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "03-proof.lean",
+   "at": "2026-12-22T11:32:36+00:00",
+   "ok": true,
+   "stage": "proven",
+   "message": "",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "second_kernel": true,
+   "check_seconds": 1.53
   }
  ],
  "scout": {
   "ms": 0.10039,
   "tests": 150
  },
- "why": ""
+ "why": "",
+ "rewrite": 2
 }

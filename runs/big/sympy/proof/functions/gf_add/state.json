@@ -2,8 +2,8 @@
  "target": "gf_add",
  "language": "python",
  "origin": "sympy.polys.galoistools",
- "stage": "prove",
- "outcome": null,
+ "stage": "done",
+ "outcome": "proven",
  "proof_gate": true,
  "style": "rewrite_plain",
  "limits": {
@@ -31,6 +31,52 @@
     "faster": true
    },
    "check_seconds": 2.23
+  },
+  {
+   "number": 2,
+   "kind": "proof",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "02-proof.lean",
+   "at": "2026-12-22T11:17:50+00:00",
+   "ok": false,
+   "stage": "proof",
+   "message": "Proof.lean:98:5: error: unknown tactic\nProof.lean:96:19: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  if len f - 1 = len g - 1 then ?m.118 else ?m.119\nin the target expression\n  (do\n      let u'4 \u2190\n        List.mapM\n            (fun i => do\n              let u'1 \u2190 pyGet f i\n              let u'2 \u2190 pyGet g i\n              pyMod (u'1 + u'2) p)\n            (pyRange 0 (len f))\n      let u'5 \u2190 pyGet u'4 0\n      if \u00acu'5 = 0 then Except.ok u'4 else Shared.gf_strip E u'4) =\n    if len f - 1 = len g - 1 then do\n      let u'5 \u2190 List.mapM (fun item'1 => pyMod (item'1.fst + item'1.snd) p) (f.zip g)\n      Shared.gf_strip E u'5\n    else do\n      let u'12 \u2190\n        List.mapM (fun item'1 => pyMod (item'1.fst + item'1.snd) p)\n            ((if len g - 1 < len f - 1 then\n                      (pySlice f none (some \u2191(len f - 1 - (len g - 1)).natAbs),\n                        pySlice f (some \u2191(len f - 1 - (len g - 1)).natAbs) none, g)\n                    else\n                      (pySlice g none (some \u2191(len f - 1 - (len g - 1)).natAbs), f,\n                        pySlice g (some \u2191(len f - 1 - (len g - 1)).natAbs) none)).snd.fst.zip\n              (if len g - 1 < len f - 1 then\n                    (pySlice f none (some \u2191(len f - 1 - (len g - 1)).natAbs),\n                      pySlice f (some \u2191(len f - 1 - (len g - 1)).natAbs) none, g)\n                  else\n                    (pySlice g none (some \u2191(len f - 1 - (len g - 1)).natAbs), f,\n                      pySlice g (some \u2191(len f - 1 - (len g - 1)).natAbs) none)).snd.snd)\n      Except.ok\n          ((if len g - 1 < len f - 1 then\n                (pySlice f none (some \u2191(len f - 1 - (len g - 1)).natAbs),\n                  pySlice f (some \u2191(len f - 1 - (len g - 1)).natAbs) none, g)\n              else\n                (pySlice g none (some \u2191(len f - 1 - (len g - 1)).natAbs), f,\n                  pySlice g (some \u2191(len f - 1 - (len g - 1)).natAbs) none)).fst ++\n            u'12)\n\ncase pos\nF : Type\ninst\u271d : Flt F\nE : Ext F\nf g : List Int\np : Int\nK : Unit\nhf : \u00aclen f = 0\nhg : \u00aclen g = 0\nlf : len f = \u2191f.length\nlg : len g = \u2191g.length\nhe : len f = len g\nhe' : len f - 1 = len g - 1\n\u22a2 (do\n      let u'4 \u2190\n        List.mapM\n            (fun i => do\n              let u'1 \u2190 pyGet f i\n              let u'2 \u2190 pyGet g i\n              pyMod (u'1 + u'2) p)\n            (pyRange 0 (len f))\n      let u'5 \u2190 pyGet u'4 0\n      if \u00acu'5 = 0 then Except.ok u'4 else Shared.gf_strip E u'4) =\n    if len f - 1 = len g - 1 then do\n      let u'5 \u2190 List.mapM (fun item'1 => pyMod (item'1.fst + item'1.snd) p) (f.zip g)\n      Shared.gf_strip E u'5\n    else do\n      let u'12 \u2190\n        List.mapM (fun item'1 => pyMod (item'1.fst + item'1.snd) p)\n            ((if len g - 1 < len f - 1 then\n                      (pySlice f none (some \u2191(len f - 1 - (len g - 1)).natAbs),\n                        pySlice f (some \u2191(len f - 1 - (len g - 1)).natAbs) none, g)\n                    else\n                      (pySlice g none (some \u2191(len f - 1 - (len g - 1)).natAbs), f,\n                        pySlice g (some \u2191(len f - 1 - (len g - 1)).natAbs) none)).snd.fst.zip\n              (if len g - 1 < len f - 1 then\n                    (pySlice f none (some \u2191(len f - 1 - (len g - 1)).natAbs),\n                      pySlice f (some \u2191(len f - 1 - (len g - 1)).natAbs) none, g)\n                  else\n                    (pySlice g none (some \u2191(len f - 1 - (len g - 1)).natAbs), f,\n                      pySlice g (some \u2191(len f - 1 - (len g - 1)).natAbs) none)).snd.snd)\n      Except.ok\n          ((if len g - 1 < len f - 1 then\n                (pySlice f none (some \u2191(len f - 1 - (len g - 1)).natAbs),\n                  pySlice f (some \u2191(len f - 1 - (len g - 1)).natAbs) none, g)\n              else\n                (pySlice g none (some \u2191(len f - 1 - (len g - 1)).natAbs), f,\n                  pySlice g (some \u2191(len f - 1 - (len g - 1)).natAbs) none)).fst ++\n            u'12)\nProof.lean:83:33: error: unsolved goals\ncase neg\nF : Type\ninst\u271d : Flt F\nE : Ext F\nf g : List Int\np : Int\nK : Unit\nhf : \u00aclen f = 0\nhg : \u00aclen g = 0\nlf : len f = \u2191f.length\nlg : len g = \u2191g.length\nhe : \u00aclen f = len g\n\u22a2 (if len f = len g then do\n      let u'4 \u2190\n        List.mapM\n            (fun i => do\n              let u'1 \u2190 pyGet f i\n              let u'2 \u2190 pyGet g i\n              pyMod (u'1 + u'2) p)\n            (pyRange 0 (len f))\n      let u'5 \u2190 pyGet u'4 0\n      if \u00acu'5 = 0 then Except.ok u'4 else Shared.gf_strip E u'4\n    else\n      if len g < len f then do\n        let u'11 \u2190\n          List.mapM\n              (fun i => do\n                let u'8 \u2190 pyGet (pySlice f (some (len f - len g)) none) i\n                let u'9 \u2190 pyGet g i\n                pyMod (u'8 + u'9) p)\n              (pyRange 0 (len g))\n        Except.ok (pySlice f none (some (len f - len g)) ++ u'11)\n      else do\n        let u'15 \u2190\n          List.mapM\n              (fun i => do\n                let u'12 \u2190 pyGet f i\n                let u'13 \u2190 pyGet (pySlice g (some (len g - len f)) none) i\n                pyMod (u'12 + u'13) p)\n              (pyRange 0 (len f))\n        Except.ok (pySlice g none (some (len g - len f)) ++ u'15)) =\n    if len f - 1 = len g - 1 then do\n      let u'5 \u2190 List.mapM (fun item'1 => pyMod (item'1.fst + item'1.snd) p) (f.zip g)\n      Shared.gf_strip E u'5\n    else do\n      let u'12 \u2190\n        List.mapM (fun item'1 => pyMod (item'1.fst + item'1.snd) p)\n            ((if len g - 1 < len f - 1 then\n                      (pySlice f none (some \u2191(len f - 1 - (len g - 1)).natAbs),\n                        pySlice f (some \u2191(len f - 1 - (len g - 1)).natAbs) none, g)\n                    else\n                      (pySlice g none (some \u2191(len f - 1 - (len g - 1)).natAbs), f,\n                        pySlice g (some \u2191(len f - 1 - (len g - 1)).natAbs) none)).snd.fst.zip\n              (if len g - 1 < len f - 1 then\n                    (pySlice f none (some \u2191(len f - 1 - (len g - 1)).natAbs),\n                      pySlice f (some \u2191(len f - 1 - (len g - 1)).natAbs) none, g)\n                  else\n                    (pySlice g none (some \u2191(len f - 1 - (len g - 1)).natAbs), f,\n                      pySlice g (some \u2191(len f - 1 - (len g - 1)).natAbs) none)).snd.snd)\n      Except.ok\n          ((if len g - 1 < len f - 1 then\n                (pySlice f none (some \u2191(len f - 1 - (len g - 1)).natAbs),\n                  pySlice f (some \u2191(len f - 1 - (len g - 1)).natAbs) none, g)\n              else\n                (pySlice g none (some \u2191(len f - 1 - (len g - 1)).natAbs), f,\n                  pySlice g (some \u2191(len f - 1 - (len g - 1)).natAbs) none)).fst ++\n            u'12)",
+   "axioms": [],
+   "second_kernel": false,
+   "check_seconds": 0.8
+  },
+  {
+   "number": 3,
+   "kind": "proof",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "03-proof.lean",
+   "at": "2026-12-22T11:18:10+00:00",
+   "ok": false,
+   "stage": "proof",
+   "message": "Proof.lean:98:4: error: `dsimp` made no progress\nProof.lean:113:6: error: `dsimp` made no progress\nProof.lean:120:6: error: `dsimp` made no progress",
+   "axioms": [],
+   "second_kernel": false,
+   "check_seconds": 1.03
+  },
+  {
+   "number": 4,
+   "kind": "proof",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "04-proof.lean",
+   "at": "2026-12-22T11:18:26+00:00",
+   "ok": true,
+   "stage": "proven",
+   "message": "",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "second_kernel": true,
+   "check_seconds": 3.44
   }
  ],
  "scout": {

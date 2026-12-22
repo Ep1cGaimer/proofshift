@@ -2,8 +2,8 @@
  "target": "gcdext",
  "language": "python",
  "origin": "sympy.external.ntheory",
- "stage": "prove",
- "outcome": null,
+ "stage": "done",
+ "outcome": "proven",
  "proof_gate": true,
  "style": "rewrite_plain",
  "limits": {
@@ -31,12 +31,65 @@
     "faster": true
    },
    "check_seconds": 2.24
+  },
+  {
+   "number": 2,
+   "kind": "rewrite",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "02-rewrite.py",
+   "at": "2026-12-22T11:22:58+00:00",
+   "ok": true,
+   "stage": "translation",
+   "message": "real code, shared form and Lean agree",
+   "timing": {
+    "old_ms": 0.11035,
+    "new_ms": 0.07669,
+    "speedup": 1.443,
+    "low": 1.42,
+    "high": 1.447,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 6.06
+  },
+  {
+   "number": 3,
+   "kind": "proof",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "03-proof.lean",
+   "at": "2026-12-22T11:35:33+00:00",
+   "ok": false,
+   "stage": "proof",
+   "message": "Proof.lean:65:4: error: unsolved goals\ncase neg.refine_2\nF : Type\ninst\u271d : Flt F\nE : Ext F\na b : Int\nh : \u00ac(\u00ac\u00aca = 0 \u2228 \u00ac\u00acb = 0)\nha : \u00aca = 0\nhb : \u00acb = 0\nhN : \u2191b.natAbs \u2260 0\ns : Int \u00d7 Int \u00d7 Int \u00d7 Int\nt : Int \u00d7 Int \u00d7 Int \u00d7 Int \u00d7 Int \u00d7 Int\nq1 : s.fst = t.fst\nq2 : s.snd.snd.fst = t.snd.snd.fst\nq3 : \u2191a.natAbs * t.snd.snd.fst + \u2191b.natAbs * t.snd.snd.snd.snd.fst = t.fst\ne : s.fst - \u2191a.natAbs * s.snd.snd.fst = \u2191b.natAbs * t.snd.snd.snd.snd.fst\nd : pyFloorDiv (s.fst - \u2191a.natAbs * s.snd.snd.fst) \u2191b.natAbs = Except.ok t.snd.snd.snd.snd.fst\n\u22a2 (do\n      let u'9 \u2190 pyFloorDiv (t.fst - \u2191a.natAbs * t.snd.snd.fst) \u2191b.natAbs\n      Except.ok (t.fst, if 0 < a then t.snd.snd.fst else -t.snd.snd.fst, if 0 < b then u'9 else -u'9)) =\n    Except.ok\n      (t.fst, if 0 < a then t.snd.snd.fst else -t.snd.snd.fst,\n        if 0 < b then t.snd.snd.snd.snd.fst else -t.snd.snd.snd.snd.fst)",
+   "axioms": [],
+   "second_kernel": false,
+   "check_seconds": 0.3
+  },
+  {
+   "number": 4,
+   "kind": "proof",
+   "by": "Claude subagent",
+   "answer_seconds": null,
+   "file": "04-proof.lean",
+   "at": "2026-12-22T11:36:06+00:00",
+   "ok": true,
+   "stage": "proven",
+   "message": "",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "second_kernel": true,
+   "check_seconds": 1.41
   }
  ],
  "scout": {
   "ms": 0.0985,
   "tests": 150
  },
- "rewrite": 1,
+ "rewrite": 2,
  "why": ""
 }
