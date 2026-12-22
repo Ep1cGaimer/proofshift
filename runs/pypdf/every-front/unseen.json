@@ -1,0 +1,2269 @@
+{
+ "same results": 150,
+ "of": 150,
+ "ok": true,
+ "slower": 0,
+ "hungrier": 0,
+ "tested": 150,
+ "lasting": [
+  32,
+  32
+ ],
+ "code": [
+  42051,
+  44251
+ ],
+ "stays": "",
+ "points": [
+  {
+   "what": "data: 533 bytes, size=[96, 11], bits=1, colors=4, scale=false",
+   "ns": [
+    334871,
+    43006
+   ],
+   "ratio": 0.1286,
+   "low": 0.1267,
+   "slower": false,
+   "bytes": [
+    8910,
+    8874
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 93 bytes, size=[7, 94], bits=1, colors=1, scale=false",
+   "ns": [
+    56047,
+    51214
+   ],
+   "ratio": 0.9005,
+   "low": 0.8768,
+   "slower": false,
+   "bytes": [
+    1933,
+    1933
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 624 bytes, size=[39, 16], bits=8, colors=1, scale=true",
+   "ns": [
+    56608,
+    45502
+   ],
+   "ratio": 0.8161,
+   "low": 0.7896,
+   "slower": false,
+   "bytes": [
+    1646,
+    1618
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 1143 bytes, size=[762, 1], bits=4, colors=3, scale=true",
+   "ns": [
+    189022,
+    172130
+   ],
+   "ratio": 0.9006,
+   "low": 0.8725,
+   "slower": false,
+   "bytes": [
+    5034,
+    5006
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 36177 bytes, size=[124, 389], bits=2, colors=3, scale=false",
+   "ns": [
+    12008638,
+    585703
+   ],
+   "ratio": 0.0486,
+   "low": 0.0481,
+   "slower": false,
+   "bytes": [
+    289910,
+    289842
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 1747 bytes, size=[4, 871], bits=1, colors=4, scale=true",
+   "ns": [
+    1169743,
+    1036783
+   ],
+   "ratio": 0.8928,
+   "low": 0.8804,
+   "slower": false,
+   "bytes": [
+    28302,
+    28274
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 25839 bytes, size=[181, 95], bits=4, colors=3, scale=true",
+   "ns": [
+    4359885,
+    137340
+   ],
+   "ratio": 0.0315,
+   "low": 0.0313,
+   "slower": false,
+   "bytes": [
+    129689,
+    129653
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 830 bytes, size=[5, 166], bits=8, colors=1, scale=true",
+   "ns": [
+    97425,
+    87538
+   ],
+   "ratio": 0.8676,
+   "low": 0.8397,
+   "slower": false,
+   "bytes": [
+    2058,
+    2030
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 12179 bytes, size=[23, 348], bits=4, colors=3, scale=false",
+   "ns": [
+    2768282,
+    392213
+   ],
+   "ratio": 0.1373,
+   "low": 0.1319,
+   "slower": false,
+   "bytes": [
+    60851,
+    60815
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 1420 bytes, size=[2, 710], bits=2, colors=4, scale=true",
+   "ns": [
+    552053,
+    472292
+   ],
+   "ratio": 0.8622,
+   "low": 0.8416,
+   "slower": false,
+   "bytes": [
+    11790,
+    11762
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 95585 bytes, size=[236, 270], bits=4, colors=3, scale=false",
+   "ns": [
+    16384341,
+    402890
+   ],
+   "ratio": 0.0246,
+   "low": 0.024,
+   "slower": false,
+   "bytes": [
+    382814,
+    382746
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 6636 bytes, size=[46, 1106], bits=1, colors=1, scale=false",
+   "ns": [
+    4084565,
+    1514582
+   ],
+   "ratio": 0.3715,
+   "low": 0.3689,
+   "slower": false,
+   "bytes": [
+    102182,
+    102146
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 1832 bytes, size=[2, 611], bits=4, colors=3, scale=false",
+   "ns": [
+    347663,
+    315146
+   ],
+   "ratio": 0.8904,
+   "low": 0.8692,
+   "slower": false,
+   "bytes": [
+    9812,
+    9784
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 38 bytes, size=[2, 19], bits=8, colors=1, scale=false",
+   "ns": [
+    4373,
+    3556
+   ],
+   "ratio": 0.8144,
+   "low": 0.7937,
+   "slower": false,
+   "bytes": [
+    407,
+    407
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 455 bytes, size=[50, 18], bits=4, colors=1, scale=false",
+   "ns": [
+    101712,
+    79962
+   ],
+   "ratio": 0.8955,
+   "low": 0.8595,
+   "slower": false,
+   "bytes": [
+    2198,
+    2170
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 2599 bytes, size=[69, 25], bits=4, colors=3, scale=true",
+   "ns": [
+    473586,
+    45860
+   ],
+   "ratio": 0.1009,
+   "low": 0.0978,
+   "slower": false,
+   "bytes": [
+    13565,
+    13561
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 975 bytes, size=[4, 325], bits=2, colors=3, scale=true",
+   "ns": [
+    403295,
+    377934
+   ],
+   "ratio": 0.8806,
+   "low": 0.8498,
+   "slower": false,
+   "bytes": [
+    8230,
+    8202
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 620 bytes, size=[1, 620], bits=2, colors=1, scale=false",
+   "ns": [
+    91237,
+    70679
+   ],
+   "ratio": 0.7816,
+   "low": 0.7531,
+   "slower": false,
+   "bytes": [
+    1670,
+    1642
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 1215 bytes, size=[38, 16], bits=4, colors=4, scale=true",
+   "ns": [
+    302558,
+    265003
+   ],
+   "ratio": 0.8841,
+   "low": 0.8477,
+   "slower": false,
+   "bytes": [
+    6695,
+    6667
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 27132 bytes, size=[42, 1292], bits=4, colors=1, scale=true",
+   "ns": [
+    4675040,
+    880387
+   ],
+   "ratio": 0.1889,
+   "low": 0.1875,
+   "slower": false,
+   "bytes": [
+    108958,
+    108922
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 405 bytes, size=[5, 27], bits=8, colors=3, scale=true",
+   "ns": [
+    51439,
+    39712
+   ],
+   "ratio": 0.8018,
+   "low": 0.7782,
+   "slower": false,
+   "bytes": [
+    1208,
+    1180
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 1089 bytes, size=[85, 99], bits=1, colors=1, scale=false",
+   "ns": [
+    715893,
+    177086
+   ],
+   "ratio": 0.2436,
+   "low": 0.2347,
+   "slower": false,
+   "bytes": [
+    17228,
+    17224
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 25729 bytes, size=[436, 59], bits=8, colors=1, scale=true",
+   "ns": [
+    2528069,
+    49358
+   ],
+   "ratio": 0.0194,
+   "low": 0.019,
+   "slower": false,
+   "bytes": [
+    51910,
+    51874
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 122 bytes, size=[61, 2], bits=8, colors=1, scale=true",
+   "ns": [
+    10289,
+    7815
+   ],
+   "ratio": 0.7756,
+   "low": 0.7565,
+   "slower": false,
+   "bytes": [
+    518,
+    518
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 14024 bytes, size=[187, 75], bits=8, colors=1, scale=false",
+   "ns": [
+    1327455,
+    47471
+   ],
+   "ratio": 0.0356,
+   "low": 0.0348,
+   "slower": false,
+   "bytes": [
+    42690,
+    42686
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 391 bytes, size=[3, 391], bits=1, colors=1, scale=true",
+   "ns": [
+    172592,
+    152126
+   ],
+   "ratio": 0.8659,
+   "low": 0.847,
+   "slower": false,
+   "bytes": [
+    2776,
+    2748
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 480 bytes, size=[19, 48], bits=4, colors=1, scale=true",
+   "ns": [
+    121718,
+    109622
+   ],
+   "ratio": 0.8894,
+   "low": 0.8605,
+   "slower": false,
+   "bytes": [
+    2222,
+    2194
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 1512 bytes, size=[84, 6], bits=8, colors=3, scale=false",
+   "ns": [
+    138372,
+    112154
+   ],
+   "ratio": 0.8168,
+   "low": 0.801,
+   "slower": false,
+   "bytes": [
+    3422,
+    3394
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 23717 bytes, size=[228, 26], bits=8, colors=4, scale=false",
+   "ns": [
+    2555522,
+    50358
+   ],
+   "ratio": 0.0176,
+   "low": 0.0167,
+   "slower": false,
+   "bytes": [
+    47886,
+    47850
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 49212 bytes, size=[1367, 12], bits=8, colors=3, scale=true",
+   "ns": [
+    8725226,
+    109240
+   ],
+   "ratio": 0.0125,
+   "low": 0.0105,
+   "slower": false,
+   "bytes": [
+    98886,
+    98850
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 387 bytes, size=[57, 9], bits=2, colors=3, scale=false",
+   "ns": [
+    208710,
+    194579
+   ],
+   "ratio": 0.9371,
+   "low": 0.8773,
+   "slower": false,
+   "bytes": [
+    3476,
+    3448
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 69498 bytes, size=[891, 78], bits=8, colors=1, scale=true",
+   "ns": [
+    12181189,
+    130966
+   ],
+   "ratio": 0.0113,
+   "low": 0.0109,
+   "slower": false,
+   "bytes": [
+    139458,
+    139422
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 75 bytes, size=[8, 25], bits=1, colors=3, scale=false",
+   "ns": [
+    79547,
+    73385
+   ],
+   "ratio": 0.9237,
+   "low": 0.9003,
+   "slower": false,
+   "bytes": [
+    1506,
+    1506
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 141 bytes, size=[1, 141], bits=2, colors=1, scale=false",
+   "ns": [
+    30288,
+    25732
+   ],
+   "ratio": 0.854,
+   "low": 0.8373,
+   "slower": false,
+   "bytes": [
+    556,
+    556
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 2624 bytes, size=[4, 656], bits=8, colors=1, scale=false",
+   "ns": [
+    522585,
+    436470
+   ],
+   "ratio": 0.8239,
+   "low": 0.8003,
+   "slower": false,
+   "bytes": [
+    5678,
+    5650
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 1520 bytes, size=[1210, 10], bits=1, colors=1, scale=false",
+   "ns": [
+    1712590,
+    104637
+   ],
+   "ratio": 0.0607,
+   "low": 0.0563,
+   "slower": false,
+   "bytes": [
+    24662,
+    24626
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 2711 bytes, size=[3, 451], bits=4, colors=4, scale=false",
+   "ns": [
+    860294,
+    788267
+   ],
+   "ratio": 0.9156,
+   "low": 0.8982,
+   "slower": false,
+   "bytes": [
+    11254,
+    11226
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 50 bytes, size=[100, 2], bits=2, colors=1, scale=false",
+   "ns": [
+    14786,
+    13069
+   ],
+   "ratio": 0.8892,
+   "low": 0.866,
+   "slower": false,
+   "bytes": [
+    674,
+    674
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 343 bytes, size=[13, 26], bits=2, colors=4, scale=false",
+   "ns": [
+    112079,
+    100820
+   ],
+   "ratio": 0.9041,
+   "low": 0.8803,
+   "slower": false,
+   "bytes": [
+    3102,
+    3074
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 1 bytes, size=[2, 1], bits=2, colors=4, scale=false",
+   "ns": [
+    1165,
+    1082
+   ],
+   "ratio": 0.9299,
+   "low": 0.9205,
+   "slower": false,
+   "bytes": [
+    596,
+    596
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 927 bytes, size=[29, 16], bits=4, colors=4, scale=false",
+   "ns": [
+    153800,
+    136133
+   ],
+   "ratio": 0.8868,
+   "low": 0.8551,
+   "slower": false,
+   "bytes": [
+    5255,
+    5227
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 1148 bytes, size=[21, 383], bits=1, colors=1, scale=false",
+   "ns": [
+    666159,
+    605061
+   ],
+   "ratio": 0.9112,
+   "low": 0.8918,
+   "slower": false,
+   "bytes": [
+    17882,
+    17854
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 13049 bytes, size=[116, 75], bits=4, colors=3, scale=true",
+   "ns": [
+    2280897,
+    98496
+   ],
+   "ratio": 0.0433,
+   "low": 0.0421,
+   "slower": false,
+   "bytes": [
+    65929,
+    65893
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 305 bytes, size=[79, 5], bits=2, colors=3, scale=true",
+   "ns": [
+    93457,
+    84839
+   ],
+   "ratio": 0.9163,
+   "low": 0.888,
+   "slower": false,
+   "bytes": [
+    2768,
+    2740
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 103 bytes, size=[5, 52], bits=2, colors=1, scale=true",
+   "ns": [
+    22954,
+    19296
+   ],
+   "ratio": 0.8464,
+   "low": 0.8291,
+   "slower": false,
+   "bytes": [
+    1147,
+    1147
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 4336 bytes, size=[1445, 2], bits=4, colors=3, scale=false",
+   "ns": [
+    730543,
+    680862
+   ],
+   "ratio": 0.9198,
+   "low": 0.9027,
+   "slower": false,
+   "bytes": [
+    17802,
+    17774
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 21233 bytes, size=[29, 244], bits=8, colors=3, scale=false",
+   "ns": [
+    1989318,
+    89223
+   ],
+   "ratio": 0.0447,
+   "low": 0.0441,
+   "slower": false,
+   "bytes": [
+    42854,
+    42850
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 516852 bytes, size=[588, 293], bits=8, colors=3, scale=true",
+   "ns": [
+    51771510,
+    496678
+   ],
+   "ratio": 0.0088,
+   "low": 0.0078,
+   "slower": false,
+   "bytes": [
+    1034198,
+    1034130
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 13035 bytes, size=[158, 165], bits=1, colors=4, scale=true",
+   "ns": [
+    13277933,
+    656990
+   ],
+   "ratio": 0.05,
+   "low": 0.0488,
+   "slower": false,
+   "bytes": [
+    209022,
+    208986
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 12 bytes, size=[6, 6], bits=2, colors=1, scale=false",
+   "ns": [
+    5058,
+    4694
+   ],
+   "ratio": 0.9323,
+   "low": 0.9029,
+   "slower": false,
+   "bytes": [
+    405,
+    405
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 11608 bytes, size=[8, 1451], bits=2, colors=4, scale=false",
+   "ns": [
+    6217594,
+    2382414
+   ],
+   "ratio": 0.3834,
+   "low": 0.3756,
+   "slower": false,
+   "bytes": [
+    93294,
+    93258
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 225 bytes, size=[8, 225], bits=1, colors=1, scale=true",
+   "ns": [
+    237784,
+    223765
+   ],
+   "ratio": 0.9202,
+   "low": 0.8889,
+   "slower": false,
+   "bytes": [
+    3906,
+    3906
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 421760 bytes, size=[80, 1318], bits=8, colors=4, scale=false",
+   "ns": [
+    66149869,
+    1007710
+   ],
+   "ratio": 0.0153,
+   "low": 0.0148,
+   "slower": false,
+   "bytes": [
+    844014,
+    843946
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 32 bytes, size=[4, 8], bits=8, colors=1, scale=false",
+   "ns": [
+    5475,
+    4666
+   ],
+   "ratio": 0.8391,
+   "low": 0.816,
+   "slower": false,
+   "bytes": [
+    401,
+    401
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 860 bytes, size=[344, 5], bits=1, colors=4, scale=false",
+   "ns": [
+    871264,
+    828532
+   ],
+   "ratio": 0.9517,
+   "low": 0.9324,
+   "slower": false,
+   "bytes": [
+    14222,
+    14194
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 7271 bytes, size=[334, 173], bits=1, colors=1, scale=false",
+   "ns": [
+    7247735,
+    556636
+   ],
+   "ratio": 0.0773,
+   "low": 0.0757,
+   "slower": false,
+   "bytes": [
+    116026,
+    115990
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 272 bytes, size=[4, 17], bits=8, colors=4, scale=true",
+   "ns": [
+    38087,
+    30771
+   ],
+   "ratio": 0.8089,
+   "low": 0.7896,
+   "slower": false,
+   "bytes": [
+    942,
+    914
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 3516 bytes, size=[879, 4], bits=2, colors=4, scale=false",
+   "ns": [
+    1868566,
+    1810458
+   ],
+   "ratio": 0.977,
+   "low": 0.9593,
+   "slower": false,
+   "bytes": [
+    28590,
+    28562
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 165 bytes, size=[220, 1], bits=2, colors=3, scale=false",
+   "ns": [
+    80780,
+    75435
+   ],
+   "ratio": 0.9365,
+   "low": 0.9001,
+   "slower": false,
+   "bytes": [
+    1690,
+    1690
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 4445 bytes, size=[10, 111], bits=8, colors=4, scale=true",
+   "ns": [
+    702044,
+    85585
+   ],
+   "ratio": 0.1219,
+   "low": 0.1162,
+   "slower": false,
+   "bytes": [
+    9278,
+    9274
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 44 bytes, size=[11, 2], bits=4, colors=4, scale=true",
+   "ns": [
+    10636,
+    9835
+   ],
+   "ratio": 0.9143,
+   "low": 0.8925,
+   "slower": false,
+   "bytes": [
+    457,
+    457
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 51930 bytes, size=[1154, 45], bits=2, colors=4, scale=true",
+   "ns": [
+    17640778,
+    376613
+   ],
+   "ratio": 0.0204,
+   "low": 0.0192,
+   "slower": false,
+   "bytes": [
+    415902,
+    415866
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 163 bytes, size=[2, 158], bits=1, colors=1, scale=false",
+   "ns": [
+    31436,
+    26557
+   ],
+   "ratio": 0.8284,
+   "low": 0.8079,
+   "slower": false,
+   "bytes": [
+    938,
+    938
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 26 bytes, size=[2, 26], bits=1, colors=3, scale=true",
+   "ns": [
+    12675,
+    11192
+   ],
+   "ratio": 0.8841,
+   "low": 0.871,
+   "slower": false,
+   "bytes": [
+    586,
+    586
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 170796 bytes, size=[331, 258], bits=4, colors=4, scale=true",
+   "ns": [
+    29368448,
+    580019
+   ],
+   "ratio": 0.0197,
+   "low": 0.0188,
+   "slower": false,
+   "bytes": [
+    683678,
+    683610
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 374 bytes, size=[23, 41], bits=1, colors=3, scale=false",
+   "ns": [
+    222632,
+    196512
+   ],
+   "ratio": 0.8818,
+   "low": 0.8602,
+   "slower": false,
+   "bytes": [
+    6056,
+    6028
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 171 bytes, size=[3, 171], bits=2, colors=1, scale=true",
+   "ns": [
+    48911,
+    41962
+   ],
+   "ratio": 0.8454,
+   "low": 0.8233,
+   "slower": false,
+   "bytes": [
+    1332,
+    1332
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 31 bytes, size=[4, 13], bits=1, colors=4, scale=true",
+   "ns": [
+    15329,
+    13190
+   ],
+   "ratio": 0.8518,
+   "low": 0.8306,
+   "slower": false,
+   "bytes": [
+    690,
+    690
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 1272 bytes, size=[1272, 1], bits=8, colors=1, scale=false",
+   "ns": [
+    114535,
+    95100
+   ],
+   "ratio": 0.8308,
+   "low": 0.818,
+   "slower": false,
+   "bytes": [
+    3006,
+    2978
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 1179 bytes, size=[3, 1179], bits=1, colors=1, scale=true",
+   "ns": [
+    362251,
+    315567
+   ],
+   "ratio": 0.8699,
+   "low": 0.8449,
+   "slower": false,
+   "bytes": [
+    7504,
+    7476
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 1804 bytes, size=[451, 4], bits=2, colors=4, scale=false",
+   "ns": [
+    593990,
+    571229
+   ],
+   "ratio": 0.96,
+   "low": 0.9419,
+   "slower": false,
+   "bytes": [
+    14894,
+    14866
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 23874 bytes, size=[60, 1038], bits=1, colors=3, scale=true",
+   "ns": [
+    23937518,
+    2671222
+   ],
+   "ratio": 0.1116,
+   "low": 0.1108,
+   "slower": false,
+   "bytes": [
+    374110,
+    374074
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 2725 bytes, size=[109, 25], bits=8, colors=1, scale=false",
+   "ns": [
+    251115,
+    208182
+   ],
+   "ratio": 0.8311,
+   "low": 0.811,
+   "slower": false,
+   "bytes": [
+    5848,
+    5820
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 1337 bytes, size=[887, 3], bits=4, colors=1, scale=false",
+   "ns": [
+    223494,
+    204466
+   ],
+   "ratio": 0.9148,
+   "low": 0.8855,
+   "slower": false,
+   "bytes": [
+    5784,
+    5756
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 320 bytes, size=[16, 5], bits=8, colors=4, scale=true",
+   "ns": [
+    26132,
+    21006
+   ],
+   "ratio": 0.804,
+   "low": 0.7736,
+   "slower": false,
+   "bytes": [
+    1038,
+    1010
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 77292 bytes, size=[601, 1017], bits=1, colors=1, scale=true",
+   "ns": [
+    48749520,
+    2343698
+   ],
+   "ratio": 0.0479,
+   "low": 0.0476,
+   "slower": false,
+   "bytes": [
+    1222928,
+    1222860
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 110819 bytes, size=[337, 438], bits=2, colors=3, scale=true",
+   "ns": [
+    38415544,
+    1112640
+   ],
+   "ratio": 0.0292,
+   "low": 0.0282,
+   "slower": false,
+   "bytes": [
+    886130,
+    886062
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 36936 bytes, size=[456, 81], bits=8, colors=1, scale=false",
+   "ns": [
+    3557409,
+    58434
+   ],
+   "ratio": 0.0164,
+   "low": 0.0161,
+   "slower": false,
+   "bytes": [
+    74334,
+    74298
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 448119 bytes, size=[659, 680], bits=8, colors=1, scale=true",
+   "ns": [
+    43963611,
+    543988
+   ],
+   "ratio": 0.0111,
+   "low": 0.0086,
+   "slower": false,
+   "bytes": [
+    1345071,
+    1345003
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 6358 bytes, size=[385, 11], bits=4, colors=3, scale=true",
+   "ns": [
+    1076291,
+    44736
+   ],
+   "ratio": 0.0411,
+   "low": 0.0402,
+   "slower": false,
+   "bytes": [
+    25872,
+    25836
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 342 bytes, size=[15, 57], bits=1, colors=3, scale=true",
+   "ns": [
+    207860,
+    182566
+   ],
+   "ratio": 0.8815,
+   "low": 0.8673,
+   "slower": false,
+   "bytes": [
+    5528,
+    5500
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 6969 bytes, size=[339, 41], bits=1, colors=4, scale=false",
+   "ns": [
+    4496073,
+    162005
+   ],
+   "ratio": 0.0361,
+   "low": 0.0358,
+   "slower": false,
+   "bytes": [
+    118841,
+    118805
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 120779 bytes, size=[1464, 55], bits=4, colors=3, scale=false",
+   "ns": [
+    22299368,
+    344459
+   ],
+   "ratio": 0.0156,
+   "low": 0.0145,
+   "slower": false,
+   "bytes": [
+    604579,
+    604543
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 196792 bytes, size=[136, 1447], bits=8, colors=1, scale=false",
+   "ns": [
+    18637384,
+    507865
+   ],
+   "ratio": 0.0267,
+   "low": 0.026,
+   "slower": false,
+   "bytes": [
+    394014,
+    393978
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 11 bytes, size=[4, 2], bits=2, colors=3, scale=true",
+   "ns": [
+    2324,
+    2021
+   ],
+   "ratio": 0.8715,
+   "low": 0.8447,
+   "slower": false,
+   "bytes": [
+    393,
+    393
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 2487 bytes, size=[827, 2], bits=4, colors=3, scale=false",
+   "ns": [
+    415806,
+    378136
+   ],
+   "ratio": 0.8969,
+   "low": 0.8775,
+   "slower": false,
+   "bytes": [
+    10386,
+    10358
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 200 bytes, size=[1, 50], bits=8, colors=4, scale=false",
+   "ns": [
+    19027,
+    16082
+   ],
+   "ratio": 0.8165,
+   "low": 0.7995,
+   "slower": false,
+   "bytes": [
+    674,
+    674
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 113406 bytes, size=[751, 151], bits=2, colors=4, scale=true",
+   "ns": [
+    38173548,
+    786475
+   ],
+   "ratio": 0.0204,
+   "low": 0.0202,
+   "slower": false,
+   "bytes": [
+    907670,
+    907634
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 12 bytes, size=[23, 1], bits=4, colors=1, scale=true",
+   "ns": [
+    2096,
+    1832
+   ],
+   "ratio": 0.8977,
+   "low": 0.8859,
+   "slower": false,
+   "bytes": [
+    392,
+    392
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 910 bytes, size=[18, 65], bits=2, colors=3, scale=false",
+   "ns": [
+    293672,
+    268368
+   ],
+   "ratio": 0.9134,
+   "low": 0.8985,
+   "slower": false,
+   "bytes": [
+    7418,
+    7390
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 94164 bytes, size=[76, 1652], bits=2, colors=3, scale=true",
+   "ns": [
+    31114101,
+    2106513
+   ],
+   "ratio": 0.0678,
+   "low": 0.0672,
+   "slower": false,
+   "bytes": [
+    753742,
+    753706
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 2457 bytes, size=[28, 351], bits=2, colors=1, scale=false",
+   "ns": [
+    841345,
+    767240
+   ],
+   "ratio": 0.9154,
+   "low": 0.8981,
+   "slower": false,
+   "bytes": [
+    20086,
+    20058
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 26519 bytes, size=[65, 408], bits=8, colors=1, scale=false",
+   "ns": [
+    2541568,
+    136021
+   ],
+   "ratio": 0.0539,
+   "low": 0.0525,
+   "slower": false,
+   "bytes": [
+    80207,
+    80171
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 768 bytes, size=[16, 48], bits=2, colors=4, scale=false",
+   "ns": [
+    254752,
+    232091
+   ],
+   "ratio": 0.9076,
+   "low": 0.8785,
+   "slower": false,
+   "bytes": [
+    6542,
+    6514
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 5558 bytes, size=[435, 51], bits=2, colors=1, scale=false",
+   "ns": [
+    1869355,
+    99689
+   ],
+   "ratio": 0.0538,
+   "low": 0.053,
+   "slower": false,
+   "bytes": [
+    50608,
+    50572
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 84 bytes, size=[6, 28], bits=1, colors=3, scale=false",
+   "ns": [
+    39042,
+    33518
+   ],
+   "ratio": 0.8615,
+   "low": 0.8466,
+   "slower": false,
+   "bytes": [
+    1314,
+    1314
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 810 bytes, size=[359, 6], bits=1, colors=3, scale=true",
+   "ns": [
+    524255,
+    481906
+   ],
+   "ratio": 0.921,
+   "low": 0.9043,
+   "slower": false,
+   "bytes": [
+    13386,
+    13358
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 27 bytes, size=[65, 3], bits=1, colors=1, scale=true",
+   "ns": [
+    13624,
+    11901
+   ],
+   "ratio": 0.8744,
+   "low": 0.8593,
+   "slower": false,
+   "bytes": [
+    664,
+    664
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 132 bytes, size=[131, 2], bits=4, colors=1, scale=false",
+   "ns": [
+    19338,
+    16777
+   ],
+   "ratio": 0.868,
+   "low": 0.8507,
+   "slower": false,
+   "bytes": [
+    830,
+    830
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 228 bytes, size=[3, 229], bits=2, colors=1, scale=true",
+   "ns": [
+    66894,
+    56499
+   ],
+   "ratio": 0.8493,
+   "low": 0.8169,
+   "slower": false,
+   "bytes": [
+    2126,
+    2126
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 150 bytes, size=[15, 5], bits=4, colors=4, scale=false",
+   "ns": [
+    22004,
+    19348
+   ],
+   "ratio": 0.8741,
+   "low": 0.8524,
+   "slower": false,
+   "bytes": [
+    906,
+    906
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 81 bytes, size=[54, 3], bits=1, colors=4, scale=false",
+   "ns": [
+    46892,
+    40631
+   ],
+   "ratio": 0.8669,
+   "low": 0.8558,
+   "slower": false,
+   "bytes": [
+    1602,
+    1602
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 89 bytes, size=[20, 3], bits=4, colors=3, scale=false",
+   "ns": [
+    13108,
+    11760
+   ],
+   "ratio": 0.8861,
+   "low": 0.8661,
+   "slower": false,
+   "bytes": [
+    941,
+    941
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 834 bytes, size=[4, 139], bits=4, colors=3, scale=true",
+   "ns": [
+    149462,
+    130953
+   ],
+   "ratio": 0.8755,
+   "low": 0.8499,
+   "slower": false,
+   "bytes": [
+    3734,
+    3706
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 1069 bytes, size=[133, 2], bits=8, colors=4, scale=true",
+   "ns": [
+    97528,
+    80886
+   ],
+   "ratio": 0.8285,
+   "low": 0.8123,
+   "slower": false,
+   "bytes": [
+    2590,
+    2562
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 6 bytes, size=[1, 1], bits=2, colors=1, scale=true",
+   "ns": [
+    489,
+    466
+   ],
+   "ratio": 0.9509,
+   "low": 0.9375,
+   "slower": false,
+   "bytes": [
+    370,
+    370
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 324 bytes, size=[3, 27], bits=8, colors=4, scale=false",
+   "ns": [
+    28679,
+    22799
+   ],
+   "ratio": 0.794,
+   "low": 0.7783,
+   "slower": false,
+   "bytes": [
+    1046,
+    1018
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 1557 bytes, size=[4, 1558], bits=1, colors=1, scale=false",
+   "ns": [
+    598136,
+    556297
+   ],
+   "ratio": 0.9343,
+   "low": 0.9148,
+   "slower": false,
+   "bytes": [
+    14669,
+    14641
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 41 bytes, size=[3, 36], bits=2, colors=1, scale=true",
+   "ns": [
+    10344,
+    8631
+   ],
+   "ratio": 0.8425,
+   "low": 0.8048,
+   "slower": false,
+   "bytes": [
+    490,
+    490
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 1240 bytes, size=[129, 19], bits=1, colors=4, scale=false",
+   "ns": [
+    782774,
+    62610
+   ],
+   "ratio": 0.0798,
+   "low": 0.0781,
+   "slower": false,
+   "bytes": [
+    20070,
+    20034
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 5766 bytes, size=[12, 961], bits=1, colors=4, scale=true",
+   "ns": [
+    3657179,
+    1298776
+   ],
+   "ratio": 0.3558,
+   "low": 0.352,
+   "slower": false,
+   "bytes": [
+    92686,
+    92650
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 3715 bytes, size=[742, 5], bits=2, colors=4, scale=true",
+   "ns": [
+    1225191,
+    1182440
+   ],
+   "ratio": 0.9591,
+   "low": 0.9477,
+   "slower": false,
+   "bytes": [
+    30142,
+    30114
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 352709 bytes, size=[528, 167], bits=8, colors=4, scale=false",
+   "ns": [
+    34942052,
+    293948
+   ],
+   "ratio": 0.0078,
+   "low": 0.0069,
+   "slower": false,
+   "bytes": [
+    705870,
+    705834
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 99846 bytes, size=[1849, 54], bits=2, colors=4, scale=false",
+   "ns": [
+    34145638,
+    616310
+   ],
+   "ratio": 0.018,
+   "low": 0.0175,
+   "slower": false,
+   "bytes": [
+    799230,
+    799194
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 3663 bytes, size=[148, 33], bits=2, colors=3, scale=true",
+   "ns": [
+    1799775,
+    111808
+   ],
+   "ratio": 0.0618,
+   "low": 0.0598,
+   "slower": false,
+   "bytes": [
+    29766,
+    29730
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 48 bytes, size=[4, 24], bits=1, colors=3, scale=true",
+   "ns": [
+    31990,
+    27622
+   ],
+   "ratio": 0.8722,
+   "low": 0.8554,
+   "slower": false,
+   "bytes": [
+    882,
+    882
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 13793 bytes, size=[24, 383], bits=4, colors=3, scale=false",
+   "ns": [
+    2313848,
+    281300
+   ],
+   "ratio": 0.1221,
+   "low": 0.1204,
+   "slower": false,
+   "bytes": [
+    55582,
+    55546
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 1617 bytes, size=[65, 49], bits=1, colors=4, scale=false",
+   "ns": [
+    1065017,
+    116347
+   ],
+   "ratio": 0.105,
+   "low": 0.1031,
+   "slower": false,
+   "bytes": [
+    25942,
+    25906
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 23100 bytes, size=[35, 220], bits=8, colors=3, scale=true",
+   "ns": [
+    2173826,
+    88196
+   ],
+   "ratio": 0.0408,
+   "low": 0.0401,
+   "slower": false,
+   "bytes": [
+    46598,
+    46594
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 10848 bytes, size=[904, 6], bits=4, colors=4, scale=false",
+   "ns": [
+    1875287,
+    1762351
+   ],
+   "ratio": 0.9384,
+   "low": 0.9154,
+   "slower": false,
+   "bytes": [
+    43854,
+    43826
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 8568 bytes, size=[63, 136], bits=8, colors=1, scale=true",
+   "ns": [
+    809721,
+    58450
+   ],
+   "ratio": 0.0722,
+   "low": 0.0707,
+   "slower": false,
+   "bytes": [
+    17534,
+    17530
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 405 bytes, size=[7, 405], bits=1, colors=1, scale=true",
+   "ns": [
+    247417,
+    220618
+   ],
+   "ratio": 0.8816,
+   "low": 0.8686,
+   "slower": false,
+   "bytes": [
+    6100,
+    6072
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 3 bytes, size=[1, 3], bits=1, colors=1, scale=false",
+   "ns": [
+    819,
+    708
+   ],
+   "ratio": 0.8932,
+   "low": 0.8672,
+   "slower": false,
+   "bytes": [
+    372,
+    372
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 110379 bytes, size=[29, 1903], bits=4, colors=4, scale=true",
+   "ns": [
+    18467040,
+    1455976
+   ],
+   "ratio": 0.0786,
+   "low": 0.0781,
+   "slower": false,
+   "bytes": [
+    441926,
+    441890
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 65 bytes, size=[4, 15], bits=2, colors=4, scale=true",
+   "ns": [
+    19008,
+    16224
+   ],
+   "ratio": 0.8647,
+   "low": 0.8429,
+   "slower": false,
+   "bytes": [
+    754,
+    754
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 56160 bytes, size=[15, 936], bits=8, colors=4, scale=true",
+   "ns": [
+    5354022,
+    287601
+   ],
+   "ratio": 0.0534,
+   "low": 0.0528,
+   "slower": false,
+   "bytes": [
+    112750,
+    112714
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 7 bytes, size=[9, 2], bits=1, colors=3, scale=false",
+   "ns": [
+    4460,
+    3862
+   ],
+   "ratio": 0.8789,
+   "low": 0.8614,
+   "slower": false,
+   "bytes": [
+    648,
+    648
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 92 bytes, size=[59, 4], bits=1, colors=3, scale=false",
+   "ns": [
+    52822,
+    45848
+   ],
+   "ratio": 0.8714,
+   "low": 0.8439,
+   "slower": false,
+   "bytes": [
+    1722,
+    1722
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 4544 bytes, size=[378, 32], bits=1, colors=3, scale=true",
+   "ns": [
+    2957809,
+    123028
+   ],
+   "ratio": 0.0417,
+   "low": 0.0412,
+   "slower": false,
+   "bytes": [
+    73038,
+    73002
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 1531 bytes, size=[218, 14], bits=4, colors=1, scale=true",
+   "ns": [
+    252372,
+    225583
+   ],
+   "ratio": 0.9019,
+   "low": 0.8794,
+   "slower": false,
+   "bytes": [
+    6502,
+    6474
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 464 bytes, size=[3, 51], bits=8, colors=3, scale=true",
+   "ns": [
+    43247,
+    35107
+   ],
+   "ratio": 0.8112,
+   "low": 0.7915,
+   "slower": false,
+   "bytes": [
+    1316,
+    1288
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 5548 bytes, size=[292, 19], bits=2, colors=4, scale=false",
+   "ns": [
+    1894228,
+    71721
+   ],
+   "ratio": 0.0378,
+   "low": 0.0372,
+   "slower": false,
+   "bytes": [
+    44846,
+    44810
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 38955 bytes, size=[139, 371], bits=2, colors=3, scale=true",
+   "ns": [
+    12847278,
+    583903
+   ],
+   "ratio": 0.0452,
+   "low": 0.0447,
+   "slower": false,
+   "bytes": [
+    309908,
+    309840
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 1058 bytes, size=[23, 46], bits=2, colors=4, scale=false",
+   "ns": [
+    351881,
+    70040
+   ],
+   "ratio": 0.2005,
+   "low": 0.1954,
+   "slower": false,
+   "bytes": [
+    8862,
+    8858
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 23648 bytes, size=[1970, 32], bits=1, colors=3, scale=true",
+   "ns": [
+    15151786,
+    336512
+   ],
+   "ratio": 0.0221,
+   "low": 0.0219,
+   "slower": false,
+   "bytes": [
+    378702,
+    378666
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 131 bytes, size=[9, 7], bits=4, colors=4, scale=false",
+   "ns": [
+    18611,
+    16007
+   ],
+   "ratio": 0.8586,
+   "low": 0.8432,
+   "slower": false,
+   "bytes": [
+    778,
+    778
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 357 bytes, size=[6, 176], bits=2, colors=1, scale=false",
+   "ns": [
+    95623,
+    85256
+   ],
+   "ratio": 0.8941,
+   "low": 0.8783,
+   "slower": false,
+   "bytes": [
+    2510,
+    2482
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 3039 bytes, size=[4, 190], bits=8, colors=4, scale=false",
+   "ns": [
+    303038,
+    249338
+   ],
+   "ratio": 0.8213,
+   "low": 0.8012,
+   "slower": false,
+   "bytes": [
+    9735,
+    9707
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 290 bytes, size=[2, 285], bits=2, colors=1, scale=true",
+   "ns": [
+    60396,
+    50634
+   ],
+   "ratio": 0.8258,
+   "low": 0.7997,
+   "slower": false,
+   "bytes": [
+    1570,
+    1542
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 640015 bytes, size=[221, 724], bits=8, colors=4, scale=true",
+   "ns": [
+    62332389,
+    690267
+   ],
+   "ratio": 0.0111,
+   "low": 0.0104,
+   "slower": false,
+   "bytes": [
+    1920759,
+    1920691
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 145 bytes, size=[10, 29], bits=1, colors=4, scale=false",
+   "ns": [
+    89320,
+    78939
+   ],
+   "ratio": 0.8829,
+   "low": 0.8634,
+   "slower": false,
+   "bytes": [
+    2626,
+    2626
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 2650 bytes, size=[3, 530], bits=4, colors=3, scale=false",
+   "ns": [
+    454704,
+    387245
+   ],
+   "ratio": 0.8547,
+   "low": 0.833,
+   "slower": false,
+   "bytes": [
+    9970,
+    9942
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 12624 bytes, size=[1052, 8], bits=4, colors=3, scale=false",
+   "ns": [
+    2295812,
+    64881
+   ],
+   "ratio": 0.0257,
+   "low": 0.0245,
+   "slower": false,
+   "bytes": [
+    50958,
+    50922
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 2280 bytes, size=[8, 95], bits=8, colors=3, scale=true",
+   "ns": [
+    231619,
+    187990
+   ],
+   "ratio": 0.8269,
+   "low": 0.8134,
+   "slower": false,
+   "bytes": [
+    4958,
+    4930
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 18121 bytes, size=[14, 1294], bits=2, colors=4, scale=true",
+   "ns": [
+    6139703,
+    1340856
+   ],
+   "ratio": 0.2181,
+   "low": 0.2166,
+   "slower": false,
+   "bytes": [
+    145358,
+    145322
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 3080 bytes, size=[546, 15], bits=1, colors=3, scale=false",
+   "ns": [
+    2880799,
+    123771
+   ],
+   "ratio": 0.0419,
+   "low": 0.0402,
+   "slower": false,
+   "bytes": [
+    49602,
+    49566
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 515 bytes, size=[3, 510], bits=2, colors=1, scale=true",
+   "ns": [
+    235993,
+    205100
+   ],
+   "ratio": 0.8775,
+   "low": 0.8451,
+   "slower": false,
+   "bytes": [
+    3490,
+    3462
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 4716 bytes, size=[9, 524], bits=2, colors=4, scale=false",
+   "ns": [
+    1622063,
+    536444
+   ],
+   "ratio": 0.3335,
+   "low": 0.3276,
+   "slower": false,
+   "bytes": [
+    38158,
+    38122
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 1063 bytes, size=[2, 529], bits=8, colors=1, scale=true",
+   "ns": [
+    128829,
+    105332
+   ],
+   "ratio": 0.8186,
+   "low": 0.8039,
+   "slower": false,
+   "bytes": [
+    2546,
+    2518
+   ],
+   "hungrier": false
+  },
+  {
+   "what": "data: 5400 bytes, size=[144, 50], bits=2, colors=3, scale=true",
+   "ns": [
+    1833487,
+    97165
+   ],
+   "ratio": 0.0536,
+   "low": 0.0527,
+   "slower": false,
+   "bytes": [
+    43662,
+    43626
+   ],
+   "hungrier": false
+  }
+ ]
+}

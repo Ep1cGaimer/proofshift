@@ -84,6 +84,10 @@ Everything above and below is the A/B run as it was. Since then, `src/nightlemma
 **The price is high.** The other 26 give the same values, and PyTorch's shape analysis is as good with them as before (for `squeeze_dims` better). Nearly all of the PyTorch functions we had picked are in the one file that TorchScript
 compiles. The check can't tell a harmless change in there from a harmful one, so it refuses them all. It was written after we knew the case, so catching `_copy` doesn't show that it would catch the next one.
 
+### Added later that evening: better on every front
+
+A change now also has to be no slower and need no more memory at any tested size. **Of the 41 proven SymPy changes 15 pass that, and of the 32 in PyTorch 4**, most of the others there because TorchScript reads them. See [bench/fronts/RESULTS.md](../fronts/RESULTS.md).
+
 ## The six that differ on odd inputs
 
 None of these inputs is valid, and SymPy's own calls never pass them, as far as its tests show. They matter to someone who calls the function with bad data and relies on what happens.
@@ -119,7 +123,7 @@ Six SymPy changes and one PyTorch change that the judge finds no fault with on v
 - **A mistake in the model, found on Dec 22 after the run, while adding pypdf.** In `xs[i] = value`, Python works out the value first, and Night Lemma's model looked at the position first. That matters only when both fail, in different ways: the model then named the
   wrong error. So 16 of the 138 proven statements of all runs said something slightly different from the real code. It is fixed. 4 of those 16 proofs still went through as they were. **The other 12 (10 in SymPy, 2 in PyTorch) were proven again the same evening** (`again/` in the run
   folders), each on the first new try, and no function had to change. So 41 and 32 stand. It took 0.73 million more model tokens, which the table above doesn't include. The hidden judge had found no difference in any of the 12.
-- **Two old proofs that can't be replayed.** `routeFeatures` and `score_by_road` of the first A/B test were proven against a statement that Night Lemma has since come to write in another way with the same meaning (it dropped a loop variable that was there twice). Their recorded proofs fit the
+- **Two old proofs that can't be replayed.** `routeFeatures` and `score_by_road` of the first A/B test were proven against a statement that Night Lemma has since come to write in another way with the same meaning (it dropped a loop variable that was there twice). Their recorded proofs still pass against the
   statement that was kept with that run, not today's.
 
 ## Limits

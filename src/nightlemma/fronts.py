@@ -60,11 +60,11 @@ class Fronts:
     points: list[Point] = field(default_factory=list)
     lasting: tuple[int, int] = (0, 0)
     code: tuple[int, int] = (0, 0)
-    kept: str = ""
+    stays: str = ""
 
     @property
     def ok(self) -> bool:
-        return bool(self.points) and not self.kept and self.lasting[1] <= self.lasting[0] and not any(p.slower or p.hungrier for p in self.points)
+        return bool(self.points) and not self.stays and self.lasting[1] <= self.lasting[0] and not any(p.slower or p.hungrier for p in self.points)
 
     def message(self) -> str:
         """What the model gets to read: the front that failed, and where."""
@@ -78,8 +78,8 @@ class Fronts:
         if hungry:
             worst = sorted(hungry, key=lambda p: p.old_bytes - p.new_bytes)[:5]
             said.append(f"MORE MEMORY at {len(hungry)} of {len(self.points)} tested inputs. A call may not need more at its peak than before, at any size. The worst:\n" + "\n".join(f"  {p.what}: {p.old_bytes:,} bytes became {p.new_bytes:,}" for p in worst))
-        if self.kept:
-            said.append(f"MEMORY THAT STAYS: {self.kept}")
+        if self.stays:
+            said.append(f"MEMORY THAT STAYS: {self.stays}")
         if self.lasting[1] > self.lasting[0]:
             said.append(f"MEMORY THAT STAYS: {self.lasting[1]:,} bytes are still in use after all calls are over, and {self.lasting[0]:,} with the original")
         if said:
@@ -88,7 +88,7 @@ class Fronts:
         return f"not slower and no more memory at any of {len(self.points)} tested inputs (speed there {min(gains):.2f} to {max(gains):.2f} times the original's)"
 
     def as_dict(self) -> dict[str, Any]:
-        return {"ok": self.ok, "slower": sum(p.slower for p in self.points), "hungrier": sum(p.hungrier for p in self.points), "tested": len(self.points), "lasting": self.lasting, "code": self.code, "kept": self.kept, "points": [p.row() for p in self.points]}
+        return {"ok": self.ok, "slower": sum(p.slower for p in self.points), "hungrier": sum(p.hungrier for p in self.points), "tested": len(self.points), "lasting": self.lasting, "code": self.code, "stays": self.stays, "points": [p.row() for p in self.points]}
 
 
 def time(ns: float) -> str:
@@ -245,13 +245,14 @@ def check(project: Any, target: str, work: Any, text: str | None, rewrite: str |
             chosen = grid(recorded, runner.types, [runner.encode(c) for c in near(target, runner.types, 40, "fronts")] if near else None)
         fine = usable(runner, chosen, None)[: None if own else POINTS]
         out.points = [Point(describe(c, runner.types, names), c) for c in fine]
-        if "ZZ" in runner.types:
+        # A function that only ever gets K = ZZ is replaced as a whole. One that also works in other domains keeps its old code for them, behind a test.
+        if getattr(project, "ring", lambda _: None)(target):
             order = sorted(fine, key=lambda c: len(json.dumps(c)))
             out.points += [Point(f"K=QQ, {describe(c, runner.types, names)}", c, "QQ") for c in usable(runner, spread(order, 8), "QQ")]
     if not out.points:
         return out
     if rewrite is not None and project.targets[target]["language"] == "python":
-        out.kept = stays(rewrite, project.original(target), target)
+        out.stays = stays(rewrite, project.original(target), target)
     try:
         measure(make, text, out.points, tolerance)
         with project.runner(target, work) as runner:
@@ -267,5 +268,5 @@ def check(project: Any, target: str, work: Any, text: str | None, rewrite: str |
             file = next(s["text"] for s in project.sources(target) if s["name"] == project.targets[target]["file"])
             out.code = (code_size(file), code_size(text))
     except (WorkerError, Unsupported) as error:
-        out.kept = f"it could not be measured: {error}"
+        out.stays = f"it could not be measured: {error}"
     return out

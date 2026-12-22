@@ -55,17 +55,18 @@ def inside() -> None:
             times.append(time.perf_counter() - t)
         return statistics.median(times) * 1000
 
-    shapes = {"4x4, 4-bit gray": (4, 4, 4, 1), "16x16, 4-bit gray": (16, 16, 4, 1), "64x64, 4-bit gray": (64, 64, 4, 1), "1000x1000, 2-bit gray": (1000, 1000, 2, 1),
+    shapes = {"0x0, 4-bit gray": (0, 0, 4, 1), "1x1, 4-bit gray": (1, 1, 4, 1), "4x4, 4-bit gray": (4, 4, 4, 1), "8x8, 4-bit gray": (8, 8, 4, 1), "16x16, 4-bit gray": (16, 16, 4, 1), "64x64, 4-bit gray": (64, 64, 4, 1), "1000x1000, 2-bit gray": (1000, 1000, 2, 1),
               "1000x1000, 4-bit gray": (1000, 1000, 4, 1), "1000x1000, 4-bit color": (1000, 1000, 4, 3), "1x20000, 2-bit gray": (1, 20000, 2, 1), "3x20000, 4-bit gray": (3, 20000, 4, 1)}  # fmt: skip
-    out["ms"], out["peak MB"] = {}, {}
+    out["ms"], out["peak bytes"] = {}, {}
     for name, (w, h, bits, colors) in shapes.items():
         data = rng.randbytes(h * ((w * colors * bits + 7) // 8))
-        out["ms"][name] = round(middle(lambda: function(data, (w, h), bits, colors, True)), 4)
-        if h * w < 100:
-            continue
+        out["ms"][name] = round(middle(lambda: function(data, (w, h), bits, colors, True)), 5)
         tracemalloc.start()
         function(data, (w, h), bits, colors, True)
-        out["peak MB"][name] = round(tracemalloc.get_traced_memory()[1] / 1e6, 3)
+        tracemalloc.reset_peak()
+        before = tracemalloc.get_traced_memory()[0]
+        function(data, (w, h), bits, colors, True)
+        out["peak bytes"][name] = tracemalloc.get_traced_memory()[1] - before
         tracemalloc.stop()
 
     # A whole PDF: open it and take the picture out, the way a user does.

@@ -37,10 +37,24 @@ One AI session went through 60 functions of SymPy and another through 45 of PyTo
 The AI did not break SymPy without proofs. The side with proofs has none of the six silent changes in behaviour, though it refused those versions because it could not read them, not because Lean found the difference. And one PyTorch change passed every test and its proof and still did harm, because another tool reads that code. Since then, Night Lemma scans for functions whose code something else reads and refuses to change them. That stops this change, and also 26 PyTorch changes that did no harm. It is a plain scan, not a proof, and it can miss a reader. Most functions in both
 repos can't be read by Night Lemma at all. See [bench/big/RESULTS.md](bench/big/RESULTS.md).
 
+## No compromises
+
+A speedup that costs memory, or that slows down small inputs, is a trade, and any agent can make those. Night Lemma keeps a change only when it is better or equal on **every** front:
+
+- **Same results:** proven in Lean, for every input.
+- **Speed:** faster overall, and not slower at any tested size, empty and tiny ones included.
+- **Memory:** no call needs more at its peak at any of those sizes, and nothing stays in memory between calls.
+- **Nothing else breaks:** the project's tests pass, and nothing reads the function's code.
+
+The first is a proof. Speed and memory are measurements, on up to 48 sizes and shapes for each function.
+
+The results above were made before this rule. Held against it, **15 of the 41 proven SymPy changes, 4 of the 32 in PyTorch and 16 of the 40 in PathFinder** are better on every front. The rest were trades. See [bench/fronts/RESULTS.md](bench/fronts/RESULTS.md).
+
 ## A change for a real project
 
-Night Lemma also took `bits2byte` from [pypdf](https://github.com/py-pdf/pypdf), which unpacks two- and four-bit pictures. Its version is 25 to 52 times as fast on pictures of a million pixels, and taking such a picture out of a PDF is about
-twice as fast. The whole function is proven the same, its size limit and warning included, for the bit depths that PDF pictures have. Very small pictures get slightly slower and it uses more memory. Nothing was sent to pypdf. See [bench/pypdf/RESULTS.md](bench/pypdf/RESULTS.md).
+Under that rule, Night Lemma took `bits2byte` from [pypdf](https://github.com/py-pdf/pypdf), which unpacks two- and four-bit pictures. Its version is about 50 times as fast on a gray picture of 1000x1000, 9% faster on one of 8x8, and never needs more memory, on 185 shapes and on 150 random ones that it hadn't seen.
+Taking a large picture of that kind out of a PDF is 1.9 times as fast. The whole function is proven the same, its size limit and warning included, for the bit depths that PDF pictures have. Its first version was faster still in places, but slower on small pictures and hungrier, and was refused.
+Nothing was sent to pypdf. See [bench/pypdf/RESULTS.md](bench/pypdf/RESULTS.md).
 
 ## Four languages, one gate
 

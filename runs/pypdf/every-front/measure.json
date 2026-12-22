@@ -1,0 +1,98 @@
+{
+ "start": {
+  "file": "/home/user/pypdf-src/start/pypdf/generic/_image_xobject.py",
+  "random, 1 bits": "2539ee2cc8bc245f",
+  "random, 2 bits": "e4476000a4c5bd54",
+  "random, 4 bits": "1ad90dbe019b9c35",
+  "random, 8 bits": "47c8419347fc96e2",
+  "ms": {
+   "0x0, 4-bit gray": 0.00039,
+   "1x1, 4-bit gray": 0.00053,
+   "4x4, 4-bit gray": 0.00179,
+   "8x8, 4-bit gray": 0.00548,
+   "16x16, 4-bit gray": 0.01886,
+   "64x64, 4-bit gray": 0.34895,
+   "1000x1000, 2-bit gray": 131.80072,
+   "1000x1000, 4-bit gray": 85.82908,
+   "1000x1000, 4-bit color": 380.09739,
+   "1x20000, 2-bit gray": 2.92261,
+   "3x20000, 4-bit gray": 6.24532
+  },
+  "peak bytes": {
+   "0x0, 4-bit gray": 144,
+   "1x1, 4-bit gray": 186,
+   "4x4, 4-bit gray": 201,
+   "8x8, 4-bit gray": 249,
+   "16x16, 4-bit gray": 602,
+   "64x64, 4-bit gray": 8406,
+   "1000x1000, 2-bit gray": 2000310,
+   "1000x1000, 4-bit gray": 2000310,
+   "1000x1000, 4-bit color": 6000310,
+   "1x20000, 2-bit gray": 40246,
+   "3x20000, 4-bit gray": 120246
+  },
+  "whole PDF, ms": {
+   "scan 1654x2339 (A4 at 200 dpi), 4-bit gray": [
+    708.0,
+    "a8673db8ac43722f"
+   ],
+   "800x600, 4-bit color": [
+    261.2,
+    "09b1219205aae221"
+   ]
+  },
+  "bundled PDFs": {
+   "pictures": 135,
+   "calls": 4,
+   "fingerprint": "cb315407305d8b46"
+  }
+ },
+ "new": {
+  "file": "/home/user/pypdf-src/new/pypdf/generic/_image_xobject.py",
+  "random, 1 bits": "2539ee2cc8bc245f",
+  "random, 2 bits": "e4476000a4c5bd54",
+  "random, 4 bits": "1ad90dbe019b9c35",
+  "random, 8 bits": "47c8419347fc96e2",
+  "ms": {
+   "0x0, 4-bit gray": 0.00038,
+   "1x1, 4-bit gray": 0.00051,
+   "4x4, 4-bit gray": 0.00164,
+   "8x8, 4-bit gray": 0.00505,
+   "16x16, 4-bit gray": 0.01604,
+   "64x64, 4-bit gray": 0.06203,
+   "1000x1000, 2-bit gray": 2.57985,
+   "1000x1000, 4-bit gray": 1.82967,
+   "1000x1000, 4-bit color": 4.20106,
+   "1x20000, 2-bit gray": 2.3967,
+   "3x20000, 4-bit gray": 5.6817
+  },
+  "peak bytes": {
+   "0x0, 4-bit gray": 144,
+   "1x1, 4-bit gray": 186,
+   "4x4, 4-bit gray": 201,
+   "8x8, 4-bit gray": 249,
+   "16x16, 4-bit gray": 602,
+   "64x64, 4-bit gray": 8346,
+   "1000x1000, 2-bit gray": 2000186,
+   "1000x1000, 4-bit gray": 2000186,
+   "1000x1000, 4-bit color": 6000186,
+   "1x20000, 2-bit gray": 40218,
+   "3x20000, 4-bit gray": 120218
+  },
+  "whole PDF, ms": {
+   "scan 1654x2339 (A4 at 200 dpi), 4-bit gray": [
+    374.5,
+    "a8673db8ac43722f"
+   ],
+   "800x600, 4-bit color": [
+    140.6,
+    "09b1219205aae221"
+   ]
+  },
+  "bundled PDFs": {
+   "pictures": 135,
+   "calls": 4,
+   "fingerprint": "cb315407305d8b46"
+  }
+ }
+}

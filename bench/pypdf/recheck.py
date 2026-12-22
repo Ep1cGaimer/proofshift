@@ -20,10 +20,11 @@ from nightlemma.job import Job  # noqa: E402
 from nightlemma.lean import emit  # noqa: E402
 
 MISTAKES = {
-    "keeps the unused samples of a row": ("unpacked_per_row = bytes_per_row * (8 // bits)", "unpacked_per_row = samples_per_row"),
+    "keeps the unused samples of a row": ("row[:samples_per_row].translate(scaled)", "row.translate(scaled)"),
     "loses the warning": ('Adding padding."', 'Padding."'),
-    "splits in the wrong order": ("for width in (4, 2, 1):", "for width in (1, 2, 4):"),
-    "off by one in the limit": ("if buffer_size > configuration", "if buffer_size >= configuration"),
+    "swaps the two halves of a byte": ("split[::2] = row.translate(shifted)\n    split[1::2] = row\n", "split[1::2] = row.translate(shifted)\n    split[::2] = row\n"),
+    "off by one in the limit": ("if buffer_size > get_configuration()", "if buffer_size >= get_configuration()"),
+    "starts one byte late on small pictures": ("data_index = -1", "data_index = 0"),
 }
 
 repo = pypdf()

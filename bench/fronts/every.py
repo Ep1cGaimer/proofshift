@@ -45,7 +45,7 @@ def one(project: Any, target: str, rewrite: str) -> dict[str, Any]:
             runner.load("new", text)
             overall = checks.timing(runner, [runner.encode(c) for c in project.cases().bench(target)], 1 + fronts.TOLERANCE)
         found = fronts.check(project, target, Path(work), text, rewrite)
-    return {"kept": hands_off.ok and overall.ok and found.ok, "read by something": not hands_off.ok, "overall": overall.data, "faster overall": overall.ok, "message": found.message(), **found.as_dict()}
+    return {**found.as_dict(), "kept": hands_off.ok and overall.ok and found.ok, "read by something": not hands_off.ok, "overall": overall.data, "faster overall": overall.ok, "message": found.message()}
 
 
 def main(out: Path, part: str = "") -> None:

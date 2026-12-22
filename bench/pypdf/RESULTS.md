@@ -1,58 +1,67 @@
 # A change for a real project: `bits2byte` in pypdf
 
 Night Lemma took one function of [pypdf](https://github.com/py-pdf/pypdf), found a faster version by itself, and proved in Lean that it does the same. Nothing was sent to pypdf.
-The patch is [`runs/pypdf/bits2byte.patch`](../../runs/pypdf/bits2byte.patch), made against commit `8ce5fdb` of 22 December 2026.
+The patch is [`runs/pypdf/every-front/bits2byte.patch`](../../runs/pypdf/every-front/bits2byte.patch), made against commit `8ce5fdb` of 22 December 2026.
 
 `bits2byte` unpacks pictures that store two or four bits per sample, so that each sample gets a byte of its own. The old version goes through the picture one sample at a time.
 
+**This is the second version.** The first was 50 times as fast on big pictures, but nearly four times as slow on 8x8 ones, about 100 times as slow on empty ones, and it needed 1.5 times the memory. Under the rule that a change must be better or equal on every front
+([bench/fronts](../fronts/PLAN.md)) it fails on 87 of 185 tested shapes for speed and on 158 for memory. It is still in `runs/pypdf/`, and should not be used.
+
 ## What changed
 
-The new version splits all bytes of the picture at once, first into halves of four bits, then two, then one, until each byte holds one sample. `bytes.translate` and slice assignment do that inside Python's C code.
-One lookup table then scales the samples, and a short loop copies row by row and drops the padding at the end of each row. The size check, the warning about missing data and the padding stay as they were.
+- **Larger pictures** are unpacked a row at a time. Each byte of the row is split into halves of four bits, then two, then one, with `bytes.translate` and slices, which run inside Python's C code. One row at a time needs hardly any extra memory.
+- **Small and narrow pictures**, and single long rows, keep a loop over the samples, with a little less work in it. Below 8 rows, 32 samples in a row or 4,096 samples in all, making the lookup tables costs more than it saves.
+- The size check, the warning about missing data and the padding stay as they were.
 
 ## Is it the same?
 
 **The theorem:** for every configuration, every `data`, `size`, `colors` and `scale`, negative and empty sizes and short data included, and `bits` of 1, 2, 4 or 8, the new version returns the same bytes, raises the same kind
 of error and writes the same warning.
 
-- Lean's kernel and nanoda, a second kernel, accept the proof. It uses only the three standard axioms. `recheck.py` did this again in an empty folder, and the same proof fails for four planted mistakes (`runs/pypdf/recheck.txt`).
-- **`bits` is limited on purpose.** The only place in pypdf that calls the function passes 2 or 4, and pypdf's own test passes 8. For other values, such as 3, the old and the new version differ.
+- Lean's kernel and nanoda, a second kernel, accept the proof. It uses only the three standard axioms. `recheck.py` did this again in an empty folder, and the same proof fails for five planted mistakes (`runs/pypdf/every-front/recheck.txt`).
+- **`bits` is limited on purpose.** The only place in pypdf that calls the function passes 2 or 4, and pypdf's own test passes 8. Other values, such as 3, are not covered.
 - The theorem is about a Lean translation of the code. That the translation means the same as the real code is tested, not proven: on 145 inputs, against real Python.
 - It says nothing about speed or memory, or about the text of an error.
 - Without Night Lemma in between, old and new also agree on 60,000 random inputs, error texts included, and on every picture in the PDFs that come with pypdf (`measure.py`).
 
-## Is it faster?
+## Is it better on every front?
 
-Middle value of repeated runs on one machine, Python 3.13 (`runs/pypdf/measure.json`).
+Speed and memory are **measured, not proven**, on one machine with Python 3.13.
 
-| Picture | Before | After | |
-| --- | --- | --- | --- |
-| 1000x1000, 2-bit gray | 87.7 ms | 3.5 ms | 25 times as fast |
-| 1000x1000, 4-bit gray | 91.0 ms | 1.7 ms | 52 times |
-| 1000x1000, 4-bit color | 295.7 ms | 7.2 ms | 41 times |
-| 64x64, 4-bit gray | 0.34 ms | 0.03 ms | 10 times |
-| 16x16, 4-bit gray | 0.019 ms | 0.022 ms | a little slower |
-| 4x4, 4-bit gray | 0.002 ms | 0.020 ms | slower |
-| 1x20000, 2-bit gray | 3.0 ms | 3.4 ms | a little slower |
-| **Whole PDF:** A4 scan at 200 dpi, 4-bit gray, opened and extracted | 807 ms | 463 ms | 1.7 times |
-| **Whole PDF:** 800x600, 4-bit color | 311 ms | 153 ms | 2.0 times |
+- **The gate:** 185 shapes, from 0x0 to 1000x1000, with every bit depth, one and three colors, with and without scaling, one long row, one narrow column, rows that end inside a byte, and data that is too short. It was not slower on any of them, and the peak memory of a call was never higher.
+- **150 random shapes that the model and the gate had never seen** (`unseen.py`): the same results on all of them, faster on all of them, by 2% at least, and never more memory.
 
-The two PDFs were made for this test. The rest of the time goes to other steps, such as saving the picture as PNG.
+| Picture | Before | After | | Peak memory of a call |
+| --- | --- | --- | --- | --- |
+| 1000x1000, 2-bit gray | 131.8 ms | 2.6 ms | 51 times as fast | 2,000,310 to 2,000,186 bytes |
+| 1000x1000, 4-bit gray | 85.8 ms | 1.8 ms | 47 times | 2,000,310 to 2,000,186 |
+| 1000x1000, 4-bit color | 380.1 ms | 4.2 ms | 90 times | 6,000,310 to 6,000,186 |
+| 64x64, 4-bit gray | 349 µs | 62 µs | 5.6 times | 8,406 to 8,346 |
+| 16x16, 4-bit gray | 18.9 µs | 16.0 µs | 1.18 times | 602, the same |
+| 8x8, 4-bit gray | 5.48 µs | 5.05 µs | 1.09 times | 249, the same |
+| 4x4, 4-bit gray | 1.79 µs | 1.64 µs | 1.09 times | 201, the same |
+| 0x0 | 0.39 µs | 0.38 µs | about the same | 144, the same |
+| 1x20000, 2-bit gray | 2.92 ms | 2.40 ms | 1.22 times | 40,246 to 40,218 |
+| 3x20000, 4-bit gray | 6.25 ms | 5.68 ms | 1.10 times | 120,246 to 120,218 |
+| **Whole PDF:** A4 scan at 200 dpi, 4-bit gray, opened and extracted | 708 ms | 375 ms | 1.9 times | |
+| **Whole PDF:** 800x600, 4-bit color | 261 ms | 141 ms | 1.9 times | |
+
+Middle value of repeated runs (`runs/pypdf/every-front/measure.json`). The two PDFs were made for this test. The rest of the time goes to other steps, such as saving the picture as PNG.
 
 ## What a maintainer may ask
 
-- **Memory:** the peak is about 1.5 times the old one for ordinary pictures (3.0 MB instead of 2.0 MB for a million samples). For very narrow ones it is more: 5.5 times for a picture one sample wide with two bits. pypdf limits the size of the result
-  (75 MB by default), and the unpacked data before the padding is dropped can be up to four times that size for such a picture, with one more copy while it is made.
+- **More code:** 60 lines come in and 22 go, with two helper functions and two ways through the function. The switch between them is the price of not being slower or hungrier anywhere. A test for both sides of the switch would be a good addition. pypdf's own tests don't aim at it.
 - **How common is this?** Pictures with two or four bits are rare. In the PDFs that come with pypdf, 4 of 135 pictures use the function.
-- **Tests:** pypdf's 2,769 tests that need no download give the same outcome before and after; 43 are skipped on both. Tests that download files were left out. mypy was not run. pypdf's own ruff settings find nothing in the changed lines.
+- **Tests:** pypdf's 2,769 tests that need no download give the same outcome before and after; 43 are skipped on both. Tests that download files were left out. mypy was not run. pypdf's own ruff settings find nothing new in the file.
 - **Is someone else on it?** On 22 December none of the 98 open pull requests changed this function.
 
 ## How the tool got there
 
-One AI session (Claude, by Anthropic) got the function, the file it lives in, the rules and a list of what the checker can read. It didn't get the version that Claude had tried by hand before. It handed in four rewrites. The first three were refused because Night Lemma could not
-read them, not because they were wrong. The fourth passed the inputs, pypdf's tests and the timing. The proof went through on the fifth try and has about 560 lines. Every attempt is in `runs/pypdf/functions/bits2byte/`.
+One AI session (Claude, by Anthropic) got the function, the file it lives in, the rules, a list of what the checker can read, and the reason why the first version was refused. It handed in five rewrites. The first four were as fast and as lean, but Night Lemma could not read them.
+The fifth passed the inputs, pypdf's tests, the timing, all 185 shapes and the translation, and its proof went through on the first try. It took 0.36 million tokens. Every attempt is in `runs/pypdf/every-front/functions/bits2byte/`.
 
-Before the run, Night Lemma had to learn raw bytes, `& | ^ ~`, `:=` in a test, warnings, an outside object with fields, and assumptions such as the one on `bits`. That took more work than the function itself.
+Before the first run, Night Lemma had to learn raw bytes, `& | ^ ~`, `:=` in a test, warnings, an outside object with fields, and assumptions such as the one on `bits`. That took more work than the function itself.
 
 pypdf's rules say that a person writes the pull request and the replies, and that the AI tool and model are named.
 
@@ -63,4 +72,5 @@ pypdf's rules say that a person writes the pull request and the replies, and tha
     python bench/pypdf/apply.py                 # the kept change into `new`, and the patch
     python bench/pypdf/suite.py $PYPDF_HOME/new OUT.json
     python bench/pypdf/measure.py OUT.json
+    python bench/pypdf/unseen.py OUT.json
     python bench/pypdf/recheck.py

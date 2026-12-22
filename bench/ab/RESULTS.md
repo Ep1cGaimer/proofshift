@@ -3,6 +3,8 @@
 Run on 22 December 2026 (India time), after [PLAN.md](PLAN.md) was committed. The raw files of every attempt are in `runs/ab/`;
 `python bench/ab/results.py` makes the tables from them. The model was Claude (Anthropic) in both arms. **Tirion took no part.**
 
+Added on Dec 22: under the later rule that a change may not be slower or need more memory at any tested size, 16 of the 40 proven changes would be kept ([bench/fronts](../fronts/RESULTS.md)). This page is the test as it was.
+
 ## The short version
 
 - **Without the proof gate, 2 of 44 accepted rewrites were wrong**, and 5 more were wrong only for infinite or extreme numbers.

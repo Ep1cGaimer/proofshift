@@ -4,12 +4,11 @@ import json
 import shutil
 
 import pytest
+from conftest import ROOT
 
 from nightlemma import fronts
 from nightlemma.job import Job
 from nightlemma.project import Project
-
-from conftest import ROOT
 
 # Adds up runs of equal numbers. The original looks at the whole list once more for every item.
 SOURCE = """
