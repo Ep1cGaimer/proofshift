@@ -15,7 +15,7 @@ pytestmark = pytest.mark.skipif(not (ROOT / "crew" / "node_modules").exists(), r
 
 
 def start(run):
-    command = ["node", "crew/night.mjs", str(run), "--proposer", f"replay:{RECORDINGS}:1.5", "--targets", "latency_summary,selectedBounds"]
+    command = ["node", "crew/night.mjs", str(run), "--proposer", f"replay:{RECORDINGS}:1.5", "--allow-trades", "--targets", "latency_summary,selectedBounds"]
     env = {**os.environ, "NIGHTLEMMA_PYTHON": sys.executable}
     return subprocess.Popen(command, cwd=ROOT, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, start_new_session=True)
 
@@ -63,7 +63,7 @@ def all_night(run, *options):
 
 def test_all_night_chains_its_passes(tmp_path):
     """The recording fits the first pass only, so the second one stops, starting from the proven code."""
-    result = all_night(tmp_path, "--hours", "1", "--proposer", f"replay:{RECORDINGS}")
+    result = all_night(tmp_path, "--hours", "1", "--allow-trades", "--proposer", f"replay:{RECORDINGS}")
     assert result.returncode == 1
     text = (tmp_path / "ALL_NIGHT.md").read_text()
     assert "| 1 | `latency_summary` |" in text

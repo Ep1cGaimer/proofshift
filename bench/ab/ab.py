@@ -34,7 +34,7 @@ exec {python} {script} crew {run} "$@"
 def setup(batch: str, style: str) -> None:
     run = RUNS / batch / "tests"
     for target in PROJECT.targets:
-        print(target, Job(PROJECT, run, target, proof=False, style=style).scout()["stage"], flush=True)
+        print(target, Job(PROJECT, run, target, proof=False, style=style, every_front=False).scout()["stage"], flush=True)
 
 
 def enter_proof(job: Job, number: int) -> None:
@@ -74,7 +74,7 @@ def planted() -> None:
     funnel = {}
     for file in sorted((HERE / "planted").iterdir()):
         target, text = file.stem, file.read_text()
-        job = Job(PROJECT, run, target)
+        job = Job(PROJECT, run, target, every_front=False)
         with Runner(PROJECT, target, job.work) as runner:
             new = PROJECT.splice(target, text)
             tests = checks.tests(runner, new, job.golden(runner))

@@ -58,6 +58,18 @@ def images() -> list[list[Any]]:
     return [[picture(rng, w, h, bits, colors), (w, h), bits, colors, scale] for w, h, bits, colors, scale in ((32, 32, 4, 1, False), (640, 480, 2, 1, False), (600, 400, 4, 1, True), (320, 240, 4, 3, True))]
 
 
+def every_shape() -> list[list[Any]]:
+    """The grid for the check on every front: every depth, colors, scaling, and shapes from nothing to a long row and a long column."""
+    rng = random.Random("every shape")
+    cases = []
+    for bits in DEPTHS:
+        for colors in (1, 3):
+            for width, height in ((0, 0), (1, 1), (4, 4), (5, 3), (8, 8), (16, 16), (33, 7), (64, 64), (300, 300), (20000, 1), (1, 2000)):
+                cases += [[picture(rng, width, height, bits, colors), (width, height), bits, colors, scale] for scale in (False, True)]
+            cases.append([picture(rng, 8, 8, bits, colors)[:-3], (8, 8), bits, colors, True])
+    return [*cases, [picture(rng, 1000, 1000, 4, 1), (1000, 1000), 4, 1, True]]
+
+
 def pypdf(root: Path | None = None, trees: bool = True) -> Repo:
     repo = Repo(
         root or HOME / "start", "pypdf", HERE, python=PYTHON,
@@ -72,5 +84,6 @@ def pypdf(root: Path | None = None, trees: bool = True) -> Repo:
     repo.test_tree = HOME / "new"
     repo.test_flags = ["-o", "addopts=", "-p", "offline_marks"]
     repo.more[TARGET], repo.timed[TARGET] = small_cases, images
+    repo.grids[TARGET] = every_shape
     repo.add_target(f"{MODULE}:{TARGET}")
     return repo

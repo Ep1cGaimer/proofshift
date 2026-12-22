@@ -16,8 +16,9 @@ from setup import HOME, PYTHON, TARGET, pypdf  # noqa: E402
 
 from nightlemma.job import Job  # noqa: E402
 
-RUN = HERE.parents[1] / "runs" / "pypdf"
-REWRITES, PROOFS = 6, 60
+# The first run, in runs/pypdf itself, was made before a change had to be better on every front.
+RUN = HERE.parents[1] / "runs" / "pypdf" / "every-front"
+REWRITES, PROOFS = 12, 60
 
 
 def crew(command: str, *args: str) -> None:

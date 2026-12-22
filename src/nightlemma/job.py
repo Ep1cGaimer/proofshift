@@ -226,6 +226,8 @@ class Job:
             file=self.project.targets[self.target]["file"], source=self.project.original(self.target), context=context,
             aliases=", except type aliases" if self.language == "typescript" else "", notes=self.notes("rewrite"), profile=f"The original takes {ms} ms on those inputs.\n" if ms else "",
             feedback=self.feedback("rewrite", "Earlier attempts"),
+            fronts=(HERE / "prompts" / "fronts.md").read_text() if self.state.get("every_front") else "",
+            least="clearly faster" if self.state.get("every_front") else "at least 10% faster",
             covered=self.covered(), subset=(HERE / "prompts" / "subset_python.md").read_text().rstrip() if self.language == "python" else "",
         )  # fmt: skip
 

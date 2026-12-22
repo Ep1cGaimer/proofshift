@@ -19,6 +19,7 @@ const { values: options, positionals } = parseArgs({
     project: { type: "string", default: join(root, "testbed", "pathfinder") },
     proposer: { type: "string", default: "tirion" },
     targets: { type: "string", default: "" },
+    "allow-trades": { type: "boolean", default: false },
     "at-once": { type: "string", default: "2" },
     python: { type: "string", default: process.env.NIGHTLEMMA_PYTHON ?? "python3" },
   },
@@ -146,7 +147,7 @@ async function work(target) {
 }
 
 const names = options.targets ? options.targets.split(",") : (await command("targets")).map((t) => t.name);
-await command("start", "--proposer", options.proposer, "--targets", ...names);
+await command("start", "--proposer", options.proposer, ...(options["allow-trades"] ? ["--allow-trades"] : []), "--targets", ...names);
 const waiting = [...names];
 await Promise.all(Array.from({ length: Number(options["at-once"]) }, async () => {
   while (waiting.length) await work(waiting.shift());

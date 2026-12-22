@@ -1,0 +1,1232 @@
+{
+ "pathfinder 1/latency_summary": {
+  "0.0": {
+   "slower": [],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 28
+  }
+ },
+ "pathfinder 1/match_roads": {
+  "0.0": {
+   "slower": [],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 35
+  }
+ },
+ "pathfinder 1/nearbyFeatures": {
+  "0.0": {
+   "slower": [],
+   "hungrier": [],
+   "lasting": [
+    0,
+    0
+   ],
+   "tested": 26
+  }
+ },
+ "pathfinder 1/routeFeatures": {
+  "0.0": {
+   "slower": [],
+   "hungrier": [
+    {
+     "what": "routes: 4 items, selectedId=[\"route-1\"]",
+     "ns": [
+      81499,
+      80505
+     ],
+     "ratio": 1.0073,
+     "low": 0.9462,
+     "slower": false,
+     "bytes": [
+      437912,
+      437915
+     ],
+     "hungrier": true
+    },
+    {
+     "what": "routes: 2 items, selectedId=[\"route-2\"]",
+     "ns": [
+      730,
+      733
+     ],
+     "ratio": 1.0108,
+     "low": 0.9887,
+     "slower": false,
+     "bytes": [
+      4168,
+      4169
+     ],
+     "hungrier": true
+    }
+   ],
+   "lasting": [
+    0,
+    0
+   ],
+   "tested": 25
+  }
+ },
+ "pathfinder 1/route_chunks": {
+  "0.0": {
+   "slower": [],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 16
+  }
+ },
+ "pathfinder 1/route_pieces": {
+  "0.0": {
+   "slower": [],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 16
+  }
+ },
+ "pathfinder 1/score_by_proximity": {
+  "0.0": {
+   "slower": [
+    "pieces: 12 items, reports: 14 items, radius=\"405e000000000000\""
+   ],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 33
+  },
+  "0.01": {
+   "slower": [],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 33
+  }
+ },
+ "pathfinder 1/score_by_road": {
+  "0.0": {
+   "slower": [],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 33
+  }
+ },
+ "pathfinder 1/selectedBounds": {
+  "0.0": {
+   "slower": [],
+   "hungrier": [],
+   "lasting": [
+    0,
+    0
+   ],
+   "tested": 16
+  }
+ },
+ "pathfinder 1/summarize_quality": {
+  "0.0": {
+   "slower": [],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 32
+  }
+ },
+ "pathfinder 2/latency_summary": {
+  "0.0": {
+   "slower": [],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 28
+  }
+ },
+ "pathfinder 2/match_roads": {
+  "0.0": {
+   "slower": [],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 35
+  }
+ },
+ "pathfinder 2/nearbyFeatures": {
+  "0.0": {
+   "slower": [],
+   "hungrier": [],
+   "lasting": [
+    0,
+    0
+   ],
+   "tested": 26
+  }
+ },
+ "pathfinder 2/routeFeatures": {
+  "0.0": {
+   "slower": [],
+   "hungrier": [],
+   "lasting": [
+    0,
+    0
+   ],
+   "tested": 25
+  }
+ },
+ "pathfinder 2/route_chunks": {
+  "0.0": {
+   "slower": [],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 16
+  }
+ },
+ "pathfinder 2/route_pieces": {
+  "0.0": {
+   "slower": [],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 16
+  }
+ },
+ "pathfinder 2/score_by_proximity": {
+  "0.0": {
+   "slower": [],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 33
+  }
+ },
+ "pathfinder 2/score_by_road": {
+  "0.0": {
+   "slower": [],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 33
+  }
+ },
+ "pathfinder 2/selectedBounds": {
+  "0.0": {
+   "slower": [],
+   "hungrier": [],
+   "lasting": [
+    0,
+    0
+   ],
+   "tested": 16
+  }
+ },
+ "pathfinder 2/summarize_quality": {
+  "0.0": {
+   "slower": [],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 32
+  }
+ },
+ "sympy/_af_invert": {
+  "0.0": {
+   "slower": [],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 25
+  }
+ },
+ "sympy/_check_pair": {
+  "0.0": {
+   "slower": [],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 32
+  }
+ },
+ "sympy/_discrete_log_is_smooth": {
+  "0.0": {
+   "slower": [
+    "n=222520, factorbase: 16 items",
+    "n=313021, factorbase: 16 items"
+   ],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 30
+  },
+  "0.01": {
+   "slower": [],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 30
+  }
+ },
+ "sympy/_gf_pow_pnm1d2": {
+  "0.0": {
+   "slower": [],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 40
+  }
+ },
+ "sympy/dup_abs": {
+  "0.0": {
+   "slower": [
+    "f: 0 items"
+   ],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 40
+  },
+  "0.01": {
+   "slower": [],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 40
+  }
+ },
+ "sympy/dup_add_term": {
+  "0.0": {
+   "slower": [
+    "f: 0 items, c=0, i=0"
+   ],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 41
+  },
+  "0.01": {
+   "slower": [],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 41
+  }
+ },
+ "sympy/dup_content": {
+  "0.0": {
+   "slower": [],
+   "hungrier": [
+    {
+     "what": "K=QQ, f: 5 items",
+     "ns": [
+      11035,
+      10742
+     ],
+     "ratio": 0.9766,
+     "low": 0.939,
+     "slower": false,
+     "bytes": [
+      688,
+      736
+     ],
+     "hungrier": true
+    }
+   ],
+   "lasting": [
+    560,
+    992
+   ],
+   "tested": 40
+  }
+ },
+ "sympy/dup_diff": {
+  "0.0": {
+   "slower": [
+    "f: 0 items, m=1"
+   ],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 42
+  },
+  "0.01": {
+   "slower": [],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 42
+  }
+ },
+ "sympy/dup_div": {
+  "0.0": {
+   "slower": [],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 41
+  }
+ },
+ "sympy/dup_eval": {
+  "0.0": {
+   "slower": [
+    "f: 4 items, a=0"
+   ],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 42
+  },
+  "0.01": {
+   "slower": [],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 42
+  }
+ },
+ "sympy/dup_extract": {
+  "0.0": {
+   "slower": [],
+   "hungrier": [
+    {
+     "what": "K=QQ, f: 4 items, g: 1 items",
+     "ns": [
+      13632,
+      13711
+     ],
+     "ratio": 0.9959,
+     "low": 0.9763,
+     "slower": false,
+     "bytes": [
+      808,
+      856
+     ],
+     "hungrier": true
+    }
+   ],
+   "lasting": [
+    848,
+    320
+   ],
+   "tested": 43
+  }
+ },
+ "sympy/dup_inflate": {
+  "0.0": {
+   "slower": [
+    "f: 0 items, m=3"
+   ],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 40
+  },
+  "0.01": {
+   "slower": [],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 40
+  }
+ },
+ "sympy/dup_inner_subresultants": {
+  "0.0": {
+   "slower": [],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 39
+  }
+ },
+ "sympy/dup_max_norm": {
+  "0.0": {
+   "slower": [],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 40
+  }
+ },
+ "sympy/dup_monic": {
+  "0.0": {
+   "slower": [
+    "f: 1 items"
+   ],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 28
+  },
+  "0.01": {
+   "slower": [],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 28
+  }
+ },
+ "sympy/dup_prem": {
+  "0.0": {
+   "slower": [],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 40
+  }
+ },
+ "sympy/dup_primitive": {
+  "0.0": {
+   "slower": [],
+   "hungrier": [],
+   "lasting": [
+    752,
+    1088
+   ],
+   "tested": 42
+  }
+ },
+ "sympy/dup_quo": {
+  "0.0": {
+   "slower": [],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 37
+  }
+ },
+ "sympy/dup_reverse": {
+  "0.0": {
+   "slower": [
+    "f: 6 items"
+   ],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 42
+  },
+  "0.01": {
+   "slower": [],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 42
+  }
+ },
+ "sympy/dup_rr_div": {
+  "0.0": {
+   "slower": [],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 37
+  }
+ },
+ "sympy/dup_sqr": {
+  "0.0": {
+   "slower": [],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 40
+  }
+ },
+ "sympy/dup_sub": {
+  "0.0": {
+   "slower": [],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 45
+  }
+ },
+ "sympy/dup_sub_mul": {
+  "0.0": {
+   "slower": [],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 48
+  }
+ },
+ "sympy/dup_zz_hensel_lift": {
+  "0.0": {
+   "slower": [],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 32
+  }
+ },
+ "sympy/gcdext": {
+  "0.0": {
+   "slower": [],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 25
+  }
+ },
+ "sympy/gf_add": {
+  "0.0": {
+   "slower": [
+    "f: 15 items, g: 1 items, p=214606094008457"
+   ],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 39
+  },
+  "0.01": {
+   "slower": [],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 39
+  }
+ },
+ "sympy/gf_diff": {
+  "0.0": {
+   "slower": [],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 38
+  }
+ },
+ "sympy/gf_div": {
+  "0.0": {
+   "slower": [],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 43
+  }
+ },
+ "sympy/gf_frobenius_map": {
+  "0.0": {
+   "slower": [],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 42
+  }
+ },
+ "sympy/gf_from_dict": {
+  "0.0": {
+   "slower": [],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 31
+  }
+ },
+ "sympy/gf_from_int_poly": {
+  "0.0": {
+   "slower": [],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 33
+  }
+ },
+ "sympy/gf_gcdex": {
+  "0.0": {
+   "slower": [
+    "f: 0 items, g: 0 items, p=11"
+   ],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 36
+  },
+  "0.01": {
+   "slower": [],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 36
+  }
+ },
+ "sympy/gf_mul": {
+  "0.0": {
+   "slower": [],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 37
+  }
+ },
+ "sympy/gf_pow_mod": {
+  "0.0": {
+   "slower": [],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 38
+  }
+ },
+ "sympy/gf_quo": {
+  "0.0": {
+   "slower": [],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 40
+  }
+ },
+ "sympy/gf_rem": {
+  "0.0": {
+   "slower": [],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 42
+  }
+ },
+ "sympy/gf_sqf_p": {
+  "0.0": {
+   "slower": [],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 36
+  }
+ },
+ "sympy/gf_sqr": {
+  "0.0": {
+   "slower": [],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 34
+  }
+ },
+ "sympy/gf_sub": {
+  "0.0": {
+   "slower": [
+    "f: 0 items, g: 2 items, p=7"
+   ],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 41
+  },
+  "0.01": {
+   "slower": [],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 41
+  }
+ },
+ "sympy/gf_sub_mul": {
+  "0.0": {
+   "slower": [],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 41
+  }
+ },
+ "sympy/gf_to_int_poly": {
+  "0.0": {
+   "slower": [],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 30
+  }
+ },
+ "pytorch/_all_elements_same": {
+  "0.0": {
+   "slower": [],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 30
+  }
+ },
+ "pytorch/_copy": {
+  "0.0": {
+   "slower": [],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 29
+  }
+ },
+ "pytorch/_format_runtime_wrapper_sources": {
+  "0.0": {
+   "slower": [],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 33
+  }
+ },
+ "pytorch/_reduce_along_dim": {
+  "0.0": {
+   "slower": [],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 16
+  }
+ },
+ "pytorch/_remove_duplication_in_list": {
+  "0.0": {
+   "slower": [],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 30
+  }
+ },
+ "pytorch/adaptive_avg_pool2d": {
+  "0.0": {
+   "slower": [],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 16
+  }
+ },
+ "pytorch/broadcast": {
+  "0.0": {
+   "slower": [],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 29
+  }
+ },
+ "pytorch/conv1d": {
+  "0.0": {
+   "slower": [],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 3
+  }
+ },
+ "pytorch/conv2d": {
+  "0.0": {
+   "slower": [],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 11
+  }
+ },
+ "pytorch/conv3d": {
+  "0.0": {
+   "slower": [],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 4
+  }
+ },
+ "pytorch/conv_forwards": {
+  "0.0": {
+   "slower": [],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 36
+  }
+ },
+ "pytorch/conv_output_size": {
+  "0.0": {
+   "slower": [],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 19
+  }
+ },
+ "pytorch/embedding": {
+  "0.0": {
+   "slower": [],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 13
+  }
+ },
+ "pytorch/expand": {
+  "0.0": {
+   "slower": [],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 26
+  }
+ },
+ "pytorch/flatten": {
+  "0.0": {
+   "slower": [],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 9
+  }
+ },
+ "pytorch/index_select": {
+  "0.0": {
+   "slower": [],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 13
+  }
+ },
+ "pytorch/infer_size_impl": {
+  "0.0": {
+   "slower": [],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 21
+  }
+ },
+ "pytorch/max_pool2d": {
+  "0.0": {
+   "slower": [
+    "input: 4 items, kernel_size: 2 items, stride: 2 items, padding: 2 items, dilation: 2 items, ceil_mode=false"
+   ],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 21
+  },
+  "0.01": {
+   "slower": [],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 21
+  }
+ },
+ "pytorch/native_layer_norm": {
+  "0.0": {
+   "slower": [],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 14
+  }
+ },
+ "pytorch/permute": {
+  "0.0": {
+   "slower": [],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 20
+  }
+ },
+ "pytorch/pooling_output_shape": {
+  "0.0": {
+   "slower": [],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 24
+  }
+ },
+ "pytorch/pooling_output_shape_pad_lr": {
+  "0.0": {
+   "slower": [],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 23
+  }
+ },
+ "pytorch/reduction_num_outputs": {
+  "0.0": {
+   "slower": [],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 10
+  }
+ },
+ "pytorch/select": {
+  "0.0": {
+   "slower": [],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 19
+  }
+ },
+ "pytorch/should_skip": {
+  "0.0": {
+   "slower": [],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 30
+  }
+ },
+ "pytorch/slice": {
+  "0.0": {
+   "slower": [],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 24
+  }
+ },
+ "pytorch/squeeze": {
+  "0.0": {
+   "slower": [],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 28
+  }
+ },
+ "pytorch/squeeze_dims": {
+  "0.0": {
+   "slower": [],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 15
+  }
+ },
+ "pytorch/squeeze_nodim": {
+  "0.0": {
+   "slower": [],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 15
+  }
+ },
+ "pytorch/stride_order2fill_order": {
+  "0.0": {
+   "slower": [],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 11
+  }
+ },
+ "pytorch/transpose": {
+  "0.0": {
+   "slower": [],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 26
+  }
+ },
+ "pytorch/unsqueeze": {
+  "0.0": {
+   "slower": [],
+   "hungrier": [],
+   "lasting": [
+    32,
+    32
+   ],
+   "tested": 29
+  }
+ }
+}

@@ -13,7 +13,7 @@ import { parseArgs } from "node:util";
 const crew = dirname(fileURLToPath(import.meta.url));
 const { values, positionals } = parseArgs({
   allowPositionals: true,
-  options: { hours: { type: "string", default: "6" }, project: { type: "string", default: join(crew, "..", "testbed", "pathfinder") }, proposer: { type: "string" }, targets: { type: "string" }, "at-once": { type: "string" }, python: { type: "string" } },
+  options: { hours: { type: "string", default: "6" }, project: { type: "string", default: join(crew, "..", "testbed", "pathfinder") }, proposer: { type: "string" }, targets: { type: "string" }, "at-once": { type: "string" }, python: { type: "string" }, "allow-trades": { type: "boolean" } },
 });
 const hours = Number(values.hours);
 if (!positionals[0] || !(hours > 0)) {
@@ -25,7 +25,7 @@ mkdirSync(run, { recursive: true });
 const clock = join(run, "started.txt");
 if (!existsSync(clock)) writeFileSync(clock, `${new Date().toISOString()}\n`);
 const started = Date.parse(readFileSync(clock, "utf8").trim());
-const passed = ["proposer", "targets", "at-once", "python"].filter((k) => values[k]).flatMap((k) => [`--${k}`, values[k]]);
+const passed = ["proposer", "targets", "at-once", "python"].filter((k) => values[k]).flatMap((k) => [`--${k}`, values[k]]).concat(values["allow-trades"] ? ["--allow-trades"] : []);
 
 const outcomes = (folder) => {
   const { targets } = JSON.parse(readFileSync(join(folder, "run.json"), "utf8"));

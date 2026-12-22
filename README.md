@@ -78,10 +78,10 @@ sh scripts/setup.sh
 
 ```sh
 # No model: play back recorded answers through the real checks.
-node crew/night.mjs runs/demo --python .venv/bin/python --proposer replay:runs/ab/careful-1/proof/functions
+node crew/night.mjs runs/demo --python .venv/bin/python --allow-trades --proposer replay:runs/ab/careful-1/proof/functions
 
 # The same for the C++ and Java functions.
-node crew/night.mjs runs/fleet --python .venv/bin/python --project testbed/fleet --proposer replay:bench/fleet/answers
+node crew/night.mjs runs/fleet --python .venv/bin/python --project testbed/fleet --allow-trades --proposer replay:bench/fleet/answers
 
 # With Tirion, after you have set up a model in it.
 node crew/night.mjs runs/tonight --python .venv/bin/python

@@ -26,7 +26,7 @@ negative zero are inputs too.
 {notes}
 ## How it will be judged
 
-It must pass the regression tests, and be at least 10% faster in a side-by-side timing with real inputs.
-{profile}
+It must pass the regression tests, and be {least} in a side-by-side timing with real inputs.
+{profile}{fronts}
 {feedback}
 Answer with one code block that holds the new function and its helpers, and nothing after it.

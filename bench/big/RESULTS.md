@@ -31,7 +31,7 @@ So this run doesn't show that an AI breaks a big codebase without proofs. It sho
 | Tries: rewrites, proofs | 69 | 115 in all, 67 | 41 | 45 in all, 39 |
 | Model tokens | 0.87 million | and 1.69 million for proofs | 0.35 million | and 0.84 million for proofs |
 
-All 73 proofs were checked by Lean's kernel and by a second one (nanoda), and use only Lean's standard axioms.
+All 73 proofs were checked by Lean's kernel and by a second one (nanoda), and use only Lean's standard axioms. Twelve of them are new since the evening of Dec 22: the model of one kind of statement was wrong ([below](#what-was-found-in-night-lemma-itself)).
 
 A real job, not single functions: factoring, dividing and multiplying invented polynomials with SymPy's normal interface (`workload.py`).
 
@@ -116,8 +116,11 @@ Six SymPy changes and one PyTorch change that the judge finds no fault with on v
   prover reported it. It is fixed and has a test. The statements of all 73 proofs here and the 65 earlier ones are the same with the fix, so none was affected.
 - **Shared lists.** The theorem is about values and can't see that a function returns the caller's own list instead of a copy. Big repos change lists in place, so the gate now checks this separately. In the runs it refused two versions.
 
-- **Found after the run, while adding pypdf:** in `xs[i] = value`, Python works out the value first, and Night Lemma's model looked at the position first. That matters only when both fail, in different ways: the model then named the wrong error. It is fixed. For 122 of the 138 proven
-  statements of all runs nothing changes. In 16 the order appears; 4 of their proofs still go through as they are, and **12 (10 in SymPy, 2 in PyTorch) would have to be proven again**, which was not done. The hidden judge found no difference in any of the 12.
+- **A mistake in the model, found on Dec 22 after the run, while adding pypdf.** In `xs[i] = value`, Python works out the value first, and Night Lemma's model looked at the position first. That matters only when both fail, in different ways: the model then named the
+  wrong error. So 16 of the 138 proven statements of all runs said something slightly different from the real code. It is fixed. 4 of those 16 proofs still went through as they were. **The other 12 (10 in SymPy, 2 in PyTorch) were proven again the same evening** (`again/` in the run
+  folders), each on the first new try, and no function had to change. So 41 and 32 stand. It took 0.73 million more model tokens, which the table above doesn't include. The hidden judge had found no difference in any of the 12.
+- **Two old proofs that can't be replayed.** `routeFeatures` and `score_by_road` of the first A/B test were proven against a statement that Night Lemma has since come to write in another way with the same meaning (it dropped a loop variable that was there twice). Their recorded proofs fit the
+  statement that was kept with that run, not today's.
 
 ## Limits
 

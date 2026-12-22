@@ -31,7 +31,7 @@ def fleet() -> Project:
 
 @pytest.mark.parametrize("target", ["moving_load", "movingLoad"])
 def test_a_window_goes_from_rewrite_to_proof(fleet: Project, tmp_path: Path, target: str) -> None:
-    job = Job(fleet, tmp_path, target)
+    job = Job(fleet, tmp_path, target, every_front=False)
     assert job.scout()["stage"] == "rewrite"
     replay = Replay(ANSWERS)
     prompts = []

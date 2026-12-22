@@ -25,7 +25,7 @@ def drive(job, proposer):
 
 @pytest.mark.parametrize("target", ["latency_summary", "selectedBounds"])
 def test_recorded_answers_end_in_a_proof(project, tmp_path, target):
-    job = drive(Job(project, tmp_path, target), Replay(RECORDINGS))
+    job = drive(Job(project, tmp_path, target, every_front=False), Replay(RECORDINGS))
     assert job.state["outcome"] == "proven", job.state
     final = combine(project, tmp_path)
     assert final["kept"] == [target]
@@ -39,12 +39,12 @@ def test_recorded_answers_end_in_a_proof(project, tmp_path, target):
 
 def test_a_wrong_rewrite_passes_the_tests_but_gets_no_proof(project, tmp_path):
     wrong = (PLANTED / "match_roads.py").read_text()
-    without = Job(project, tmp_path / "a", "match_roads", proof=False)
+    without = Job(project, tmp_path / "a", "match_roads", proof=False, every_front=False)
     without.scout()
     assert without.submit("rewrite", wrong)["ok"]
     assert without.state["outcome"] == "accepted without proof"
 
-    gated = Job(project, tmp_path / "b", "match_roads", proofs=1)
+    gated = Job(project, tmp_path / "b", "match_roads", proofs=1, every_front=False)
     gated.scout()
     assert gated.submit("rewrite", wrong)["ok"]
     assert gated.stage == "prove"
@@ -72,7 +72,7 @@ def test_a_failing_rewrite_gets_useful_feedback(project, tmp_path):
 
 def test_the_statement_belongs_to_the_accepted_rewrite(project, tmp_path):
     """A later rewrite that is refused must not change what has to be proven."""
-    job = Job(project, tmp_path, "latency_summary")
+    job = Job(project, tmp_path, "latency_summary", every_front=False)
     job.scout()
     good = next((RECORDINGS / "latency_summary").glob("01-*")).read_text()
     assert job.submit("rewrite", good)["ok"]
@@ -97,7 +97,7 @@ def test_the_command_line(tmp_path, capsys):
 
     run = tmp_path / "run"
     assert len(json.loads(call("targets", run)[1])) == 11
-    call("start", run, "--proposer", f"replay:{RECORDINGS}", "--targets", "latency_summary")
+    call("start", run, "--proposer", f"replay:{RECORDINGS}", "--allow-trades", "--targets", "latency_summary")
     assert json.loads(call("scout", run, "latency_summary")[1])["stage"] == "rewrite"
     assert "latency_summary" in call("prompt", run, "latency_summary")[1]
     for _ in range(2):

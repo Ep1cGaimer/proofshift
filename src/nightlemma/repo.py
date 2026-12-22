@@ -403,6 +403,7 @@ class Repo:
         self.given = given or {}  # {target: {parameter: values}}: the theorem only speaks of calls with these values
         self.more: dict[str, Callable[[], list[list[Any]]]] = {}  # more inputs for a target than the repo's tests have
         self.timed: dict[str, Callable[[], list[list[Any]]]] = {}  # what to time it on, when the tests' own inputs are too small
+        self.grids: dict[str, Callable[[], list[list[Any]]]] = {}  # the points for the check on every front, instead of the ones made by code
         self.typed_by: Repo | None = None  # the code to take a target's types from, when this tree holds changes nobody can model
         self.test_home: Path | None = None  # where the tests are, when that isn't the tree itself
         self.test_flags: list[str] = []

@@ -62,7 +62,7 @@ def open_repo(which: str, side: str) -> Repo:
 
 
 def job(repo: Repo, which: str, side: str, target: str) -> Job:
-    return Job(repo, RUNS / which / side, target, proof=side != "tests", rewrites=REWRITES, proofs=PROOFS, style="rewrite_plain")
+    return Job(repo, RUNS / which / side, target, proof=side != "tests", rewrites=REWRITES, proofs=PROOFS, style="rewrite_plain", every_front=False)
 
 
 def setup(which: str) -> None:
@@ -180,7 +180,7 @@ def again(which: str) -> None:
         if state.get("outcome") != "proven" or goal.exists():
             continue
         last = state["attempts"][-1]
-        one = Job(repo, Path(os.environ.get("TMPDIR", "/tmp")) / "again" / which, row["name"], proof=True, rewrites=REWRITES, proofs=PROOFS, style="rewrite_plain")
+        one = Job(repo, Path(os.environ.get("TMPDIR", "/tmp")) / "again" / which, row["name"], proof=True, rewrites=REWRITES, proofs=PROOFS, style="rewrite_plain", every_front=False)
         enter = {"file": "01-rewrite.py", "number": 1, "kind": "rewrite", "by": "as in the run", "ok": True, "stage": "translation", "message": "", "timing": state["attempts"][state["rewrite"] - 1]["timing"]}
         (one.folder / "01-rewrite.py").write_text((source / state["attempts"][state["rewrite"] - 1]["file"]).read_text())
         one.state |= {"stage": "prove", "outcome": None, "attempts": [enter], "rewrite": 1}

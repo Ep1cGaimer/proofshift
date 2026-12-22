@@ -41,7 +41,7 @@ def main() -> None:
     repo = open_repo("pytorch", "proof")
     kept = job(repo, "pytorch", "proof", "_copy").accepted()
     with tempfile.TemporaryDirectory(dir=HOME) as folder:
-        again = Job(repo, Path(folder), "_copy")
+        again = Job(repo, Path(folder), "_copy", every_front=False)
         again.state["stage"] = "rewrite"  # as if it had already been let in
         entry = again.submit("rewrite", kept)
         fresh = Job(repo, Path(folder) / "fresh", "_copy").scout()

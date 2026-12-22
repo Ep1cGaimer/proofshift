@@ -18,11 +18,13 @@ from .ir import Type, Unsupported
 from .project import Runner, WorkerError
 from .timing import quiet
 
-TOLERANCE = 0.02  # set by bench/fronts/calibrate.py before any rewrite was measured
+TOLERANCE = 0.01  # set by bench/fronts/calibrate.py before any rewrite was measured
 POINTS = 48
 LADDER = (0, 1, 2, 4, 8, 16, 32)
 SLOWEST = 0.25  # seconds for one call
 LITERAL = 64  # bytes
+# Python and C++ count exactly. The engines of these two give an average over many calls, and two copies of the same code differ by a byte or three.
+ROUNDING = {"typescript": 16, "java": 16}
 
 Case = list[Any]
 
@@ -39,6 +41,7 @@ class Point:
     times_suspect: int = 0
     old_bytes: int = 0
     new_bytes: int = 0
+    slack: int = 0
 
     @property
     def slower(self) -> bool:
@@ -46,7 +49,7 @@ class Point:
 
     @property
     def hungrier(self) -> bool:
-        return self.new_bytes > self.old_bytes
+        return self.new_bytes > self.old_bytes + self.slack
 
     def row(self) -> dict[str, Any]:
         return {"what": self.what, "ns": [self.old_ns, self.new_ns], "ratio": self.ratio, "low": self.low, "slower": self.slower, "bytes": [self.old_bytes, self.new_bytes], "hungrier": self.hungrier}
@@ -240,7 +243,7 @@ def check(project: Any, target: str, work: Any, text: str | None, rewrite: str |
         else:
             recorded = [runner.encode(c) for c in [*cases.golden(target), *cases.bench(target)]]
             chosen = grid(recorded, runner.types, [runner.encode(c) for c in near(target, runner.types, 40, "fronts")] if near else None)
-        fine = usable(runner, chosen, None)[:POINTS]
+        fine = usable(runner, chosen, None)[: None if own else POINTS]
         out.points = [Point(describe(c, runner.types, names), c) for c in fine]
         if "ZZ" in runner.types:
             order = sorted(fine, key=lambda c: len(json.dumps(c)))
@@ -253,9 +256,12 @@ def check(project: Any, target: str, work: Any, text: str | None, rewrite: str |
         measure(make, text, out.points, tolerance)
         with project.runner(target, work) as runner:
             runner.load("new", text)
-            found = runner.memory([[p.case, p.domain] for p in out.points])
-        for point, (old, new) in zip(out.points, found["peaks"], strict=True):
-            point.old_bytes, point.new_bytes = old, new
+            # In another domain the original's own code runs, so only the time of the extra test counts there.
+            inside = [p for p in out.points if p.domain is None]
+            found = runner.memory([[p.case, None] for p in inside])
+        slack = ROUNDING.get(project.targets[target]["language"], 0)
+        for point, (old, new) in zip(inside, found["peaks"], strict=True):
+            point.old_bytes, point.new_bytes, point.slack = old, new, slack
         out.lasting = tuple(found.get("lasting", (0, 0)))
         if text is not None and project.targets[target]["language"] == "python":
             file = next(s["text"] for s in project.sources(target) if s["name"] == project.targets[target]["file"])

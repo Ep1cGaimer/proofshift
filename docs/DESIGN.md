@@ -24,7 +24,8 @@ code and a proof kernel decide what is kept.
 | rewrite | model | |
 | form | code | only functions, same first line, no name clashes |
 | tests | code | old and new give the same bits on the recorded inputs |
-| timing | code | old and new timed in turn; the low end of a 95% range is at least 1.10 |
+| timing | code | old and new timed in turn on the larger inputs; faster beyond the noise, by the low end of a 95% range |
+| fronts | code | not slower and no more memory at any point of a grid from empty to large ([below](#no-compromises)) |
 | translation | code | the new version translates, and its Lean version gives the real answers too |
 | prove | model | |
 | gate | Lean, nanoda | the fixed theorem is proven, with no axioms beyond Lean's three standard ones |
@@ -58,6 +59,18 @@ def Statement : Prop :=
 - For C++ the statement is `Old … ≠ .error .ub → New … = Old …`. Signed arithmetic goes through `cAdd` and the like (`Machine.lean`), which give the exact
   result or `.error .ub`. So on every input where the old code has no undefined behaviour, the new code gives the same answer and has none
   either. Where the old code has some, the C++ standard promises nothing, and neither does the theorem.
+
+## No compromises
+
+A faster function that needs more memory, or that is slower on tiny inputs, is a trade. Any agent can make those. So a change must be better or equal on every front (`fronts.py`):
+
+- **Speed:** on a grid of up to 48 inputs (empty, tiny, small, large, one long and one short, wide and tall, other argument values), old and new are timed in turn. A point where the new one looks slower is timed twice more in fresh processes, and one that looks slower all three
+  times refuses the change. The noise limit of 1% was set by timing every function against a copy of itself.
+- **Memory:** on the same grid, one call may not need more at its peak. Python and C++ give an exact count. V8 and Java don't give a peak, so there it is everything that one call allocates.
+- **What stays:** no caches, tables, default values that hold data or long literals. For Python it is also measured what is left after all calls.
+
+The model is told which front failed, on which inputs and by how much. **These are measurements on one machine, not proofs.** What Lean proves is that the results are the same. A size between two points, another machine or another Python version can still differ.
+`--allow-trades` brings the old rule back, which asks for 10% on the larger inputs and nothing else. The recorded runs were made with it. The rule and its first results are in [bench/fronts](../bench/fronts/RESULTS.md).
 
 ## What the gate refuses
 

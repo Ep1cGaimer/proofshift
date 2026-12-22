@@ -296,6 +296,8 @@ def bench(old: Slot, new: Slot, cases: list[list[Any]], rounds: int, floor_ms: f
     once(0, 1), once(1, 1)
     slowest = max(once(0, 1), once(1, 1), 1)
     repeat = max(1, int(floor_ms * 1e6 / slowest) + 1)
+    if fine > 1:  # one input of many: at most about two seconds, and at least 15 rounds
+        rounds = min(rounds, max(15, int(1e9 / slowest)))
     samples: list[list[int]] = []
     gc.collect()
     gc.disable()

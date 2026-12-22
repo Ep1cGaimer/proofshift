@@ -28,7 +28,7 @@ RUNS = ROOT / "runs"
 def changes() -> Iterator[tuple[str, Any, str, str]]:
     """(name, project, target, the rewrite) of every change that is kept with a proof."""
     small = Project(ROOT / "testbed" / "pathfinder")
-    folders = [(f"pathfinder {n}", small, RUNS / "ab" / f"careful-{n}" / "proof" / "functions") for n in (1, 2)]
+    folders = [(f"pathfinder {n}", small, RUNS / "ab" / n / "proof" / "functions") for n in ("careful-1", "careful-2", "plain-1", "plain-2")]
     folders += [(which, open_repo(which, "proof"), RUNS / "big" / which / "proof" / "functions") for which in ("sympy", "pytorch")]
     for name, project, folder in folders:
         for file in sorted(folder.glob("*/state.json")):
