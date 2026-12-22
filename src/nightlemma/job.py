@@ -20,7 +20,10 @@ from .proposer import Proposer, ProposerError, code_of
 
 HERE = Path(__file__).resolve().parent
 LEAN = HERE.parents[1] / "lean" / "NightLemma"
-SUFFIX = {"python": ".py", "typescript": ".ts"}
+SUFFIX = {"python": ".py", "typescript": ".ts", "java": ".java", "cpp": ".hpp"}
+LABEL = {"python": "Python", "typescript": "TypeScript", "java": "Java", "cpp": "C++"}
+# C++ and Java numbers have a fixed size, so their proofs need the lemmas about that.
+MACHINE = ("java", "cpp")
 
 REWRITES = 4
 PROOFS = 12
@@ -194,22 +197,28 @@ class Job:
         fence = "lean" if kind == "proof" else self.language
         return f"\n## {title}\n\nYou have {self.left(kind)} left. The last one:\n\n```{fence}\n{text}```\n\nwas refused at the {last['stage']} check:\n\n```\n{last['message']}\n```\n"
 
+    def notes(self, kind: str) -> str:
+        """What a model must know about this language, for the ones that need it."""
+        file = HERE / "prompts" / f"{kind}_{self.language}.md"
+        return file.read_text() if file.exists() else ""
+
     def rewrite_prompt(self) -> str:
         sources = self.project.sources(self.target)
         context = "\n\n".join(f"`{s['name']}`:\n\n```{self.language}\n{s['text'].rstrip()}\n```" for s in sources)
         ms = self.state.get("scout", {}).get("ms")
         return (HERE / "prompts" / f"{self.state['style']}.md").read_text().format(
-            language={"python": "Python", "typescript": "TypeScript"}[self.language], fence=self.language, target=self.target,
+            language=LABEL[self.language], fence=self.language, target=self.target,
             file=self.project.targets[self.target]["file"], source=self.project.original(self.target), context=context,
-            aliases="" if self.language == "python" else ", except type aliases", profile=f"The original takes {ms} ms on those inputs.\n" if ms else "",
+            aliases=", except type aliases" if self.language == "typescript" else "", notes=self.notes("rewrite"), profile=f"The original takes {ms} ms on those inputs.\n" if ms else "",
             feedback=self.feedback("rewrite", "Earlier attempts"),
         )  # fmt: skip
 
     def prove_prompt(self) -> str:
-        library = "\n\n".join((LEAN / name).read_text() for name in ("Core.lean", "Lemmas.lean"))
+        library = "\n\n".join((LEAN / name).read_text() for name in ("Core.lean", "Lemmas.lean", *(("Machine.lean", "MachineLemmas.lean") if self.language in MACHINE else ())))
+        examples = "\n\n".join((HERE / "prompts" / name).read_text().rstrip() for name in ("examples.md", *(("examples_machine.md",) if self.language in MACHINE else ())))
         return (HERE / "prompts" / "prove.md").read_text().format(
-            language={"python": "Python", "typescript": "TypeScript"}[self.language], fence=self.language, rewrite=self.accepted().rstrip(),
-            statement=self.statement().rstrip(), library=library.rstrip(), examples=(HERE / "prompts" / "examples.md").read_text().rstrip(),
+            language=LABEL[self.language], fence=self.language, rewrite=self.accepted().rstrip(),
+            statement=self.statement().rstrip(), library=library.rstrip(), examples=examples, notes=self.notes("prove"),
             feedback=self.feedback("proof", "Earlier proofs"),
         )  # fmt: skip
 

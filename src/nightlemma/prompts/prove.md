@@ -3,7 +3,7 @@ Prove in Lean 4 that a rewrite gives exactly the same result as the original on 
 The statement below was written by a program from the two versions. You can't change it. Floats have no
 laws at all here: the only fact you have about them is that equal inputs give equal outputs. That is
 enough, because an honest speedup does the same float operations in the same order.
-
+{notes}
 ## What to write
 
 One code block with `theorem main : Prog.Statement := by ...` and any lemmas you need above it.

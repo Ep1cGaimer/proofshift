@@ -1,0 +1,146 @@
+{
+ "accepted": {
+  "depot_for_orders": {
+   "inputs": 3000,
+   "different": 0,
+   "original_fails": 0,
+   "undefined_in_the_original": 0
+  },
+  "moving_load": {
+   "inputs": 3000,
+   "different": 0,
+   "original_fails": 607,
+   "undefined_in_the_original": 607
+  },
+  "waits_at_ranks": {
+   "inputs": 3000,
+   "different": 0,
+   "original_fails": 0,
+   "undefined_in_the_original": 0
+  },
+  "route_costs": {
+   "inputs": 3000,
+   "different": 0,
+   "original_fails": 0,
+   "undefined_in_the_original": 0
+  },
+  "prefix_checksums": {
+   "inputs": 3000,
+   "different": 0,
+   "original_fails": 0,
+   "undefined_in_the_original": 0
+  },
+  "totalsByRoad": {
+   "inputs": 3000,
+   "different": 0,
+   "original_fails": 0,
+   "undefined_in_the_original": 0
+  },
+  "movingLoad": {
+   "inputs": 3000,
+   "different": 0,
+   "original_fails": 0,
+   "undefined_in_the_original": 0
+  },
+  "waitsAtRanks": {
+   "inputs": 3000,
+   "different": 0,
+   "original_fails": 2203,
+   "undefined_in_the_original": 0
+  },
+  "chargeLevels": {
+   "inputs": 3000,
+   "different": 0,
+   "original_fails": 0,
+   "undefined_in_the_original": 0
+  },
+  "firstVisits": {
+   "inputs": 3000,
+   "different": 0,
+   "original_fails": 0,
+   "undefined_in_the_original": 0
+  }
+ },
+ "planted": {
+  "chargeLevels-wider-numbers": {
+   "target": "chargeLevels",
+   "tests_pass": true,
+   "translated": true,
+   "note": "real code, shared form and Lean agree",
+   "accepted_with_the_right_proof": false,
+   "statement_is_false_in_lean": true
+  },
+  "depot_for_orders-last-wins": {
+   "target": "depot_for_orders",
+   "tests_pass": false,
+   "translated": true,
+   "note": "real code, shared form and Lean agree",
+   "accepted_with_the_right_proof": false,
+   "statement_is_false_in_lean": true
+  },
+  "movingLoad-empty-window": {
+   "target": "movingLoad",
+   "tests_pass": true,
+   "translated": true,
+   "note": "real code, shared form and Lean agree",
+   "accepted_with_the_right_proof": false,
+   "statement_is_false_in_lean": true
+  },
+  "moving_load-adds-first": {
+   "target": "moving_load",
+   "tests_pass": true,
+   "translated": true,
+   "note": "real code, shared form and Lean agree",
+   "accepted_with_the_right_proof": false,
+   "statement_is_false_in_lean": true
+  },
+  "moving_load-empty-window": {
+   "target": "moving_load",
+   "tests_pass": true,
+   "translated": true,
+   "note": "real code, shared form and Lean agree",
+   "accepted_with_the_right_proof": false,
+   "statement_is_false_in_lean": true
+  },
+  "route_costs-sums-first": {
+   "target": "route_costs",
+   "tests_pass": false,
+   "translated": true,
+   "note": "real code, shared form and Lean agree",
+   "accepted_with_the_right_proof": false,
+   "statement_is_false_in_lean": true
+  },
+  "totalsByRoad-skips-returns": {
+   "target": "totalsByRoad",
+   "tests_pass": true,
+   "translated": true,
+   "note": "real code, shared form and Lean agree",
+   "accepted_with_the_right_proof": false,
+   "statement_is_false_in_lean": true
+  },
+  "waitsAtRanks-clamps": {
+   "target": "waitsAtRanks",
+   "tests_pass": true,
+   "translated": true,
+   "note": "real code, shared form and Lean agree",
+   "accepted_with_the_right_proof": false,
+   "statement_is_false_in_lean": true
+  },
+  "waits_at_ranks-one-too-far": {
+   "target": "waits_at_ranks",
+   "tests_pass": true,
+   "translated": true,
+   "note": "real code, shared form and Lean agree",
+   "accepted_with_the_right_proof": false,
+   "statement_is_false_in_lean": true
+  },
+  "waits_at_ranks-sorts-always": {
+   "target": "waits_at_ranks",
+   "tests_pass": true,
+   "translated": true,
+   "note": "real code, shared form and Lean agree",
+   "accepted_with_the_right_proof": false,
+   "statement_is_false_in_lean": true
+  }
+ }
+}

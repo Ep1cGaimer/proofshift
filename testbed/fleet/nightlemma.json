@@ -1,0 +1,21 @@
+{
+  "name": "fleet",
+  "about": "Invented C++ and Java functions for a delivery fleet. Not from PathFinder, which has neither language",
+  "cases": "data/cases.py",
+  "languages": {
+    "cpp": {"root": "cpp", "files": ["fleet.hpp"]},
+    "java": {"root": "java", "files": ["Fleet.java"]}
+  },
+  "targets": [
+    {"name": "depot_for_orders", "language": "cpp", "file": "fleet.hpp", "origin": "invented"},
+    {"name": "moving_load", "language": "cpp", "file": "fleet.hpp", "origin": "invented"},
+    {"name": "waits_at_ranks", "language": "cpp", "file": "fleet.hpp", "origin": "invented"},
+    {"name": "route_costs", "language": "cpp", "file": "fleet.hpp", "origin": "invented"},
+    {"name": "prefix_checksums", "language": "cpp", "file": "fleet.hpp", "origin": "invented"},
+    {"name": "totalsByRoad", "language": "java", "file": "Fleet.java", "origin": "invented"},
+    {"name": "movingLoad", "language": "java", "file": "Fleet.java", "origin": "invented"},
+    {"name": "waitsAtRanks", "language": "java", "file": "Fleet.java", "origin": "invented"},
+    {"name": "chargeLevels", "language": "java", "file": "Fleet.java", "origin": "invented"},
+    {"name": "firstVisits", "language": "java", "file": "Fleet.java", "origin": "invented"}
+  ]
+}

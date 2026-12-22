@@ -23,6 +23,7 @@ CASTS = ("ImplicitCastExpr", "CXXStaticCastExpr", "CStyleCastExpr", "CXXFunction
 SAME = ("LValueToRValue", "NoOp", "FunctionToPointerDecay", "ConstructorConversion", "DerivedToBase", "UserDefinedConversion", "ArrayToPointerDecay", "BuiltinFnToFnPtr")
 NUMBERS = {
     "int": "i32", "long": "i64", "long long": "i64", "unsigned int": "u32", "unsigned long": "u64", "unsigned long long": "u64",
+    "int32_t": "i32", "int64_t": "i64", "uint32_t": "u32", "uint64_t": "u64", "size_t": "u64", "ptrdiff_t": "i64",
     "double": "float", "bool": "bool", "string": "str", "nullopt_t": "null",
 }  # fmt: skip
 MATH = {"sqrt", "cbrt", "sin", "cos", "tan", "asin", "acos", "atan", "atan2", "sinh", "cosh", "tanh", "exp", "exp2", "expm1", "log", "log2", "log10", "log1p", "pow", "hypot", "floor", "ceil", "trunc", "round", "rint", "fmod"}  # fmt: skip

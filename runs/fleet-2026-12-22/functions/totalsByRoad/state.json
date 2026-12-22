@@ -1,0 +1,60 @@
+{
+ "target": "totalsByRoad",
+ "language": "java",
+ "origin": "invented",
+ "stage": "done",
+ "outcome": "proven",
+ "proof_gate": true,
+ "style": "rewrite",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [
+  {
+   "number": 1,
+   "kind": "rewrite",
+   "by": "replay",
+   "answer_seconds": 0.25,
+   "file": "01-rewrite.java",
+   "at": "2026-12-22T05:25:48+00:00",
+   "ok": true,
+   "stage": "translation",
+   "message": "real code, shared form and Lean agree",
+   "timing": {
+    "old_ms": 1.00591,
+    "new_ms": 0.03341,
+    "speedup": 30.188,
+    "low": 29.38,
+    "high": 30.904,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 4.65
+  },
+  {
+   "number": 2,
+   "kind": "proof",
+   "by": "replay",
+   "answer_seconds": 0.0,
+   "file": "02-proof.lean",
+   "at": "2026-12-22T05:25:52+00:00",
+   "ok": true,
+   "stage": "proven",
+   "message": "",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "second_kernel": true,
+   "check_seconds": 1.86
+  }
+ ],
+ "scout": {
+  "ms": 0.93201,
+  "tests": 25
+ },
+ "rewrite": 1,
+ "why": ""
+}

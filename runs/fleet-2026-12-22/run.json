@@ -1,0 +1,16 @@
+{
+ "proposer": "replay:bench/fleet/answers",
+ "targets": [
+  "depot_for_orders",
+  "moving_load",
+  "waits_at_ranks",
+  "route_costs",
+  "prefix_checksums",
+  "totalsByRoad",
+  "movingLoad",
+  "waitsAtRanks",
+  "chargeLevels",
+  "firstVisits"
+ ],
+ "proof_gate": true
+}

@@ -231,8 +231,9 @@ class Facts:
             self.declared[s["id"]] = self.place(inner)
             self.block(s["body"], inner)
         elif kind == "ret":
-            here = self.read(s["e"], loops)
-            self.shared.append((s["e"], here))
+            before = len(self.shared)
+            self.read(s["e"], loops)
+            del self.shared[before:]  # nothing runs after a return, so a second name can't matter
         elif kind == "block":
             self.block(s["body"], loops)
 

@@ -23,7 +23,7 @@ negative zero are inputs too.
 - No recursion, no try, no classes, no while loops, no caching between calls.
 - Don't change the order of float additions or multiplications; that changes the last bits.
 - Look for work that is repeated: values computed again in every pass, a scan of the whole list for each item, a list built only to be read once.
-
+{notes}
 ## How it will be judged
 
 It must pass the regression tests, and be at least 10% faster in a side-by-side timing with real inputs.

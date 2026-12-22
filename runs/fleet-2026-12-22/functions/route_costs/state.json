@@ -1,0 +1,58 @@
+{
+ "target": "route_costs",
+ "language": "cpp",
+ "origin": "invented",
+ "stage": "done",
+ "outcome": "proven",
+ "proof_gate": true,
+ "style": "rewrite",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [
+  {
+   "number": 1,
+   "kind": "rewrite",
+   "by": "replay",
+   "answer_seconds": 0.35,
+   "file": "01-rewrite.hpp",
+   "at": "2026-12-22T05:25:36+00:00",
+   "ok": true,
+   "stage": "translation",
+   "message": "real code, shared form and Lean agree",
+   "timing": {
+    "old_ms": 1.24287,
+    "new_ms": 0.00118,
+    "speedup": 1052.285,
+    "low": 1046.45,
+    "high": 1068.083,
+    "rounds": 21,
+    "faster": true
+   },
+   "check_seconds": 6.74
+  },
+  {
+   "number": 2,
+   "kind": "proof",
+   "by": "replay",
+   "answer_seconds": 0.0,
+   "file": "02-proof.lean",
+   "at": "2026-12-22T05:25:43+00:00",
+   "ok": true,
+   "stage": "proven",
+   "message": "",
+   "axioms": [
+    "propext"
+   ],
+   "second_kernel": true,
+   "check_seconds": 0.75
+  }
+ ],
+ "scout": {
+  "ms": 1.25777,
+  "tests": 25
+ },
+ "rewrite": 1,
+ "why": ""
+}

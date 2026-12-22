@@ -35,7 +35,7 @@ def code_of(answer: str, kind: str) -> tuple[str, str]:
     if not blocks:
         return kind, answer.strip()
     fence, code = blocks[-1]
-    said = {"lean": "proof", "lean4": "proof", "python": "rewrite", "py": "rewrite", "typescript": "rewrite", "ts": "rewrite"}
+    said = {"lean": "proof", "lean4": "proof", "python": "rewrite", "py": "rewrite", "typescript": "rewrite", "ts": "rewrite", "java": "rewrite", "cpp": "rewrite", "c++": "rewrite"}
     return said.get(fence.lower(), kind), code.strip()
 
 
@@ -115,7 +115,7 @@ class Replay:
         if not found:
             raise ProposerError(f"nothing recorded for {target}, attempt {number}")
         time.sleep(self.delay)
-        fence = {".lean": "lean", ".py": "python", ".ts": "typescript"}[found[0].suffix]
+        fence = {".lean": "lean", ".py": "python", ".ts": "typescript", ".java": "java", ".hpp": "cpp"}[found[0].suffix]
         return f"```{fence}\n{found[0].read_text()}\n```"
 
 

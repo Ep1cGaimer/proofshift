@@ -1,0 +1,206 @@
+--- a/cpp/fleet.hpp
++++ b/cpp/fleet.hpp
+@@ -21,16 +21,16 @@
+ 
+ // The position of the first depot on each order's road, or -1.
+ inline std::vector<int> depot_for_orders(const std::vector<Order>& orders, const std::vector<Depot>& depots) {
++    std::unordered_map<int, int> first;
++    for (int i = 0; i < static_cast<int>(depots.size()); ++i) {
++        const int road = depots[i].road;
++        if (!first.contains(road)) first[road] = i;
++    }
+     std::vector<int> out;
++    out.reserve(orders.size());
+     for (const auto& order : orders) {
+-        int found = -1;
+-        for (int i = 0; i < static_cast<int>(depots.size()); ++i) {
+-            if (depots[i].road == order.road) {
+-                found = i;
+-                break;
+-            }
+-        }
+-        out.push_back(found);
++        const auto it = first.find(order.road);
++        out.push_back(it == first.end() ? -1 : it->second);
+     }
+     return out;
+ }
+@@ -39,9 +39,18 @@
+ inline std::vector<int> moving_load(const std::vector<int>& kg, int window) {
+     std::vector<int> out;
+     const int count = static_cast<int>(kg.size()) - window + 1;
+-    for (int i = 0; i < count; ++i) {
+-        int sum = 0;
+-        for (int j = i; j < i + window; ++j) sum += kg[j];
++    if (window <= 0) {
++        for (int i = 0; i < count; ++i) out.push_back(0);
++        return out;
++    }
++    if (count <= 0) return out;
++    int sum = 0;
++    for (int j = 0; j < window; ++j) sum += kg[j];
++    out.push_back(sum);
++    for (int i = 1; i < count; ++i) {
++        // Take the old stop off first: adding the new one first could overflow.
++        sum = sum - kg[i - 1];
++        sum += kg[i + (window - 1)];
+         out.push_back(sum);
+     }
+     return out;
+@@ -50,10 +59,12 @@
+ // The waiting time at each rank, counted from the shortest, or -1 when there are not that many.
+ inline std::vector<double> waits_at_ranks(const std::vector<double>& waits, const std::vector<int>& ranks) {
+     std::vector<double> out;
++    if (ranks.empty()) return out;
++    std::vector<double> sorted = waits;
++    std::sort(sorted.begin(), sorted.end());
++    const int size = static_cast<int>(sorted.size());
+     for (const int rank : ranks) {
+-        std::vector<double> sorted = waits;
+-        std::sort(sorted.begin(), sorted.end());
+-        if (rank < 0 || rank >= static_cast<int>(sorted.size())) {
++        if (rank < 0 || rank >= size) {
+             out.push_back(-1.0);
+         } else {
+             out.push_back(sorted[rank]);
+@@ -64,23 +75,22 @@
+ 
+ // Minutes per route plus the tolls on the way, which lose value with the discount rate.
+ inline std::vector<double> route_costs(const std::vector<double>& minutes, const std::vector<double>& tolls, double rate) {
++    const double discount = std::exp(-rate);
++    double sum = 0;
++    for (const double toll : tolls) sum += toll * discount;
+     std::vector<double> out;
+-    for (const double m : minutes) {
+-        double total = m * 0.4;
+-        double sum = 0;
+-        for (const double toll : tolls) sum += toll * std::exp(-rate);
+-        total += sum;
+-        out.push_back(total);
+-    }
++    out.reserve(minutes.size());
++    for (const double m : minutes) out.push_back(m * 0.4 + sum);
+     return out;
+ }
+ 
+ // A checksum after every message, as 32-bit receivers compute it.
+ inline std::vector<std::uint32_t> prefix_checksums(const std::vector<std::uint32_t>& words) {
+     std::vector<std::uint32_t> out;
+-    for (std::size_t i = 0; i < words.size(); ++i) {
+-        std::uint32_t hash = 2166136261u;
+-        for (std::size_t j = 0; j < i + 1; ++j) hash = (hash ^ words[j]) * 16777619u;
++    out.reserve(words.size());
++    std::uint32_t hash = 2166136261u;
++    for (const std::uint32_t word : words) {
++        hash = (hash ^ word) * 16777619u;
+         out.push_back(hash);
+     }
+     return out;
+--- a/java/Fleet.java
++++ b/java/Fleet.java
+@@ -11,64 +11,62 @@
+ 
+     /** The total load on each of the roads. */
+     static List<Integer> totalsByRoad(List<Order> orders, List<String> roads) {
+-        List<Integer> out = new ArrayList<>();
+-        for (String road : roads) {
+-            int total = 0;
+-            for (Order order : orders) {
+-                if (order.road().equals(road)) total += order.kg();
+-            }
+-            out.add(total);
+-        }
+-        return out;
+-    }
++    Map<String, Integer> totals = new HashMap<>();
++    for (Order order : orders) totals.merge(order.road(), order.kg(), Integer::sum);
++    List<Integer> out = new ArrayList<>(roads.size());
++    for (String road : roads) out.add(totals.getOrDefault(road, 0));
++    return out;
++}
+ 
+     /** The total load of every `window` stops in a row. */
+     static List<Integer> movingLoad(int[] kg, int window) {
+-        List<Integer> out = new ArrayList<>();
+-        int count = kg.length - window + 1;
+-        for (int i = 0; i < count; i++) {
+-            int sum = 0;
+-            for (int j = i; j < i + window; j++) sum += kg[j];
+-            out.add(sum);
+-        }
++    List<Integer> out = new ArrayList<>();
++    int count = kg.length - window + 1;
++    if (window <= 0) {
++        for (int i = 0; i < count; i++) out.add(0);
+         return out;
+     }
++    if (count <= 0) return out;
++    int sum = 0;
++    for (int j = 0; j < window; j++) sum += kg[j];
++    out.add(sum);
++    for (int i = 1; i < count; i++) {
++        sum += kg[i + (window - 1)] - kg[i - 1];
++        out.add(sum);
++    }
++    return out;
++}
+ 
+     /** The waiting time at each rank, counted from the shortest. */
+     static double[] waitsAtRanks(double[] waits, int[] ranks) {
+-        double[] out = new double[ranks.length];
+-        for (int i = 0; i < ranks.length; i++) {
+-            double[] sorted = waits.clone();
+-            Arrays.sort(sorted);
+-            out[i] = sorted[ranks[i]];
+-        }
+-        return out;
+-    }
++    double[] out = new double[ranks.length];
++    double[] sorted = waits.clone();
++    Arrays.sort(sorted);
++    for (int i = 0; i < ranks.length; i++) out[i] = sorted[ranks[i]];
++    return out;
++}
+ 
+     /** The battery level after every stop. It can't fall below zero or rise above 1000. */
+     static int[] chargeLevels(int[] change, int start) {
+-        int[] out = new int[change.length];
+-        for (int i = 0; i < change.length; i++) {
+-            int level = start;
+-            for (int j = 0; j < i + 1; j++) level = Math.max(0, Math.min(1000, level + change[j]));
+-            out[i] = level;
+-        }
+-        return out;
++    int[] out = new int[change.length];
++    int level = start;
++    for (int i = 0; i < change.length; i++) {
++        level = Math.max(0, Math.min(1000, level + change[i]));
++        out[i] = level;
+     }
++    return out;
++}
+ 
+     /** The stops in the order they were first visited, each one once. */
+     static List<String> firstVisits(List<String> stops) {
+-        List<String> out = new ArrayList<>();
+-        for (int i = 0; i < stops.size(); i++) {
+-            boolean seen = false;
+-            for (int j = 0; j < i; j++) {
+-                if (stops.get(j).equals(stops.get(i))) {
+-                    seen = true;
+-                    break;
+-                }
+-            }
+-            if (!seen) out.add(stops.get(i));
++    List<String> out = new ArrayList<>();
++    Map<String, Boolean> seen = new HashMap<>();
++    for (String stop : stops) {
++        if (!seen.containsKey(stop)) {
++            seen.put(stop, true);
++            out.add(stop);
+         }
+-        return out;
+     }
++    return out;
+ }
++}

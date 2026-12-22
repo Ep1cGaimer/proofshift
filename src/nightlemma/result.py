@@ -86,6 +86,8 @@ def report(project: Project, run: Path) -> str:
     lines += [
         "## What a proof here covers", "",
         "- The Lean statement says the new function gives the same result or the same kind of error for every input, and every behaviour of the outside functions.",
+        *(["- C++: where the old function has undefined behaviour, such as a signed overflow, the new one may do anything. Where it has none, the new one has none."] if "cpp" in project.config["languages"] else []),
+        *(["- Java: whole numbers wrap around as they do in Java, and lists have at most 2147483647 items."] if "java" in project.config["languages"] else []),
         "- It rests on the translation from source to Lean, which is tested against the real code, not proven.",
         "- It does not cover running time, memory, the text of error messages, or inputs that break the type hints.", "",
     ]  # fmt: skip

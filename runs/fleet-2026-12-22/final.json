@@ -1,0 +1,27 @@
+{
+ "kept": [
+  "depot_for_orders",
+  "moving_load",
+  "waits_at_ranks",
+  "route_costs",
+  "prefix_checksums",
+  "totalsByRoad",
+  "movingLoad",
+  "waitsAtRanks",
+  "chargeLevels",
+  "firstVisits"
+ ],
+ "tests_on_final_code": {
+  "depot_for_orders": true,
+  "moving_load": true,
+  "waits_at_ranks": true,
+  "route_costs": true,
+  "prefix_checksums": true,
+  "totalsByRoad": true,
+  "movingLoad": true,
+  "waitsAtRanks": true,
+  "chargeLevels": true,
+  "firstVisits": true
+ },
+ "all_pass": true
+}

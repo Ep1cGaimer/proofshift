@@ -23,7 +23,7 @@ nightlemma = "nightlemma.cli:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-nightlemma = ["prompts/*.md", "adapters/*.mjs", "adapters/package*.json", "workers/*.mjs"]
+nightlemma = ["prompts/*.md", "adapters/*.mjs", "adapters/package*.json", "adapters/java/*.java", "workers/*.mjs", "workers/*.hpp"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
