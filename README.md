@@ -23,9 +23,21 @@ The same crew ran with and without the proof step, on 11 functions from an offli
 Proof costs speed and tokens, and the two wrong rewrites fail only on unusual inputs. The full story, with its limits, is in
 [bench/ab/RESULTS.md](bench/ab/RESULTS.md).
 
+## Four languages, one gate
+
+| Language | Read by | What the theorem adds |
+| --- | --- | --- |
+| Python | Python's own parser | |
+| TypeScript | the TypeScript compiler | the original never reads past the end of an array |
+| C++ | clang | no undefined behaviour, such as signed overflow, where the original had none |
+| Java | javac | `int` and `long` wrap around, exceptions stay of the same kind |
+
+PathFinder has no C++ or Java, so those two were tried on ten invented functions, five in each. All ten rewrites were proven, and ten wrong ones
+were refused, eight of which pass the tests. See [bench/fleet/RESULTS.md](bench/fleet/RESULTS.md), and [docs/DESIGN.md](docs/DESIGN.md#supported-code) for what each adapter can't read.
+
 ## How it works
 
-1. An adapter turns the old and the new function into Lean definitions. Python and TypeScript have one each.
+1. An adapter turns the old and the new function into Lean definitions. Python, TypeScript, C++ and Java have one each.
 2. Plain code writes the theorem: for every input, new equals old, errors included.
 3. The model writes the proof and gets Lean's errors back until it works or its attempts run out.
 4. Lean's kernel checks it, then a second kernel (nanoda) checks it again. `sorry`, new axioms and changed statements are refused.
@@ -36,6 +48,7 @@ More in [docs/DESIGN.md](docs/DESIGN.md), including what the proof does **not** 
 ## Set up
 
 You need Linux or macOS, Python 3.11 or later, Node.js 22.18 or later, and about 5 GB of disk for Lean.
+For C++ you also need clang++ (18 was used) with the GNU standard library on 64-bit Linux, and for Java a JDK, 17 or later.
 
 ```sh
 sh scripts/setup.sh
@@ -48,6 +61,9 @@ sh scripts/setup.sh
 # No model: play back recorded answers through the real checks.
 node crew/night.mjs runs/demo --python .venv/bin/python --proposer replay:runs/ab/careful-1/proof/functions
 
+# The same for the C++ and Java functions.
+node crew/night.mjs runs/fleet --python .venv/bin/python --project testbed/fleet --proposer replay:bench/fleet/answers
+
 # With Tirion, after you have set up a model in it.
 node crew/night.mjs runs/tonight --python .venv/bin/python
 
@@ -58,7 +74,7 @@ node crew/all-night.mjs runs/six-hours --hours 6 --python .venv/bin/python
 The result is `REPORT.md` and `night.patch` in the run folder. Nothing is merged for you.
 
 To use it on your own code, copy the layout of `testbed/pathfinder/`: `nightlemma.json` lists files and functions, `externs.json` lists the
-library calls to treat as unknown, and a Python file gives test and timing inputs. Then add `--project YOUR_FOLDER`.
+library calls to treat as unknown (Python and TypeScript only), and a Python file gives test and timing inputs. Then add `--project YOUR_FOLDER`.
 
 ## SonarQube Cloud
 
@@ -72,13 +88,14 @@ same gate. Until the repository has a `SONAR_TOKEN` secret the scan is skipped, 
 
 ## State of things
 
-- Works, with tests: both adapters, the theorem, the gate with two kernels, timing, the crew with kill and resume, the report.
+- Works, with tests: the four adapters, the theorem, the gate with two kernels, timing, the crew with kill and resume, the report.
 - **Not run yet:** Tirion as the model (only the call was tested, against a stand-in), SonarQube, and a real six-hour night.
+- The C++ and Java rewrites and proofs were written by the same session that built the adapters. No model has yet been let loose on those two languages.
 - Only Linux on x86-64 was tried. The other systems in `scripts/setup.sh` are untested.
 
 ## AI tools used
 
-- **Claude** (Anthropic) wrote most of the code, the tests and these documents, and played the model in the A/B test.
+- **Claude** (Anthropic) wrote most of the code, the tests and these documents, C++ and Java support included, and played the model in the A/B test.
 - **Tirion** (Sonar) is what the crew calls by default for rewrites and proofs. It has not been used to build this yet. [docs/PROMPTS.md](docs/PROMPTS.md)
   has the prompts for that.
 

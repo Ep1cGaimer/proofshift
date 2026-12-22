@@ -35,4 +35,6 @@ done
 
 [ -d .venv ] || python3 -m venv .venv
 .venv/bin/python -m pip install --quiet -e ".[dev]"
+command -v clang++ >/dev/null || echo "clang++ was not found. You only need it to work on C++."
+command -v javac >/dev/null || echo "No JDK was found. You only need one (17 or later) to work on Java."
 echo "Ready. Try: .venv/bin/python -m pytest"

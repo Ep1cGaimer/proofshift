@@ -14,9 +14,11 @@ Night Lemma speeds up functions and keeps a rewrite only when Lean has checked a
 ## Layout
 
 - `src/nightlemma/`: `adapters/` (source to shared form), `ir.py` (the shared form), `lean.py` (shared form to Lean), `gate.py`, `interp.py` and
-  `conformance.py` (tests of the translation), `workers/` (run the real code), `timing.py`, `checks.py`, `job.py`, `proposer.py`, `result.py`, `cli.py`
-- `lean/NightLemma/`: `Core.lean` (the core language), `Lemmas.lean` (facts any proof can use), `Exec.lean` (runnable floats, for tests only)
-- `crew/`: the Omega workflows. `testbed/`: code to work on. `bench/`: the A/B test. `runs/`: logs of runs
+  `conformance.py` (tests of the translation), `workers/` (run the real code; Java's is `adapters/java/Worker.java`), `timing.py`, `checks.py`, `job.py`, `proposer.py`, `result.py`, `cli.py`
+- `adapters/`: `python.py` and `typescript.mjs` stand alone. `cpp.py` and `java/Tree.java` both feed `typed.py`
+- `lean/NightLemma/`: `Core.lean` (the core language), `Machine.lean` (fixed-size integers for C++ and Java), `Lemmas.lean` and `MachineLemmas.lean` (facts any proof can use),
+  `Exec.lean` (runnable floats, for tests only)
+- `crew/`: the Omega workflows. `testbed/`: code to work on (`fleet` is invented). `bench/`: the A/B test, and the C++ and Java checks in `fleet/`. `runs/`: logs of runs
 
 ## Commands
 
@@ -25,7 +27,8 @@ Night Lemma speeds up functions and keeps a rewrite only when Lean has checked a
 - After a change in `lean/`: `cd lean && lake build`
 - A demo with no model: see "Run a night" in `README.md`
 
-A change to the meaning of an operation touches four places: both adapters, `lean.py` or `Core.lean`, `interp.py`, and a test in `tests/test_translation.py`.
+A change to the meaning of an operation touches four places: the adapters, `lean.py` or a file in `lean/`, `interp.py`, and a test in `tests/test_translation.py` or `tests/test_compiled.py`.
+After a change in an adapter for C++ or Java, also run `.venv/bin/python bench/fleet/fuzz.py 100`.
 
 ## Packages
 

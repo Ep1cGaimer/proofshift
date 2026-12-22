@@ -23,7 +23,20 @@ from __future__ import annotations
 import json
 from typing import Any
 
-from ..ir import MACHINE, Expr, Stmt, Type, Unsupported, lit, none, op, show_type, var, walk, wrap
+from ..ir import (
+    MACHINE,
+    Expr,
+    Stmt,
+    Type,
+    Unsupported,
+    lit,
+    none,
+    op,
+    show_type,
+    var,
+    walk,
+    wrap,
+)
 
 Node = dict[str, Any]
 PATHS = ("var", "get", "field", "slot", "unwrap", "mapat")

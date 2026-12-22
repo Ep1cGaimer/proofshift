@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import os
 import random
 import re
+import shutil
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any
@@ -16,6 +18,9 @@ from nightlemma.gate import write_statement
 from nightlemma.ir import Unsupported
 from nightlemma.lean import emit
 from nightlemma.project import Runner
+
+if not (shutil.which("clang++") and shutil.which("javac")) and not os.environ.get("CI"):
+    pytest.skip("clang++ and a JDK are needed for C++ and Java", allow_module_level=True)
 
 NAMES = {
     "java": re.findall(r"^    static [^=;(]+? (\w+)\(", (HERE / "java" / FILES["java"]).read_text(), re.MULTILINE),

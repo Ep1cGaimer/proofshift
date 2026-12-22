@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import os
+import shutil
 import subprocess
 from pathlib import Path
 
@@ -14,6 +16,9 @@ from nightlemma.ir import Unsupported
 from nightlemma.job import Job
 from nightlemma.project import Project, Runner
 from nightlemma.proposer import Replay, code_of
+
+if not (shutil.which("clang++") and shutil.which("javac")) and not os.environ.get("CI"):
+    pytest.skip("clang++ and a JDK are needed for C++ and Java", allow_module_level=True)
 
 FLEET = ROOT / "testbed" / "fleet"
 ANSWERS = ROOT / "bench" / "fleet" / "answers"
@@ -87,6 +92,8 @@ JAVA = "static List<String> firstVisits(List<String> stops) { return stops; }"
         ("prefix_checksums", "#define words w\n" + CPP, "# is not allowed"),
         ("prefix_checksums", CPP + "\n}\nnamespace fleet {", "namespace is not allowed"),
         ("prefix_checksums", CPP + "\n} int evil() { return 1;", "braces"),
+        ("prefix_checksums", CPP + "\n[[gnu::constructor]] inline void run_early() {}", "is not allowed"),
+        ("prefix_checksums", CPP + "\n_Pragma(\"GCC optimize\")", "_Pragma is not allowed"),
         ("prefix_checksums", CPP + "\ninline int cache = 0;", "only contain functions"),
         ("prefix_checksums", CPP + "\nstruct Extra { int a; };", "struct is not allowed"),
         ("prefix_checksums", CPP.replace("& words", "& w").replace("return words", "return w"), "exactly as they were"),

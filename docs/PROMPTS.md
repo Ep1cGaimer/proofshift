@@ -1,7 +1,7 @@
 # Working on Night Lemma with Tirion
 
-The hackathon asks for Tirion as the main build tool. **Most of the code here was written by Claude (Anthropic), not by Tirion.** The
-README says so. These prompts are for changing that, and for the work that is left. Tirion reads `AGENTS.md` by itself.
+The hackathon asks for Tirion as the main build tool. **Most of the code here was written by Claude (Anthropic), not by Tirion**, and that
+includes the C++ and Java support. The README says so. These prompts are for changing that, and for the work that is left. Tirion reads `AGENTS.md` by itself.
 
 ## 1. First, run the crew with Tirion as the model
 
@@ -11,7 +11,11 @@ Start `tirion` once, choose a model and check that it answers. Then:
 node crew/night.mjs runs/first-tirion --targets latency_summary,score_by_road --python .venv/bin/python
 ```
 
-This is the first real test of `proposer.py` with Tirion. So far it was only tested against a stand-in script.
+This is the first real test of `proposer.py` with Tirion. So far it was only tested against a stand-in script. For C++ and Java, which no model has tried yet:
+
+```sh
+node crew/night.mjs runs/first-tirion-fleet --project testbed/fleet --targets prefix_checksums,waitsAtRanks --python .venv/bin/python
+```
 
 ## 2. Build parts again with Tirion
 
@@ -38,7 +42,25 @@ file, and give the prompt in plan mode first (`/plan`).
 > src/nightlemma/adapters/python.py is missing. ir.py lists the shared form. Write the adapter so that tests/test_adapters.py and
 > tests/test_translation.py pass. Refuse everything you can't translate exactly, with a message that says what to write instead.
 
+**The Java front end**
+
+> src/nightlemma/adapters/java/Tree.java is missing. Read "Adding a language" in docs/DESIGN.md, and the small tree that the first lines of
+> src/nightlemma/adapters/typed.py describe. Write Tree.java with the compiler's own `com.sun.source` API and no packages. The Java half of tests/test_compiled.py and
+> tests/test_fleet.py must pass. Then run bench/fleet/fuzz.py with 100 programs: the number under "different" must be 0.
+
+**The C++ front end**
+
+> src/nightlemma/adapters/cpp.py is missing. It turns clang's JSON syntax tree into the small tree that src/nightlemma/adapters/typed.py describes. Write it so that the C++ half of
+> tests/test_compiled.py and tests/test_fleet.py passes, and run bench/fleet/fuzz.py. Check every C++ rule you rely on against cppreference.com, above all the order in which
+> operands are worked out.
+
 ## 3. Work that is still open
+
+> C++ and Java can't declare outside functions yet. Add them to externs.json by qualified name, as Python has them, through typed.py, both front ends and both workers.
+> A function that may throw must say so. Test one that throws and one that doesn't.
+
+> Add `std::accumulate` over a whole vector to src/nightlemma/adapters/cpp.py. The start value sets the type of the sum, so `accumulate(v.begin(), v.end(), 0)` over longs cuts every
+> partial sum to an int. Test exactly that against the compiler in tests/samples/cpp/samples.hpp.
 
 > In the A/B test only 10 of 44 first rewrites could be translated (bench/ab/RESULTS.md). Teach the Python adapter two common forms: a method
 > stored in a variable (`find = rows.get`), and a repeated list (`[""] * n`). Add a test for each in tests/test_translation.py with odd inputs.

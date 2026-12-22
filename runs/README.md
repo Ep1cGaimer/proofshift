@@ -6,3 +6,5 @@ Files here are as the crew wrote them. They are never edited by hand.
   `usage.json` was typed in from what the session tool reported.
 - `replay-2026-12-21/`: a full run through Omega with no model. It plays back the answers of `ab/careful-1` through the real checks. It was killed
   after 25 seconds on purpose and started again; `events.jsonl` shows both processes. **It is not an unattended six-hour run.**
+- `fleet-2026-12-22/`: the ten C++ and Java functions through Omega, with no model. It plays back `bench/fleet/answers`, which Claude wrote while it built the adapters.
+  `checks.json` and `translation-fuzz.jsonl` were made by the scripts in `bench/fleet/`.

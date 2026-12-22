@@ -4,7 +4,7 @@ Goal: let an AI speed up code all night without anyone having to trust it. A mod
 code and a proof kernel decide what is kept.
 
 ```
- source (Python, TypeScript)
+ source (Python, TypeScript, C++, Java)
    │  adapter for each language: strict subset, typed
    ▼
  shared form (JSON) ──► interpreter ──┐
@@ -53,6 +53,11 @@ def Statement : Prop :=
 - Both sides give a value or a kind of error: division by zero, index, key, or bad value. The kinds must match too.
 - For TypeScript there is a second half: the original never reads past the end of an array, because the adapter doesn't
   model `undefined` arithmetic.
+- For Java, `int` and `long` are Lean's `Int32` and `Int64`, which wrap around the same way. The statement may assume that lists have at most
+  2147483647 items, because Java can't hold more. `NullPointerException` is one more kind of error.
+- For C++ the statement is `Old … ≠ .error .ub → New … = Old …`. Signed arithmetic goes through `cAdd` and the like (`Machine.lean`), which give the exact
+  result or `.error .ub`. So on every input where the old code has no undefined behaviour, the new code gives the same answer and has none
+  either. Where the old code has some, the C++ standard promises nothing, and neither does the theorem.
 
 ## What the gate refuses
 
@@ -65,11 +70,14 @@ to cheat on a wrong rewrite.
 ## What you still have to trust
 
 1. **The translation.** Nothing proves that the Lean code means what the source means. It is tested: on every run with the
-   project's inputs, in `tests/test_translation.py` for each language feature, and with odd inputs in `bench/translation_fuzz.py`. The adapters
+   project's inputs, in `tests/test_translation.py` and `tests/test_compiled.py` for each language feature, and with odd inputs in `bench/translation_fuzz.py` and
+   `bench/fleet/fuzz.py`. The adapters
    refuse anything they don't know. A mistake here would prove the wrong thing, so this is the part to review most carefully.
 2. Lean's kernel or nanoda. Both would have to be wrong in the same way.
 3. The type hints. The theorem covers inputs that fit them. In Python, an `int` where the hint says `float` counts as the same number.
 4. That outside functions depend on their arguments alone.
+5. For C++: 64-bit Linux, where `long` has 64 bits, and a compiler that keeps to the standard. A build with `-ffast-math`, or one that fuses a
+   multiplication and an addition, can give other last bits than the model.
 
 Not covered: running time, memory and recursion limits, the text of error messages, whether two results share the same
 object, and other threads. One example is `Math.min(...xs)`, which fails in JavaScript for very long arrays; the model has no such limit.
@@ -81,13 +89,36 @@ Python: `int`, `float`, `bool`, `str`, `None`, lists, tuples, dictionaries, Type
 TypeScript: numbers, strings, booleans, arrays, tuples, object types, `Map`, `null` and `undefined`; `for...of`, counted `for`, `if`, `map`, `filter`, `flatMap`,
 destructuring, spread and `Math` functions.
 
-Not supported: `while`, recursion, classes with methods, closures, exceptions, generators, sets, async code, and values that are
+**C++** (one namespace, standard headers, C++20): `int`, `long`, `unsigned`, `size_t` and the fixed-width names of 32 and 64 bits, `double`, `bool`, `std::string`,
+`std::vector`, `std::optional`, `std::pair`, `std::tuple`, plain structs; `std::map` and `std::unordered_map` as local lookup tables; counted `for` up or down by one, `for` over a
+vector, `if` with an initializer, `break`, `continue`, early `return`, `throw` of the common standard exceptions; references to a part of a local variable while nothing
+else touches it; `std::sort`, `std::fill`, `min`, `max`, `abs`, `to_string` and the functions of `<cmath>`.
+Not in C++: pointers, `new`, templates, lambdas, member functions, `T&` parameters, `static` variables, macros, `float`, `char`, 8 and 16 bit numbers, looping over a map, other algorithms
+such as `std::accumulate`, and expressions whose result depends on an order that C++ leaves open.
+
+**Java** (static methods): `int`, `long`, `double`, `boolean`, `String`, their boxes with `null`, arrays, `List`, `Map` with `HashMap` and `LinkedHashMap`, plain records;
+the same loops; `throw` of the common unchecked exceptions; `Arrays.sort`, `Collections.sort`, `Arrays.fill`, `Math`, and the map calls `get`, `put`, `getOrDefault`, `containsKey`, `merge` with `sum`
+and `computeIfAbsent` with a new list.
+Not in Java: instance methods, streams and other lambdas, generics of your own, `switch`, `try`, `char`, `float`, `Set`, `StringBuilder`, string methods other than `equals`, `==` between objects,
+looping over a `HashMap`, and objects that are changed while they have two names.
+
+In both, a loop must look like `i < n`: with `i <= n` it never ends when `n` is the largest number, and the adapter says to write `i < n + 1`. Outside functions other than the
+mathematical ones can't be declared yet.
+
+Not supported in any language: `while`, recursion, classes with methods, closures, exceptions, generators, sets, async code, and values that are
 changed in place while they have two names. A function that uses these is reported as not supported.
 
 ## Adding a language
 
 Write an adapter that turns source text into the shared form (`ir.py` lists every node), and a worker that runs the real
-code (`workers/`). The theorem, the gate, the lemma library, the crew and the report stay as they are.
+code. The theorem, the gate, the lemma library, the crew and the report stay as they are.
+
+C++ and Java share most of theirs. A front end asks the language's own compiler for the syntax tree with every type worked out
+(`adapters/cpp.py` with clang, `adapters/java/Tree.java` with javac) and turns it into one small tree. `adapters/typed.py` turns that into the shared form, and
+decides overflow, bad positions, evaluation order and second names in one place. Another language with fixed types would need a front end and a worker.
+
+The C++ worker compiles every version twice. The checked build stops at undefined behaviour (`-fsanitize`, `_GLIBCXX_ASSERTIONS`) and reports it. The fast build (`-O2`) is timed and must
+give the same answers. Two cases escape the checked build: a NaN handed to `std::sort`, which the model calls undefined, and lack of memory.
 
 ## Why not only tests, or an SMT solver
 

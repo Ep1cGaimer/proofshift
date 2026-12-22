@@ -28,7 +28,7 @@ NUMBERS = {
 }  # fmt: skip
 MATH = {"sqrt", "cbrt", "sin", "cos", "tan", "asin", "acos", "atan", "atan2", "sinh", "cosh", "tanh", "exp", "exp2", "expm1", "log", "log2", "log10", "log1p", "pow", "hypot", "floor", "ceil", "trunc", "round", "rint", "fmod"}  # fmt: skip
 THROWS = {"invalid_argument": "value", "domain_error": "value", "length_error": "value", "out_of_range": "index"}
-BANNED = r"\b(namespace|using|extern|asm|template|operator|class|struct|union|enum|typedef|friend|goto|static|thread_local|volatile|mutable|try|new|delete|reinterpret_cast|const_cast|typeid|co_\w+|__\w+)\b"
+BANNED = r"\b(namespace|using|extern|asm|template|operator|class|struct|union|enum|typedef|friend|goto|static|thread_local|volatile|mutable|try|new|delete|reinterpret_cast|const_cast|typeid|co_\w+|__\w+|_[A-Z]\w*)\b|\[\s*\["
 
 
 def plain_text(text: str) -> str:

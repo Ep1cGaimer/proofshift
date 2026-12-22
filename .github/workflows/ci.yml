@@ -38,6 +38,9 @@ jobs:
           NODE_V8_COVERAGE: ${{ github.workspace }}/.v8
       - name: JavaScript coverage
         run: crew/node_modules/.bin/c8 report --temp-directory .v8 --include 'src/**/*.mjs' --include 'crew/*.mjs' --reporter lcovonly --reporter text
+      - name: Compile the Java files for SonarQube
+        if: env.SONAR_TOKEN != ''
+        run: javac -d .tools/java-classes src/nightlemma/adapters/java/*.java testbed/fleet/java/Fleet.java tests/samples/java/Samples.java
       - name: SonarQube scan and quality gate
         if: env.SONAR_TOKEN != ''
         uses: SonarSource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16 # v8.5.1

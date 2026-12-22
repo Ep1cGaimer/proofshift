@@ -9,7 +9,18 @@ from __future__ import annotations
 import json
 from typing import Any
 
-from .ir import MACHINE, OPS, Expr, Stmt, Type, Unsupported, is_partial, partial_functions, walk, walk_body
+from .ir import (
+    MACHINE,
+    OPS,
+    Expr,
+    Stmt,
+    Type,
+    Unsupported,
+    is_partial,
+    partial_functions,
+    walk,
+    walk_body,
+)
 
 # Every word Lean 4.37.1 treats as a token, read from its own parser, plus names the generator uses.
 KEYWORDS = set(
