@@ -138,6 +138,8 @@ CPP_REFUSED = {
     # Things outside the subset
     "template <class T> inline int f(T a) { return a; }": "is not a function",
     "inline int f(float a) { return a > 1; }": "type float",
+    "inline int f(const std::vector<int>& xs) { int s = 0; for (const short x : xs) s ^= x; return s; }": "type short",
+    "inline double f(double a) { float b = a; return b; }": "type float",
     "inline int f(const std::vector<bool>& a) { return a[0]; }": "std::vector<bool>",
     "inline int f(const std::vector<int>& a) { return std::accumulate(a.begin(), a.end(), 0); }": "not supported",
     "inline int f(int a) noexcept { return a; }": "noexcept",

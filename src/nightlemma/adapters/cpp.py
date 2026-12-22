@@ -210,6 +210,12 @@ class Reader:
                 return None
             raise stop(node, str(error)) from None
 
+    def declared(self, v: Node, value: Type) -> Type:
+        """A variable's type. With `auto`, clang may only give the library's own name for it, and then it is that of the value."""
+        text = v["type"].get("desugaredQualType", v["type"]["qualType"])
+        library = re.search(r"\b(value_type|mapped_type|reference|const_reference)\b", text)
+        return value if library and self.type(v, raw=True) is None else self.type(v)
+
     def parse(self, text: str) -> Type:
         text = re.sub(r"\b(const|std|struct|__cxx11|" + self.unit.space + r")\b(::)?", " ", text).replace("&", " ").strip()
         words = re.findall(r"[\w:]+(?:\s+(?:int|long))*|[<>,*()\[\]]", text)
@@ -368,9 +374,8 @@ class Reader:
         if not inner:
             raise stop(v, f"give {v.get('name')} a starting value; reading a variable without one is undefined")
         text = v["type"]["qualType"]
-        t = self.type(v, raw=True)
-        value = self.ex(inner[0], t)
-        t = t or value["t"]
+        value = self.ex(inner[0], self.type(v, raw=True))
+        t = self.declared(v, value["t"])
         made: Node = {"s": "decl", "id": v["id"], "name": v.get("name", "parts"), "t": t, "init": value, "line": v.get("line")}
         if t[0] == "found":
             if value["k"] != "mapget":
@@ -420,7 +425,7 @@ class Reader:
         src = self.ex(source["inner"][0]["inner"][0])
         if src["t"][0] != "list":
             raise stop(s, "only a std::vector can be looped over; the order of a map is not part of the model")
-        t = self.type(v, raw=True) or src["t"][1]  # some library versions only name it value_type
+        t = self.declared(v, src["t"][1])
         self.bindings(v, t)
         return {"s": "foreach", "id": v["id"], "name": v.get("name", "parts"), "t": t, "src": src, "body": self.block(body), "line": s.get("line")}
 
