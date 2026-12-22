@@ -1,0 +1,5 @@
+as kept: PROVEN; axioms ['propext', 'Classical.choice', 'Quot.sound']; second kernel True
+keeps the unused samples of a row: refused at proof; axioms []; second kernel False
+loses the warning: refused at proof; axioms []; second kernel False
+splits in the wrong order: refused at proof; axioms []; second kernel False
+off by one in the limit: refused at proof; axioms []; second kernel False

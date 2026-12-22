@@ -1,0 +1,84 @@
+{
+ "start": {
+  "file": "/home/user/pypdf-src/start/pypdf/generic/_image_xobject.py",
+  "random, 1 bits": "2539ee2cc8bc245f",
+  "random, 2 bits": "e4476000a4c5bd54",
+  "random, 4 bits": "1ad90dbe019b9c35",
+  "random, 8 bits": "47c8419347fc96e2",
+  "ms": {
+   "4x4, 4-bit gray": 0.0018,
+   "16x16, 4-bit gray": 0.0188,
+   "64x64, 4-bit gray": 0.3352,
+   "1000x1000, 2-bit gray": 87.704,
+   "1000x1000, 4-bit gray": 90.9702,
+   "1000x1000, 4-bit color": 295.6974,
+   "1x20000, 2-bit gray": 2.9935,
+   "3x20000, 4-bit gray": 6.2985
+  },
+  "peak MB": {
+   "16x16, 4-bit gray": 0.001,
+   "64x64, 4-bit gray": 0.008,
+   "1000x1000, 2-bit gray": 2.0,
+   "1000x1000, 4-bit gray": 2.0,
+   "1000x1000, 4-bit color": 6.0,
+   "1x20000, 2-bit gray": 0.04,
+   "3x20000, 4-bit gray": 0.12
+  },
+  "whole PDF, ms": {
+   "scan 1654x2339 (A4 at 200 dpi), 4-bit gray": [
+    807.3,
+    "17db517f64accc79"
+   ],
+   "800x600, 4-bit color": [
+    310.8,
+    "7825c10f46fa3532"
+   ]
+  },
+  "bundled PDFs": {
+   "pictures": 135,
+   "calls": 4,
+   "fingerprint": "cb315407305d8b46"
+  }
+ },
+ "new": {
+  "file": "/home/user/pypdf-src/new/pypdf/generic/_image_xobject.py",
+  "random, 1 bits": "2539ee2cc8bc245f",
+  "random, 2 bits": "e4476000a4c5bd54",
+  "random, 4 bits": "1ad90dbe019b9c35",
+  "random, 8 bits": "47c8419347fc96e2",
+  "ms": {
+   "4x4, 4-bit gray": 0.0198,
+   "16x16, 4-bit gray": 0.0215,
+   "64x64, 4-bit gray": 0.0336,
+   "1000x1000, 2-bit gray": 3.4576,
+   "1000x1000, 4-bit gray": 1.748,
+   "1000x1000, 4-bit color": 7.2377,
+   "1x20000, 2-bit gray": 3.3915,
+   "3x20000, 4-bit gray": 4.3848
+  },
+  "peak MB": {
+   "16x16, 4-bit gray": 0.003,
+   "64x64, 4-bit gray": 0.013,
+   "1000x1000, 2-bit gray": 3.5,
+   "1000x1000, 4-bit gray": 3.001,
+   "1000x1000, 4-bit color": 9.001,
+   "1x20000, 2-bit gray": 0.22,
+   "3x20000, 4-bit gray": 0.221
+  },
+  "whole PDF, ms": {
+   "scan 1654x2339 (A4 at 200 dpi), 4-bit gray": [
+    462.7,
+    "17db517f64accc79"
+   ],
+   "800x600, 4-bit color": [
+    152.9,
+    "7825c10f46fa3532"
+   ]
+  },
+  "bundled PDFs": {
+   "pictures": 135,
+   "calls": 4,
+   "fingerprint": "cb315407305d8b46"
+  }
+ }
+}

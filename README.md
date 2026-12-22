@@ -37,6 +37,11 @@ One AI session went through 60 functions of SymPy and another through 45 of PyTo
 The AI did not break SymPy without proofs. The side with proofs has none of the six silent changes in behaviour, though it refused those versions because it could not read them, not because Lean found the difference. And one PyTorch change passed every test and its proof and still did harm, because another tool reads that code. Since then, Night Lemma scans for functions whose code something else reads and refuses to change them. That stops this change, and also 26 PyTorch changes that did no harm. It is a plain scan, not a proof, and it can miss a reader. Most functions in both
 repos can't be read by Night Lemma at all. See [bench/big/RESULTS.md](bench/big/RESULTS.md).
 
+## A change for a real project
+
+Night Lemma also took `bits2byte` from [pypdf](https://github.com/py-pdf/pypdf), which unpacks two- and four-bit pictures. Its version is 25 to 52 times as fast on pictures of a million pixels, and taking such a picture out of a PDF is about
+twice as fast. The whole function is proven the same, its size limit and warning included, for the bit depths that PDF pictures have. Very small pictures get slightly slower and it uses more memory. Nothing was sent to pypdf. See [bench/pypdf/RESULTS.md](bench/pypdf/RESULTS.md).
+
 ## Four languages, one gate
 
 | Language | Read by | What the theorem adds |

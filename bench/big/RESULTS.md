@@ -116,6 +116,9 @@ Six SymPy changes and one PyTorch change that the judge finds no fault with on v
   prover reported it. It is fixed and has a test. The statements of all 73 proofs here and the 65 earlier ones are the same with the fix, so none was affected.
 - **Shared lists.** The theorem is about values and can't see that a function returns the caller's own list instead of a copy. Big repos change lists in place, so the gate now checks this separately. In the runs it refused two versions.
 
+- **Found after the run, while adding pypdf:** in `xs[i] = value`, Python works out the value first, and Night Lemma's model looked at the position first. That matters only when both fail, in different ways: the model then named the wrong error. It is fixed. For 122 of the 138 proven
+  statements of all runs nothing changes. In 16 the order appears; 4 of their proofs still go through as they are, and **12 (10 in SymPy, 2 in PyTorch) would have to be proven again**, which was not done. The hidden judge found no difference in any of the 12.
+
 ## Limits
 
 - One long run for each repo. With no wrong change on valid inputs on either side, the run can't say how often an AI goes wrong, only that this one didn't in 47 and 33 changes.

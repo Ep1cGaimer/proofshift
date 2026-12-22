@@ -125,6 +125,10 @@ across files. This mode is used by `bench/big/`; the overnight crew still works 
 `reverse`, `any`, `all`, `map`, `divmod`, powers and shifts. A `while` loop that never ends counts as an outcome of its own. In SymPy's polynomial code the theorem covers whole-number coefficients, and other rings keep the original.
 Most functions of both repos stay out of reach, because they work on symbolic expressions or tensors.
 
+**Bytes and other additions to the big-repo mode** (tried on pypdf). `bytes` and `bytearray` are lists of Lean's `UInt8`, and storing a number outside 0 to 255 is a `ValueError`. `& | ^ ~` work on whole numbers of any size. A few things are declared by hand for a project, in
+its `setup.py`, and they are part of what you have to trust: outside objects with the fields that count, functions that only write a warning, and values that never occur in a call (`given`). A warning is part of the answer, so a rewrite must write the same ones; when a call ends in an error, warnings before
+it are not compared. An assumption made with `given` stands in the Lean statement and in its comment.
+
 Not supported in any language: classes with methods, closures, exceptions, generators, sets, async code, and values that are
 changed in place while they have two names. A function that uses these is reported as not supported.
 

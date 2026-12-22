@@ -1,0 +1,57 @@
+--- a/pypdf/generic/_image_xobject.py
++++ b/pypdf/generic/_image_xobject.py
+@@ -150,6 +150,14 @@
+     return mode, mode == "CMYK"
+ 
+ 
++def _split_bytes(data: bytes, width: int) -> bytes:
++    """Split every byte into two: its upper bits and its lower `width` bits."""
++    result = bytearray(2 * len(data))
++    result[::2] = data.translate(bytes([value >> width for value in range(256)]))
++    result[1::2] = data.translate(bytes([value & ((1 << width) - 1) for value in range(256)]))
++    return bytes(result)
++
++
+ def bits2byte(
+     data: bytes,
+     size: tuple[int, int],
+@@ -174,25 +182,25 @@
+     # palette index.
+     factor = 255 // mask if scale and mask else 1
+ 
+-    required = size[1] * ((samples_per_row * bits + 7) // 8)
++    bytes_per_row = (samples_per_row * bits + 7) // 8
++    required = size[1] * bytes_per_row
+     if (length := len(data)) < required:
+         logger_warning("Image data is not rectangular. Adding padding.", source=__name__)
+         data += b"\x00" * (required - length)
+ 
+-    data_index = 0
+-    bit = 8 - bits
++    # Halve the bytes until each of them holds a single sample.
++    samples = data[:required]
++    for width in (4, 2, 1):
++        if width >= bits:
++            samples = _split_bytes(samples, width)
++    if factor != 1:
++        samples = samples.translate(bytes([(value & mask) * factor for value in range(256)]))
++
++    # Rows start at a byte boundary, so drop the unused samples at the end of each row.
++    unpacked_per_row = bytes_per_row * (8 // bits)
+     for y in range(size[1]):
+-        if bit != 8 - bits:
+-            data_index += 1
+-            bit = 8 - bits
+-        for x in range(samples_per_row):
+-            byte_buffer[x + y * samples_per_row] = (
+-                ((data[data_index] >> bit) & mask) * factor
+-            )
+-            bit -= bits
+-            if bit < 0:
+-                data_index += 1
+-                bit = 8 - bits
++        start = y * unpacked_per_row
++        byte_buffer[y * samples_per_row : (y + 1) * samples_per_row] = samples[start : start + samples_per_row]
+     return bytes(byte_buffer)
+ 
+ 

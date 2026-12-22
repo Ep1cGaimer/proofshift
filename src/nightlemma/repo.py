@@ -672,7 +672,7 @@ class Inputs:
         """The larger half of them, at most 25."""
         if target in self.repo.timed:
             return self.repo.timed[target]()
-        found = sorted(self.repo.samples(target), key=lambda c: len(json.dumps(c)))
+        found = sorted(self.repo.samples(target), key=lambda c: len(json.dumps(c, default=repr)))
         return found[len(found) // 2 :][-25:]
 
 
