@@ -1,4 +1,5 @@
 import NightLemma.Machine
+import NightLemma.Bytes
 /-!
 # A runnable meaning for the core language
 
@@ -21,6 +22,7 @@ instance : Ser Int := ⟨fun i => s!"i:{i}"⟩
 instance : Ser Int32 := ⟨fun i => s!"i:{i.toInt}"⟩
 instance : Ser Int64 := ⟨fun i => s!"i:{i.toInt}"⟩
 instance : Ser UInt32 := ⟨fun i => s!"i:{i.toNat}"⟩
+instance : Ser UInt8 := ⟨fun i => s!"i:{i.toNat}"⟩
 instance : Ser UInt64 := ⟨fun i => s!"i:{i.toNat}"⟩
 instance : Ser Bool := ⟨fun b => if b then "b:1" else "b:0"⟩
 instance : Ser String := ⟨fun s => "s:" ++ toString s.utf8ByteSize ++ ":" ++ s⟩

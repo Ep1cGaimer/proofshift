@@ -19,6 +19,7 @@ MON = sys.monitoring
 TOOL = MON.PROFILER_ID
 KEEP = 80
 BIG = 4000
+PLAIN = {"NumberObject"}  # classes of whole numbers that count as int, because they leave the arithmetic as it is
 
 seen: dict[tuple[str, str, int], dict[str, Any]] = {}
 wanted: dict[Any, dict[str, Any] | None] = {}
@@ -31,6 +32,10 @@ def shape(value: Any, room: int = 400) -> str:
         return kind.__name__
     if value is None:
         return "None"
+    if kind in (bytes, bytearray):
+        return kind.__name__
+    if issubclass(kind, int) and kind.__name__ in PLAIN:
+        return "int"
     if kind in (list, tuple):
         parts = [shape(v, 60) for v in value[:room]]
         if "?" in "".join(parts):
@@ -51,6 +56,10 @@ def shape(value: Any, room: int = 400) -> str:
 
 def freeze(value: Any) -> Any:
     kind = type(value)
+    if kind in (bytes, bytearray):
+        return {"b": bytes(value).hex()}
+    if issubclass(kind, int) and kind.__name__ in PLAIN:
+        return int(value)
     if kind is float:
         return {"f": value.hex()}
     if kind is list:
@@ -69,7 +78,7 @@ def size(value: Any) -> int:
         return 1 + sum(size(v) for v in value[:2000])
     if isinstance(value, dict):
         return 1 + sum(size(k) + size(v) for k, v in value.items())
-    return 1 + (len(value) // 8 if isinstance(value, str) else 0)
+    return 1 + (len(value) // 8 if isinstance(value, (str, bytes, bytearray)) else 0)
 
 
 def on_start(code: Any, offset: int) -> Any:

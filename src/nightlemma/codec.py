@@ -24,6 +24,9 @@ def hex_float(text: str) -> float:
     return struct.unpack(">d", bytes.fromhex(text))[0]
 
 
+OCTETS = (["seq", "u8"], ["list", "u8"])  # bytes and bytearray travel as hex digits
+
+
 def encode(value: Any, t: Type, structs: Structs, strict: bool = False) -> Any:
     """`strict` is for real Python results, where a tuple is not a list."""
     if t == "ZZ":
@@ -35,6 +38,10 @@ def encode(value: Any, t: Type, structs: Structs, strict: bool = False) -> Any:
     if isinstance(t, str):
         wanted = {"bool": bool, "str": str}.get(t, int)
         return value if type(value) is wanted else {"odd": repr(value)}
+    if t in OCTETS:
+        if strict and type(value) is not (bytes if t[0] == "seq" else bytearray):
+            return {"odd": repr(value)[:200]}
+        return bytes(value).hex()
     if t[0] == "opt":
         return None if value is None else [encode(value, t[1], structs, strict)]
     if t[0] in ("list", "seq"):
@@ -66,6 +73,11 @@ def decode(value: Any, t: Type, structs: Structs, build: Any = None) -> Any:
         return float("nan") if value == "nan" else hex_float(value)
     if isinstance(t, str):
         return value
+    if t in OCTETS:
+        data = bytes.fromhex(value)
+        if build:
+            return data if t[0] == "seq" else bytearray(data)
+        return tuple(data) if t[0] == "seq" else list(data)
     if t[0] == "opt":
         return None if value in (None, 0) else decode(value[0], t[1], structs, build)
     if t[0] in ("list", "seq"):

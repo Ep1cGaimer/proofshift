@@ -337,6 +337,36 @@ def _range(a: int, b: int, step: int) -> list[int]:
     return list(range(a, b, step))
 
 
+def _byte(value: int) -> int:
+    if not 0 <= value < 256:
+        raise Stop("value")
+    return value
+
+
+def _translate(data: list[int], table: list[int]) -> list[int]:
+    if len(table) != 256:
+        raise Stop("value")
+    return [table[b] for b in data]
+
+
+def _slice_set(xs: list[Any], a: int | None, b: int | None, ys: list[Any]) -> list[Any]:
+    made = list(xs)
+    made[a:b] = ys
+    return made
+
+
+def _set_step(xs: list[Any], a: int | None, b: int | None, step: int, ys: list[Any], octets: bool = False) -> list[Any]:
+    """`xs[a:b:step] = ys` with a step above 1. Nothing assigned to a bytearray deletes the items, and to a list it is an error."""
+    made = list(xs)
+    if octets and not ys:
+        del made[a:b:step]
+        return made
+    if len(made[a:b:step]) != len(ys):
+        raise Stop("value")
+    made[a:b:step] = ys
+    return made
+
+
 def _div(a: float, b: float) -> float:
     """IEEE division, as JavaScript does it."""
     try:
@@ -368,6 +398,8 @@ PURE: dict[str, Any] = {
     "repeat": lambda x, n: [x] * n, "repeats": lambda xs, n: xs * n, "geq": lambda a, b: a == b, "listhas": lambda xs, x: x in xs, "sortedints": sorted,
     "ipowv": lambda a, b: _whole("pow", a, b), "ishlv": lambda a, b: _whole("shl", a, b), "ishrv": lambda a, b: _whole("shr", a, b), "popfirst": _pop_first, "insert": _insert,
     "toseq": tuple, "unseq": list, "poplast": _pop, "strlen": len, "ipow": lambda a, b: a**b, "ishr": lambda a, b: a >> b, "imodlit": lambda a, b: a % b,
+    "iand": lambda a, b: a & b, "ior": lambda a, b: a | b, "ixor": lambda a, b: a ^ b, "tobyte": _byte, "translate": _translate,
+    "slicestep": lambda xs, a, b, step: xs[a:b:step], "sliceset": _slice_set, "setstep": _set_step, "setstepbytes": lambda *args: _set_step(*args, octets=True),
 }  # fmt: skip
 
 

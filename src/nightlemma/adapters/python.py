@@ -14,8 +14,10 @@ from typing import Any
 from ..ir import OPS, Expr, Stmt, Type, Unsupported, comparable, lit, none, op, show_type, var, walk
 
 COMPARE = {ast.Eq: "eq", ast.NotEq: "ne", ast.Lt: "lt", ast.LtE: "le", ast.Gt: "gt", ast.GtE: "ge"}
+BITS = {ast.BitAnd: "iand", ast.BitOr: "ior", ast.BitXor: "ixor"}
 ARITH = {ast.Add: "add", ast.Sub: "sub", ast.Mult: "mul"}
-FRESH_CALLS = {"list", "sorted", "dict"}
+FRESH_CALLS = {"list", "sorted", "dict", "bytes", "bytearray"}
+BYTES, BYTEARRAY = ["seq", "u8"], ["list", "u8"]
 MAX_EXACT = 2**53
 CHANGES = ("append", "extend", "setdefault", "pop", "insert", "reverse", "sort", "remove", "clear", "update", "popitem")
 UNKNOWN = "unknown"
@@ -115,6 +117,8 @@ class Program:
                 return node.id
             if node.id in self.structs:
                 return ["rec", node.id]
+            if node.id in ("bytes", "bytearray"):
+                return BYTES if node.id == "bytes" else BYTEARRAY
         if isinstance(node, ast.BinOp) and isinstance(node.op, ast.BitOr):
             sides = [node.left, node.right]
             rest = [s for s in sides if not (isinstance(s, ast.Constant) and s.value is None)]
@@ -158,6 +162,10 @@ class Program:
         """A simpler expression that means the same for one type, such as `n` for `as_int(n)` on an int."""
         return None
 
+    def warns(self, owner: str, name: str) -> str | None:
+        """Whether this function only writes a warning. Gives the name of the module that asks, for `__name__`."""
+        return None
+
     def exception(self, owner: str, name: str) -> str | None:
         """The kind of failure that raising this class gives."""
         return RAISES.get(name)
@@ -168,6 +176,7 @@ class Program:
         done = self.ready = {}
         order: list[str] = []
         active: list[str] = []
+        self.warner = target if getattr(self, "keeps_warnings", False) else None
 
         def visit(name: str) -> dict[str, Any]:
             if name in done:
@@ -256,6 +265,11 @@ class Function:
         body = [s for s in node.body if not (isinstance(s, ast.Expr) and isinstance(s.value, ast.Constant)) and not isinstance(s, ast.ImportFrom)]
         self.params = params
         self.learned: dict[str, Type] = {}
+        self.warned = self.key == self.program.warner  # its warnings are part of what it gives back
+        if self.warned:
+            if self.ret == UNKNOWN:
+                raise Unsupported(f"{node.name}: a function that writes warnings needs a return type")
+            self.ret = ["tuple", self.ret, ["list", "str"]]
         while True:
             try:
                 return self.attempt(params, body)
@@ -266,6 +280,8 @@ class Function:
 
     def attempt(self, params: list[list[Any]], body: list[ast.stmt]) -> dict[str, Any]:
         node, stated = self.node, self.ret
+        if self.warned:
+            self.warnings = var("warned'", ["list", "str"])
         # A function that gives nothing back is a check: all it can do is fail.
         self.silent = not any(isinstance(n, ast.Return) and n.value is not None for n in ast.walk(node))
         if self.silent:
@@ -280,7 +296,11 @@ class Function:
                 raise
         self.aliasing = Aliasing(self.program, node, self.key)
         env = Env(dict(params))
+        if self.warned:
+            env = env.bind(self.warnings["n"], self.warnings["t"])
         statements, falls = self.block(body, env, in_loop=False)
+        if self.warned:
+            statements.insert(0, {"s": "let", "n": self.warnings["n"], "e": {"k": "list", "es": [], "t": self.warnings["t"]}})
         if falls is not None and not self.silent:
             raise Unsupported(f"{node.name}: every path must end in return")
         if falls is not None:
@@ -302,6 +322,11 @@ class Function:
     def block(self, body: list[ast.stmt], env: Env, in_loop: bool) -> tuple[list[Stmt], Env | None]:
         out: list[Stmt] = []
         for index, node in enumerate(body):
+            named = first_named(node.test) if isinstance(node, ast.If) else None
+            if named is not None:  # `if (n := len(xs)) < 3:` is `n = len(xs)` and then the test
+                made, env = self.assign(named.target, self.noted(ast.copy_location(ast.Assign([named.target], named.value), node), named.value, env, env.types.get(named.target.id)), env)
+                out += made
+                node = replaced(node, named)
             if isinstance(node, ast.If):
                 made, env2 = self.if_statement(node, env, in_loop)
                 out += made
@@ -359,6 +384,8 @@ class Function:
                     if "give an empty list a type" not in str(error):
                         raise
                 return [{"s": "ret", "e": lit(0)}], None  # this pass only collects types
+            if self.warned:
+                return [{"s": "ret", "e": {"k": "tup", "es": [self.expr(node.value, env, self.ret[1]), self.warnings], "t": self.ret}}], None
             return [{"s": "ret", "e": self.expr(node.value, env, None if self.ret == UNKNOWN else self.ret)}], None
         if isinstance(node, ast.Continue):
             return [{"s": "cont"}], None
@@ -398,6 +425,8 @@ class Function:
                 kind = env.types.get(node.target.id)
                 if isinstance(kind, list) and kind[0] == "list" and isinstance(node.op, ast.Add):
                     self.aliasing.lists.add(node.target.id)
+                    if kind == BYTEARRAY and self.peek(node.value, env) not in (BYTES, BYTEARRAY):
+                        raise fail(node, "add bytes or a bytearray here")
                     call = ast.copy_location(ast.Call(ast.Attribute(node.target, "extend", ast.Load()), [node.value], []), node)
                     return self.effect(call, env)
                 if isinstance(kind, list) and kind[0] != "seq":
@@ -414,11 +443,30 @@ class Function:
         if isinstance(node, ast.Expr) and isinstance(node.value, ast.Call):
             if is_pop(node.value):
                 return self.pop(None, node.value, env)
+            home = self.program.warns(self.key, node.value.func.id) if isinstance(node.value.func, ast.Name) else None
+            if home is not None:
+                return self.warning(node.value, home), env
             called = self.program.find(self.key, node.value.func.id) if isinstance(node.value.func, ast.Name) else None
             if called is not None:
                 return [{"s": "let", "n": self.fresh("did"), "e": self.user_call(called, node.value, env)}], env
             return self.effect(node.value, env)
         raise fail(node, f"{type(node).__name__} statements are not supported")
+
+    def warning(self, call: ast.Call, home: str) -> list[Stmt]:
+        """A fixed text that is written to the log. What was written becomes part of the answer, so a rewrite must write the same."""
+        if not self.warned:
+            raise fail(call, "only the function itself may write a warning")
+
+        def text(node: ast.expr) -> str:
+            if isinstance(node, ast.Name) and node.id == "__name__":
+                return home
+            if isinstance(node, ast.Constant) and isinstance(node.value, str):
+                return node.value
+            raise fail(node, "a warning must be a fixed text")
+
+        parts = [text(a) for a in call.args] + [f"{k.arg}={text(k.value)}" for k in call.keywords]
+        line = {"k": "list", "es": [lit(" | ".join(parts))], "t": self.warnings["t"]}
+        return [{"s": "let", "n": self.warnings["n"], "e": op("append", self.warnings, line)}]
 
     def raised(self, node: ast.Raise, env: Env) -> tuple[str, list[Stmt]]:
         """The kind of a `raise`. The text is not modelled, so building it must be harmless, or be worked out first in case it fails."""
@@ -466,7 +514,7 @@ class Function:
         out.append({"s": "let", "n": owner.id, "e": {"k": "proj", "e": var(name, both), "i": 0, "t": kind}})
         env = env.bind(name, both).bind(owner.id, kind)
         if target is not None:
-            made, env = self.assign(target, {"k": "proj", "e": var(name, both), "i": 1, "t": kind[1]}, env)
+            made, env = self.assign(target, as_number({"k": "proj", "e": var(name, both), "i": 1, "t": kind[1]}), env)
             out += made
         return out, env
 
@@ -506,8 +554,8 @@ class Function:
                 # a, b = xs: a ValueError when the number of items is another one.
                 name = self.fresh("items")
                 xs = plain_list(value)
-                items = [{"k": "op", "op": "pyget", "as": [var(name, xs["t"]), lit(i)], "t": t[1]} for i in range(len(target.elts))]
-                both: Type = ["tuple", *([t[1]] * len(items))]
+                items = [as_number({"k": "op", "op": "pyget", "as": [var(name, xs["t"]), lit(i)], "t": t[1]}) for i in range(len(target.elts))]
+                both: Type = ["tuple", *(i["t"] for i in items)]
                 size = op("ieq", op("len", var(name, xs["t"])), lit(len(items)))
                 picked = {"k": "if", "c": size, "a": {"k": "tup", "es": items, "t": both}, "b": {"k": "fail", "kind": "value", "t": both}, "t": both}
                 if len(items) > 1:
@@ -605,7 +653,7 @@ class Function:
                 added = (
                     {"k": "list", "es": [self.keep(arg, env, old["t"][1])], "t": old["t"]}
                     if f.attr == "append"
-                    else self.iterable(arg, env, old["t"])
+                    else self.octets(arg, env) if old["t"] == BYTEARRAY else self.iterable(arg, env, old["t"])
                 )
                 return op("append", old, added)
 
@@ -643,18 +691,88 @@ class Function:
         raise fail(call, "a call on its own line must change a list or dictionary in a way this adapter knows")
 
     def store(self, target: ast.expr, value: ast.expr, env: Env) -> tuple[list[Stmt], Env]:
-        """d[k] = v, xs[i] = v and item["field"] = v."""
+        """d[k] = v, xs[i] = v, xs[a:b] = v and item["field"] = v."""
+        first: list[Stmt] = []
         if isinstance(target, ast.Subscript):
             holder_type = self.peek(target.value, env)
+            if isinstance(target.slice, ast.Slice):
+                return self.store_slice(target, target.slice, holder_type, value, env)
+            # Python works out the value first. That only shows when it can fail in one way and the place can fail in another.
+            counter = self.counter
+            goal = "u8" if holder_type == BYTEARRAY else holder_type[2] if holder_type[0] == "dict" else self.peek(target, env)
+            ways = failures(self.expr(value, env, goal))
+            if ways:
+                ways |= failures(self.expr(target.value, env)) | ({"index"} if holder_type[0] == "list" else set())
+                ways |= failures(self.expr(target.slice, env)) if holder_type[0] in ("list", "dict") else set()
+            self.counter = counter
+            if len(ways) > 1:
+                name = self.fresh("value").replace("'", "_")
+                first = [{"s": "let", "n": name, "e": self.keep(value, env, goal)}]
+                env = env.bind(name, goal)
+                value = ast.copy_location(ast.Name(name, ast.Load()), value)
             if holder_type[0] == "dict":
                 root, change = self.path(target.value, env)
 
                 def put(old: Expr) -> Expr:
                     return op("dictset", old, self.expr(target.slice, env, old["t"][1]), self.keep(value, env, old["t"][2]))
 
-                return [{"s": "let", "n": root, "e": change(put)}], env.bind(root, env.types[root])
+                return [*first, {"s": "let", "n": root, "e": change(put)}], env.bind(root, env.types[root])
         root, change = self.path(target, env)
-        return [{"s": "let", "n": root, "e": change(lambda old: self.keep(value, env, old["t"]))}], env.bind(root, env.types[root])
+        return [*first, {"s": "let", "n": root, "e": change(lambda old: self.keep(value, env, old["t"]))}], env.bind(root, env.types[root])
+
+    def store_slice(self, target: ast.Subscript, part: ast.Slice, kind: Type, value: ast.expr, env: Env) -> tuple[list[Stmt], Env]:
+        """xs[a:b] = ys and xs[a:b:2] = ys"""
+        if kind[0] != "list" or self.aliasing.mutable(kind[1]):
+            raise fail(target, "a slice can be replaced in a bytearray or a list of plain values")
+        items = self.octets(value, env) if kind == BYTEARRAY else self.iterable(value, env, kind)
+        if items["t"] != kind:
+            raise fail(value, f"expected {show_type(kind)}, got {show_type(items['t'])}")
+        bounds, step = self.bounds(part, env)
+        first: list[Stmt] = []
+        if failures(items):
+            name = self.fresh("items")
+            first, items = [{"s": "let", "n": name, "e": items}], var(name, kind)
+        root, change = self.path(target.value, env)
+
+        def put(old: Expr) -> Expr:
+            if step == 1:
+                return op("sliceset", old, *bounds, items)
+            return op("setstepbytes" if kind == BYTEARRAY else "setstep", old, *bounds, lit(step), items)
+
+        return [*first, {"s": "let", "n": root, "e": change(put)}], env.bind(root, env.types[root])
+
+    def bounds(self, part: ast.Slice, env: Env) -> tuple[list[Expr], int]:
+        """The two ends of a slice and its step, which must be a plain number above 0."""
+        step = 1
+        if part.step is not None:
+            if not (isinstance(part.step, ast.Constant) and type(part.step.value) is int and part.step.value > 0):
+                raise fail(part.step, "the step of a slice must be a plain number above 0, or [::-1] for the whole list")
+            step = part.step.value
+        ends = [none("int") if b is None else {"k": "some", "e": self.expr(b, env, "int"), "t": ["opt", "int"]} for b in (part.lower, part.upper)]
+        return ends, step
+
+    def octets(self, node: ast.expr, env: Env) -> Expr:
+        """Bytes, a bytearray, or whole numbers that must each fit in a byte, as a list of bytes."""
+        if self.kind(node, env) in (BYTES, BYTEARRAY):
+            return plain_list(self.expr(node, env))
+        items = self.iterable(node, env, ["list", "int"] if isinstance(node, ast.List) else None)
+        if items["t"] != ["list", "int"]:
+            raise fail(node, "bytes are made from whole numbers")
+        ways = failures(items["body"] if items["k"] == "map" else items) - {"value"}
+        if isinstance(node, ast.GeneratorExp) and items["k"] != "map" and ways:
+            raise fail(node, "make a list of these numbers first")
+        # A generator is read number by number. A list is finished before the first number is stored, which shows when a later one fails.
+        if items["k"] == "map" and (isinstance(node, ast.GeneratorExp) or not ways):
+            return {**items, "body": self.coerce(items["body"], "u8", node), "t": BYTEARRAY}
+        name = self.fresh("n")
+        return {"k": "map", "x": name, "src": items, "body": self.coerce(var(name, "int"), "u8", node), "t": BYTEARRAY}
+
+    def kind(self, node: ast.expr, env: Env) -> Type | None:
+        """The type of an expression, or None for something that is only a value inside a loop, such as range(3)."""
+        try:
+            return None if isinstance(node, ast.GeneratorExp) else self.peek(node, env)
+        except Unsupported:
+            return None
 
     def peek(self, node: ast.expr, env: Env) -> Type:
         return self.expr(node, env)["t"]
@@ -807,6 +925,10 @@ class Function:
         have = value["t"]
         if have == want:
             return value
+        if want == "u8" and have == "int":
+            if value["k"] == "lit" and 0 <= value["v"] < 256:
+                return {**value, "t": "u8"}
+            return op("tobyte", value)
         if want == "float" and have == "int":
             if value["k"] == "lit":
                 if abs(value["v"]) > MAX_EXACT:
@@ -861,6 +983,8 @@ class Function:
             return none("?")
         if isinstance(node.value, bool | int | float | str):
             return lit(node.value)
+        if isinstance(node.value, bytes):
+            return op("toseq", {"k": "list", "es": [{**lit(b), "t": "u8"} for b in node.value], "t": BYTEARRAY})
         raise fail(node, "this constant is not supported")
 
     def on_name(self, node: ast.Name, env: Env, want: Type | None) -> Expr:
@@ -881,6 +1005,8 @@ class Function:
             if value["k"] == "lit":
                 return lit(-value["v"]) if value["t"] == "int" else lit(-_float(value))
             return op("ineg" if value["t"] == "int" else "fneg", value)
+        if isinstance(node.op, ast.Invert) and value["t"] == "int":
+            return op("isub", op("ineg", value), lit(1))
         raise fail(node, "only `-` and `not` are supported here")
 
     def on_binop(self, node: ast.BinOp, env: Env, want: Type | None) -> Expr:
@@ -893,7 +1019,11 @@ class Function:
         a = self.expr(node.left, env, near) if empty_list(node.left) or near else self.expr(node.left, env)
         if a["t"] == ["list", UNKNOWN] and isinstance(node.left, ast.Name):
             raise Learned(node.left.id, self.expr(node.right, env)["t"])
-        b = self.expr(node.right, env, a["t"] if a["t"][0] in lists and isinstance(node.op, ast.Add) else None)
+        octets = a["t"] in (BYTES, BYTEARRAY)
+        b = self.expr(node.right, env, a["t"] if a["t"][0] in lists and isinstance(node.op, ast.Add) and not octets else None)
+        if octets and isinstance(node.op, ast.Add) and b["t"] in (BYTES, BYTEARRAY):
+            both = op("append", plain_list(a), plain_list(b))
+            return op("toseq", both) if a["t"] == BYTES else both
         if isinstance(node.op, ast.Mult) and a["t"][0] in lists and b["t"] == "int":
             made = op("repeats", plain_list(a), b)
             return op("toseq", made) if a["t"][0] == "seq" else made
@@ -915,6 +1045,8 @@ class Function:
                 return op("imodlit", a, lit(b["v"] + 1))
         if kind == "int" and type(node.op) in (ast.Pow, ast.LShift, ast.RShift):
             return op({ast.Pow: "ipowv", ast.LShift: "ishlv", ast.RShift: "ishrv"}[type(node.op)], a, b)
+        if kind == "int" and type(node.op) in BITS:
+            return op(BITS[type(node.op)], a, b)
         if type(node.op) in ARITH:
             return op(("i" if kind == "int" else "f") + ARITH[type(node.op)], a, b)
         if isinstance(node.op, ast.Div):
@@ -1096,13 +1228,9 @@ class Function:
                 if node.slice.step is not None:
                     if node.slice.lower is None and node.slice.upper is None and ast.unparse(node.slice.step) == "-1":
                         return op("reverse", owner)
-                    raise fail(node, "slices with a step other than [::-1] are not supported")
-                bounds = [
-                    none("int") if b is None else {"k": "some", "e": self.expr(b, env, "int"), "t": ["opt", "int"]}
-                    for b in (node.slice.lower, node.slice.upper)
-                ]
-                return op("slice", owner, *bounds)
-            return op("pyget", owner, self.expr(node.slice, env, "int"))
+                bounds, step = self.bounds(node.slice, env)
+                return op("slice", owner, *bounds) if step == 1 else op("slicestep", owner, *bounds, lit(step))
+            return as_number(op("pyget", owner, self.expr(node.slice, env, "int")))
         if t[0] == "dict":
             return op("dictget", owner, self.expr(node.slice, env, t[1]))
         raise fail(node, f"can't index {show_type(t)}")
@@ -1175,7 +1303,7 @@ class Function:
             each = ast.Call(node.args[0], [ast.Name(name, ast.Load())], [])
             made = ast.ListComp(each, [ast.comprehension(ast.Name(name, ast.Store()), node.args[1], [], 0)])
             return self.expr(ast.fix_missing_locations(ast.copy_location(made, node)), env, want)
-        value = plain_list(self.expr(node, env, want))
+        value = plain_list(self.expr(node, env, None if self.kind(node, env) in (BYTES, BYTEARRAY) else want) if want == ["list", "int"] else self.expr(node, env, want))
         if value["t"][0] == "dict":
             return op("dictkeys", value)
         if value["t"][0] == "tuple" and len(set(map(str, value["t"][1:]))) == 1:
@@ -1183,6 +1311,9 @@ class Function:
             return {"k": "list", "es": parts, "t": ["list", value["t"][1]]}
         if value["t"][0] != "list":
             raise fail(node, f"can't loop over {show_type(value['t'])}")
+        if value["t"] == BYTEARRAY:  # Python gives whole numbers when it goes through bytes
+            name = self.fresh("b")
+            return {"k": "map", "x": name, "src": value, "body": as_number(var(name, "u8")), "t": ["list", "int"]}
         return value
 
     def comprehension(self, element: ast.expr, generators: list[ast.comprehension], env: Env, want: Type | None) -> Expr:
@@ -1251,6 +1382,14 @@ class Function:
             if method is not None:
                 return method(node, env, want)
         if isinstance(f, ast.Attribute):
+            if f.attr == "join" and len(node.args) == 1 and not node.keywords and self.peek(f.value, env) in (BYTES, BYTEARRAY):
+                return self.join_bytes(f.value, node, env)
+            if f.attr == "translate" and len(node.args) == 1 and not node.keywords and self.peek(f.value, env) in (BYTES, BYTEARRAY):
+                data, table = self.expr(f.value, env), self.expr(node.args[0], env)
+                if table["t"] not in (BYTES, BYTEARRAY):
+                    raise fail(node, "the table must be bytes")
+                made = op("translate", plain_list(data), plain_list(table))
+                return op("toseq", made) if data["t"] == BYTES else made
             if f.attr == "join" and len(node.args) == 1 and not node.keywords:
                 return op("join", self.expr(f.value, env, "str"), self.iterable(node.args[0], env))
             owner = self.expr(f.value, env)
@@ -1339,6 +1478,29 @@ class Function:
                     raise fail(node, f"missing field {field}")
                 values[field] = self.expr(default, env, type_)
         return {"k": "rec", "r": name, "fs": values, "t": ["rec", name]}
+
+    def join_bytes(self, between: ast.expr, node: ast.Call, env: Env) -> Expr:
+        """b"".join(parts)"""
+        if not isinstance(between, ast.Constant) or between.value:
+            raise fail(node, 'bytes can be joined with b"" only')
+        parts = self.iterable(node.args[0], env)
+        if parts["t"] not in (["list", BYTES], ["list", BYTEARRAY]):
+            raise fail(node, "join works on bytes here")
+        if parts["k"] == "map":  # the same as making the list first
+            return op("toseq", {**parts, "k": "flat", "body": plain_list(parts["body"]), "t": BYTEARRAY})
+        name = self.fresh("part")
+        return op("toseq", {"k": "flat", "x": name, "src": parts, "body": plain_list(var(name, parts["t"][1])), "t": BYTEARRAY})
+
+    def call_bytearray(self, node: ast.Call, env: Env, want: Type | None) -> Expr:
+        if not node.args and not node.keywords:
+            return {"k": "list", "es": [], "t": BYTEARRAY}
+        arg = self.one(node)
+        if self.kind(arg, env) == "int":
+            return op("filled", self.expr(arg, env), {**lit(0), "t": "u8"})
+        return self.octets(arg, env)
+
+    def call_bytes(self, node: ast.Call, env: Env, want: Type | None) -> Expr:
+        return op("toseq", self.call_bytearray(node, env, None))
 
     def one(self, node: ast.Call) -> ast.expr:
         if len(node.args) != 1 or node.keywords:
@@ -1473,6 +1635,64 @@ class Function:
 
     def call_min(self, node: ast.Call, env: Env, want: Type | None) -> Expr:
         return self.extreme(node, env, "min")
+
+
+def as_number(value: Expr) -> Expr:
+    """An item read from bytes is a whole number in Python."""
+    return {"k": "conv", "e": value, "t": "int"} if value["t"] == "u8" else value
+
+
+def failures(value: Expr) -> set[str]:
+    """The ways in which working this out can fail. Outside functions and calls count as two, because nobody knows."""
+    found: set[str] = set()
+    for n in walk(value):
+        kind = n.get("k")
+        if kind in ("call", "ext", "toint", "fnr"):
+            found |= {"some", "others"}
+        elif kind == "fail":
+            found.add(n["kind"])
+        elif kind in ("modify", "idx", "idxmodify") or (kind == "op" and n["op"] in ("pyget", "poplast", "popfirst")):
+            found.add("index")
+        elif kind == "dictmodify" or (kind == "op" and n["op"] == "dictget"):
+            found.add("key")
+        elif kind == "op" and n["op"] in ("ifloordiv", "imod", "itruediv", "pydiv"):
+            if n["as"][1]["k"] != "lit" or not n["as"][1]["v"]:
+                found.add("zeroDiv")
+        elif kind == "op" and OPS[n["op"]][2]:
+            found.add("value")
+    return found
+
+
+def first_named(test: ast.expr) -> ast.NamedExpr | None:
+    """The `(n := ...)` that a test works out before anything else."""
+    while not isinstance(test, ast.NamedExpr):
+        if isinstance(test, ast.Compare):
+            test = test.left
+        elif isinstance(test, ast.UnaryOp):
+            test = test.operand
+        elif isinstance(test, ast.BoolOp):
+            test = test.values[0]
+        else:
+            return None
+    return test
+
+
+def replaced(node: ast.If, named: ast.NamedExpr) -> ast.If:
+    """The same `if` with the name in place of `(name := ...)`. The two bodies stay the very same nodes."""
+
+    def swap(test: ast.expr) -> ast.expr:
+        if test is named:
+            return ast.copy_location(ast.Name(named.target.id, ast.Load()), named)
+        made = copy.copy(test)
+        if isinstance(made, ast.Compare):
+            made.left = swap(made.left)
+        elif isinstance(made, ast.UnaryOp):
+            made.operand = swap(made.operand)
+        elif isinstance(made, ast.BoolOp):
+            made.values = [swap(made.values[0]), *made.values[1:]]
+        return made
+
+    return ast.copy_location(ast.If(swap(node.test), node.body, node.orelse), node)
 
 
 def key_type(t: Type) -> bool:

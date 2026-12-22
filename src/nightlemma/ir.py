@@ -2,7 +2,7 @@
 
 Types are strings ("int", "float", "bool", "str", the fixed-size "i32", "i64", "u32", "u64", and "ZZ", which stands for one fixed object:
 SymPy's ring of integers) or lists: ["opt", T], ["list", T], ["tuple", T, ...], ["dict", K, V], ["rec", name]. ["seq", T] is a Python tuple
-of any length.
+of any length. "u8" is one byte: Python's `bytes` is ["seq", "u8"] and `bytearray` is ["list", "u8"].
 
 Expressions and statements are plain dicts, so an adapter in any language can produce them as JSON.
 Every expression carries its type under "t".
@@ -134,9 +134,19 @@ OPS: dict[str, tuple[list[Type], Type, bool]] = {
     "popfirst": ([["list", "T"]], ["tuple", ["list", "T"], "T"], True),
     "insert": ([["list", "T"], "int", "T"], ["list", "T"], False),
     "imodlit": (["int", "int"], "int", False),
+    # Bits of Python's whole numbers, which have no fixed size, and raw bytes.
+    "iand": (["int", "int"], "int", False),
+    "ior": (["int", "int"], "int", False),
+    "ixor": (["int", "int"], "int", False),
+    "tobyte": (["int"], "u8", True),
+    "translate": ([["list", "u8"], ["list", "u8"]], ["list", "u8"], True),
+    "slicestep": ([["list", "T"], ["opt", "int"], ["opt", "int"], "int"], ["list", "T"], False),
+    "sliceset": ([["list", "T"], ["opt", "int"], ["opt", "int"], ["list", "T"]], ["list", "T"], False),
+    "setstep": ([["list", "T"], ["opt", "int"], ["opt", "int"], "int", ["list", "T"]], ["list", "T"], True),
+    "setstepbytes": ([["list", "u8"], ["opt", "int"], ["opt", "int"], "int", ["list", "u8"]], ["list", "u8"], True),
 }
 # Fixed-size integer types: (bits, signed).
-MACHINE = {"i32": (32, True), "i64": (64, True), "u32": (32, False), "u64": (64, False)}
+MACHINE = {"i32": (32, True), "i64": (64, True), "u32": (32, False), "u64": (64, False), "u8": (8, False)}
 # These take a function as last argument: {"k": "modify", ...} is handled on its own.
 
 

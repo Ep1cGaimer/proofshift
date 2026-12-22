@@ -82,6 +82,9 @@ SIMPLE_OPS = {
     "ipowv": "NL.pyPow {0} {1}", "ishlv": "NL.pyShl {0} {1}", "ishrv": "NL.pyShr {0} {1}", "popfirst": "NL.pyPopFirst {0}", "insert": "(NL.pyInsert {0} {1} {2})",
     "toseq": "{0}", "unseq": "{0}", "poplast": "NL.pyPop {0}", "strlen": "((String.length {0} : Nat) : Int)",
     "ipow": "({0} ^ (Int.toNat {1}))", "ishr": "(Int.fdiv {0} (2 ^ (Int.toNat {1})))", "imodlit": "(Int.fmod {0} {1})",
+    "iand": "(NL.pyAnd {0} {1})", "ior": "(NL.pyOr {0} {1})", "ixor": "(NL.pyXor {0} {1})", "tobyte": "NL.toByte {0}", "translate": "NL.pyTranslate {0} {1}",
+    "slicestep": "(NL.pySliceStep {0} {1} {2} {3})", "sliceset": "(NL.pySliceSet {0} {1} {2} {3})",
+    "setstep": "NL.pySetStep {0} {1} {2} {3} {4}", "setstepbytes": "NL.pySetStepBytes {0} {1} {2} {3} {4}",
 }  # fmt: skip
 PROPS = {"geq": "{0} = {1}", "listhas": "{1} ∈ {0}", "meq": "{0} = {1}", "mlt": "{0} < {1}", "mle": "{0} ≤ {1}", "ieq": "{0} = {1}", "ilt": "{0} < {1}", "ile": "{0} ≤ {1}", "seq": "{0} = {1}"}
 
@@ -98,7 +101,7 @@ def ident(name: str) -> str:
 
 def lean_type(t: Type) -> str:
     if isinstance(t, str):
-        return {"ZZ": "Unit", "int": "Int", "float": "F", "bool": "Bool", "str": "String", "i32": "Int32", "i64": "Int64", "u32": "UInt32", "u64": "UInt64"}[t]
+        return {"ZZ": "Unit", "int": "Int", "float": "F", "bool": "Bool", "str": "String", "i32": "Int32", "i64": "Int64", "u32": "UInt32", "u64": "UInt64", "u8": "UInt8"}[t]
     if t[0] == "rec":
         return f"({ident(t[1])} F)"
     if t[0] == "tuple":
@@ -402,6 +405,8 @@ class FunctionEmitter:
 
     def k_conv(self, e: Expr, binds: list[str]) -> str:
         value = self.term(e["e"], binds)
+        if e["e"]["t"] == "u8":
+            return f"(NL.byteInt {value})"
         if e["t"] == "int":
             return f"(NL.Machine.toInt {value})"
         return f"({'NL.Machine.ofInt' if e['e']['t'] == 'int' else 'NL.conv'} {value} : {lean_type(e['t'])})"
@@ -667,6 +672,9 @@ def emit(old: dict[str, Any], new: dict[str, Any]) -> str:
                 premises.append(size)
     if fail_old and any(n.get("op") == "ipowv" for f in old["fns"] for n in walk_body(f["body"])):
         premises.append(f'{right} ≠ .error (.other "fraction")')
+    given = old.get("given") or {}
+    for name, values in given.items():
+        premises.append("(" + " ∨ ".join(f"{ident(name)} = {v}" for v in values) + ")")
     if old["lang"] == "cpp" and fail_old:
         premises.append(f"{right} ≠ .error .ub")
     if old["lang"] != "typescript":
@@ -685,7 +693,7 @@ def emit(old: dict[str, Any], new: dict[str, Any]) -> str:
     }
     out += [
         "/-- For every kind of float, every behaviour of the outside functions and every input, the new version",
-        f"gives exactly what the old one gives, errors included.{limits.get(old['lang'], '')}{' Inputs where the old version raises to a negative power are left out.' if any('fraction' in p for p in premises) else ''} -/",
+        f"gives exactly what the old one gives, errors included.{limits.get(old['lang'], '')}{' Inputs where the old version raises to a negative power are left out.' if any('fraction' in p for p in premises) else ''}{''.join(f' It only speaks of calls where {n} is one of {v}.' for n, v in given.items())} -/",
         f"def Statement : Prop :=\n  ∀ (F : Type) [NL.Flt F] {'[NL.JsNum F] [NL.JsLaws F] ' if script else ''}(E : Ext F) {params},\n    {' → '.join([*premises, goal]) if premises else goal}",
         "",
         "end Prog",

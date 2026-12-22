@@ -146,10 +146,6 @@ def idxModify (e : Err) (xs : List γ) (i : Int) (f : γ → Res γ) : Res (List
     | none => .error e
   else .error e
 
-/-- A new array of `n` equal items. A negative size is an error. -/
-def filled (n : Int) (x : γ) : Res (List γ) :=
-  if 0 ≤ n then .ok (List.replicate n.toNat x) else .error .value
-
 /-- Sorting whole numbers. -/
 def mSorted (xs : List α) : List α := xs.mergeSort fun a b => decide (Machine.toInt a ≤ Machine.toInt b)
 

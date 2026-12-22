@@ -62,6 +62,11 @@ def shared_parts(result: Any, args: list[Any]) -> list[str]:
 
 
 class Slot:
+    says: list[str] = []  # functions that only write a warning. What they are given is part of the answer.
+
+    def say(self, *args: Any, **named: Any) -> None:
+        self.said.append(" | ".join([*map(str, args), *(f"{k}={v}" for k, v in named.items())]))
+
     def __init__(self, request: dict[str, Any]) -> None:
         names = [Path(f).stem for f in request["files"]]
         for name in names:
@@ -93,12 +98,15 @@ class Slot:
 
     def call(self, wire: list[Any]) -> dict[str, Any]:
         args = self.args(wire)
+        self.said: list[str] = []
         try:
             result = self.function(*args)
         except Exception as error:  # the kind of failure is the answer
             return failure(error)
         if [encode(a, t, self.structs, strict=True) for a, t in zip(args, self.types, strict=True)] != wire:
             return {"crash": "the function changed its arguments"}
+        if self.says:
+            result = (result, self.said)
         answer = {"ok": encode(result, self.ret, self.structs, strict=True)}
         if NAMED:
             answer["shared"] = shared_parts(result, args)
@@ -136,6 +144,9 @@ class RepoSlot(Slot):
         self.ret = request["ret"]
         self.function = getattr(fresh, request["target"])
         self.limit = 0.0
+        self.says = request.get("says") or []
+        for name in self.says:
+            setattr(fresh, name, self.say)
 
     def call(self, wire: list[Any]) -> dict[str, Any]:
         """Some inputs that no caller would give make a function run for ever, so a call can have a time limit."""
@@ -164,6 +175,7 @@ class Oracle:
                 module, _, attribute = where.partition(":")
                 self.space[name] = getattr(importlib.import_module(module), attribute) if attribute else importlib.import_module(module)
         self.specs = {}
+        self.structs = request.get("structs") or {}
         for spec in request["externs"]:
             source = re.sub(r"\$(\d)", r"arg\1", spec["pattern"])
             names = ", ".join(f"arg{i + 1}" for i in range(len(spec["args"])))
@@ -172,13 +184,13 @@ class Oracle:
     def ask(self, name: str, wire: list[Any]) -> dict[str, Any]:
         if name in self.specs:
             spec, function = self.specs[name]
-            args = [decode(v, t, {}) for v, t in zip(wire, spec["args"], strict=True)]
+            args = [decode(v, t, self.structs) for v, t in zip(wire, spec["args"], strict=True)]
             ret = spec["ret"]
         else:
             function, types, ret = self.builtin(name, len(wire))
             args = [decode(v, t, {}) for v, t in zip(wire, types, strict=True)]
         try:
-            return {"ok": encode(function(*args), ret, {}, strict=True)}
+            return {"ok": encode(function(*args), ret, self.structs, strict=True)}
         except Exception as error:
             return failure(error)
 

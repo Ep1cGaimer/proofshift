@@ -207,6 +207,11 @@ class Job:
         file = HERE / "prompts" / f"{kind}_{self.language}.md"
         return file.read_text() if file.exists() else ""
 
+    def covered(self) -> str:
+        """The calls that count, when the project says that some never happen."""
+        given = getattr(self.project, "given", {}).get(self.target) or {}
+        return "".join(f" Only calls where `{name}` is one of {values} count, because no others happen." for name, values in given.items())
+
     def rewrite_prompt(self) -> str:
         sources = self.project.sources(self.target)
         context = "\n\n".join(f"`{s['name']}`:\n\n```{self.language}\n{s['text'].rstrip()}\n```" for s in sources)
@@ -216,10 +221,11 @@ class Job:
             file=self.project.targets[self.target]["file"], source=self.project.original(self.target), context=context,
             aliases=", except type aliases" if self.language == "typescript" else "", notes=self.notes("rewrite"), profile=f"The original takes {ms} ms on those inputs.\n" if ms else "",
             feedback=self.feedback("rewrite", "Earlier attempts"),
+            covered=self.covered(), subset=(HERE / "prompts" / "subset_python.md").read_text().rstrip() if self.language == "python" else "",
         )  # fmt: skip
 
     def prove_prompt(self) -> str:
-        library = "\n\n".join((LEAN / name).read_text() for name in ("Core.lean", "Lemmas.lean", *(("Machine.lean", "MachineLemmas.lean") if self.language in MACHINE else ()), *(("While.lean",) if "whileStep" in self.statement() or "NL.recur" in self.statement() else ())))
+        library = "\n\n".join((LEAN / name).read_text() for name in ("Core.lean", "Lemmas.lean", *(("Bytes.lean",) if any(w in self.statement() for w in ("UInt8", "NL.pyAnd", "NL.pyOr", "NL.pyXor")) else ()), *(("Machine.lean", "MachineLemmas.lean") if self.language in MACHINE else ()), *(("While.lean",) if "whileStep" in self.statement() or "NL.recur" in self.statement() else ())))
         examples = "\n\n".join((HERE / "prompts" / name).read_text().rstrip() for name in ("examples.md", *(("examples_machine.md",) if self.language in MACHINE else ())))
         return (HERE / "prompts" / "prove.md").read_text().format(
             language=LABEL[self.language], fence=self.language, rewrite=self.accepted().rstrip(),

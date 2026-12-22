@@ -61,7 +61,8 @@ def lean_check(runner: Runner, module: dict[str, Any], space: str, cases: list[l
             spec = module["externs"][name]
             names = [f"a{i}" for i in range(len(spec["args"]))]
             table = _table(run.externs.get(name, {}), spec["ret"], runner, spec["raises"])
-            fields.append(f"{ident(name)} := fun {' '.join(names)} => Table.find {table} ({' ++ '.join(f'ser {n}' for n in names)})")
+            asked = " ++ ".join(f"ser {n}" for n in names) or '""'
+            fields.append(f"{ident(name)} := {'fun ' + ' '.join(names) + ' => ' if names else ''}Table.find {table} ({asked})")
         args = " ".join(lean_value(v, t, runner.structs) for v, (_, t) in zip(runner.decode_args(case), fn["params"], strict=True))
         ext = f"(Prog.Ext.mk (F := Float) {' '.join('(' + f.split(':=', 1)[1].strip() + ')' for f in fields)})"
         call = f"letI : Flt Float := execFlt {' '.join(tables)}; Prog.{space}.{ident(target)} (F := Float) {ext} {args}"
@@ -104,6 +105,8 @@ def _instances(structs: dict[str, list[list[Any]]], work: Path) -> list[str]:
             name = line.split()[1]
             plain = name.strip("«»")
             parts = ' ++ "," ++ '.join(f"ser x.{ident(f)}" for f, _ in structs[plain]) or '""'
+            empty = ", ".join(f"{ident(f)} := default" for f, _ in structs[plain])
+            out += [f"instance : Inhabited (Prog.{name} Float) := ⟨{{ {empty} }}⟩"]
             out += [f"instance : Ser (Prog.{name} Float) := ⟨fun x => \"{{\" ++ {parts} ++ \"}}\"⟩"]
     return [*out, ""]
 

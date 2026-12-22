@@ -184,6 +184,10 @@ def sumInt (xs : List Int) : Int := xs.foldl (· + ·) 0
 /-- Python `xs * n`. -/
 def pyRepeat (xs : List α) (n : Int) : List α := (List.replicate n.toNat xs).flatten
 
+/-- A new array or `bytearray` of `n` equal items. A negative size is an error. -/
+def filled (n : Int) (x : α) : Res (List α) :=
+  if 0 ≤ n then .ok (List.replicate n.toNat x) else .error .value
+
 /-- Python `xs.pop()`: the list without its last item, and the item. -/
 def pyPop (xs : List α) : Res (List α × α) :=
   match xs.getLast? with

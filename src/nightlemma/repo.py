@@ -15,6 +15,7 @@ import random
 import re
 import subprocess
 import sys
+from collections.abc import Callable
 from functools import cached_property
 from pathlib import Path
 from typing import Any
@@ -58,6 +59,8 @@ def parse(text: str) -> Type:
             raise Unsupported("the tests pass values that are not plain")
         if name == "None":
             return ["opt", EMPTY]
+        if name in ("bytes", "bytearray"):
+            return ["seq" if name == "bytes" else "list", "u8"]
         if name not in ("list", "tuple", "dict"):
             return name
         at += 1
@@ -291,6 +294,15 @@ class RepoProgram(Program):
                 return lit(value.value)
         return None
 
+    keeps_warnings = False
+
+    def warned_from(self, module: str, name: str) -> bool:
+        here = self.module(module)
+        return here is not None and here.imports.get(name) in self.repo.warnings
+
+    def warns(self, owner: str, name: str) -> str | None:
+        return self.home[owner] if self.warned_from(self.home[owner], name) else None
+
     def exception(self, owner: str, name: str) -> str | None:
         known = super().exception(owner, name)
         if known:
@@ -373,7 +385,7 @@ def name_in(found: tuple[Module, str], kind: str) -> bool:
 class Repo:
     """The interface of `Project`, for a package of any size. Function names look like `pkg.module:function`."""
 
-    def __init__(self, root: Path, package: str, notes: Path, *, names: dict[str, str] | None = None, externs: list[dict[str, Any]] | None = None, equal: list[dict[str, Any]] | None = None, space: dict[str, str] | None = None, fixed: dict[tuple[str, str], Any] | None = None, python: str | None = None, tests: dict[str, list[str]] | None = None, known_failures: list[str] | None = None, extra_path: list[str] | None = None) -> None:
+    def __init__(self, root: Path, package: str, notes: Path, *, names: dict[str, str] | None = None, externs: list[dict[str, Any]] | None = None, equal: list[dict[str, Any]] | None = None, space: dict[str, str] | None = None, fixed: dict[tuple[str, str], Any] | None = None, python: str | None = None, tests: dict[str, list[str]] | None = None, known_failures: list[str] | None = None, extra_path: list[str] | None = None, warnings: set[tuple[str, str]] | None = None, given: dict[str, dict[str, list[int]]] | None = None) -> None:
         self.root = root.resolve()
         self.package = package
         self.notes = Notes(notes)
@@ -386,6 +398,11 @@ class Repo:
         self.known_failures = known_failures or []
         self.extra_path = extra_path or []
         self.off_limits: dict[str, str] | None = None
+        self.structs: dict[str, list[tuple[str, Type, None]]] = {}  # objects that an outside function gives, with the fields that count
+        self.warnings = warnings or set()  # functions that only write to the log, as (module, name)
+        self.given = given or {}  # {target: {parameter: values}}: the theorem only speaks of calls with these values
+        self.more: dict[str, Callable[[], list[list[Any]]]] = {}  # more inputs for a target than the repo's tests have
+        self.timed: dict[str, Callable[[], list[list[Any]]]] = {}  # what to time it on, when the tests' own inputs are too small
         self.typed_by: Repo | None = None  # the code to take a target's types from, when this tree holds changes nobody can model
         self.test_home: Path | None = None  # where the tests are, when that isn't the tree itself
         self.test_flags: list[str] = []
@@ -479,7 +496,14 @@ class Repo:
         assert here is not None
         if target not in here.functions or target in here.twice:
             raise Unsupported(f"{target} is not defined once in this file")
+        program.structs = dict(self.structs)
+        found = self.module(module)
+        before = found.functions.get(target) if found else None
+        called = {n.func.id for n in ast.walk(before) if isinstance(n, ast.Call) and isinstance(n.func, ast.Name)} if before else set()
+        said = sorted(n for n in called if program.warned_from(module, n))
+        program.keeps_warnings = bool(said)
         made = program.translate(program.add(here, target))
+        made |= {"warnings": said, "given": self.given.get(target)}
         self.last = (program, made)
         return made
 
@@ -610,13 +634,21 @@ class Repo:
         """At most SAMPLES of the noted inputs, from the smallest to the largest."""
         found = sorted(self.notes.rows[self.notes_key(target)]["samples"], key=lambda s: (len(s), s))
         step = max(1.0, len(found) / SAMPLES)
-        return [[thaw(v) for v in json.loads(found[int(i * step)])] for i in range(min(len(found), SAMPLES))]
+        real = [[thaw(v) for v in json.loads(found[int(i * step)])] for i in range(min(len(found), SAMPLES))]
+        return self.covered(target, real + (self.more[target]() if target in self.more else []))
+
+    def covered(self, target: str, cases: list[list[Any]]) -> list[list[Any]]:
+        """The inputs that the theorem speaks of."""
+        given, names = self.given.get(target), self.notes.rows[self.notes_key(target)]["names"]
+        return [c for c in cases if all(c[names.index(n)] in values for n, values in given.items())] if given else cases
 
 
 def thaw(value: Any) -> Any:
     if isinstance(value, list):
         return [thaw(v) for v in value]
     if isinstance(value, dict):
+        if "b" in value:
+            return bytes.fromhex(value["b"])
         if "f" in value:
             return float.fromhex(value["f"])
         if "t" in value:
@@ -638,6 +670,8 @@ class Inputs:
 
     def bench(self, target: str) -> list[list[Any]]:
         """The larger half of them, at most 25."""
+        if target in self.repo.timed:
+            return self.repo.timed[target]()
         found = sorted(self.repo.samples(target), key=lambda c: len(json.dumps(c)))
         return found[len(found) // 2 :][-25:]
 
@@ -654,7 +688,7 @@ class Inputs:
                 i, j = rng.choice(twins)
                 case[i] = case[j]
             out.append(case)
-        return out
+        return self.repo.covered(target, out)
 
 
 def change(rng: random.Random, value: Any, t: Type, chance: float) -> Any:
@@ -662,6 +696,8 @@ def change(rng: random.Random, value: Any, t: Type, chance: float) -> Any:
         return (not value) if t == "bool" and rng.random() < chance / 2 else value
     if t == "int":
         return rng.choice([value + 1, value - 1, -value, 0, 1, -1, value * 2, rng.randint(-9, 9), rng.randint(0, 50)])
+    if t == "u8":
+        return rng.randrange(256)
     if t == "float":
         return rng.choice([value + 1.0, -value, 0.0, value / 3, float(rng.randint(-9, 9))])
     if t == "str":
@@ -688,6 +724,8 @@ def change(rng: random.Random, value: Any, t: Type, chance: float) -> Any:
                 items = items[: rng.randint(0, len(items))]
             elif how == 5 and rng.random() < 0.3:
                 items = []
+        if t[1] == "u8":
+            return bytes(items) if t[0] == "seq" else bytearray(items)
         return tuple(items) if t[0] == "seq" else items
     if t[0] == "dict":
         pairs = {k: change(rng, v, t[2], chance / 3) for k, v in value.items()}
@@ -705,7 +743,7 @@ class RepoRunner(Runner):
         source = self.project.sources(self.target, text)[0]["text"]
         self.worker.ask(
             {"op": "load", "slot": slot, "root": str(self.project.root), "package": self.project.package, "module": spec["module"], "text": source,
-             "target": self.target, "structs": self.structs, "types": self.types, "ret": self.ret},
+             "target": self.target, "structs": self.structs, "types": self.types, "ret": self.ret, "says": self.module.get("warnings")},
             timeout=120,
         )  # fmt: skip
 
@@ -721,14 +759,14 @@ class RepoRunner(Runner):
 
     def oracle(self, name: str, values: list[Any]) -> Any:
         if not self.oracle_ready:
-            self.worker.ask({"op": "oracle", "dir": str(self.project.root), "imports": [], "space": self.project.space, "externs": self.project.externs}, timeout=120)
+            self.worker.ask({"op": "oracle", "dir": str(self.project.root), "imports": [], "space": self.project.space, "externs": self.project.externs, "structs": self.structs}, timeout=120)
             self.oracle_ready = True
         specs = {s["name"]: s for s in self.project.externs}
         types, ret = (specs[name]["args"], specs[name]["ret"]) if name in specs else _builtin(name, len(values))
-        answer = self.worker.ask({"op": "ask", "name": name, "args": [encode(v, t, {}) for v, t in zip(values, types, strict=True)]})
+        answer = self.worker.ask({"op": "ask", "name": name, "args": [encode(v, t, self.structs) for v, t in zip(values, types, strict=True)]})
         if "crash" in answer:
             raise WorkerError(answer["crash"])
-        return Failed(answer["err"]) if "err" in answer else decode(answer["ok"], ret, {})
+        return Failed(answer["err"]) if "err" in answer else decode(answer["ok"], ret, self.structs)
 
 
 __all__ = ["Repo", "RepoProgram", "RepoRunner", "join", "parse", "settle"]

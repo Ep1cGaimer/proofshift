@@ -1,0 +1,49 @@
+[
+ {
+  "file": "generic/_image_xobject.py",
+  "name": "bits2byte",
+  "line": 153,
+  "names": [
+   "data",
+   "size",
+   "bits",
+   "colors",
+   "scale"
+  ],
+  "calls": 3,
+  "shapes": {
+   "[\"bytes\", \"tuple[int, int]\", \"int\", \"int\", \"bool\"]": 3
+  },
+  "returns": [
+   "bytes"
+  ],
+  "samples": [
+   "[{\"b\": \"54455354\"}, {\"t\": [9000, 8500]}, 8, 1, false]",
+   "[{\"b\": \"00\"}, {\"t\": [4, 4]}, 2, 1, false]",
+   "[{\"b\": \"e4\"}, {\"t\": [3, 3]}, 2, 1, false]"
+  ]
+ },
+ {
+  "file": "generic/_image_xobject.py",
+  "name": "bits2byte",
+  "line": 153,
+  "names": [
+   "data",
+   "size",
+   "bits",
+   "colors",
+   "scale"
+  ],
+  "calls": 3,
+  "shapes": {
+   "[\"bytes\", \"tuple[int, int]\", \"int\", \"int\", \"bool\"]": 3
+  },
+  "returns": [
+   "bytes"
+  ],
+  "samples": [
+   "[{\"b\": \"f000f000ffff\"}, {\"t\": [2, 2]}, 4, 3, true]",
+   "[{\"b\": \"f00f\"}, {\"t\": [2, 2]}, 4, 1, true]"
+  ]
+ }
+]

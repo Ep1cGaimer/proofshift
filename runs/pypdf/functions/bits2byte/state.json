@@ -1,0 +1,18 @@
+{
+ "target": "bits2byte",
+ "language": "python",
+ "origin": "pypdf.generic._image_xobject",
+ "stage": "rewrite",
+ "outcome": null,
+ "proof_gate": true,
+ "style": "rewrite_pr",
+ "limits": {
+  "rewrite": 6,
+  "proof": 60
+ },
+ "attempts": [],
+ "scout": {
+  "ms": 65.97585,
+  "tests": 145
+ }
+}
