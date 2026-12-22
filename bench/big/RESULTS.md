@@ -80,7 +80,8 @@ None of these inputs is valid, and SymPy's own calls never pass them, as far as 
 | `gf_mul` | modulus 0 | `ZeroDivisionError` | `[]` |
 | `gf_pow_mod` | modulus 0 | `[]` | `ZeroDivisionError` |
 
-On the side with proof, five of these were proven in another version that keeps the old behaviour, and `_af_pow` was dropped.
+On the side with proof, all six were refused at the door, because they use Python that the adapter can't read. **So Lean did not find these differences; the judge did.** Five functions then got another version that was proven, and so keeps
+the old behaviour on these inputs too. `_af_pow` was dropped.
 
 ## What the proof side lost
 

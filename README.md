@@ -34,7 +34,7 @@ One AI session went through 60 functions of SymPy and another through 45 of PyTo
 | Different on odd inputs, such as a negative modulus | 6 | 0 | 0 | 0 |
 | **Same values, but harmful** | 0 | 0 | **1** | **1** |
 
-The AI did not break SymPy without proofs. The proofs did rule out six silent changes in behaviour. And one PyTorch change passed every test and its proof and still did harm, because another tool reads that code. Most functions in both
+The AI did not break SymPy without proofs. The side with proofs has none of the six silent changes in behaviour, though it refused those versions because it could not read them, not because Lean found the difference. And one PyTorch change passed every test and its proof and still did harm, because another tool reads that code. Most functions in both
 repos can't be read by Night Lemma at all. See [bench/big/RESULTS.md](bench/big/RESULTS.md).
 
 ## Four languages, one gate
