@@ -49,7 +49,8 @@ def milliseconds(at):
 
 def test_no_answers_waits_and_continues_with_pace(tmp_path):
     hours = 0.1
-    process = start(tmp_path, "--hours", str(hours), "--wait-for-model", "0.002", "--pace", "0.06")
+    # Longer than a pass takes to exit, even with coverage on. A wait that is already over is not logged.
+    process = start(tmp_path, "--hours", str(hours), "--wait-for-model", "0.1", "--pace", "0.4")
     try:
         wait_for(tmp_path, "pass finished", count=2)
         wait_for(tmp_path, "waiting", count=3)
@@ -64,8 +65,8 @@ def test_no_answers_waits_and_continues_with_pace(tmp_path):
     assert len(starts) >= 2
     assert len({e["project"] for e in starts}) == 1
     finished = [e for e in log if e["event"] == "pass finished"]
-    assert all(milliseconds(b["at"]) - milliseconds(a["at"]) >= 120 for a, b in zip(finished, starts[1:]))
-    assert all(milliseconds(b["at"]) - milliseconds(a["at"]) >= 3500 for a, b in zip(starts, starts[1:]))
+    assert all(milliseconds(b["at"]) - milliseconds(a["at"]) >= 6000 for a, b in zip(finished, starts[1:]))
+    assert all(milliseconds(b["at"]) - milliseconds(a["at"]) >= 23900 for a, b in zip(starts, starts[1:]))
     assert all(milliseconds(e["at"]) < milliseconds(log[0]["at"]) + hours * 3_600_000 for e in starts)
     for e in log:
         milliseconds(e["at"])

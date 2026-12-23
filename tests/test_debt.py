@@ -27,8 +27,8 @@ def rig(tmp_path):
     git(repo, 'init', '-b', 'main')
     git(repo, 'config', 'user.email', 'test@example.invalid')
     git(repo, 'config', 'user.name', 'Test')
-    (repo / 'code.py').write_text('value = 1\n')
-    (repo / 'test_code.py').write_text('def test_value():\n    import code\n    assert code.value == 1\n')
+    (repo / 'sample.py').write_text('value = 1\n')
+    (repo / 'test_sample.py').write_text('def test_value():\n    import sample\n    assert sample.value == 1\n')
     (repo / 'sonar-project.properties').write_text('sonar.projectKey=example\n')
     git(repo, 'add', '.')
     git(repo, 'commit', '-m', 'initial')
@@ -54,7 +54,7 @@ def rig(tmp_path):
                 data = {'projectStatus': {'status': status}}
             else:
                 issues = state.get('issues', [{'key': 'issue-123', 'rule': 'python:S1',
-                        'severity': 'MAJOR', 'component': 'example:code.py', 'message': 'Improve this'}])
+                        'severity': 'MAJOR', 'component': 'example:sample.py', 'message': 'Improve this'}])
                 data = {'total': len(issues), 'issues': issues}
             self.send_response(200)
             self.end_headers()
@@ -96,7 +96,7 @@ if mode == 'large':
     text += '# extra\\n' * 81
 if mode == 'empty':
     text = 'value = 1\\n'
-(folder / 'code.py').write_text(text + ('# second\\n' if n > 1 and mode != 'empty' else ''))
+(folder / 'sample.py').write_text(text + ('# second\\n' if n > 1 and mode != 'empty' else ''))
 print(json.dumps({{'outcome': {{'status': 'completed'}}}}))
 ''')
     tirion.chmod(0o755)
@@ -200,7 +200,7 @@ def test_dependencies_source_and_pytest_feedback(rig):
         '    assert Path(local_value.__file__).parent == Path.cwd() / "src"\n'
         '    for name in [".tools", "crew/node_modules", "lean/.lake"]:\n'
         '        assert Path(name).is_symlink()\n'
-        '    assert "second" in Path("code.py").read_text(), "DISTINCT_PYTEST_FAILURE"\n'
+        '    assert "second" in Path("sample.py").read_text(), "DISTINCT_PYTEST_FAILURE"\n'
     )
     git(repo, 'add', '.')
     git(repo, 'commit', '-m', 'dependency checks')
@@ -208,7 +208,7 @@ def test_dependencies_source_and_pytest_feedback(rig):
     assert (root / 'count').read_text() == '2'
     assert 'DISTINCT_PYTEST_FAILURE' in (root / 'prompt').read_text()
     branch = git(repo, 'for-each-ref', '--format=%(refname:short)', 'refs/heads/debt/')
-    assert git(repo, 'diff', '--name-only', 'main', branch) == 'code.py'
+    assert git(repo, 'diff', '--name-only', 'main', branch) == 'sample.py'
 
 
 @pytest.mark.parametrize('mode,reason', [('empty', 'empty diff'), ('large', '80 changed lines')])
@@ -222,7 +222,7 @@ def test_empty_and_large_fixes_are_refused(rig, mode, reason):
 def test_triage_skips_and_ranks(rig):
     root, state, _, finish = rig
     files = ['runs/a.py', 'testbed/a.py', 'bench/a.py', 'tests/a.py', 'settings.json',
-             'code.py', 'code.py', 'one.py', 'two.py', 'three.py']
+             'sample.py', 'sample.py', 'one.py', 'two.py', 'three.py']
     state['issues'] = [{'key': str(n), 'rule': 'r', 'severity': 'MINOR',
                         'component': 'example:' + file, 'message': 'data'} for n, file in enumerate(files)]
     state['issues'][6]['severity'] = 'BLOCKER'
