@@ -1,0 +1,6 @@
+A real try of crew/debt.mjs ended with only {"event":"failed","why":"workflow failed"}. The cause was that the clone had no git identity, so the crew's commit failed after a six-minute test run. Two small changes:
+
+1. src/nightlemma/debt.py: triage checks first that git can commit here (git var GIT_AUTHOR_IDENT, and GIT_COMMITTER_IDENT) and stops with a clear message in REPORT.md and events.jsonl if it can't, before any model or test time is spent.
+2. crew/debt.mjs: when a step throws, log which step failed and the last 600 characters of its error, not only "workflow failed". The REPORT.md must say it too.
+
+Change or add tests in tests/test_debt.py first and see them fail; run only the tests you add or change (they may need the localhost permission; if it is refused, say so and go on). Only touch those three files. Then make one git commit on the current branch with a clear message whose last line is "Written with Tirion". Do not push.
