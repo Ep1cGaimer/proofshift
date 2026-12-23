@@ -4,6 +4,9 @@ Files here are as the crew wrote them. They are never edited by hand.
 
 - `ab/`: the raw A/B runs behind `bench/ab/RESULTS.md`. `results.json`, `tables.md` and `translation-fuzz.jsonl` were made from them by the scripts in `bench/`;
   `usage.json` was typed in from what the session tool reported.
+- `first-tirion/`: the first run with Tirion as the model, on two functions, in under two minutes. It speeds up `latency_summary` and finds nothing faster for `score_by_road`.
+- `plug-2026-12-23/`: pull the plug, with Tirion as the model. The crew was killed with `kill -9` at 11:07:05 UTC and started again ten seconds later; `events.jsonl` shows both
+  processes. No finished step ran twice, and both functions ended up proven. The demo video shows this run.
 - `replay-2026-12-21/`: a full run through Omega with no model. It plays back the answers of `ab/careful-1` through the real checks. It was killed
   after 25 seconds on purpose and started again; `events.jsonl` shows both processes. **It is not an unattended six-hour run.**
 - `fleet-2026-12-22/`: the ten C++ and Java functions through Omega, with no model. It plays back `bench/fleet/answers`, which Claude wrote while it built the adapters.

@@ -1,0 +1,512 @@
+{
+ "target": "latency_summary",
+ "language": "python",
+ "origin": "pathfinder",
+ "stage": "done",
+ "outcome": "proven",
+ "proof_gate": true,
+ "every_front": true,
+ "style": "rewrite",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [
+  {
+   "number": 1,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 23.25,
+   "file": "01-rewrite.py",
+   "at": "2026-12-23T10:16:11+00:00",
+   "ok": true,
+   "stage": "translation",
+   "message": "real code, shared form and Lean agree",
+   "timing": {
+    "old_ms": 0.03495,
+    "new_ms": 0.01779,
+    "speedup": 1.948,
+    "low": 1.929,
+    "high": 2.037,
+    "rounds": 21,
+    "faster": true
+   },
+   "fronts": {
+    "ok": true,
+    "slower": 0,
+    "hungrier": 0,
+    "tested": 28,
+    "lasting": [
+     32,
+     32
+    ],
+    "code": [
+     9862,
+     10066
+    ],
+    "stays": "",
+    "points": [
+     {
+      "what": "durations: 2 items",
+      "ns": [
+       503,
+       404
+      ],
+      "ratio": 0.8068,
+      "low": 0.8011,
+      "slower": false,
+      "bytes": [
+       272,
+       272
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "durations: 7 items",
+      "ns": [
+       600,
+       453
+      ],
+      "ratio": 0.7645,
+      "low": 0.7515,
+      "slower": false,
+      "bytes": [
+       320,
+       320
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "durations: 14 items",
+      "ns": [
+       742,
+       519
+      ],
+      "ratio": 0.711,
+      "low": 0.7044,
+      "slower": false,
+      "bytes": [
+       368,
+       368
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "durations: 15 items",
+      "ns": [
+       762,
+       540
+      ],
+      "ratio": 0.708,
+      "low": 0.7014,
+      "slower": false,
+      "bytes": [
+       384,
+       384
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "durations: 20 items",
+      "ns": [
+       911,
+       605
+      ],
+      "ratio": 0.6778,
+      "low": 0.6683,
+      "slower": false,
+      "bytes": [
+       416,
+       416
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "durations: 26 items",
+      "ns": [
+       1050,
+       670
+      ],
+      "ratio": 0.6388,
+      "low": 0.6316,
+      "slower": false,
+      "bytes": [
+       464,
+       464
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "durations: 30 items",
+      "ns": [
+       1057,
+       659
+      ],
+      "ratio": 0.6243,
+      "low": 0.6205,
+      "slower": false,
+      "bytes": [
+       496,
+       496
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "durations: 32 items",
+      "ns": [
+       1143,
+       722
+      ],
+      "ratio": 0.6322,
+      "low": 0.6252,
+      "slower": false,
+      "bytes": [
+       512,
+       512
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "durations: 35 items",
+      "ns": [
+       1201,
+       724
+      ],
+      "ratio": 0.6121,
+      "low": 0.6089,
+      "slower": false,
+      "bytes": [
+       544,
+       544
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "durations: 49 items",
+      "ns": [
+       1651,
+       973
+      ],
+      "ratio": 0.5895,
+      "low": 0.585,
+      "slower": false,
+      "bytes": [
+       656,
+       656
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "durations: 54 items",
+      "ns": [
+       1772,
+       1031
+      ],
+      "ratio": 0.5851,
+      "low": 0.5817,
+      "slower": false,
+      "bytes": [
+       688,
+       688
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "durations: 62 items",
+      "ns": [
+       1984,
+       1135
+      ],
+      "ratio": 0.5779,
+      "low": 0.5758,
+      "slower": false,
+      "bytes": [
+       752,
+       752
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "durations: 68 items",
+      "ns": [
+       2379,
+       1381
+      ],
+      "ratio": 0.5748,
+      "low": 0.5729,
+      "slower": false,
+      "bytes": [
+       800,
+       800
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "durations: 74 items",
+      "ns": [
+       2566,
+       1412
+      ],
+      "ratio": 0.5567,
+      "low": 0.5512,
+      "slower": false,
+      "bytes": [
+       848,
+       848
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "durations: 400 items",
+      "ns": [
+       17001,
+       8767
+      ],
+      "ratio": 0.5185,
+      "low": 0.5145,
+      "slower": false,
+      "bytes": [
+       3520,
+       3520
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "durations: 1 items",
+      "ns": [
+       473,
+       387
+      ],
+      "ratio": 0.8164,
+      "low": 0.8137,
+      "slower": false,
+      "bytes": [
+       272,
+       272
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "durations: 2 items",
+      "ns": [
+       511,
+       410
+      ],
+      "ratio": 0.8023,
+      "low": 0.7969,
+      "slower": false,
+      "bytes": [
+       272,
+       272
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "durations: 4 items",
+      "ns": [
+       515,
+       408
+      ],
+      "ratio": 0.7982,
+      "low": 0.7922,
+      "slower": false,
+      "bytes": [
+       288,
+       288
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "durations: 8 items",
+      "ns": [
+       604,
+       454
+      ],
+      "ratio": 0.7634,
+      "low": 0.7582,
+      "slower": false,
+      "bytes": [
+       320,
+       320
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "durations: 16 items",
+      "ns": [
+       757,
+       523
+      ],
+      "ratio": 0.7065,
+      "low": 0.697,
+      "slower": false,
+      "bytes": [
+       384,
+       384
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "durations: 32 items",
+      "ns": [
+       1173,
+       731
+      ],
+      "ratio": 0.6219,
+      "low": 0.6148,
+      "slower": false,
+      "bytes": [
+       512,
+       512
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "durations: 1 items",
+      "ns": [
+       498,
+       396
+      ],
+      "ratio": 0.811,
+      "low": 0.8049,
+      "slower": false,
+      "bytes": [
+       272,
+       272
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "durations: 2 items",
+      "ns": [
+       509,
+       401
+      ],
+      "ratio": 0.8074,
+      "low": 0.8007,
+      "slower": false,
+      "bytes": [
+       272,
+       272
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "durations: 4 items",
+      "ns": [
+       565,
+       446
+      ],
+      "ratio": 0.8017,
+      "low": 0.7799,
+      "slower": false,
+      "bytes": [
+       288,
+       288
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "durations: 8 items",
+      "ns": [
+       613,
+       449
+      ],
+      "ratio": 0.7586,
+      "low": 0.7486,
+      "slower": false,
+      "bytes": [
+       320,
+       320
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "durations: 16 items",
+      "ns": [
+       783,
+       548
+      ],
+      "ratio": 0.6999,
+      "low": 0.6927,
+      "slower": false,
+      "bytes": [
+       384,
+       384
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "durations: 30 items",
+      "ns": [
+       1185,
+       716
+      ],
+      "ratio": 0.618,
+      "low": 0.6025,
+      "slower": false,
+      "bytes": [
+       496,
+       496
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "durations: 1600 items",
+      "ns": [
+       83661,
+       41798
+      ],
+      "ratio": 0.5001,
+      "low": 0.4893,
+      "slower": false,
+      "bytes": [
+       19440,
+       19416
+      ],
+      "hungrier": false
+     }
+    ]
+   },
+   "check_seconds": 11.82
+  },
+  {
+   "number": 2,
+   "kind": "proof",
+   "by": "tirion",
+   "answer_seconds": 22.89,
+   "file": "02-proof.lean",
+   "at": "2026-12-23T10:16:47+00:00",
+   "ok": false,
+   "stage": "proof",
+   "message": "Proof.lean:5:0: error: unexpected identifier; expected command\nProof.lean:13:31: error(lean.unknownIdentifier): Unknown identifier `res_bind_assoc`\nProof.lean:10:33: error: unsolved goals\nF : Type\ninst\u271d : Flt F\nE : Ext F\ndurations : List F\n\u22a2 (do\n      let u'1 \u2190 Flt.toInt \"round\" [Flt.mul (Flt.ofInt (len durations - 1)) (Flt.lit 4606732058837280358)]\n      let u'2 \u2190 pyGet (Flt.sorted durations) (min (len durations - 1) u'1)\n      let u'3 \u2190 Flt.toInt \"round\" [Flt.mul (Flt.ofInt (len durations - 1)) (Flt.lit 4607092346807469998)]\n      let u'4 \u2190 pyGet (Flt.sorted durations) (min (len durations - 1) u'3)\n      Except.ok (u'2, u'4)) =\n    do\n    let u'1 \u2190\n      do\n        let u'1 \u2190 Flt.toInt \"round\" [Flt.mul (Flt.ofInt (len durations - 1)) (Flt.lit 4606732058837280358)]\n        pyGet (Flt.sorted durations) (min (len durations - 1) u'1)\n    let u'2 \u2190\n      do\n        let u'1 \u2190 Flt.toInt \"round\" [Flt.mul (Flt.ofInt (len durations - 1)) (Flt.lit 4607092346807469998)]\n        pyGet (Flt.sorted durations) (min (len durations - 1) u'1)\n    Except.ok (u'1, u'2)",
+   "axioms": [],
+   "second_kernel": false,
+   "check_seconds": 0.15
+  },
+  {
+   "number": 3,
+   "kind": "proof",
+   "by": "tirion",
+   "answer_seconds": 14.71,
+   "file": "03-proof.lean",
+   "at": "2026-12-23T10:17:02+00:00",
+   "ok": true,
+   "stage": "proven",
+   "message": "",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "second_kernel": true,
+   "check_seconds": 1.85
+  }
+ ],
+ "scout": {
+  "ms": 0.0354,
+  "tests": 27
+ },
+ "rewrite": 1,
+ "why": ""
+}

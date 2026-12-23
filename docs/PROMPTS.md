@@ -1,9 +1,9 @@
 # Working on Night Lemma with Tirion
 
-The hackathon asks for Tirion as the main build tool. **Most of the code here was written by Claude (Anthropic), not by Tirion**, and that
-includes the C++ and Java support. The README says so. These prompts are for changing that, and for the work that is left. Tirion reads `AGENTS.md` by itself.
+The first version of this code was written by Claude (Anthropic). Since 23 December, Tirion builds it, and the README says who wrote what. Tirion reads `AGENTS.md`
+by itself. The prompts it got that day are in [prompts/](prompts/), word for word, in the order of their commits. Section 2 has more parts to build again with it.
 
-## 1. First, run the crew with Tirion as the model
+## 1. Run the crew with Tirion as the model
 
 Start `tirion` once, choose a model and check that it answers. Then:
 
@@ -11,7 +11,7 @@ Start `tirion` once, choose a model and check that it answers. Then:
 node crew/night.mjs runs/first-tirion --targets latency_summary,score_by_road --python .venv/bin/python
 ```
 
-This is the first real test of `proposer.py` with Tirion. So far it was only tested against a stand-in script. For C++ and Java, which no model has tried yet:
+This was the first real test of `proposer.py` with Tirion; its log is in `runs/first-tirion`. For C++ and Java, which no model has tried yet:
 
 ```sh
 node crew/night.mjs runs/first-tirion-fleet --project testbed/fleet --targets prefix_checksums,waitsAtRanks --python .venv/bin/python

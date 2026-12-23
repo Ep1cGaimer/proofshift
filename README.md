@@ -158,16 +158,20 @@ starts with a warning that the patch must not be merged yet. An OK gate is for t
 
 ## State of things
 
-- Works, with tests: the four adapters, the theorem, the gate with two kernels, timing, the crew with kill and resume, the report.
-- **Not run yet:** Tirion as the model (only the call was tested, against a stand-in), SonarQube, and a real six-hour night.
+- Works, with tests: the four adapters, the theorem, the gate with two kernels, timing, the crew with kill and resume, the reports.
+- Run with Tirion as the model: a first try and a run that was killed on purpose and started again. See [runs/README.md](runs/README.md).
+- **Not run yet:** `crew/debt.mjs` on real SonarQube issues (its tests use stand-ins).
 - The C++ and Java rewrites and proofs were written by the same session that built the adapters. No model has yet been let loose on those two languages.
 - Only Linux on x86-64 was tried. The other systems in `scripts/setup.sh` are untested.
 
 ## AI tools used
 
-- **Claude** (Anthropic) wrote most of the code, the tests and these documents, C++ and Java support included, and played the model in all A/B tests.
-- **Tirion** (Sonar) is what the crew calls by default for rewrites and proofs. It has not been used to build this yet. [docs/PROMPTS.md](docs/PROMPTS.md)
-  has the prompts for that.
+- **Tirion** (Sonar) writes every rewrite and every proof in the crew's own nights. On 23 December it also wrote these parts, test first; their commits end with
+  "Written with Tirion": the lock and replay that make a killed crew safe to restart, waiting out model limits, the morning report, the live log (`crew/watch.mjs`),
+  reading SonarQube's gate and issues, and the crew that fixes SonarQube issues (`crew/debt.mjs`). [docs/PROMPTS.md](docs/PROMPTS.md) has the prompts.
+- **Claude** (Anthropic) wrote most of the earlier code, the tests and these documents, C++ and Java support included, and played the model in all A/B tests. On
+  23 December it wrote Tirion's task prompts, reviewed and merged its commits, and started the runs.
+- **ElevenLabs** made the voice in the demo video.
 
 ## License
 

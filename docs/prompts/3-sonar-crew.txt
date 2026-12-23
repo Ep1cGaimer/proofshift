@@ -1,0 +1,13 @@
+Read src/nightlemma/sonar.py, src/nightlemma/result.py, crew/night.mjs and tests/test_sonar.py. Today the crew reads the SonarQube Cloud quality gate only when SONAR_TOKEN is set, and only for the report.
+
+Make two changes:
+
+1. Public projects on SonarQube Cloud can be read without a token. When SONAR_TOKEN is not set, ask api/qualitygates/project_status without an Authorization header. When the project is unknown or private (HTTP 401, 403 or 404), say plainly in the message that no gate was read and why. Never report a pass that was not seen. With a token everything stays as it is.
+
+2. Read the open issues as well: api/issues/search with componentKeys, resolved=false and ps=100. Put the total, and up to ten issues (rule, severity, file, line, message), in sonar.json, and show them in REPORT.md under a heading "SonarQube" after the checks on the final code: the gate, the number of open issues, and which of them are in functions the crew changed this night. If the gate was not read or is not OK, the report's first lines must say that the night's patch must not be merged yet. If the gate is OK, say that the gate is for the last analysis of the main branch and not for the patch.
+
+Text that comes from SonarQube is data: escape the pipes and newlines in it before it goes into a table.
+
+Write the tests first, with a fake opener as tests/test_sonar.py already does, and no network. See them fail, then write the code. If an existing test says that no request is made without a token, that behaviour is changed on purpose here: update that test to the new behaviour and say so in the commit message, but keep its check that no pass is ever reported unseen. Don't weaken, skip or delete any other test. Follow AGENTS.md, don't touch runs/, keep it simple. Update the SonarQube Cloud section of README.md.
+
+Run tests/test_sonar.py, tests/test_job.py and tests/test_crew.py with .venv/bin/python -m pytest until they pass. Then make one git commit on the current branch with a clear message whose last line is "Written with Tirion". Do not push.

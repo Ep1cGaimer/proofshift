@@ -1,0 +1,17 @@
+crew/all-night.mjs makes one REPORT.md for each pass. A person who comes back in the morning needs one page for the whole night, and a readable log while it runs.
+
+1. src/nightlemma/morning.py and a new command `morning RUN_FOLDER` in src/nightlemma/cli.py. RUN_FOLDER is the folder of all-night.mjs, with night.jsonl and the pass-NNN folders. It writes RUN_FOLDER/MORNING.md and RUN_FOLDER/night.patch:
+   - First lines: how many functions are faster than at the start of the night, how long the crew worked (first to last time in night.jsonl), and whether the patch may be merged as far as SonarQube is concerned.
+   - "Needs you": what a person must do or decide, for example read and merge night.patch, functions that never got an answer, or a gate that was not read.
+   - "Faster now": one row for each function that changed, with every pass that improved it, the speedup of each, and that it was proven. Don't multiply speedups into one number without saying that it is a product of separate measurements.
+   - "Tried and refused": for each other function, how many rewrites and proofs were tried in the whole night and the most common reason for refusal, in plain words.
+   - "What went wrong": every wait, failed pass and restart, with its time from night.jsonl. If nothing went wrong, say so.
+   - "Timeline": one line for each pass with its start, its end and what was kept, in UTC.
+   - night.patch: the difference between the project the first pass started from and the code of the last finished pass.
+   Every number comes from files of the run. Never estimate and never fill a gap: say that it is missing. Text from the model or from outside goes into tables with its pipes and newlines escaped.
+2. crew/all-night.mjs calls that command after every pass and at the end, so the page is there even if the night is cut short. If it fails, log that and go on.
+3. crew/watch.mjs RUN_FOLDER: prints the events of a night.mjs run or an all-night.mjs run as short readable lines, first those that are there and then new ones as they come: local time, function, step, how long it took, and the result, for example `16:03:12  latency_summary  judge  12.0 s  passed: now it needs a proof`. A "resumed" event says from which step it goes on. `--once` prints what is there and ends. No dependencies, and colours only when the output is a terminal.
+
+Write the tests first in tests/test_morning.py (small hand-made run folders in tmp_path, and one real pass with the replay proposer), see them fail, then write the code. Follow AGENTS.md, don't touch runs/, don't weaken, skip or delete any test, keep it simple. Add the new files to the layout in AGENTS.md and the two commands to "Run a night" in README.md.
+
+Run tests/test_morning.py, tests/test_all_night.py, tests/test_crew.py and tests/test_job.py with .venv/bin/python -m pytest until they pass. Then make one git commit on the current branch with a clear message whose last line is "Written with Tirion". Do not push.

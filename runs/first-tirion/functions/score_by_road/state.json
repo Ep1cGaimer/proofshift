@@ -1,0 +1,101 @@
+{
+ "target": "score_by_road",
+ "language": "python",
+ "origin": "added",
+ "stage": "done",
+ "outcome": "no faster rewrite",
+ "proof_gate": true,
+ "every_front": true,
+ "style": "rewrite",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [
+  {
+   "number": 1,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 23.02,
+   "file": "01-rewrite.py",
+   "at": "2026-12-23T10:16:11+00:00",
+   "ok": false,
+   "stage": "form",
+   "message": "syntax error in the rewrite: invalid character '\u2019' (U+2019) (<unknown>, line 1)",
+   "timing": null,
+   "fronts": null,
+   "check_seconds": 0.0
+  },
+  {
+   "number": 2,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 20.03,
+   "file": "02-rewrite.py",
+   "at": "2026-12-23T10:16:31+00:00",
+   "ok": false,
+   "stage": "timing",
+   "message": "1.00 times as fast (95% range 0.98 to 1.02); the low end must reach 1.01",
+   "timing": {
+    "old_ms": 7.00652,
+    "new_ms": 7.01766,
+    "speedup": 1.004,
+    "low": 0.977,
+    "high": 1.017,
+    "rounds": 21,
+    "faster": false
+   },
+   "fronts": null,
+   "check_seconds": 1.26
+  },
+  {
+   "number": 3,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 21.12,
+   "file": "03-rewrite.py",
+   "at": "2026-12-23T10:16:55+00:00",
+   "ok": false,
+   "stage": "timing",
+   "message": "0.99 times as fast (95% range 0.99 to 1.00); the low end must reach 1.01",
+   "timing": {
+    "old_ms": 7.16116,
+    "new_ms": 7.18125,
+    "speedup": 0.989,
+    "low": 0.987,
+    "high": 1.005,
+    "rounds": 21,
+    "faster": false
+   },
+   "fronts": null,
+   "check_seconds": 1.29
+  },
+  {
+   "number": 4,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 27.77,
+   "file": "04-rewrite.py",
+   "at": "2026-12-23T10:17:25+00:00",
+   "ok": false,
+   "stage": "timing",
+   "message": "1.01 times as fast (95% range 1.00 to 1.02); the low end must reach 1.01",
+   "timing": {
+    "old_ms": 6.46903,
+    "new_ms": 6.41718,
+    "speedup": 1.008,
+    "low": 0.996,
+    "high": 1.019,
+    "rounds": 21,
+    "faster": false
+   },
+   "fronts": null,
+   "check_seconds": 1.18
+  }
+ ],
+ "scout": {
+  "ms": 6.99405,
+  "tests": 27
+ },
+ "why": "the rewrite attempts ran out"
+}

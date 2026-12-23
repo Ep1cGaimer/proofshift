@@ -1,0 +1,7 @@
+If crew/night.mjs is killed with SIGKILL while a judge step is running, the Python judge keeps running as an orphan. The restarted crew then judges the same answer, and one of the two fails with FileNotFoundError on pending.json in Job.judge (src/nightlemma/job.py). Every later restart of that run then fails too.
+
+First add a failing test to tests/test_crew.py that kills only the crew process, not its process group, while a judge step is running, starts the crew again, and expects both functions to end proven with each attempt judged and recorded exactly once. Run it and see it fail for this reason.
+
+Then fix it in src/nightlemma/job.py: allow only one judge per function at a time with a file lock, reload the state from disk after getting the lock, and if that attempt was already judged, return its recorded result instead of judging it again. A judge that died between saving the state and removing pending.json must be handled too.
+
+Follow AGENTS.md. Don't weaken, skip or delete any test, and don't touch runs/. Run tests/test_crew.py and tests/test_job.py with .venv/bin/python -m pytest until they pass. Then make one git commit on the current branch with a clear message whose last line is "Written with Tirion". Do not push.

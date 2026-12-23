@@ -1,0 +1,21 @@
+{"at":"2026-12-23T10:15:45.945Z","pid":3841,"target":"latency_summary","event":"started"}
+{"at":"2026-12-23T10:15:45.950Z","pid":3841,"target":"score_by_road","event":"started"}
+{"at":"2026-12-23T10:15:46.559Z","pid":3841,"target":"latency_summary","step":"scout","ms":600,"stage":"rewrite","outcome":null}
+{"at":"2026-12-23T10:15:47.064Z","pid":3841,"target":"score_by_road","step":"scout","ms":1101,"stage":"rewrite","outcome":null}
+{"at":"2026-12-23T10:16:11.003Z","pid":3841,"target":"latency_summary","step":"propose","ms":24442,"stage":"rewrite","outcome":null,"attempt":1,"kind":"rewrite"}
+{"at":"2026-12-23T10:16:11.279Z","pid":3841,"target":"score_by_road","step":"propose","ms":24213,"stage":"rewrite","outcome":null,"attempt":1,"kind":"rewrite"}
+{"at":"2026-12-23T10:16:11.357Z","pid":3841,"target":"score_by_road","step":"judge","ms":76,"stage":"rewrite","outcome":null,"ok":false,"check":"form"}
+{"at":"2026-12-23T10:16:22.899Z","pid":3841,"target":"latency_summary","step":"judge","ms":11894,"stage":"prove","outcome":null,"ok":true,"check":"translation"}
+{"at":"2026-12-23T10:16:31.459Z","pid":3841,"target":"score_by_road","step":"propose","ms":20100,"stage":"rewrite","outcome":null,"attempt":2,"kind":"rewrite"}
+{"at":"2026-12-23T10:16:32.796Z","pid":3841,"target":"score_by_road","step":"judge","ms":1335,"stage":"rewrite","outcome":null,"ok":false,"check":"timing"}
+{"at":"2026-12-23T10:16:47.360Z","pid":3841,"target":"latency_summary","step":"propose","ms":24459,"stage":"prove","outcome":null,"attempt":2,"kind":"proof"}
+{"at":"2026-12-23T10:16:47.590Z","pid":3841,"target":"latency_summary","step":"judge","ms":228,"stage":"prove","outcome":null,"ok":false,"check":"proof"}
+{"at":"2026-12-23T10:16:55.485Z","pid":3841,"target":"score_by_road","step":"propose","ms":22687,"stage":"rewrite","outcome":null,"attempt":3,"kind":"rewrite"}
+{"at":"2026-12-23T10:16:56.841Z","pid":3841,"target":"score_by_road","step":"judge","ms":1354,"stage":"rewrite","outcome":null,"ok":false,"check":"timing"}
+{"at":"2026-12-23T10:17:02.392Z","pid":3841,"target":"latency_summary","step":"propose","ms":14801,"stage":"prove","outcome":null,"attempt":3,"kind":"proof"}
+{"at":"2026-12-23T10:17:04.368Z","pid":3841,"target":"latency_summary","step":"judge","ms":1974,"stage":"done","outcome":"proven","ok":true,"check":"proven"}
+{"at":"2026-12-23T10:17:04.376Z","pid":3841,"target":"latency_summary","event":"finished"}
+{"at":"2026-12-23T10:17:25.893Z","pid":3841,"target":"score_by_road","step":"propose","ms":29050,"stage":"rewrite","outcome":null,"attempt":4,"kind":"rewrite"}
+{"at":"2026-12-23T10:17:27.148Z","pid":3841,"target":"score_by_road","step":"judge","ms":1252,"stage":"done","outcome":"no faster rewrite","ok":false,"check":"timing"}
+{"at":"2026-12-23T10:17:27.150Z","pid":3841,"target":"score_by_road","event":"finished"}
+{"at":"2026-12-23T10:17:29.675Z","pid":3841,"event":"report written","kept":["latency_summary"],"all_pass":true}

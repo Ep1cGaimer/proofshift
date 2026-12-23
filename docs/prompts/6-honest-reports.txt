@@ -1,0 +1,8 @@
+Four small fixes to what the crew reports. runs/plug-2026-12-23 in this machine's ~/proofshift shows the first one.
+
+1. src/nightlemma/sonar.py: for a project that doesn't exist, SonarQube Cloud answers api/issues/search with "total": 0, so REPORT.md says "0 open issues" next to "no gate was read". That is a claim nobody checked. When the gate was not read, don't ask for the issues, leave issues_total as None and say that open issues were not read.
+2. src/nightlemma/morning.py: a planned pause (a "waiting" event whose why is "pace") is not a problem. Leave it out of "What went wrong". Show there only waits for the model, failed passes, retries, restarts and failed reports.
+3. src/nightlemma/morning.py: give the length of the night as hours and minutes, such as "6 h 3 min", with the first and the last time in UTC. Add one line that says how much of it was spent waiting, planned pauses and waits for the model apart, worked out from the events only (a wait ends at the next event). Also add how many answers came from the model in the whole night (attempts in the state files).
+4. crew/watch.mjs: line the columns up (function padded to 18, step to 8, time right-aligned to 8) and leave empty places blank, not as dashes. Show "Killed"-style gaps as they are: nothing is invented.
+
+Change or add the tests first and see them fail. Follow AGENTS.md, don't touch runs/, don't weaken, skip or delete any test, keep it simple. Run tests/test_sonar.py and tests/test_morning.py with .venv/bin/python -m pytest until they pass. Don't run the other suites: a long timing run is using this machine. Then make one git commit on the current branch with a clear message whose last line is "Written with Tirion". Do not push.

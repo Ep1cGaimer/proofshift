@@ -1,0 +1,5 @@
+Two tests in tests/test_all_night.py fail on a busy machine and pass on a quiet one: test_kill_during_wait_does_not_repeat_finished_pass (a night of 0.003 hours is 10.8 s, and a slow start uses it up) and test_failed_pass_resumes_its_checkpoints (a night of 0.02 hours is 72 s, and 60 s of it is the retry wait). The scheduler is right; the tests give it too little time.
+
+Give them room without making any assertion weaker: every assertion stays as strict as it is, and none is removed. A longer night must not make the suite much slower: for example, let the test stop the scheduler once the events it checks are in night.jsonl, instead of waiting for the end of the night, but keep a check that a resumed wait doesn't start another pass. Look for the same problem in the other tests of that file. Show that it holds under load: run the file once while four busy loops use the processor, and stop those loops afterwards.
+
+Follow AGENTS.md. Only touch tests/test_all_night.py. Run just that file with .venv/bin/python -m pytest. Then make one git commit on the current branch with a clear message whose last line is "Written with Tirion". Do not push.

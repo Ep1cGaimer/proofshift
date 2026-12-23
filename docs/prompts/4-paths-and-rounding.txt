@@ -1,0 +1,7 @@
+Two small bugs.
+
+1. src/nightlemma/result.py, report(): SonarQube gives file paths from the root of the repository, such as testbed/pathfinder/backend/routing.py, but the report compares them with paths from the project folder, such as backend/routing.py. So an issue inside a changed function is always reported as "not in a changed function", which is false. The project may also be a copy in another folder (all-night.mjs passes RUN/pass-001/.work/final), so its own location can't be used to find the prefix. Compare whole path parts from the end: the issue's path must end with the project's path. If two project files could match, don't guess. First change the test so it uses a real repository path, and see it fail.
+
+2. tests/test_all_night.py compares float seconds, so a wait of exactly 120 ms is sometimes read as 0.11999988 and the test fails although the wait was right. Compare whole milliseconds as integers, with the same limits as now. Don't loosen any limit.
+
+Follow AGENTS.md, don't touch runs/, don't weaken, skip or delete any test. Run tests/test_sonar.py, tests/test_job.py and tests/test_all_night.py with .venv/bin/python -m pytest until they pass. Then make one git commit on the current branch with a clear message whose last line is "Written with Tirion". Do not push.

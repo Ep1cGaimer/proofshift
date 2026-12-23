@@ -1,0 +1,24 @@
+--- a/backend/routing.py
++++ b/backend/routing.py
+@@ -147,4 +147,8 @@
+ 
+ 
+ def latency_summary(durations: list[float]) -> tuple[float, float]:
+-    return (percentile(durations, 0.95), percentile(durations, 0.99))
++    ordered = sorted(durations)
++    return (
++        ordered[min(len(durations) - 1, round((len(durations) - 1) * 0.95))],
++        ordered[min(len(durations) - 1, round((len(durations) - 1) * 0.99))],
++    )
+--- a/mobile/src/features.ts
++++ b/mobile/src/features.ts
+@@ -41,7 +41,7 @@
+ 
+ export function selectedBounds(encoded: string): Bounds {
+   const points = polyline.decode(encoded);
+-  const lngs = points.map(([, lng]) => lng);
+-  const lats = points.map(([lat]) => lat);
++  const lngs = points.map((point) => point[1]);
++  const lats = points.map((point) => point[0]);
+   return [Math.min(...lngs), Math.min(...lats), Math.max(...lngs), Math.max(...lats)];
+ }

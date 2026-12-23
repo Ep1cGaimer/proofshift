@@ -1,0 +1,9 @@
+{
+ "proposer": "tirion",
+ "targets": [
+  "latency_summary",
+  "score_by_road"
+ ],
+ "proof_gate": true,
+ "every_front": true
+}
