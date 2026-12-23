@@ -14,9 +14,9 @@ from conftest import RECORDINGS, ROOT
 pytestmark = pytest.mark.skipif(not (ROOT / "crew" / "node_modules").exists(), reason="run scripts/setup.sh first")
 
 
-def start(run):
+def start(run, python=sys.executable):
     command = ["node", "crew/night.mjs", str(run), "--proposer", f"replay:{RECORDINGS}:1.5", "--allow-trades", "--targets", "latency_summary,selectedBounds"]
-    env = {**os.environ, "NIGHTLEMMA_PYTHON": sys.executable}
+    env = {**os.environ, "NIGHTLEMMA_PYTHON": str(python)}
     return subprocess.Popen(command, cwd=ROOT, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, start_new_session=True)
 
 
@@ -54,6 +54,83 @@ def test_a_killed_night_goes_on_where_it_stopped(tmp_path):
         assert len(judged) == len(state["attempts"])
     assert "2 of 2 functions are faster" in (tmp_path / "REPORT.md").read_text()
     shutil.rmtree(tmp_path / ".work", ignore_errors=True)
+
+
+def test_only_the_crew_is_killed_during_a_judge(tmp_path):
+    wrapper = tmp_path / "python"
+    wrapper.write_text(f"""#!{sys.executable}
+import os
+import runpy
+import sys
+import time
+from pathlib import Path
+from nightlemma.job import Job
+
+root = Path({str(tmp_path)!r})
+judge = Job.judge
+submit = Job.submit
+
+def entered(self):
+    (root / f'judge-{{os.getpid()}}').touch()
+    return judge(self)
+
+def recorded(self, *args, **kwargs):
+    call = f'{{self.target}} {{len(self.state["attempts"]) + 1}}'
+    duplicate = (root / 'judged').exists() and call in (root / 'judged').read_text().splitlines()
+    with (root / 'judged').open('a') as log:
+        log.write(f'{{self.target}} {{len(self.state["attempts"]) + 1}}\\n')
+    (root / 'checking').touch()
+    while not (root / 'release').exists():
+        time.sleep(0.05)
+    if duplicate:
+        deadline = time.monotonic() + 90
+        while (self.folder / 'pending.json').exists():
+            assert time.monotonic() < deadline
+            time.sleep(0.05)
+    return submit(self, *args, **kwargs)
+
+Job.judge = entered
+Job.submit = recorded
+sys.argv = sys.argv[2:]
+runpy.run_module('nightlemma.cli', run_name='__main__')
+""")
+    wrapper.chmod(0o755)
+
+    def wait_for(predicate):
+        deadline = time.monotonic() + 90
+        while not predicate():
+            assert time.monotonic() < deadline
+            time.sleep(0.05)
+
+    first = start(tmp_path, wrapper)
+    second = None
+    try:
+        wait_for(lambda: (tmp_path / "checking").exists())
+        entered = set(tmp_path.glob("judge-*"))
+        first.kill()  # Only Node dies; its Python judge must remain alive.
+        first.wait(timeout=10)
+        second = start(tmp_path, wrapper)
+        wait_for(lambda: bool(set(tmp_path.glob("judge-*")) - entered))
+        (tmp_path / "release").touch()
+        _, errors = second.communicate(timeout=180)
+        assert second.returncode == 0, errors.decode()[-2000:]
+        calls = (tmp_path / "judged").read_text().splitlines()
+        for target in ("latency_summary", "selectedBounds"):
+            state = json.loads((tmp_path / "functions" / target / "state.json").read_text())
+            assert state["outcome"] == "proven"
+            numbers = [a["number"] for a in state["attempts"]]
+            assert numbers == list(range(1, len(numbers) + 1))
+            assert [c for c in calls if c.startswith(target + " ")] == [f"{target} {n}" for n in numbers]
+            assert sum(e.get("step") == "judge" and e.get("target") == target for e in events(tmp_path)) == len(numbers)
+    finally:
+        (tmp_path / "release").touch()
+        for process in (first, second):
+            if process is not None:
+                try:
+                    os.killpg(process.pid, signal.SIGKILL)
+                except ProcessLookupError:
+                    pass
+                process.wait()
 
 
 def all_night(run, *options):

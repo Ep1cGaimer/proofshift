@@ -90,6 +90,25 @@ def test_an_unsupported_function_is_left_alone(small, tmp_path):
     assert job.scout()["outcome"] == "not supported"
 
 
+@pytest.mark.parametrize("pending_left", [False, True])
+def test_judge_reloads_a_saved_verdict(project, tmp_path, monkeypatch, pending_left):
+    job = Job(project, tmp_path, "latency_summary")
+    job.state["stage"] = "rewrite"
+    job.save()
+    stale = Job(project, tmp_path, "latency_summary")
+    pending = {"number": 1, "kind": "rewrite", "text": "unused", "by": "test", "seconds": 0}
+    (job.folder / "pending.json").write_text(json.dumps(pending))
+    monkeypatch.setattr(job, "judge_rewrite", lambda *args: {"ok": False, "stage": "tests", "message": "refused"})
+    entry = job.judge()
+    if pending_left:
+        (job.folder / "pending.json").write_text(json.dumps(pending))
+    monkeypatch.setattr(stale, "submit", lambda *args, **kwargs: pytest.fail("judged twice"))
+    assert stale.judge() == entry
+    assert stale.state == job.state
+    assert len(stale.state["attempts"]) == 1
+    assert not (job.folder / "pending.json").exists()
+
+
 def test_the_command_line(tmp_path, capsys):
     def call(*args):
         code = cli.main([str(a) for a in args])

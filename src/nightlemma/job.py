@@ -6,6 +6,7 @@ order of steps is Omega's business (crew/night.mjs); this file only knows how to
 
 from __future__ import annotations
 
+import fcntl
 import json
 import time
 from datetime import UTC, datetime
@@ -263,12 +264,23 @@ class Job:
         return kept
 
     def judge(self) -> dict[str, Any]:
-        """Judge the kept answer."""
-        file = self.folder / "pending.json"
-        kept = json.loads(file.read_text())
-        if self.left(kept["kind"]) <= 0:
-            self.finish("not proven", f"no {kept['kind']} attempts left")
-            return {"ok": False, "stage": "budget", "message": self.state["why"]}
-        entry = self.submit(kept["kind"], kept["text"], by=kept["by"], seconds=kept["seconds"])
-        file.unlink()
-        return entry
+        """Judge once, even when a restarted crew overlaps an orphaned judge."""
+        with (self.folder / "judge.lock").open("a") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            self.state = json.loads(self.file.read_text())
+            file = self.folder / "pending.json"
+            if not file.exists():
+                if self.state["attempts"]:
+                    return self.state["attempts"][-1]
+                raise FileNotFoundError(file)
+            kept = json.loads(file.read_text())
+            if kept["number"] <= len(self.state["attempts"]):
+                # The verdict was saved, but its judge died before cleanup.
+                entry = self.state["attempts"][kept["number"] - 1]
+            else:
+                if self.left(kept["kind"]) <= 0:
+                    self.finish("not proven", f"no {kept['kind']} attempts left")
+                    return {"ok": False, "stage": "budget", "message": self.state["why"]}
+                entry = self.submit(kept["kind"], kept["text"], by=kept["by"], seconds=kept["seconds"])
+            file.unlink()
+            return entry
