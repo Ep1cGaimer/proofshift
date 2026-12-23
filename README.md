@@ -102,11 +102,17 @@ node crew/night.mjs runs/tonight --python .venv/bin/python
 
 # For six hours: pass after pass, each one starting from the code the last one proved.
 node crew/all-night.mjs runs/six-hours --hours 6 --python .venv/bin/python
+
+# Follow either kind of run in local time; --once prints the existing events and exits.
+node crew/watch.mjs runs/six-hours
+
+# Rebuild the whole-night page and cumulative patch from the recorded files.
+.venv/bin/python -m nightlemma.cli morning runs/six-hours
 ```
 
 For an unattended night, add `--wait-for-model 15` to wait 15 minutes when no model answers arrive. Failed passes retry their checkpoints after one minute, up to three tries before moving on from the last good code. Without this option, failures and unanswered passes still stop the night. Add `--pace 5` to start passes at least five minutes apart (default 0). Both options accept fractions of a minute; waits and new passes stop at the hours limit. A running pass may finish after it. Restart the same command to resume, including a pending wait. `night.jsonl` is the append-only history; `ALL_NIGHT.md` lists pass outcomes and UTC start and finish times.
 
-The result is `REPORT.md` and `night.patch` in each pass folder (or the run folder for `night.mjs`). Nothing is merged for you.
+The result is `REPORT.md` and `night.patch` in each pass folder (or the run folder for `night.mjs`). `all-night.mjs` also refreshes `MORNING.md` and a cumulative `night.patch` in the whole-night folder after each pass and at the end, even if a pass fails. A reporting failure is logged and does not stop the crew. The page lists separate per-pass speed measurements, proofs, refusals, missing evidence, waits, failures, restarts, and a UTC timeline. The cumulative patch compares the first pass's input project with the last finished pass's final code; keep those folders available to rebuild it. The SonarQube result is the recorded gate of the last analysis, not a scan of this patch. Nothing is merged for you.
 
 To use it on your own code, copy the layout of `testbed/pathfinder/`: `nightlemma.json` lists files and functions, `externs.json` lists the
 library calls to treat as unknown (Python and TypeScript only), and a Python file gives test and timing inputs. Then add `--project YOUR_FOLDER`.

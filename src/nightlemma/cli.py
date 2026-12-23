@@ -42,6 +42,7 @@ def parser() -> argparse.ArgumentParser:
     add("prompt", "print what the next attempt would be asked", "run", "target")
     add("status", "where every function stands", "run")
     add("finish", "combine the kept changes, test them and write the report", "run")
+    add("morning", "write the whole-night report and patch", "run")
     return top
 
 
@@ -51,6 +52,10 @@ def brief(job: Job) -> dict[str, Any]:
 
 
 def run(args: argparse.Namespace) -> Any:
+    if args.command == "morning":
+        from .morning import write
+
+        return write(args.run)
     project = Project(args.project)
     if args.command == "targets":
         return list(project.targets.values())

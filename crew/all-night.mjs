@@ -41,6 +41,16 @@ const log = (event, details = {}) => {
   return entry;
 };
 const passed = ["proposer", "targets", "at-once", "python"].filter((k) => values[k]).flatMap((k) => [`--${k}`, values[k]]).concat(values["allow-trades"] ? ["--allow-trades"] : []);
+const morning = () => {
+  const result = spawnSync(values.python ?? process.env.NIGHTLEMMA_PYTHON ?? "python3",
+    ["-m", "nightlemma.cli", "morning", run], {
+      cwd: join(crew, ".."), env: { ...process.env, PYTHONPATH: join(crew, "..", "src") },
+      encoding: "utf8",
+    });
+  if (result.status !== 0) log("morning failed", {
+    why: result.error?.message ?? `exit ${result.status}: ${(result.stderr || result.stdout || "").trim().slice(-600)}`,
+  });
+};
 const outcomes = (folder) => {
   const { targets } = JSON.parse(readFileSync(join(folder, "run.json"), "utf8"));
   return targets.map((target) => ({ target, ...JSON.parse(readFileSync(join(folder, "functions", target, "state.json"), "utf8")) }));
@@ -54,12 +64,20 @@ const report = (state) => {
   });
   writeFileSync(join(run, "ALL_NIGHT.md"), ["# All night", "", `Started ${new Date(started).toISOString()}. ${hours} hours asked for. ${state}`, "", "| Pass | Kept | Report | Status | Started | Finished |", "| --- | --- | --- | --- | --- | --- |", ...rows, ""].join("\n"));
 };
-const wait = async (why, until) => {
+const wait = async (why, until, refresh = () => {}) => {
   until = Math.min(until, end);
+  if (until <= Date.now()) {
+    refresh();
+    return;
+  }
+  // Writing the page must not consume the remaining model-wait interval.
+  const remaining = until - Date.now();
+  refresh();
+  until = Math.min(Date.now() + remaining, end);
   if (until <= Date.now()) return;
   log("waiting", { why, until: new Date(until).toISOString() });
   report(`Waiting: ${why}.`);
-  while (Date.now() < until) await new Promise((done) => setTimeout(done, Math.min(until - Date.now(), 60_000)));
+  while (Date.now() <= until) await new Promise((done) => setTimeout(done, Math.min(until - Date.now() + 1, 60_000)));
 };
 log(resumed ? "night resumed" : "night started", { hours });
 let project = resolve(values.project);
@@ -84,12 +102,16 @@ for (let pass = 1; ; pass++) {
   if (finished) {
     if (finished.allStopped) {
       if (modelWait === null) {
+        morning();
         exitCode = 1;
         state = "Stopped early: no answers came.";
         break;
       }
-      await wait(`no answers came: ${finished.stopped.map((s) => s.why).join("; ")}`, Date.parse(finished.at) + modelWait);
-    } else project = join(folder, ".work", "final");
+      await wait(`no answers came: ${finished.stopped.map((s) => s.why).join("; ")}`, Date.parse(finished.at) + modelWait, morning);
+    } else {
+      morning();
+      project = join(folder, ".work", "final");
+    }
     report("Still working.");
     continue;
   }
@@ -107,6 +129,7 @@ for (let pass = 1; ; pass++) {
     const failed = log("pass failed", { pass, folder: name, attempt: failures.length + 1, why: result.error?.message ?? `exit ${result.status}, signal ${result.signal ?? "none"}` });
     failures.push(failed);
     report("A pass failed.");
+    morning();
     if (modelWait === null) {
       exitCode = 1;
       state = "Stopped early: a pass failed. Start the same command again to go on.";
@@ -120,4 +143,5 @@ for (let pass = 1; ; pass++) {
 }
 log("night finished", { why: state, code: exitCode });
 report(state);
+morning();
 process.exitCode = exitCode;
