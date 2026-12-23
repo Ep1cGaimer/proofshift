@@ -1,6 +1,8 @@
 """Debt crew integration: real worktrees, fake external services and executables."""
 import json
 import os
+import re
+import shlex
 import signal
 import subprocess
 import sys
@@ -166,6 +168,20 @@ def test_waits_for_commit_analysis(rig):
     state['stale'] = 2
     assert 'ready to merge' in finish(True)
     assert sum('project_pull_requests/list' in p for p in state['requests']) >= 3
+
+
+def test_dependencies_cover_setup_npm_installs():
+    from nightlemma.debt import DEPENDENCIES
+
+    setup = (ROOT / 'scripts/setup.sh').read_text()
+    installs = re.findall(
+        r'for folder in ([^;]+); do\s*\(cd "\$folder" && npm ci\b[^\n]*\)\s*done',
+        setup,
+    )
+    assert installs
+    assert len(installs) == len(re.findall(r'\bnpm ci\b', setup))
+    required = {f'{folder}/node_modules' for folders in installs for folder in shlex.split(folders)}
+    assert required <= set(DEPENDENCIES), required - set(DEPENDENCIES)
 
 
 def test_dependencies_source_and_pytest_feedback(rig):

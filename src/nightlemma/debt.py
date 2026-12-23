@@ -14,7 +14,8 @@ from . import sonar
 
 GATE_WAIT_SECONDS = 45 * 60
 GATE_POLL_SECONDS = 30
-DEPENDENCIES = ('.tools', 'crew/node_modules', 'lean/.lake')
+DEPENDENCIES = ('.tools', 'crew/node_modules', 'lean/.lake',
+                'src/nightlemma/adapters/node_modules', 'testbed/pathfinder/mobile/node_modules')
 
 
 def command(args, cwd, **kwargs):
