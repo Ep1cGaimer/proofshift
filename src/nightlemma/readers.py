@@ -323,7 +323,7 @@ class Scan:
             return place
         node = self.files[target[0]].functions.get(target[1])
         names = [a.arg for a in (*node.args.posonlyargs, *node.args.args)] if node else []
-        return names[place] if place < len(names) else place
+        return names[place] if -len(names) <= place < len(names) else place
 
     def follow(self) -> dict[Key, dict[int | str, tuple[str, str]]]:
         """For each function that reads code or passes it on to a reader: which parameters, the kind, and the way there."""
