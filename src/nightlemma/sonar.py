@@ -10,6 +10,63 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlencode
+
+# In-process dependency injection only; production settings still require HTTPS.
+_test_host: str | None = None
+
+
+class Client:
+    """Complete paginated issues and PR-specific gates for the debt crew."""
+
+    def __init__(self, root: Path):
+        values = settings(root)
+        self.key = values.get("sonar.projectKey", "")
+        host = values.get("sonar.host.url", "https://sonarcloud.io").rstrip("/")
+        if not re.fullmatch(r"https://[\w.-]+", host) or not re.fullmatch(r"[\w.:-]+", self.key):
+            raise ValueError("SonarQube configuration is not usable")
+        self.host = _test_host or host
+
+    def read(self, endpoint: str, **query: Any) -> Any:
+        request = urllib.request.Request(f"{self.host}/api/{endpoint}?{urlencode(query)}")
+        token = os.environ.get("SONAR_TOKEN", "")
+        if token:
+            request.add_header("Authorization", "Basic " + base64.b64encode(f"{token}:".encode()).decode())
+        with urllib.request.urlopen(request, timeout=30) as response:
+            return json.load(response)
+
+    def issues(self, pull_request: int | None = None) -> list[dict[str, Any]]:
+        result = []
+        page = 1
+        while True:
+            query = {"componentKeys": self.key, "resolved": "false", "ps": 100, "p": page}
+            if pull_request is not None:
+                query["pullRequest"] = pull_request
+            data = self.read("issues/search", **query)
+            issues, total = data["issues"], data["total"]
+            if not isinstance(issues, list) or not isinstance(total, int) or isinstance(total, bool) or total < 0:
+                raise ValueError("invalid issue response")
+            for issue in issues:
+                result.append(issue | {"file": issue["component"].removeprefix(f"{self.key}:")})
+            if len(result) >= total:
+                return result
+            if not issues:
+                raise ValueError("incomplete issue response")
+            page += 1
+
+    def analyzed_commit(self, pull_request: int) -> str | None:
+        data = self.read("project_pull_requests/list", project=self.key)
+        for entry in data["pullRequests"]:
+            if str(entry["key"]) == str(pull_request):
+                return entry.get("commit", {}).get("sha")
+        return None
+
+    def gate(self, pull_request: int) -> str:
+        status = self.read("qualitygates/project_status", projectKey=self.key,
+                           pullRequest=pull_request)["projectStatus"]["status"]
+        if status not in {"OK", "ERROR", "WARN", "NONE"}:
+            raise ValueError("invalid gate status")
+        return status
 
 
 def settings(root: Path) -> dict[str, str]:

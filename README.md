@@ -117,6 +117,27 @@ The result is `REPORT.md` and `night.patch` in each pass folder (or the run fold
 To use it on your own code, copy the layout of `testbed/pathfinder/`: `nightlemma.json` lists files and functions, `externs.json` lists the
 library calls to treat as unknown (Python and TypeScript only), and a Python file gives test and timing inputs. Then add `--project YOUR_FOLDER`.
 
+## Fix SonarQube issues overnight
+
+```sh
+node crew/debt.mjs /tmp/debt-night --limit 3 --python .venv/bin/python
+# Add --push to push debt branches and open PRs; nothing is merged automatically.
+node crew/watch.mjs /tmp/debt-night
+```
+
+The separate debt crew selects the most severe open issues, one per source file, excluding
+`runs/`, `testbed/`, `bench/` and `tests/`. Tirion gets up to three attempts per issue.
+Plain code refuses changes outside the issue file, suppressions and diffs over 80 changed lines,
+then runs pytest. Local runs end with **passed locally, gate not asked**. With `--push`,
+only an OK SonarQube PR gate for the pushed commit means **ready to merge**; a person still reviews
+and merges. This is test-and-quality-gate maintenance, not a Lean-proven optimization.
+
+Restart the identical command after a crash to resume its Omega checkpoint. `issues.json`,
+`events.jsonl` and `REPORT.md` record selections, skips, attempts and work needing a person.
+Options also include `--tirion COMMAND`, `--gh COMMAND` and `--base main`.
+SonarQube credentials use `SONAR_TOKEN`; the project and HTTPS host come from
+`sonar-project.properties`. No scan or gate result is invented when the service is unreadable.
+
 ## SonarQube Cloud
 
 CI runs the tests on every push, then the SonarQube Cloud scan, and fails if the quality gate fails. The scan needs a repository

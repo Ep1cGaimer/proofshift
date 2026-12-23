@@ -25,6 +25,7 @@ function result(e) {
     return [e.event, e.why, e.until ? `until ${new Date(e.until).toLocaleTimeString("en-GB", { hour12: false })}` : "",
       e.kept ? `kept: ${e.kept.join(", ") || "nothing"}` : ""].filter(Boolean).join(": ");
   }
+  if (["triage", "fixer", "checker"].includes(e.step)) return `${e.stage ?? "step"}: ${e.outcome || "working"}`;
   if (e.outcome === "proven") return "passed: proven by Lean and nanoda";
   if (e.outcome) return `finished: ${e.outcome}`;
   if (e.step === "judge" && e.ok === true && e.stage === "prove") return "passed: now it needs a proof";

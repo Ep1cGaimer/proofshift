@@ -18,7 +18,7 @@ Night Lemma speeds up functions and keeps a rewrite only when Lean has checked a
 - `adapters/`: `python.py` and `typescript.mjs` stand alone. `cpp.py` and `java/Tree.java` both feed `typed.py`
 - `lean/NightLemma/`: `Core.lean` (the core language), `Machine.lean` (fixed-size integers for C++ and Java), `Lemmas.lean` and `MachineLemmas.lean` (facts any proof can use),
   `Exec.lean` (runnable floats, for tests only)
-- `crew/`: the Omega workflows, `all-night.mjs` (consecutive passes), and `watch.mjs` (readable live journals). `testbed/`: code to work on (`fleet` is invented). `bench/`: the A/B test, and the C++ and Java checks in `fleet/`. `runs/`: logs of runs
+- `crew/`: the Omega workflows, `all-night.mjs` (consecutive passes), `debt.mjs` (SonarQube issue fixes checked by tests and the PR gate), and `watch.mjs` (readable live journals). `testbed/`: code to work on (`fleet` is invented). `bench/`: the A/B test, and the C++ and Java checks in `fleet/`. `runs/`: logs of runs
 
 ## Commands
 
