@@ -79,26 +79,30 @@ async function makeOracle(request) {
   const modules = names.map((n) => require(request.imports[n]));
   const specs = new Map(
     request.externs.map((s) => {
-      // Resolve a module call without executing the configuration as JavaScript.
-      const call = /^\s*([A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*)*)\(\s*(\$[1-9]\d*(?:\s*,\s*\$[1-9]\d*)*)?\s*\)\s*$/.exec(s.pattern);
-      if (!call) throw new Error("Unsupported extern pattern: write module.method($1, $2)");
-      const [root, ...path] = call[1].split(".");
-      if (!names.includes(root) || path.some((key) => ["constructor", "prototype", "__proto__"].includes(key))) {
-        throw new Error("Unsupported extern path: use an imported module's own function");
+      const unsupported = () => { throw new Error("Unsupported extern pattern: write an imported module.method($1, ...) call"); };
+      const open = s.pattern.indexOf("(");
+      if (open < 0 || !s.pattern.endsWith(")")) unsupported();
+      const path = s.pattern.slice(0, open).trim().split(".").map((part) => part.trim());
+      if (path.length < 2 || path.some((part) => !/^[A-Za-z_$][\w$]*$/.test(part)
+        || ["constructor", "prototype", "__proto__"].includes(part))) unsupported();
+      const index = names.indexOf(path.shift());
+      if (index < 0) unsupported();
+      let owner = modules[index];
+      const method = path.pop();
+      for (const part of path) {
+        if (!Object.hasOwn(owner, part)) unsupported();
+        owner = owner[part];
       }
-      const indices = call[2] ? call[2].split(",").map((arg) => Number(arg.trim().slice(1)) - 1) : [];
-      if (indices.some((i) => !Number.isSafeInteger(i) || i >= s.args.length)) throw new Error("Unsupported extern argument: use a declared $1-based parameter");
-      const f = (...args) => {
-        let owner;
-        let value = modules[names.indexOf(root)];
-        for (const key of path) {
-          if (!Object.hasOwn(value, key)) throw new Error("Unsupported extern path: use an own property");
-          owner = value;
-          value = value[key];
-        }
-        return Reflect.apply(value, owner, indices.map((i) => args[i]));
-      };
-      return [s.name, { s, f }];
+      if (!Object.hasOwn(owner, method) || typeof owner[method] !== "function") unsupported();
+      const body = s.pattern.slice(open + 1, -1).trim();
+      const argumentsOf = body === "" ? [] : body.split(",").map((part) => {
+        const token = part.trim();
+        if (!/^\$[1-9]$/.test(token)) unsupported();
+        const argument = Number(token.slice(1)) - 1;
+        if (argument >= s.args.length) unsupported();
+        return argument;
+      });
+      return [s.name, { s, f: (...args) => owner[method](...argumentsOf.map((i) => args[i])) }];
     }),
   );
   return (name, wire) => {
