@@ -79,9 +79,26 @@ async function makeOracle(request) {
   const modules = names.map((n) => require(request.imports[n]));
   const specs = new Map(
     request.externs.map((s) => {
-      const params = s.args.map((_, i) => `arg${i + 1}`);
-      // The pattern comes from this project's own configuration file.
-      return [s.name, { s, f: new Function(...names, `return (${params.join(", ")}) => ${s.pattern.replace(/\$(\d)/g, "arg$1")}`)(...modules) }];
+      // Resolve a module call without executing the configuration as JavaScript.
+      const call = /^\s*([A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*)*)\(\s*(\$[1-9]\d*(?:\s*,\s*\$[1-9]\d*)*)?\s*\)\s*$/.exec(s.pattern);
+      if (!call) throw new Error("Unsupported extern pattern: write module.method($1, $2)");
+      const [root, ...path] = call[1].split(".");
+      if (!names.includes(root) || path.some((key) => ["constructor", "prototype", "__proto__"].includes(key))) {
+        throw new Error("Unsupported extern path: use an imported module's own function");
+      }
+      const indices = call[2] ? call[2].split(",").map((arg) => Number(arg.trim().slice(1)) - 1) : [];
+      if (indices.some((i) => !Number.isSafeInteger(i) || i >= s.args.length)) throw new Error("Unsupported extern argument: use a declared $1-based parameter");
+      const f = (...args) => {
+        let owner;
+        let value = modules[names.indexOf(root)];
+        for (const key of path) {
+          if (!Object.hasOwn(value, key)) throw new Error("Unsupported extern path: use an own property");
+          owner = value;
+          value = value[key];
+        }
+        return Reflect.apply(value, owner, indices.map((i) => args[i]));
+      };
+      return [s.name, { s, f }];
     }),
   );
   return (name, wire) => {
