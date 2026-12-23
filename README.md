@@ -104,7 +104,9 @@ node crew/night.mjs runs/tonight --python .venv/bin/python
 node crew/all-night.mjs runs/six-hours --hours 6 --python .venv/bin/python
 ```
 
-The result is `REPORT.md` and `night.patch` in the run folder. Nothing is merged for you.
+For an unattended night, add `--wait-for-model 15` to wait 15 minutes when no model answers arrive. Failed passes retry their checkpoints after one minute, up to three tries before moving on from the last good code. Without this option, failures and unanswered passes still stop the night. Add `--pace 5` to start passes at least five minutes apart (default 0). Both options accept fractions of a minute; waits and new passes stop at the hours limit. A running pass may finish after it. Restart the same command to resume, including a pending wait. `night.jsonl` is the append-only history; `ALL_NIGHT.md` lists pass outcomes and UTC start and finish times.
+
+The result is `REPORT.md` and `night.patch` in each pass folder (or the run folder for `night.mjs`). Nothing is merged for you.
 
 To use it on your own code, copy the layout of `testbed/pathfinder/`: `nightlemma.json` lists files and functions, `externs.json` lists the
 library calls to treat as unknown (Python and TypeScript only), and a Python file gives test and timing inputs. Then add `--project YOUR_FOLDER`.
