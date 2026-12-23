@@ -79,30 +79,18 @@ async function makeOracle(request) {
   const modules = names.map((n) => require(request.imports[n]));
   const specs = new Map(
     request.externs.map((s) => {
-      const unsupported = () => { throw new Error("Unsupported extern pattern: write an imported module.method($1, ...) call"); };
-      const open = s.pattern.indexOf("(");
-      if (open < 0 || !s.pattern.endsWith(")")) unsupported();
-      const path = s.pattern.slice(0, open).trim().split(".").map((part) => part.trim());
-      if (path.length < 2 || path.some((part) => !/^[A-Za-z_$][\w$]*$/.test(part)
-        || ["constructor", "prototype", "__proto__"].includes(part))) unsupported();
-      const index = names.indexOf(path.shift());
-      if (index < 0) unsupported();
-      let owner = modules[index];
-      const method = path.pop();
-      for (const part of path) {
-        if (!Object.hasOwn(owner, part)) unsupported();
-        owner = owner[part];
+      // Interpret imported method calls, never configuration as JavaScript source.
+      const call = /^\s*([\w$]+)\.([\w$]+)\(\s*((?:\$[1-9]|-?\d+(?:\.\d+)?)(?:\s*,\s*(?:\$[1-9]|-?\d+(?:\.\d+)?))*)?\s*\)\s*$/.exec(s.pattern);
+      if (!call || !names.includes(call[1]) || ["constructor", "__proto__", "prototype"].includes(call[2])) {
+        throw new Error("Unsupported external pattern: write import.method($1, $2) with optional numeric literals");
       }
-      if (!Object.hasOwn(owner, method) || typeof owner[method] !== "function") unsupported();
-      const body = s.pattern.slice(open + 1, -1).trim();
-      const argumentsOf = body === "" ? [] : body.split(",").map((part) => {
-        const token = part.trim();
-        if (!/^\$[1-9]$/.test(token)) unsupported();
-        const argument = Number(token.slice(1)) - 1;
-        if (argument >= s.args.length) unsupported();
-        return argument;
-      });
-      return [s.name, { s, f: (...args) => owner[method](...argumentsOf.map((i) => args[i])) }];
+      const tokens = call[3] ? call[3].split(/\s*,\s*/) : [];
+      if (tokens.some((token) => token.startsWith("$") && Number(token.slice(1)) > s.args.length)) {
+        throw new Error("Unsupported external pattern: use declared argument placeholders");
+      }
+      const module = modules[names.indexOf(call[1])];
+      const f = (...args) => module[call[2]](...tokens.map((token) => token.startsWith("$") ? args[Number(token.slice(1)) - 1] : Number(token)));
+      return [s.name, { s, f }];
     }),
   );
   return (name, wire) => {
