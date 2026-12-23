@@ -109,7 +109,8 @@ def test_judge_reloads_a_saved_verdict(project, tmp_path, monkeypatch, pending_l
     assert not (job.folder / "pending.json").exists()
 
 
-def test_the_command_line(tmp_path, capsys):
+def test_the_command_line(tmp_path, capsys, monkeypatch):
+    monkeypatch.setattr("nightlemma.result.sonar_check", lambda root: {"ran": False, "message": "no gate was read: project is private (HTTP 403)"})
     def call(*args):
         code = cli.main([str(a) for a in args])
         return code, capsys.readouterr().out
@@ -125,7 +126,8 @@ def test_the_command_line(tmp_path, capsys):
     assert json.loads(call("status", run)[1])[0]["outcome"] == "proven"
     assert json.loads(call("judge", run, "latency_summary")[1])["stage"] == "done"
     assert json.loads(call("finish", run)[1])["all_pass"]
-    assert "no SONAR_TOKEN" in (run / "REPORT.md").read_text()
+    assert "no gate was read" in (run / "REPORT.md").read_text()
+    assert "must not be merged yet" in (run / "REPORT.md").read_text()
     file = tmp_path / "x.py"
     file.write_text("x")
     assert call("submit", run, "latency_summary", "rewrite", file)[0] == 2

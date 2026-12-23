@@ -113,8 +113,16 @@ library calls to treat as unknown (Python and TypeScript only), and a Python fil
 
 ## SonarQube Cloud
 
-CI runs the tests on every push, then the SonarQube Cloud scan, and fails if the quality gate fails. The morning report reads the
-same gate. Until the repository has a `SONAR_TOKEN` secret the scan is skipped, and the report says that no gate was read.
+CI runs the tests on every push, then the SonarQube Cloud scan, and fails if the quality gate fails. The scan needs a repository
+`SONAR_TOKEN` secret; without it CI skips the scan. Reading a public project's gate and open issues needs no token: the crew
+tries anonymously when `SONAR_TOKEN` is unset, or uses the token when set. Unknown or private projects (HTTP 401, 403 or 404)
+are reported plainly as no gate read, never as a pass.
+
+The crew saves the gate, total open issue count and up to ten issues in `sonar.json`. After the final-code checks, `REPORT.md`
+shows a **SonarQube** section with those issues and matches their file and line against functions changed this night.
+Matches use original source lines; the sample is not the complete issue list. If the gate is unread or not OK, the report
+starts with a warning that the patch must not be merged yet. An OK gate is for the last analysis of the main branch,
+**not for the night's patch**; it does not certify the patch.
 
 1. Import the repository in SonarQube Cloud.
 2. Check that the two keys in `sonar-project.properties` match the project.

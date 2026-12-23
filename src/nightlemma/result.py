@@ -60,6 +60,8 @@ def report(project: Project, run: Path) -> str:
     sources = sorted({a["by"] for j in done for a in j.state["attempts"]})
     kept = [j for j in done if j.state["outcome"] in KEPT]
     lines = [f"# Morning report: {project.config['name']}", ""]
+    if not sonar or not sonar.get("ran") or sonar.get("status") != "OK":
+        lines += ["**This night's patch must not be merged yet: the SonarQube gate was not read or is not OK.**", ""]
     if kept:
         lines += [f"{len(kept)} of {len(done)} functions are faster. The changes are in `night.patch`; nothing was merged.", ""]
     else:
@@ -82,7 +84,34 @@ def report(project: Project, run: Path) -> str:
         lines.append("| " + " | ".join(cells) + " |")
     lines += ["", "## Checks on the final code", ""]
     lines.append("Not run." if final is None else "All regression tests pass with every kept change applied." if final["all_pass"] else f"FAILING: {[t for t, ok in final['tests_on_final_code'].items() if not ok]}")
-    lines += ["", f"SonarQube: {sonar['message'] if sonar else 'not run'}.", ""]
+    lines += ["", "## SonarQube", "", f"SonarQube: {sonar['message'] if sonar else 'not run'}.", ""]
+    if sonar and sonar.get("ran"):
+        lines += [f"Gate: {sonar['status']}. This gate is for the last analysis of the main branch, not for the patch.", ""]
+    if sonar and sonar.get("issues_total") is not None:
+        lines += [f"{sonar['issues_total']} open issues; showing up to ten from the last analysis, not the patch.", ""]
+        ranges = []
+        for target in (final or {}).get("kept", [j.target for j in kept]):
+            language = project.language(target)
+            file = (Path(language["root"]) / project.targets[target]["file"]).as_posix()
+            source = (project.root / file).read_text()
+            original = project.original(target)
+            start = source.find(original)
+            if original and start >= 0:
+                first = source[:start].count("\n") + 1
+                ranges.append((file, first, first + len(original.splitlines()) - 1, target))
+
+        def cell(value: Any) -> str:
+            return str(value if value is not None else "").replace("|", "\\|").replace("\r\n", "\n").replace("\r", "\n").replace("\n", "<br>")
+
+        lines += ["| Rule | Severity | File | Line | Message | Changed function |", "| --- | --- | --- | --- | --- | --- |"]
+        for issue in sonar.get("issues", [])[:10]:
+            changed = [target for file, first, last, target in ranges
+                       if issue.get("file") == file and isinstance(issue.get("line"), int) and first <= issue["line"] <= last]
+            cells = [issue.get(key) for key in ("rule", "severity", "file", "line", "message")]
+            lines.append("| " + " | ".join(cell(value) for value in [*cells, ", ".join(changed) or "not in a changed function"]) + " |")
+        lines += ["", "Function matches use the original source lines from the last analysis; the sample is not a complete issue list.", ""]
+    else:
+        lines += [(sonar or {}).get("issues_message", "Open issues were not read."), ""]
     lines += [
         "## What a proof here covers", "",
         "- The Lean statement says the new function gives the same result or the same kind of error for every input, and every behaviour of the outside functions.",
