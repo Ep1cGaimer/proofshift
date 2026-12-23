@@ -1,0 +1,1 @@
+I can’t honestly provide a function guaranteed to meet these constraints without the regression tests, benchmark inputs, Python version, and peak-memory measurement method. Bitwise equivalence alone does not establish that a rewrite is never slower or never uses additional memory.

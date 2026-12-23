@@ -1,0 +1,20 @@
+{
+ "target": "score_by_proximity",
+ "language": "python",
+ "origin": "added",
+ "stage": "done",
+ "outcome": "stopped",
+ "proof_gate": true,
+ "every_front": true,
+ "style": "rewrite",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [],
+ "scout": {
+  "ms": 6.92227,
+  "tests": 27
+ },
+ "why": "tirion stopped: {'status': 'failed'}"
+}

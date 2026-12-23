@@ -1,0 +1,368 @@
+{
+ "target": "route_chunks",
+ "language": "python",
+ "origin": "pathfinder",
+ "stage": "done",
+ "outcome": "proven",
+ "proof_gate": true,
+ "every_front": true,
+ "style": "rewrite",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [
+  {
+   "number": 1,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 17.86,
+   "file": "01-rewrite.py",
+   "at": "2026-12-23T11:31:19+00:00",
+   "ok": false,
+   "stage": "timing",
+   "message": "1.01 times as fast (95% range 0.96 to 1.15); the low end must reach 1.01",
+   "timing": {
+    "old_ms": 16.55786,
+    "new_ms": 15.53637,
+    "speedup": 1.007,
+    "low": 0.963,
+    "high": 1.152,
+    "rounds": 21,
+    "faster": false
+   },
+   "fronts": null,
+   "check_seconds": 1.63
+  },
+  {
+   "number": 2,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 16.85,
+   "file": "02-rewrite.py",
+   "at": "2026-12-23T11:31:38+00:00",
+   "ok": true,
+   "stage": "translation",
+   "message": "real code, shared form and Lean agree",
+   "timing": {
+    "old_ms": 11.8909,
+    "new_ms": 11.74997,
+    "speedup": 1.033,
+    "low": 1.021,
+    "high": 1.046,
+    "rounds": 21,
+    "faster": true
+   },
+   "fronts": {
+    "ok": true,
+    "slower": 0,
+    "hungrier": 0,
+    "tested": 16,
+    "lasting": [
+     32,
+     32
+    ],
+    "code": [
+     10050,
+     9802
+    ],
+    "stays": "",
+    "points": [
+     {
+      "what": "name=\"empty\", encoded=\"\", edges_per_chunk=5",
+      "ns": [
+       304,
+       302
+      ],
+      "ratio": 1.0032,
+      "low": 0.9988,
+      "slower": false,
+      "bytes": [
+       504,
+       504
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "name=\"route 73\", encoded=\"glm|@gkkyBj@gIIgAgAsGQaF\", edges_per_chunk=9",
+      "ns": [
+       12958,
+       12595
+      ],
+      "ratio": 0.975,
+      "low": 0.9569,
+      "slower": false,
+      "bytes": [
+       2302,
+       2302
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "name=\"route 49\", encoded=\"_jg|@g`qyBwJi@wGd@aJlAuDDu..., edges_per_chunk=4",
+      "ns": [
+       46941,
+       45646
+      ],
+      "ratio": 0.9717,
+      "low": 0.9611,
+      "slower": false,
+      "bytes": [
+       5441,
+       5271
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "name=\"route 57\", encoded=\"mxl|@e_lyBt@XlBvEvBb@tD`Ax..., edges_per_chunk=8",
+      "ns": [
+       41860,
+       41352
+      ],
+      "ratio": 0.9801,
+      "low": 0.96,
+      "slower": false,
+      "bytes": [
+       4922,
+       4641
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "name=\"route 84\", encoded=\"yio|@wplyBuDkAwB{CoAsCkBcJ..., edges_per_chunk=1",
+      "ns": [
+       115008,
+       108183
+      ],
+      "ratio": 0.953,
+      "low": 0.943,
+      "slower": false,
+      "bytes": [
+       13337,
+       13337
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "name=\"route 55\", encoded=\"kab|@iogyBP}Ji@oCcBoKeBsF@..., edges_per_chunk=3",
+      "ns": [
+       71126,
+       68236
+      ],
+      "ratio": 0.9701,
+      "low": 0.9533,
+      "slower": false,
+      "bytes": [
+       7591,
+       7539
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "name=\"route 38\", encoded=\"aie|@{wtyBwAwHkBwF}@cHcIsC..., edges_per_chunk=12",
+      "ns": [
+       55571,
+       54658
+      ],
+      "ratio": 0.9822,
+      "low": 0.955,
+      "slower": false,
+      "bytes": [
+       6102,
+       5812
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "name=\"route 4\", encoded=\"wpo|@eooyB_C_BeCqASmE}AwAy..., edges_per_chunk=10",
+      "ns": [
+       71368,
+       68784
+      ],
+      "ratio": 0.9743,
+      "low": 0.9467,
+      "slower": false,
+      "bytes": [
+       7114,
+       6833
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "name=\"route 39\", encoded=\"qpe|@i}pyBj@y@ZmJh@_HbDiGX..., edges_per_chunk=10",
+      "ns": [
+       87904,
+       84526
+      ],
+      "ratio": 0.9778,
+      "low": 0.9425,
+      "slower": false,
+      "bytes": [
+       8138,
+       7924
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "name=\"route 47\", encoded=\"ccd|@}kmyB~AwF`@{CeB}GiFaD..., edges_per_chunk=7",
+      "ns": [
+       135511,
+       131674
+      ],
+      "ratio": 0.975,
+      "low": 0.9444,
+      "slower": false,
+      "bytes": [
+       8996,
+       8689
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "name=\"route 51\", encoded=\"unl|@_~ryBlG`BnArF|DpGfB|J..., edges_per_chunk=2",
+      "ns": [
+       220341,
+       204776
+      ],
+      "ratio": 0.9484,
+      "low": 0.9228,
+      "slower": false,
+      "bytes": [
+       18231,
+       18227
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "name=\"route 17\", encoded=\"gkm|@gtiyBdEfBrF`C`AlGzAnK..., edges_per_chunk=7",
+      "ns": [
+       178732,
+       168517
+      ],
+      "ratio": 0.964,
+      "low": 0.9218,
+      "slower": false,
+      "bytes": [
+       13137,
+       12902
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "name=\"route 15\", encoded=\"erl|@oilyBgA_AsCgA{J}@kAGy..., edges_per_chunk=6",
+      "ns": [
+       166832,
+       160374
+      ],
+      "ratio": 0.9753,
+      "low": 0.9648,
+      "slower": false,
+      "bytes": [
+       14477,
+       14296
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "name=\"route 67\", encoded=\"ozp|@}gbyBbAuFnC_DzHgFlAkH..., edges_per_chunk=7",
+      "ns": [
+       170278,
+       167311
+      ],
+      "ratio": 0.9757,
+      "low": 0.9454,
+      "slower": false,
+      "bytes": [
+       13864,
+       13775
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "name=\"route 49\", encoded=\"m{b|@qsayBjHnAtI[lHwE|G_@v..., edges_per_chunk=5",
+      "ns": [
+       198442,
+       187796
+      ],
+      "ratio": 0.9683,
+      "low": 0.9389,
+      "slower": false,
+      "bytes": [
+       15839,
+       15646
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "name=\"bench\", encoded=\"y|f|@wtayBkF`EkFt@yFTsHXmD..., edges_per_chunk=5",
+      "ns": [
+       5616622,
+       5432547
+      ],
+      "ratio": 0.9699,
+      "low": 0.9528,
+      "slower": false,
+      "bytes": [
+       480296,
+       480107
+      ],
+      "hungrier": false
+     }
+    ]
+   },
+   "check_seconds": 8.1
+  },
+  {
+   "number": 3,
+   "kind": "proof",
+   "by": "tirion",
+   "answer_seconds": 29.96,
+   "file": "03-proof.lean",
+   "at": "2026-12-23T11:32:21+00:00",
+   "ok": false,
+   "stage": "proof",
+   "message": "Proof.lean:5:0: error: unexpected identifier; expected command\nProof.lean:21:49: error(lean.unknownIdentifier): Unknown identifier `slice_cap`\nProof.lean:19:33: error: unsolved goals\nF : Type\ninst\u271d : Flt F\nE : Ext F\nname encoded : String\nedges_per_chunk : Int\n\u22a2 (do\n      let u'1 \u2190 E.polyline_decode encoded\n      let u'2 \u2190 pyRangeStep 0 (len u'1 - 1) edges_per_chunk\n      let st'4 \u2190\n        List.foldlM\n            (fun st'3 item'1 =>\n              if len (pySlice u'1 (some item'1.snd) (some (item'1.snd + edges_per_chunk + 1))) < 2 then pure st'3\n              else do\n                let u'5 \u2190 E.polyline_encode (pySlice u'1 (some item'1.snd) (some (item'1.snd + edges_per_chunk + 1)))\n                pure\n                    (st'3 ++\n                      [{ segment_hash := E.sha256_hex (\"demo:\" ++ (name ++ (\":\" ++ toString item'1.fst))),\n                          encoded_polyline := u'5,\n                          wkt :=\n                            \"SRID=4326;LINESTRING(\" ++\n                              (\",\".intercalate\n                                  (List.map\n                                    (fun item'3 => Flt.fmt \"py:\" item'3.snd ++ (\" \" ++ Flt.fmt \"py:\" item'3.fst))\n                                    (pySlice u'1 (some item'1.snd) (some (item'1.snd + edges_per_chunk + 1)))) ++\n                                \")\"),\n                          points := pySlice u'1 (some item'1.snd) (some (item'1.snd + edges_per_chunk + 1)) }]))\n            [] (pyEnum u'2)\n      pure st'4) =\n    do\n    let u'1 \u2190 E.polyline_decode encoded\n    let u'2 \u2190 pyRangeStep 0 (len u'1 - 1) edges_per_chunk\n    let st'4 \u2190\n      List.foldlM\n          (fun st'3 item'1 =>\n            if len (pySlice u'1 (some item'1.snd) (some (min (item'1.snd + edges_per_chunk + 1) (len u'1)))) < 2 then\n              pure st'3\n            else do\n              let u'5 \u2190\n                E.polyline_encode\n                    (pySlice u'1 (some item'1.snd) (some (min (item'1.snd + edges_per_chunk + 1) (len u'1))))\n              pure\n                  (st'3 ++\n                    [{ segment_hash := E.sha256_hex (\"demo:\" ++ (name ++ (\":\" ++ toString item'1.fst))),\n                        encoded_polyline := u'5,\n                        wkt :=\n                          \"SRID=4326;LINESTRING(\" ++\n                            (\",\".intercalate\n                                (List.map (fun item'3 => Flt.fmt \"py:\" item'3.snd ++ (\" \" ++ Flt.fmt \"py:\" item'3.fst))\n                                  (pySlice u'1 (some item'1.snd)\n                                    (some (min (item'1.snd + edges_per_chunk + 1) (len u'1))))) ++\n                              \")\"),\n                        points :=\n                          pySlice u'1 (some item'1.snd) (some (min (item'1.snd + edges_per_chunk + 1) (len u'1))) }]))\n          [] (pyEnum u'2)\n    pure st'4",
+   "axioms": [],
+   "second_kernel": false,
+   "check_seconds": 0.71
+  },
+  {
+   "number": 4,
+   "kind": "proof",
+   "by": "tirion",
+   "answer_seconds": 18.03,
+   "file": "04-proof.lean",
+   "at": "2026-12-23T11:32:40+00:00",
+   "ok": false,
+   "stage": "proof",
+   "message": "Proof.lean:8:8: error(lean.unknownIdentifier): Unknown identifier `min_eq_left`\nProof.lean:11:8: error(lean.unknownIdentifier): Unknown identifier `min_eq_right`",
+   "axioms": [],
+   "second_kernel": false,
+   "check_seconds": 0.22
+  },
+  {
+   "number": 5,
+   "kind": "proof",
+   "by": "tirion",
+   "answer_seconds": 19.87,
+   "file": "05-proof.lean",
+   "at": "2026-12-23T11:33:02+00:00",
+   "ok": true,
+   "stage": "proven",
+   "message": "",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "second_kernel": true,
+   "check_seconds": 1.45
+  }
+ ],
+ "scout": {
+  "ms": 13.64261,
+  "tests": 26
+ },
+ "rewrite": 2,
+ "why": ""
+}

@@ -1,0 +1,1644 @@
+{
+ "target": "merge_segments",
+ "language": "python",
+ "origin": "pathfinder",
+ "stage": "done",
+ "outcome": "proven",
+ "proof_gate": true,
+ "every_front": true,
+ "style": "rewrite",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [
+  {
+   "number": 1,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 28.85,
+   "file": "01-rewrite.py",
+   "at": "2026-12-23T11:09:23+00:00",
+   "ok": false,
+   "stage": "timing",
+   "message": "1.04 times as fast (95% range 1.01 to 1.09); the low end must reach 1.01",
+   "timing": {
+    "old_ms": 3.42205,
+    "new_ms": 3.32467,
+    "speedup": 1.045,
+    "low": 1.008,
+    "high": 1.087,
+    "rounds": 21,
+    "faster": false
+   },
+   "fronts": null,
+   "check_seconds": 0.81
+  },
+  {
+   "number": 2,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 25.3,
+   "file": "02-rewrite.py",
+   "at": "2026-12-23T11:09:49+00:00",
+   "ok": false,
+   "stage": "translation",
+   "message": "line 80: expected ScoreRow, got int [count]",
+   "timing": {
+    "old_ms": 3.50286,
+    "new_ms": 3.30239,
+    "speedup": 1.067,
+    "low": 1.057,
+    "high": 1.087,
+    "rounds": 21,
+    "faster": true
+   },
+   "fronts": {
+    "ok": true,
+    "slower": 0,
+    "hungrier": 0,
+    "tested": 32,
+    "lasting": [
+     32,
+     32
+    ],
+    "code": [
+     9862,
+     9459
+    ],
+    "stays": "",
+    "points": [
+     {
+      "what": "pieces: 0 items, score_rows: 0 items",
+      "ns": [
+       145,
+       143
+      ],
+      "ratio": 0.9764,
+      "low": 0.9736,
+      "slower": false,
+      "bytes": [
+       280,
+       280
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 4 items, score_rows: 4 items",
+      "ns": [
+       16465,
+       15102
+      ],
+      "ratio": 0.9242,
+      "low": 0.9099,
+      "slower": false,
+      "bytes": [
+       5775,
+       5271
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 4 items, score_rows: 4 items",
+      "ns": [
+       19447,
+       18032
+      ],
+      "ratio": 0.9326,
+      "low": 0.9181,
+      "slower": false,
+      "bytes": [
+       7204,
+       6532
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 6 items, score_rows: 0 items",
+      "ns": [
+       14343,
+       11337
+      ],
+      "ratio": 0.8595,
+      "low": 0.8313,
+      "slower": false,
+      "bytes": [
+       2637,
+       2469
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 6 items, score_rows: 6 items",
+      "ns": [
+       43117,
+       40992
+      ],
+      "ratio": 0.9419,
+      "low": 0.9053,
+      "slower": false,
+      "bytes": [
+       10400,
+       9392
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 8 items, score_rows: 8 items",
+      "ns": [
+       42940,
+       39553
+      ],
+      "ratio": 0.9349,
+      "low": 0.916,
+      "slower": false,
+      "bytes": [
+       13260,
+       11916
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 10 items, score_rows: 10 items",
+      "ns": [
+       43552,
+       40752
+      ],
+      "ratio": 0.929,
+      "low": 0.9134,
+      "slower": false,
+      "bytes": [
+       13416,
+       12072
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 12 items, score_rows: 12 items",
+      "ns": [
+       49584,
+       45946
+      ],
+      "ratio": 0.9203,
+      "low": 0.9069,
+      "slower": false,
+      "bytes": [
+       15141,
+       13629
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 12 items, score_rows: 12 items",
+      "ns": [
+       55784,
+       51763
+      ],
+      "ratio": 0.929,
+      "low": 0.8922,
+      "slower": false,
+      "bytes": [
+       16726,
+       15046
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 12 items, score_rows: 12 items",
+      "ns": [
+       54536,
+       50334
+      ],
+      "ratio": 0.9185,
+      "low": 0.8882,
+      "slower": false,
+      "bytes": [
+       16628,
+       14948
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 14 items, score_rows: 14 items",
+      "ns": [
+       63220,
+       57325
+      ],
+      "ratio": 0.923,
+      "low": 0.8997,
+      "slower": false,
+      "bytes": [
+       19731,
+       17715
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 18 items, score_rows: 18 items",
+      "ns": [
+       79296,
+       73836
+      ],
+      "ratio": 0.9362,
+      "low": 0.9231,
+      "slower": false,
+      "bytes": [
+       25458,
+       22770
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 20 items, score_rows: 20 items",
+      "ns": [
+       83976,
+       77575
+      ],
+      "ratio": 0.9306,
+      "low": 0.9125,
+      "slower": false,
+      "bytes": [
+       25556,
+       22868
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 22 items, score_rows: 22 items",
+      "ns": [
+       103177,
+       94501
+      ],
+      "ratio": 0.9166,
+      "low": 0.9015,
+      "slower": false,
+      "bytes": [
+       32036,
+       28676
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 24 items, score_rows: 24 items",
+      "ns": [
+       102374,
+       93842
+      ],
+      "ratio": 0.9215,
+      "low": 0.9066,
+      "slower": false,
+      "bytes": [
+       32082,
+       28722
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 400 items, score_rows: 400 items",
+      "ns": [
+       1694718,
+       1550140
+      ],
+      "ratio": 0.9176,
+      "low": 0.9058,
+      "slower": false,
+      "bytes": [
+       479304,
+       427560
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 1 items, score_rows: 1 items",
+      "ns": [
+       4774,
+       4456
+      ],
+      "ratio": 0.9306,
+      "low": 0.9237,
+      "slower": false,
+      "bytes": [
+       2782,
+       2614
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 2 items, score_rows: 2 items",
+      "ns": [
+       6391,
+       5771
+      ],
+      "ratio": 0.9064,
+      "low": 0.9003,
+      "slower": false,
+      "bytes": [
+       2833,
+       2665
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 4 items, score_rows: 4 items",
+      "ns": [
+       12471,
+       11192
+      ],
+      "ratio": 0.9055,
+      "low": 0.8952,
+      "slower": false,
+      "bytes": [
+       4346,
+       4010
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 8 items, score_rows: 8 items",
+      "ns": [
+       32595,
+       28271
+      ],
+      "ratio": 0.9022,
+      "low": 0.8831,
+      "slower": false,
+      "bytes": [
+       7486,
+       6814
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 16 items, score_rows: 16 items",
+      "ns": [
+       59107,
+       55617
+      ],
+      "ratio": 0.9343,
+      "low": 0.9184,
+      "slower": false,
+      "bytes": [
+       16836,
+       15156
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 32 items, score_rows: 32 items",
+      "ns": [
+       128195,
+       117547
+      ],
+      "ratio": 0.9183,
+      "low": 0.9018,
+      "slower": false,
+      "bytes": [
+       36781,
+       32917
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 400 items, score_rows: 1 items",
+      "ns": [
+       542357,
+       440083
+      ],
+      "ratio": 0.8112,
+      "low": 0.7952,
+      "slower": false,
+      "bytes": [
+       9776,
+       9440
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 1 items, score_rows: 400 items",
+      "ns": [
+       24280,
+       24074
+      ],
+      "ratio": 0.9829,
+      "low": 0.9565,
+      "slower": false,
+      "bytes": [
+       27904,
+       27904
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 1 items, score_rows: 1 items",
+      "ns": [
+       5196,
+       4844
+      ],
+      "ratio": 0.939,
+      "low": 0.9234,
+      "slower": false,
+      "bytes": [
+       2783,
+       2615
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 2 items, score_rows: 2 items",
+      "ns": [
+       9824,
+       9247
+      ],
+      "ratio": 0.9369,
+      "low": 0.923,
+      "slower": false,
+      "bytes": [
+       4246,
+       3910
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 4 items, score_rows: 4 items",
+      "ns": [
+       15976,
+       14789
+      ],
+      "ratio": 0.9252,
+      "low": 0.9067,
+      "slower": false,
+      "bytes": [
+       5777,
+       5273
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 8 items, score_rows: 8 items",
+      "ns": [
+       36823,
+       34102
+      ],
+      "ratio": 0.9329,
+      "low": 0.9103,
+      "slower": false,
+      "bytes": [
+       11833,
+       10657
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 12 items, score_rows: 12 items",
+      "ns": [
+       49702,
+       45115
+      ],
+      "ratio": 0.9147,
+      "low": 0.8991,
+      "slower": false,
+      "bytes": [
+       15187,
+       13675
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 12 items, score_rows: 1 items",
+      "ns": [
+       22834,
+       19706
+      ],
+      "ratio": 0.8646,
+      "low": 0.8486,
+      "slower": false,
+      "bytes": [
+       4390,
+       4054
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 1 items, score_rows: 12 items",
+      "ns": [
+       5442,
+       5125
+      ],
+      "ratio": 0.9456,
+      "low": 0.9359,
+      "slower": false,
+      "bytes": [
+       3191,
+       3023
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 1600 items, score_rows: 1600 items",
+      "ns": [
+       7048408,
+       6580046
+      ],
+      "ratio": 0.9274,
+      "low": 0.9114,
+      "slower": false,
+      "bytes": [
+       1858728,
+       1651752
+      ],
+      "hungrier": false
+     }
+    ]
+   },
+   "check_seconds": 9.52
+  },
+  {
+   "number": 3,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 19.77,
+   "file": "03-rewrite.py",
+   "at": "2026-12-23T11:10:21+00:00",
+   "ok": false,
+   "stage": "translation",
+   "message": "line 81: can't index unknown [merged[-1][0]]",
+   "timing": {
+    "old_ms": 3.48675,
+    "new_ms": 3.16482,
+    "speedup": 1.089,
+    "low": 1.061,
+    "high": 1.111,
+    "rounds": 21,
+    "faster": true
+   },
+   "fronts": {
+    "ok": true,
+    "slower": 0,
+    "hungrier": 0,
+    "tested": 32,
+    "lasting": [
+     32,
+     32
+    ],
+    "code": [
+     9862,
+     9459
+    ],
+    "stays": "",
+    "points": [
+     {
+      "what": "pieces: 0 items, score_rows: 0 items",
+      "ns": [
+       141,
+       140
+      ],
+      "ratio": 1.0013,
+      "low": 0.9917,
+      "slower": false,
+      "bytes": [
+       280,
+       280
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 4 items, score_rows: 4 items",
+      "ns": [
+       16974,
+       15600
+      ],
+      "ratio": 0.9231,
+      "low": 0.9095,
+      "slower": false,
+      "bytes": [
+       5775,
+       5271
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 4 items, score_rows: 4 items",
+      "ns": [
+       21737,
+       19727
+      ],
+      "ratio": 0.9226,
+      "low": 0.9036,
+      "slower": false,
+      "bytes": [
+       7204,
+       6532
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 6 items, score_rows: 0 items",
+      "ns": [
+       11319,
+       10158
+      ],
+      "ratio": 0.8861,
+      "low": 0.8646,
+      "slower": false,
+      "bytes": [
+       2637,
+       2469
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 6 items, score_rows: 6 items",
+      "ns": [
+       29771,
+       28315
+      ],
+      "ratio": 0.9438,
+      "low": 0.9341,
+      "slower": false,
+      "bytes": [
+       10400,
+       9392
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 8 items, score_rows: 8 items",
+      "ns": [
+       57279,
+       50718
+      ],
+      "ratio": 0.9135,
+      "low": 0.8792,
+      "slower": false,
+      "bytes": [
+       13260,
+       11916
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 10 items, score_rows: 10 items",
+      "ns": [
+       51617,
+       46691
+      ],
+      "ratio": 0.9212,
+      "low": 0.9042,
+      "slower": false,
+      "bytes": [
+       13416,
+       12072
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 12 items, score_rows: 12 items",
+      "ns": [
+       53852,
+       49148
+      ],
+      "ratio": 0.9164,
+      "low": 0.8905,
+      "slower": false,
+      "bytes": [
+       15141,
+       13629
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 12 items, score_rows: 12 items",
+      "ns": [
+       60173,
+       56672
+      ],
+      "ratio": 0.9331,
+      "low": 0.9042,
+      "slower": false,
+      "bytes": [
+       16726,
+       15046
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 12 items, score_rows: 12 items",
+      "ns": [
+       56707,
+       52183
+      ],
+      "ratio": 0.9237,
+      "low": 0.9056,
+      "slower": false,
+      "bytes": [
+       16628,
+       14948
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 14 items, score_rows: 14 items",
+      "ns": [
+       68784,
+       64359
+      ],
+      "ratio": 0.9262,
+      "low": 0.9015,
+      "slower": false,
+      "bytes": [
+       19731,
+       17715
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 18 items, score_rows: 18 items",
+      "ns": [
+       83663,
+       77911
+      ],
+      "ratio": 0.9274,
+      "low": 0.9144,
+      "slower": false,
+      "bytes": [
+       25458,
+       22770
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 20 items, score_rows: 20 items",
+      "ns": [
+       83918,
+       77061
+      ],
+      "ratio": 0.9194,
+      "low": 0.9089,
+      "slower": false,
+      "bytes": [
+       25556,
+       22868
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 22 items, score_rows: 22 items",
+      "ns": [
+       99875,
+       93312
+      ],
+      "ratio": 0.9283,
+      "low": 0.9138,
+      "slower": false,
+      "bytes": [
+       32036,
+       28676
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 24 items, score_rows: 24 items",
+      "ns": [
+       103513,
+       95885
+      ],
+      "ratio": 0.9329,
+      "low": 0.9221,
+      "slower": false,
+      "bytes": [
+       32082,
+       28722
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 400 items, score_rows: 400 items",
+      "ns": [
+       1799958,
+       1667584
+      ],
+      "ratio": 0.9255,
+      "low": 0.9071,
+      "slower": false,
+      "bytes": [
+       479304,
+       427560
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 1 items, score_rows: 1 items",
+      "ns": [
+       5027,
+       4685
+      ],
+      "ratio": 0.9342,
+      "low": 0.9213,
+      "slower": false,
+      "bytes": [
+       2782,
+       2614
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 2 items, score_rows: 2 items",
+      "ns": [
+       6846,
+       6301
+      ],
+      "ratio": 0.9069,
+      "low": 0.8939,
+      "slower": false,
+      "bytes": [
+       2833,
+       2665
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 4 items, score_rows: 4 items",
+      "ns": [
+       13508,
+       12610
+      ],
+      "ratio": 0.9106,
+      "low": 0.897,
+      "slower": false,
+      "bytes": [
+       4346,
+       4010
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 8 items, score_rows: 8 items",
+      "ns": [
+       26037,
+       23565
+      ],
+      "ratio": 0.9096,
+      "low": 0.8998,
+      "slower": false,
+      "bytes": [
+       7486,
+       6814
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 16 items, score_rows: 16 items",
+      "ns": [
+       60233,
+       54165
+      ],
+      "ratio": 0.9067,
+      "low": 0.8779,
+      "slower": false,
+      "bytes": [
+       16836,
+       15156
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 32 items, score_rows: 32 items",
+      "ns": [
+       128793,
+       117533
+      ],
+      "ratio": 0.91,
+      "low": 0.8887,
+      "slower": false,
+      "bytes": [
+       36781,
+       32917
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 400 items, score_rows: 1 items",
+      "ns": [
+       548914,
+       445070
+      ],
+      "ratio": 0.811,
+      "low": 0.8015,
+      "slower": false,
+      "bytes": [
+       9776,
+       9440
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 1 items, score_rows: 400 items",
+      "ns": [
+       25423,
+       22805
+      ],
+      "ratio": 0.9332,
+      "low": 0.9041,
+      "slower": false,
+      "bytes": [
+       27904,
+       27904
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 1 items, score_rows: 1 items",
+      "ns": [
+       5252,
+       4832
+      ],
+      "ratio": 0.935,
+      "low": 0.9209,
+      "slower": false,
+      "bytes": [
+       2783,
+       2615
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 2 items, score_rows: 2 items",
+      "ns": [
+       9699,
+       8902
+      ],
+      "ratio": 0.9348,
+      "low": 0.9215,
+      "slower": false,
+      "bytes": [
+       4246,
+       3910
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 4 items, score_rows: 4 items",
+      "ns": [
+       16107,
+       14608
+      ],
+      "ratio": 0.9203,
+      "low": 0.9069,
+      "slower": false,
+      "bytes": [
+       5777,
+       5273
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 8 items, score_rows: 8 items",
+      "ns": [
+       34747,
+       32042
+      ],
+      "ratio": 0.9245,
+      "low": 0.9128,
+      "slower": false,
+      "bytes": [
+       11833,
+       10657
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 12 items, score_rows: 12 items",
+      "ns": [
+       47500,
+       44045
+      ],
+      "ratio": 0.9217,
+      "low": 0.9099,
+      "slower": false,
+      "bytes": [
+       15187,
+       13675
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 12 items, score_rows: 1 items",
+      "ns": [
+       23158,
+       20059
+      ],
+      "ratio": 0.8682,
+      "low": 0.8538,
+      "slower": false,
+      "bytes": [
+       4390,
+       4054
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 1 items, score_rows: 12 items",
+      "ns": [
+       5831,
+       5453
+      ],
+      "ratio": 0.9372,
+      "low": 0.9309,
+      "slower": false,
+      "bytes": [
+       3191,
+       3023
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 1600 items, score_rows: 1600 items",
+      "ns": [
+       7054398,
+       6559966
+      ],
+      "ratio": 0.9317,
+      "low": 0.9109,
+      "slower": false,
+      "bytes": [
+       1858728,
+       1651752
+      ],
+      "hungrier": false
+     }
+    ]
+   },
+   "check_seconds": 10.08
+  },
+  {
+   "number": 4,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 18.8,
+   "file": "04-rewrite.py",
+   "at": "2026-12-23T11:10:52+00:00",
+   "ok": true,
+   "stage": "translation",
+   "message": "real code, shared form and Lean agree",
+   "timing": {
+    "old_ms": 3.51632,
+    "new_ms": 3.33751,
+    "speedup": 1.071,
+    "low": 1.048,
+    "high": 1.083,
+    "rounds": 21,
+    "faster": true
+   },
+   "fronts": {
+    "ok": true,
+    "slower": 0,
+    "hungrier": 0,
+    "tested": 32,
+    "lasting": [
+     32,
+     32
+    ],
+    "code": [
+     9862,
+     9822
+    ],
+    "stays": "",
+    "points": [
+     {
+      "what": "pieces: 0 items, score_rows: 0 items",
+      "ns": [
+       152,
+       154
+      ],
+      "ratio": 1.0062,
+      "low": 1.0028,
+      "slower": false,
+      "bytes": [
+       280,
+       280
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 4 items, score_rows: 4 items",
+      "ns": [
+       16671,
+       15657
+      ],
+      "ratio": 0.9491,
+      "low": 0.9284,
+      "slower": false,
+      "bytes": [
+       5775,
+       5775
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 4 items, score_rows: 4 items",
+      "ns": [
+       19125,
+       18210
+      ],
+      "ratio": 0.9504,
+      "low": 0.9377,
+      "slower": false,
+      "bytes": [
+       7204,
+       7204
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 6 items, score_rows: 0 items",
+      "ns": [
+       11055,
+       9939
+      ],
+      "ratio": 0.8997,
+      "low": 0.8949,
+      "slower": false,
+      "bytes": [
+       2637,
+       2637
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 6 items, score_rows: 6 items",
+      "ns": [
+       30126,
+       28490
+      ],
+      "ratio": 0.9461,
+      "low": 0.9297,
+      "slower": false,
+      "bytes": [
+       10400,
+       10400
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 8 items, score_rows: 8 items",
+      "ns": [
+       44371,
+       41269
+      ],
+      "ratio": 0.939,
+      "low": 0.9224,
+      "slower": false,
+      "bytes": [
+       13260,
+       13260
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 10 items, score_rows: 10 items",
+      "ns": [
+       49741,
+       47944
+      ],
+      "ratio": 0.9554,
+      "low": 0.9184,
+      "slower": false,
+      "bytes": [
+       13416,
+       13416
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 12 items, score_rows: 12 items",
+      "ns": [
+       49957,
+       46492
+      ],
+      "ratio": 0.9461,
+      "low": 0.9227,
+      "slower": false,
+      "bytes": [
+       15141,
+       15141
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 12 items, score_rows: 12 items",
+      "ns": [
+       52947,
+       50588
+      ],
+      "ratio": 0.9464,
+      "low": 0.9368,
+      "slower": false,
+      "bytes": [
+       16726,
+       16726
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 12 items, score_rows: 12 items",
+      "ns": [
+       59821,
+       55605
+      ],
+      "ratio": 0.9483,
+      "low": 0.9253,
+      "slower": false,
+      "bytes": [
+       16628,
+       16628
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 14 items, score_rows: 14 items",
+      "ns": [
+       66682,
+       62880
+      ],
+      "ratio": 0.9545,
+      "low": 0.937,
+      "slower": false,
+      "bytes": [
+       19731,
+       19731
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 18 items, score_rows: 18 items",
+      "ns": [
+       85158,
+       80832
+      ],
+      "ratio": 0.9571,
+      "low": 0.9449,
+      "slower": false,
+      "bytes": [
+       25458,
+       25458
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 20 items, score_rows: 20 items",
+      "ns": [
+       88811,
+       81236
+      ],
+      "ratio": 0.9287,
+      "low": 0.9089,
+      "slower": false,
+      "bytes": [
+       25556,
+       25556
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 22 items, score_rows: 22 items",
+      "ns": [
+       132826,
+       125858
+      ],
+      "ratio": 0.9498,
+      "low": 0.9101,
+      "slower": false,
+      "bytes": [
+       32036,
+       32036
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 24 items, score_rows: 24 items",
+      "ns": [
+       143026,
+       129143
+      ],
+      "ratio": 0.954,
+      "low": 0.8966,
+      "slower": false,
+      "bytes": [
+       32082,
+       32082
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 400 items, score_rows: 400 items",
+      "ns": [
+       1888919,
+       1773675
+      ],
+      "ratio": 0.9432,
+      "low": 0.9192,
+      "slower": false,
+      "bytes": [
+       479304,
+       479304
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 1 items, score_rows: 1 items",
+      "ns": [
+       5060,
+       4790
+      ],
+      "ratio": 0.9502,
+      "low": 0.9353,
+      "slower": false,
+      "bytes": [
+       2782,
+       2782
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 2 items, score_rows: 2 items",
+      "ns": [
+       6969,
+       6660
+      ],
+      "ratio": 0.9404,
+      "low": 0.9272,
+      "slower": false,
+      "bytes": [
+       2833,
+       2833
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 4 items, score_rows: 4 items",
+      "ns": [
+       13643,
+       12280
+      ],
+      "ratio": 0.9288,
+      "low": 0.8988,
+      "slower": false,
+      "bytes": [
+       4346,
+       4346
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 8 items, score_rows: 8 items",
+      "ns": [
+       25923,
+       23936
+      ],
+      "ratio": 0.9293,
+      "low": 0.9126,
+      "slower": false,
+      "bytes": [
+       7486,
+       7486
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 16 items, score_rows: 16 items",
+      "ns": [
+       59281,
+       55426
+      ],
+      "ratio": 0.9431,
+      "low": 0.9292,
+      "slower": false,
+      "bytes": [
+       16836,
+       16836
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 32 items, score_rows: 32 items",
+      "ns": [
+       144660,
+       136025
+      ],
+      "ratio": 0.9441,
+      "low": 0.8969,
+      "slower": false,
+      "bytes": [
+       36781,
+       36781
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 400 items, score_rows: 1 items",
+      "ns": [
+       585561,
+       493046
+      ],
+      "ratio": 0.8428,
+      "low": 0.828,
+      "slower": false,
+      "bytes": [
+       9776,
+       9776
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 1 items, score_rows: 400 items",
+      "ns": [
+       26198,
+       25474
+      ],
+      "ratio": 0.9804,
+      "low": 0.9544,
+      "slower": false,
+      "bytes": [
+       27904,
+       27904
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 1 items, score_rows: 1 items",
+      "ns": [
+       6483,
+       5736
+      ],
+      "ratio": 0.9506,
+      "low": 0.9205,
+      "slower": false,
+      "bytes": [
+       2783,
+       2783
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 2 items, score_rows: 2 items",
+      "ns": [
+       10364,
+       10092
+      ],
+      "ratio": 0.9606,
+      "low": 0.9475,
+      "slower": false,
+      "bytes": [
+       4246,
+       4246
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 4 items, score_rows: 4 items",
+      "ns": [
+       18054,
+       17189
+      ],
+      "ratio": 0.9461,
+      "low": 0.9027,
+      "slower": false,
+      "bytes": [
+       5777,
+       5777
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 8 items, score_rows: 8 items",
+      "ns": [
+       37755,
+       35445
+      ],
+      "ratio": 0.9434,
+      "low": 0.9194,
+      "slower": false,
+      "bytes": [
+       11833,
+       11833
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 12 items, score_rows: 12 items",
+      "ns": [
+       51747,
+       47419
+      ],
+      "ratio": 0.9391,
+      "low": 0.9153,
+      "slower": false,
+      "bytes": [
+       15187,
+       15187
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 12 items, score_rows: 1 items",
+      "ns": [
+       23171,
+       20823
+      ],
+      "ratio": 0.8976,
+      "low": 0.8864,
+      "slower": false,
+      "bytes": [
+       4390,
+       4390
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 1 items, score_rows: 12 items",
+      "ns": [
+       5695,
+       5414
+      ],
+      "ratio": 0.9548,
+      "low": 0.9313,
+      "slower": false,
+      "bytes": [
+       3191,
+       3191
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 1600 items, score_rows: 1600 items",
+      "ns": [
+       7611711,
+       7277644
+      ],
+      "ratio": 0.9421,
+      "low": 0.9238,
+      "slower": false,
+      "bytes": [
+       1858728,
+       1858728
+      ],
+      "hungrier": false
+     }
+    ]
+   },
+   "check_seconds": 14.45
+  },
+  {
+   "number": 5,
+   "kind": "proof",
+   "by": "tirion",
+   "answer_seconds": 20.58,
+   "file": "05-proof.lean",
+   "at": "2026-12-23T11:11:29+00:00",
+   "ok": false,
+   "stage": "proof",
+   "message": "Proof.lean:5:0: error: unexpected identifier; expected command\nProof.lean:13:53: error(lean.unknownIdentifier): Unknown identifier `weight_eq`\nProof.lean:11:33: error: unsolved goals\nF : Type\ninst\u271d : Flt F\nE : Ext F\npieces : List (Piece F)\nscore_rows : List (ScoreRow F)\n\u22a2 (do\n      let st'2 \u2190\n        List.foldlM\n            (fun st'1 piece => do\n              let u'4 \u2190\n                if \u00aclen st'1 = 0 then do\n                    let u'3 \u2190 pyGet st'1 (-1)\n                    pure\n                        (decide\n                          (u'3.band =\n                            Shared.quality_band E\n                              (match\n                                dictGet? (dictOf (List.map (fun row => (row.ordinal, row)) score_rows))\n                                  piece.ordinal with\n                              | some got'5 =>\n                                match got'5.road_quality with\n                                | some got'6 => some got'6\n                                | none => none\n                              | none => none)))\n                  else pure false\n              if u'4 = true then do\n                  let u'6 \u2190\n                    pyModify st'1 (-1) fun cell'11 => do\n                        let u'5 \u2190 pyGet piece.points (-1)\n                        pure\n                            { band := cell'11.band, points := cell'11.points ++ [u'5],\n                              weighted_quality := cell'11.weighted_quality,\n                              weighted_confidence := cell'11.weighted_confidence, weight := cell'11.weight,\n                              observation_count := cell'11.observation_count }\n                  let u'8 \u2190\n                    pyModify u'6 (-1) fun cell'12 => do\n                        let u'7 \u2190 pyGet u'6 (-1)\n                        pure\n                            { band := cell'12.band, points := cell'12.points,\n                              weighted_quality :=\n                                Flt.add u'7.weighted_quality\n                                  (Flt.mul\n                                    (match\n                                      match\n                                        dictGet? (dictOf (List.map (fun row => (row.ordinal, row)) score_rows))\n                                          piece.ordinal with\n                                      | some got'5 =>\n                                        match got'5.road_quality with\n                                        | some got'6 => some got'6\n                                        | none => none\n                                      | none => none with\n                                    | some got'13 => if \u00acFlt.eq got'13 (Flt.lit 0) = true then got'13 else Flt.lit 0\n                                    | none => Flt.lit 0)\n                                    (Flt.ofInt\n                                      (if\n                                          1 <\n                                            match\n                                              dictGet? (dictOf (List.map (fun row => (row.ordinal, row)) score_rows))\n                                                piece.ordinal with\n                                            | some got'2 =>\n                                              if \u00acgot'2.observation_count = 0 then got'2.observation_count else 0\n                                            | none => 0 then\n                                        match\n                                          dictGet? (dictOf (List.map (fun row => (row.ordinal, row)) score_rows))\n                                            piece.ordinal with\n                                        | some got'2 =>\n                                          if \u00acgot'2.observation_count = 0 then got'2.observation_count else 0\n                                        | none => 0\n                                      else 1))),\n                              weighted_confidence := cell'12.weighted_confidence, weight := cell'12.weight,\n                              observation_count := cell'12.observation_count }\n                  let u'10 \u2190\n                    pyModify u'8 (-1) fun cell'14 => do\n                        let u'9 \u2190 pyGet u'8 (-1)\n                        pure\n                            { band := cell'14.band, points := cell'14.points,\n                              weighted_quality := cell'14.weighted_quality,\n                              weighted_confidence :=\n                                Flt.add u'9.weighted_confidence\n                                  (Flt.mul\n                                    (match\n                                      dictGet? (dictOf (List.map (fun row => (row.ordinal, row)) score_rows))\n                                        piece.ordinal with\n                                    | some got'9 => got'9.confidence.getD (Flt.lit 0)\n                                    | none => Flt.lit 0)\n                                    (Flt.ofInt\n                                      (if\n                                          1 <\n                                            match\n                                              dictGet? (dictOf (List.map (fun row => (row.ordinal, row)) score_rows))\n                                                piece.ordinal with\n                                            | some got'2 =>\n                                              if \u00acgot'2.observation_count = 0 then got'2.observation_count else 0\n                                            | none => 0 then\n                                        match\n                                          dictGet? (dictOf (List.map (fun row => (row.ordinal, row)) score_rows))\n                                            piece.ordinal with\n                                        | some got'2 =>\n                                          if \u00acgot'2.observation_count = 0 then got'2.observation_count else 0\n                                        | none => 0\n                                      else 1))),\n                              weight := cell'14.weight, observation_count := cell'14.observation_count }\n                  let u'12 \u2190\n                    pyModify u'10 (-1) fun cell'15 => do\n                        let u'11 \u2190 pyGet u'10 (-1)\n                        pure\n                            { band := cell'15.band, points := cell'15.points,\n                              weighted_quality := cell'15.weighted_quality,\n                              weighted_confidence := cell'15.weighted_confidence,\n                              weight :=\n                                u'11.weight +\n                                  if\n                                      1 <\n                                        match\n                                          dictGet? (dictOf (List.map (fun row => (row.ordinal, row)) score_rows))\n                                            piece.ordinal with\n                                        | some got'2 =>\n                                          if \u00acgot'2.observation_count = 0 then got'2.observation_count else 0\n                                        | none => 0 then\n                                    match\n                                      dictGet? (dictOf (List.map (fun row => (row.ordinal, row)) score_rows))\n                                        piece.ordinal with\n                                    | some got'2 => if \u00acgot'2.observation_count = 0 then got'2.observation_count else 0\n                                    | none => 0\n                                  else 1,\n                              observation_count := cell'15.observation_count }\n                  let u'14 \u2190\n                    pyModify u'12 (-1) fun cell'16 => do\n                        let u'13 \u2190 pyGet u'12 (-1)\n                        pure\n                            { band := cell'16.band, points := cell'16.points,\n                              weighted_quality := cell'16.weighted_quality,\n                              weighted_confidence := cell'16.weighted_confidence, weight := cell'16.weight,\n                              observation_count :=\n                                u'13.observation_count +\n                                  match\n                                    dictGet? (dictOf (List.map (fun row => (row.ordinal, row)) score_rows))\n                                      piece.ordinal with\n                                  | some got'2 => if \u00acgot'2.observation_count = 0 then got'2.observation_count else 0\n                                  | none => 0 }\n                  pure u'14\n                else\n                  pure\n                    (st'1 ++\n                      [{\n                          band :=\n                            Shared.quality_band E\n                              (match\n                                dictGet? (dictOf (List.map (fun row => (row.ordinal, row)) score_rows))\n                                  piece.ordinal with\n                              | some got'5 =>\n                                match got'5.road_quality with\n                                | some got'6 => some got'6\n                                | none => none\n                              | none => none),\n                          points := piece.points,\n                          weighted_quality :=\n                            Flt.mul\n                              (match\n                                match\n                                  dictGet? (dictOf (List.map (fun row => (row.ordinal, row)) score_rows))\n                                    piece.ordinal with\n                                | some got'5 =>\n                                  match got'5.road_quality with\n                                  | some got'6 => some got'6\n                                  | none => none\n                                | none => none with\n                              | some got'13 => if \u00acFlt.eq got'13 (Flt.lit 0) = true then got'13 else Flt.lit 0\n                              | none => Flt.lit 0)\n                              (Flt.ofInt\n                                (if\n                                    1 <\n                                      match\n                                        dictGet? (dictOf (List.map (fun row => (row.ordinal, row)) score_rows))\n                                          piece.ordinal with\n                                      | some got'2 =>\n                                        if \u00acgot'2.observation_count = 0 then got'2.observation_count else 0\n                                      | none => 0 then\n                                  match\n                                    dictGet? (dictOf (List.map (fun row => (row.ordinal, row)) score_rows))\n                                      piece.ordinal with\n                                  | some got'2 => if \u00acgot'2.observation_count = 0 then got'2.observation_count else 0\n                                  | none => 0\n                                else 1)),\n                          weighted_confidence :=\n                            Flt.mul\n                              (match\n                                dictGet? (dictOf (List.map (fun row => (row.ordinal, row)) score_rows))\n                                  piece.ordinal with\n                              | some got'9 => got'9.confidence.getD (Flt.lit 0)\n                              | none => Flt.lit 0)\n                              (Flt.ofInt\n                                (if\n                                    1 <\n                                      match\n                                        dictGet? (dictOf (List.map (fun row => (row.ordinal, row)) score_rows))\n                                          piece.ordinal with\n                                      | some got'2 =>\n                                        if \u00acgot'2.observation_count = 0 then got'2.observation_count else 0\n                                      | none => 0 then\n                                  match\n                                    dictGet? (dict\n... (cut)",
+   "axioms": [],
+   "second_kernel": false,
+   "check_seconds": 0.32
+  },
+  {
+   "number": 6,
+   "kind": "proof",
+   "by": "tirion",
+   "answer_seconds": 17.96,
+   "file": "06-proof.lean",
+   "at": "2026-12-23T11:11:50+00:00",
+   "ok": false,
+   "stage": "proof",
+   "message": "Proof.lean:8:18: error(lean.unknownIdentifier): Unknown identifier `max_eq_left`\nProof.lean:9:18: error(lean.unknownIdentifier): Unknown identifier `max_eq_right`",
+   "axioms": [],
+   "second_kernel": false,
+   "check_seconds": 0.26
+  },
+  {
+   "number": 7,
+   "kind": "proof",
+   "by": "tirion",
+   "answer_seconds": 16.83,
+   "file": "07-proof.lean",
+   "at": "2026-12-23T11:12:07+00:00",
+   "ok": true,
+   "stage": "proven",
+   "message": "",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "second_kernel": true,
+   "check_seconds": 1.79
+  }
+ ],
+ "scout": {
+  "ms": 3.44813,
+  "tests": 27
+ },
+ "rewrite": 4,
+ "why": ""
+}

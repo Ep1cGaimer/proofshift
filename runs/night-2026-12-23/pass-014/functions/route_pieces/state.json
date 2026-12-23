@@ -1,0 +1,365 @@
+{
+ "target": "route_pieces",
+ "language": "python",
+ "origin": "pathfinder",
+ "stage": "done",
+ "outcome": "no faster rewrite",
+ "proof_gate": true,
+ "every_front": true,
+ "style": "rewrite",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [
+  {
+   "number": 1,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 19.79,
+   "file": "01-rewrite.py",
+   "at": "2026-12-23T15:57:16+00:00",
+   "ok": false,
+   "stage": "translation",
+   "message": "line 51: can't combine str and str [first_text <= second_text]",
+   "timing": {
+    "old_ms": 10.65014,
+    "new_ms": 10.44013,
+    "speedup": 1.024,
+    "low": 1.014,
+    "high": 1.038,
+    "rounds": 21,
+    "faster": true
+   },
+   "fronts": {
+    "ok": true,
+    "slower": 0,
+    "hungrier": 0,
+    "tested": 16,
+    "lasting": [
+     32,
+     32
+    ],
+    "code": [
+     9730,
+     9730
+    ],
+    "stays": "",
+    "points": [
+     {
+      "what": "encoded=\"\", target_meters=\"4052c00000000000\"",
+      "ns": [
+       641,
+       610
+      ],
+      "ratio": 0.9537,
+      "low": 0.9479,
+      "slower": false,
+      "bytes": [
+       792,
+       792
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"krp|@u{kyB{D_DiCtDk@fD\", target_meters=\"403e000000000000\"",
+      "ns": [
+       87681,
+       85437
+      ],
+      "ratio": 0.9744,
+      "low": 0.9618,
+      "slower": false,
+      "bytes": [
+       11050,
+       11050
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"m|f|@islyBmI`@aDl@yBTkAx@}..., target_meters=\"4052c00000000000\"",
+      "ns": [
+       62899,
+       61453
+      ],
+      "ratio": 0.985,
+      "low": 0.9723,
+      "slower": false,
+      "bytes": [
+       8325,
+       8325
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"aba|@kjbyBkAuES{JKw@PmBtCy..., target_meters=\"403e000000000000\"",
+      "ns": [
+       225507,
+       222215
+      ],
+      "ratio": 0.9879,
+      "low": 0.9819,
+      "slower": false,
+      "bytes": [
+       26344,
+       26344
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"q`o|@ktdyBt@pEvIzAhGpAhDdE..., target_meters=\"403e000000000000\"",
+      "ns": [
+       362068,
+       354480
+      ],
+      "ratio": 0.9741,
+      "low": 0.9634,
+      "slower": false,
+      "bytes": [
+       41355,
+       41355
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"igb|@aweyBDjEpFhApBbEhEzFv..., target_meters=\"4052c00000000000\"",
+      "ns": [
+       177296,
+       170874
+      ],
+      "ratio": 0.9717,
+      "low": 0.9586,
+      "slower": false,
+      "bytes": [
+       20538,
+       20538
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"iso|@_cdyBjBM~EhC|A|ArEhEz..., target_meters=\"403e000000000000\"",
+      "ns": [
+       411242,
+       401152
+      ],
+      "ratio": 0.9798,
+      "low": 0.9646,
+      "slower": false,
+      "bytes": [
+       46061,
+       46061
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"wyp|@}ghyBlAsAZ}GoAgEdDeCF..., target_meters=\"4052c00000000000\"",
+      "ns": [
+       236563,
+       229692
+      ],
+      "ratio": 0.9709,
+      "low": 0.9575,
+      "slower": false,
+      "bytes": [
+       27279,
+       27279
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"_nn|@quiyBqDgBgDeBuE}BcGEo..., target_meters=\"4052c00000000000\"",
+      "ns": [
+       245719,
+       241227
+      ],
+      "ratio": 0.9822,
+      "low": 0.9727,
+      "slower": false,
+      "bytes": [
+       28730,
+       28730
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"akr|@mqbyBfDcDbFaDpHgBhAuC..., target_meters=\"4069000000000000\"",
+      "ns": [
+       145862,
+       144706
+      ],
+      "ratio": 0.9952,
+      "low": 0.9882,
+      "slower": false,
+      "bytes": [
+       17602,
+       17602
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"ena|@crbyBkBbHO|EyCv@mCnH_..., target_meters=\"4052c00000000000\"",
+      "ns": [
+       376538,
+       366969
+      ],
+      "ratio": 0.9819,
+      "low": 0.972,
+      "slower": false,
+      "bytes": [
+       40935,
+       40935
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"}es|@wmgyBMnAs@jFuBbGmExIQ..., target_meters=\"4069000000000000\"",
+      "ns": [
+       189724,
+       187167
+      ],
+      "ratio": 0.9882,
+      "low": 0.9785,
+      "slower": false,
+      "bytes": [
+       22239,
+       22239
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"}`o|@ayayBT|FRpCbChJ`DnAdF..., target_meters=\"4069000000000000\"",
+      "ns": [
+       203464,
+       198921
+      ],
+      "ratio": 0.9845,
+      "low": 0.9718,
+      "slower": false,
+      "bytes": [
+       23802,
+       23802
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"cab|@y{jyBFtGHzJGhK}@zFmEh..., target_meters=\"4069000000000000\"",
+      "ns": [
+       215404,
+       212316
+      ],
+      "ratio": 0.9865,
+      "low": 0.9804,
+      "slower": false,
+      "bytes": [
+       25288,
+       25288
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"geo|@i{fyBn@oFxJuCfGqGdBwE..., target_meters=\"403e000000000000\"",
+      "ns": [
+       908927,
+       888506
+      ],
+      "ratio": 0.9724,
+      "low": 0.9637,
+      "slower": false,
+      "bytes": [
+       100207,
+       100207
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"{wa|@wheyBtAwFhA{GPwAtAmD?..., target_meters=\"4044000000000000\"",
+      "ns": [
+       6478578,
+       6380640
+      ],
+      "ratio": 0.9866,
+      "low": 0.9715,
+      "slower": false,
+      "bytes": [
+       708444,
+       708444
+      ],
+      "hungrier": false
+     }
+    ]
+   },
+   "check_seconds": 5.88
+  },
+  {
+   "number": 2,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 23.88,
+   "file": "02-rewrite.py",
+   "at": "2026-12-23T15:57:48+00:00",
+   "ok": false,
+   "stage": "timing",
+   "message": "1.00 times as fast (95% range 0.98 to 1.01); the low end must reach 1.01",
+   "timing": {
+    "old_ms": 10.87941,
+    "new_ms": 10.89106,
+    "speedup": 1.0,
+    "low": 0.983,
+    "high": 1.008,
+    "rounds": 21,
+    "faster": false
+   },
+   "fronts": null,
+   "check_seconds": 1.23
+  },
+  {
+   "number": 3,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 21.62,
+   "file": "03-rewrite.py",
+   "at": "2026-12-23T15:58:11+00:00",
+   "ok": false,
+   "stage": "timing",
+   "message": "1.01 times as fast (95% range 1.00 to 1.03); the low end must reach 1.01",
+   "timing": {
+    "old_ms": 10.64792,
+    "new_ms": 10.43826,
+    "speedup": 1.014,
+    "low": 0.999,
+    "high": 1.033,
+    "rounds": 21,
+    "faster": false
+   },
+   "fronts": null,
+   "check_seconds": 1.2
+  },
+  {
+   "number": 4,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 28.12,
+   "file": "04-rewrite.py",
+   "at": "2026-12-23T15:58:43+00:00",
+   "ok": false,
+   "stage": "timing",
+   "message": "1.01 times as fast (95% range 1.00 to 1.02); the low end must reach 1.01",
+   "timing": {
+    "old_ms": 11.06045,
+    "new_ms": 10.89808,
+    "speedup": 1.014,
+    "low": 1.0,
+    "high": 1.02,
+    "rounds": 21,
+    "faster": false
+   },
+   "fronts": null,
+   "check_seconds": 1.26
+  }
+ ],
+ "scout": {
+  "ms": 11.05304,
+  "tests": 26
+ },
+ "why": "the rewrite attempts ran out"
+}

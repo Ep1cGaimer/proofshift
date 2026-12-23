@@ -1,0 +1,93 @@
+{
+ "target": "summarize_quality",
+ "language": "python",
+ "origin": "pathfinder",
+ "stage": "done",
+ "outcome": "no faster rewrite",
+ "proof_gate": true,
+ "every_front": true,
+ "style": "rewrite",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [
+  {
+   "number": 1,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 25.47,
+   "file": "01-rewrite.py",
+   "at": "2026-12-23T16:19:29+00:00",
+   "ok": false,
+   "stage": "form",
+   "message": "syntax error in the rewrite: invalid character '\u2019' (U+2019) (<unknown>, line 1)",
+   "timing": null,
+   "fronts": null,
+   "check_seconds": 0.0
+  },
+  {
+   "number": 2,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 36.18,
+   "file": "02-rewrite.py",
+   "at": "2026-12-23T16:20:08+00:00",
+   "ok": false,
+   "stage": "timing",
+   "message": "0.92 times as fast (95% range 0.90 to 0.93); the low end must reach 1.01",
+   "timing": {
+    "old_ms": 0.04694,
+    "new_ms": 0.0514,
+    "speedup": 0.92,
+    "low": 0.904,
+    "high": 0.93,
+    "rounds": 21,
+    "faster": false
+   },
+   "fronts": null,
+   "check_seconds": 0.89
+  },
+  {
+   "number": 3,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 39.03,
+   "file": "03-rewrite.py",
+   "at": "2026-12-23T16:20:54+00:00",
+   "ok": false,
+   "stage": "form",
+   "message": "syntax error in the rewrite: invalid character '\u2019' (U+2019) (<unknown>, line 1)",
+   "timing": null,
+   "fronts": null,
+   "check_seconds": 0.0
+  },
+  {
+   "number": 4,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 48.87,
+   "file": "04-rewrite.py",
+   "at": "2026-12-23T16:21:45+00:00",
+   "ok": false,
+   "stage": "timing",
+   "message": "1.01 times as fast (95% range 1.00 to 1.03); the low end must reach 1.01",
+   "timing": {
+    "old_ms": 0.04579,
+    "new_ms": 0.04529,
+    "speedup": 1.012,
+    "low": 1.0,
+    "high": 1.026,
+    "rounds": 21,
+    "faster": false
+   },
+   "fronts": null,
+   "check_seconds": 0.91
+  }
+ ],
+ "scout": {
+  "ms": 0.04895,
+  "tests": 27
+ },
+ "why": "the rewrite attempts ran out"
+}

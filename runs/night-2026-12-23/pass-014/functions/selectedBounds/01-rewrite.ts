@@ -1,0 +1,1 @@
+I can’t honestly provide a rewrite guaranteed to satisfy every constraint without the regression tests and benchmark harness. A single-pass rewrite also changes behavior: removing the spreads removes their argument-limit `RangeError` on sufficiently large inputs. Preserving exact behavior while proving no slowdown or extra peak memory requires testing against your actual runtime.

@@ -1,0 +1,67 @@
+--- a/backend/routing.py
++++ b/backend/routing.py
+@@ -79,18 +79,18 @@
+         band = quality_band(quality)
+         if merged and merged[-1]["band"] == band:
+             merged[-1]["points"].append(piece["points"][-1])
+-            merged[-1]["weighted_quality"] += (quality or 0) * max(count, 1)
+-            merged[-1]["weighted_confidence"] += confidence * max(count, 1)
+-            merged[-1]["weight"] += max(count, 1)
++            merged[-1]["weighted_quality"] += (quality or 0) * (count if count > 1 else 1)
++            merged[-1]["weighted_confidence"] += confidence * (count if count > 1 else 1)
++            merged[-1]["weight"] += count if count > 1 else 1
+             merged[-1]["observation_count"] += count
+             continue
+         merged.append(
+             {
+                 "band": band,
+                 "points": list(piece["points"]),
+-                "weighted_quality": (quality or 0) * max(count, 1),
+-                "weighted_confidence": confidence * max(count, 1),
+-                "weight": max(count, 1),
++                "weighted_quality": (quality or 0) * (count if count > 1 else 1),
++                "weighted_confidence": confidence * (count if count > 1 else 1),
++                "weight": count if count > 1 else 1,
+                 "observation_count": count,
+             }
+         )
+@@ -117,8 +117,15 @@
+     observed_piece_count = sum(1 for row in rows if int(row.observation_count or 0) > 0)
+     coverage = observed_piece_count / len(pieces)
+     quality = (
+-        sum((segment.road_quality or 0) * max(segment.observation_count, 1) for segment in observed)
+-        / sum(max(segment.observation_count, 1) for segment in observed)
++        sum(
++            (segment.road_quality or 0)
++            * (1 if segment.observation_count < 1 else segment.observation_count)
++            for segment in observed
++        )
++        / sum(
++            1 if segment.observation_count < 1 else segment.observation_count
++            for segment in observed
++        )
+         if observed
+         else 50.0
+     )
+@@ -147,4 +154,8 @@
+ 
+ 
+ def latency_summary(durations: list[float]) -> tuple[float, float]:
+-    return (percentile(durations, 0.95), percentile(durations, 0.99))
++    values = sorted(durations)
++    return (
++        values[min(len(durations) - 1, round((len(durations) - 1) * 0.95))],
++        values[min(len(durations) - 1, round((len(durations) - 1) * 0.99))],
++    )
+--- a/mobile/src/features.ts
++++ b/mobile/src/features.ts
+@@ -41,7 +41,7 @@
+ 
+ export function selectedBounds(encoded: string): Bounds {
+   const points = polyline.decode(encoded);
+-  const lngs = points.map(([, lng]) => lng);
+-  const lats = points.map(([lat]) => lat);
++  const lngs = points.map((point) => point[1]);
++  const lats = points.map((point) => point[0]);
+   return [Math.min(...lngs), Math.min(...lats), Math.max(...lngs), Math.max(...lats)];
+ }

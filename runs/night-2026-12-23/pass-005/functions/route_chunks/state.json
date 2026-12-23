@@ -1,0 +1,365 @@
+{
+ "target": "route_chunks",
+ "language": "python",
+ "origin": "pathfinder",
+ "stage": "done",
+ "outcome": "no faster rewrite",
+ "proof_gate": true,
+ "every_front": true,
+ "style": "rewrite",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [
+  {
+   "number": 1,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 28.28,
+   "file": "01-rewrite.py",
+   "at": "2026-12-23T12:34:02+00:00",
+   "ok": false,
+   "stage": "timing",
+   "message": "1.04 times as fast (95% range 1.00 to 1.07); the low end must reach 1.01",
+   "timing": {
+    "old_ms": 13.69042,
+    "new_ms": 13.40073,
+    "speedup": 1.036,
+    "low": 1.005,
+    "high": 1.075,
+    "rounds": 21,
+    "faster": false
+   },
+   "fronts": null,
+   "check_seconds": 1.58
+  },
+  {
+   "number": 2,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 54.62,
+   "file": "02-rewrite.py",
+   "at": "2026-12-23T12:35:03+00:00",
+   "ok": false,
+   "stage": "timing",
+   "message": "0.99 times as fast (95% range 0.97 to 1.02); the low end must reach 1.01",
+   "timing": {
+    "old_ms": 12.35611,
+    "new_ms": 12.11669,
+    "speedup": 0.99,
+    "low": 0.971,
+    "high": 1.016,
+    "rounds": 21,
+    "faster": false
+   },
+   "fronts": null,
+   "check_seconds": 1.45
+  },
+  {
+   "number": 3,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 26.56,
+   "file": "03-rewrite.py",
+   "at": "2026-12-23T12:35:34+00:00",
+   "ok": false,
+   "stage": "timing",
+   "message": "1.07 times as fast (95% range 0.99 to 1.10); the low end must reach 1.01",
+   "timing": {
+    "old_ms": 11.4031,
+    "new_ms": 10.82308,
+    "speedup": 1.068,
+    "low": 0.993,
+    "high": 1.105,
+    "rounds": 21,
+    "faster": false
+   },
+   "fronts": null,
+   "check_seconds": 0.95
+  },
+  {
+   "number": 4,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 42.92,
+   "file": "04-rewrite.py",
+   "at": "2026-12-23T12:36:20+00:00",
+   "ok": false,
+   "stage": "translation",
+   "message": "line 144: !r, !s and !a are not supported [f'{longitude!s} {latitude!s}']",
+   "timing": {
+    "old_ms": 11.27959,
+    "new_ms": 10.8179,
+    "speedup": 1.049,
+    "low": 1.014,
+    "high": 1.08,
+    "rounds": 21,
+    "faster": true
+   },
+   "fronts": {
+    "ok": true,
+    "slower": 0,
+    "hungrier": 0,
+    "tested": 16,
+    "lasting": [
+     32,
+     32
+    ],
+    "code": [
+     9802,
+     9774
+    ],
+    "stays": "",
+    "points": [
+     {
+      "what": "name=\"empty\", encoded=\"\", edges_per_chunk=5",
+      "ns": [
+       290,
+       285
+      ],
+      "ratio": 0.9886,
+      "low": 0.9827,
+      "slower": false,
+      "bytes": [
+       504,
+       504
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "name=\"route 73\", encoded=\"glm|@gkkyBj@gIIgAgAsGQaF\", edges_per_chunk=9",
+      "ns": [
+       11610,
+       11113
+      ],
+      "ratio": 0.9623,
+      "low": 0.9458,
+      "slower": false,
+      "bytes": [
+       2302,
+       2302
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "name=\"route 49\", encoded=\"_jg|@g`qyBwJi@wGd@aJlAuDDu..., edges_per_chunk=4",
+      "ns": [
+       42197,
+       40254
+      ],
+      "ratio": 0.956,
+      "low": 0.9401,
+      "slower": false,
+      "bytes": [
+       5271,
+       5271
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "name=\"route 57\", encoded=\"mxl|@e_lyBt@XlBvEvBb@tD`Ax..., edges_per_chunk=8",
+      "ns": [
+       37177,
+       35602
+      ],
+      "ratio": 0.9605,
+      "low": 0.949,
+      "slower": false,
+      "bytes": [
+       4641,
+       4641
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "name=\"route 84\", encoded=\"yio|@wplyBuDkAwB{CoAsCkBcJ..., edges_per_chunk=1",
+      "ns": [
+       108802,
+       101006
+      ],
+      "ratio": 0.9518,
+      "low": 0.9277,
+      "slower": false,
+      "bytes": [
+       13337,
+       13337
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "name=\"route 55\", encoded=\"kab|@iogyBP}Ji@oCcBoKeBsF@..., edges_per_chunk=3",
+      "ns": [
+       67892,
+       63886
+      ],
+      "ratio": 0.95,
+      "low": 0.9226,
+      "slower": false,
+      "bytes": [
+       7539,
+       7539
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "name=\"route 38\", encoded=\"aie|@{wtyBwAwHkBwF}@cHcIsC..., edges_per_chunk=12",
+      "ns": [
+       58839,
+       55219
+      ],
+      "ratio": 0.9535,
+      "low": 0.9119,
+      "slower": false,
+      "bytes": [
+       5812,
+       5812
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "name=\"route 4\", encoded=\"wpo|@eooyB_C_BeCqASmE}AwAy..., edges_per_chunk=10",
+      "ns": [
+       67745,
+       64415
+      ],
+      "ratio": 0.9509,
+      "low": 0.939,
+      "slower": false,
+      "bytes": [
+       6833,
+       6833
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "name=\"route 39\", encoded=\"qpe|@i}pyBj@y@ZmJh@_HbDiGX..., edges_per_chunk=10",
+      "ns": [
+       78645,
+       76273
+      ],
+      "ratio": 0.9619,
+      "low": 0.947,
+      "slower": false,
+      "bytes": [
+       7924,
+       7924
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "name=\"route 47\", encoded=\"ccd|@}kmyB~AwF`@{CeB}GiFaD..., edges_per_chunk=7",
+      "ns": [
+       82622,
+       78944
+      ],
+      "ratio": 0.9543,
+      "low": 0.9346,
+      "slower": false,
+      "bytes": [
+       8689,
+       8689
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "name=\"route 51\", encoded=\"unl|@_~ryBlG`BnArF|DpGfB|J..., edges_per_chunk=2",
+      "ns": [
+       154930,
+       148873
+      ],
+      "ratio": 0.9637,
+      "low": 0.9504,
+      "slower": false,
+      "bytes": [
+       18227,
+       18227
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "name=\"route 17\", encoded=\"gkm|@gtiyBdEfBrF`C`AlGzAnK..., edges_per_chunk=7",
+      "ns": [
+       126733,
+       121050
+      ],
+      "ratio": 0.9577,
+      "low": 0.9419,
+      "slower": false,
+      "bytes": [
+       12902,
+       12902
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "name=\"route 15\", encoded=\"erl|@oilyBgA_AsCgA{J}@kAGy..., edges_per_chunk=6",
+      "ns": [
+       144681,
+       137427
+      ],
+      "ratio": 0.9584,
+      "low": 0.9214,
+      "slower": false,
+      "bytes": [
+       14296,
+       14296
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "name=\"route 67\", encoded=\"ozp|@}gbyBbAuFnC_DzHgFlAkH..., edges_per_chunk=7",
+      "ns": [
+       141532,
+       135790
+      ],
+      "ratio": 0.9562,
+      "low": 0.9444,
+      "slower": false,
+      "bytes": [
+       13775,
+       13775
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "name=\"route 49\", encoded=\"m{b|@qsayBjHnAtI[lHwE|G_@v..., edges_per_chunk=5",
+      "ns": [
+       154954,
+       147410
+      ],
+      "ratio": 0.9535,
+      "low": 0.9363,
+      "slower": false,
+      "bytes": [
+       15646,
+       15646
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "name=\"bench\", encoded=\"y|f|@wtayBkF`EkFt@yFTsHXmD..., edges_per_chunk=5",
+      "ns": [
+       5297407,
+       5116364
+      ],
+      "ratio": 0.9675,
+      "low": 0.9543,
+      "slower": false,
+      "bytes": [
+       480107,
+       480107
+      ],
+      "hungrier": false
+     }
+    ]
+   },
+   "check_seconds": 5.54
+  }
+ ],
+ "scout": {
+  "ms": 10.57719,
+  "tests": 26
+ },
+ "why": "the rewrite attempts ran out"
+}

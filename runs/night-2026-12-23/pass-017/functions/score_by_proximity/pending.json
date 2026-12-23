@@ -1,0 +1,7 @@
+{
+ "number": 5,
+ "kind": "rewrite",
+ "text": "def _report_distance_meters(report: Report, center: tuple[float, float]) -> float:\n    latitude_scale = 111_320\n    latitude = report.latitude\n    longitude = report.longitude\n    mean_latitude = math.radians((latitude + center[0]) / 2)\n    longitude_scale = latitude_scale * math.cos(mean_latitude)\n    return math.hypot(\n        (center[0] - latitude) * latitude_scale,\n        (center[1] - longitude) * longitude_scale,\n    )",
+ "by": "tirion",
+ "seconds": 29.99
+}

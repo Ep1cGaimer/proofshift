@@ -1,0 +1,7 @@
+{
+ "number": 5,
+ "kind": "rewrite",
+ "text": "def score_by_proximity(pieces: list[Piece], reports: list[Report], radius: float) -> list[ScoreRow]:\n    rows: list[ScoreRow] = []\n    for piece in pieces:\n        center = piece_center(piece)\n        quality_sum = 0.0\n        confidence_sum = 0.0\n        weight_sum = 0.0\n        count = 0\n        for report in reports:\n            # Preserve the original integer-to-float conversion:\n            # Flt.ofInt 111320 need not equal Flt.lit 4682386265360826368.\n            distance = distance_meters(\n                (report.latitude, report.longitude), center\n            )\n            if distance <= radius:\n                weight = (\n                    report.confidence\n                    * math.exp(-distance / radius)\n                    * math.exp(-report.age_seconds / 15552000.0)\n                )\n                quality_sum += report.road_quality * weight\n                confidence_sum += report.confidence * weight\n                weight_sum += weight\n                count += 1\n        rows.append(\n            ScoreRow(\n                ordinal=piece[\"ordinal\"],\n                road_quality=quality_sum / weight_sum if weight_sum != 0 else None,\n                observation_count=count,\n                confidence=confidence_sum / weight_sum if weight_sum != 0 else None,\n            )\n        )\n    return rows",
+ "by": "tirion",
+ "seconds": 26.92
+}

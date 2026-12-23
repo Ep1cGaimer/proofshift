@@ -1,0 +1,365 @@
+{
+ "target": "selectedBounds",
+ "language": "typescript",
+ "origin": "pathfinder",
+ "stage": "done",
+ "outcome": "no faster rewrite",
+ "proof_gate": true,
+ "every_front": true,
+ "style": "rewrite",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [
+  {
+   "number": 1,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 26.67,
+   "file": "01-rewrite.ts",
+   "at": "2026-12-23T12:41:51+00:00",
+   "ok": false,
+   "stage": "timing",
+   "message": "0.85 times as fast (95% range 0.81 to 0.87); the low end must reach 1.01",
+   "timing": {
+    "old_ms": 0.10863,
+    "new_ms": 0.12872,
+    "speedup": 0.849,
+    "low": 0.807,
+    "high": 0.866,
+    "rounds": 21,
+    "faster": false
+   },
+   "fronts": null,
+   "check_seconds": 1.66
+  },
+  {
+   "number": 2,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 40.21,
+   "file": "02-rewrite.ts",
+   "at": "2026-12-23T12:42:35+00:00",
+   "ok": false,
+   "stage": "translation",
+   "message": "line 54: changing part of a value in place is not supported; build a new one [lngs[i] = lng]",
+   "timing": {
+    "old_ms": 0.09425,
+    "new_ms": 0.07017,
+    "speedup": 1.325,
+    "low": 1.298,
+    "high": 1.359,
+    "rounds": 21,
+    "faster": true
+   },
+   "fronts": {
+    "ok": true,
+    "slower": 0,
+    "hungrier": 0,
+    "tested": 16,
+    "lasting": [
+     0,
+     0
+    ],
+    "code": [
+     0,
+     0
+    ],
+    "stays": "",
+    "points": [
+     {
+      "what": "encoded=\"\"",
+      "ns": [
+       26,
+       13
+      ],
+      "ratio": 0.5052,
+      "low": 0.4942,
+      "slower": false,
+      "bytes": [
+       176,
+       112
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"uup|@amlyBxETvFn@zDlAlCfD\"",
+      "ns": [
+       177,
+       111
+      ],
+      "ratio": 0.6303,
+      "low": 0.6239,
+      "slower": false,
+      "bytes": [
+       1032,
+       696
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"ujr|@uugyBiBuBi@uDqGe@gEmD...",
+      "ns": [
+       232,
+       137
+      ],
+      "ratio": 0.6603,
+      "low": 0.6417,
+      "slower": false,
+      "bytes": [
+       1288,
+       856
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"yvh|@}sayBlFo@jBkC`G{Cb@qK...",
+      "ns": [
+       356,
+       244
+      ],
+      "ratio": 0.6926,
+      "low": 0.6805,
+      "slower": false,
+      "bytes": [
+       2184,
+       1416
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"sgf|@mlkyBbArEhBbGrBzDxDvF...",
+      "ns": [
+       490,
+       354
+      ],
+      "ratio": 0.7072,
+      "low": 0.6869,
+      "slower": false,
+      "bytes": [
+       3313,
+       2257
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"kno|@e~cyBbBy@`KoBtFw@|B[b...",
+      "ns": [
+       492,
+       347
+      ],
+      "ratio": 0.7145,
+      "low": 0.6988,
+      "slower": false,
+      "bytes": [
+       3441,
+       2336
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"ock|@mscyB?`BeAxDqAnJa@nBL...",
+      "ns": [
+       606,
+       413
+      ],
+      "ratio": 0.6914,
+      "low": 0.657,
+      "slower": false,
+      "bytes": [
+       3825,
+       2577
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"mjg|@}rgyBn@|CvIXvI}@bHoCh...",
+      "ns": [
+       567,
+       413
+      ],
+      "ratio": 0.735,
+      "low": 0.7047,
+      "slower": false,
+      "bytes": [
+       3825,
+       2577
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"s`n|@{vjyBqDsDcGf@cBp@qA`C...",
+      "ns": [
+       560,
+       404
+      ],
+      "ratio": 0.728,
+      "low": 0.7054,
+      "slower": false,
+      "bytes": [
+       3953,
+       2657
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"ykp|@_rnyBa@lKd@fBxA~CyA|A...",
+      "ns": [
+       761,
+       543
+      ],
+      "ratio": 0.7533,
+      "low": 0.7208,
+      "slower": false,
+      "bytes": [
+       4849,
+       3216
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"yxg|@_viyB`DuEdD}Cb@kDw@gE...",
+      "ns": [
+       742,
+       549
+      ],
+      "ratio": 0.7586,
+      "low": 0.7382,
+      "slower": false,
+      "bytes": [
+       5104,
+       3376
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"oin|@{`byB{IoAeGwAsHh@mA|E...",
+      "ns": [
+       893,
+       662
+      ],
+      "ratio": 0.7521,
+      "low": 0.7407,
+      "slower": false,
+      "bytes": [
+       6257,
+       4096
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"afk|@mtlyB}Iu@gA}BgAyBkDkC...",
+      "ns": [
+       1014,
+       774
+      ],
+      "ratio": 0.7617,
+      "low": 0.739,
+      "slower": false,
+      "bytes": [
+       7443,
+       5089
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"o{i|@qktyBRiBtAuE`AwHTcGl@...",
+      "ns": [
+       1112,
+       844
+      ],
+      "ratio": 0.7455,
+      "low": 0.7108,
+      "slower": false,
+      "bytes": [
+       7699,
+       5256
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"m{d|@aqpyBRiEN{GHoALmBmBuC...",
+      "ns": [
+       1387,
+       973
+      ],
+      "ratio": 0.7253,
+      "low": 0.6922,
+      "slower": false,
+      "bytes": [
+       8979,
+       6050
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"yqe|@yvjyBsFk@_@}CeDMqCY_K...",
+      "ns": [
+       39564,
+       30996
+      ],
+      "ratio": 0.7761,
+      "low": 0.7575,
+      "slower": false,
+      "bytes": [
+       238125,
+       165616
+      ],
+      "hungrier": false
+     }
+    ]
+   },
+   "check_seconds": 9.17
+  },
+  {
+   "number": 3,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 23.25,
+   "file": "03-rewrite.ts",
+   "at": "2026-12-23T12:43:10+00:00",
+   "ok": false,
+   "stage": "timing",
+   "message": "0.87 times as fast (95% range 0.82 to 0.93); the low end must reach 1.01",
+   "timing": {
+    "old_ms": 0.11531,
+    "new_ms": 0.13028,
+    "speedup": 0.867,
+    "low": 0.817,
+    "high": 0.927,
+    "rounds": 21,
+    "faster": false
+   },
+   "fronts": null,
+   "check_seconds": 1.74
+  },
+  {
+   "number": 4,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 36.75,
+   "file": "04-rewrite.ts",
+   "at": "2026-12-23T12:43:51+00:00",
+   "ok": false,
+   "stage": "timing",
+   "message": "0.99 times as fast (95% range 0.98 to 1.03); the low end must reach 1.01",
+   "timing": {
+    "old_ms": 0.09521,
+    "new_ms": 0.09756,
+    "speedup": 0.994,
+    "low": 0.976,
+    "high": 1.027,
+    "rounds": 21,
+    "faster": false
+   },
+   "fronts": null,
+   "check_seconds": 1.7
+  }
+ ],
+ "scout": {
+  "ms": 0.10018,
+  "tests": 26
+ },
+ "why": "the rewrite attempts ran out"
+}

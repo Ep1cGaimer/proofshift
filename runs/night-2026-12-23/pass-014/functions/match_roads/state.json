@@ -1,0 +1,651 @@
+{
+ "target": "match_roads",
+ "language": "python",
+ "origin": "added",
+ "stage": "done",
+ "outcome": "not proven",
+ "proof_gate": true,
+ "every_front": true,
+ "style": "rewrite",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [
+  {
+   "number": 1,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 24.97,
+   "file": "01-rewrite.py",
+   "at": "2026-12-23T16:04:23+00:00",
+   "ok": true,
+   "stage": "translation",
+   "message": "real code, shared form and Lean agree",
+   "timing": {
+    "old_ms": 4.39938,
+    "new_ms": 4.23676,
+    "speedup": 1.045,
+    "low": 1.022,
+    "high": 1.056,
+    "rounds": 21,
+    "faster": true
+   },
+   "fronts": {
+    "ok": true,
+    "slower": 0,
+    "hungrier": 0,
+    "tested": 35,
+    "lasting": [
+     32,
+     32
+    ],
+    "code": [
+     4352,
+     4344
+    ],
+    "stays": "",
+    "points": [
+     {
+      "what": "pieces: 0 items, roads: 0 items, radius=\"4059000000000000\"",
+      "ns": [
+       101,
+       104
+      ],
+      "ratio": 1.0284,
+      "low": 1.0209,
+      "slower": false,
+      "bytes": [
+       224,
+       224
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 4 items, roads: 0 items, radius=\"4059000000000000\"",
+      "ns": [
+       178,
+       176
+      ],
+      "ratio": 0.996,
+      "low": 0.9931,
+      "slower": false,
+      "bytes": [
+       256,
+       256
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 2 items, roads: 15 items, radius=\"4097700000000000\"",
+      "ns": [
+       5253,
+       5002
+      ],
+      "ratio": 0.9573,
+      "low": 0.9399,
+      "slower": false,
+      "bytes": [
+       520,
+       496
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 2 items, roads: 17 items, radius=\"4072c00000000000\"",
+      "ns": [
+       6077,
+       6446
+      ],
+      "ratio": 1.0647,
+      "low": 1.0539,
+      "slower": false,
+      "bytes": [
+       496,
+       472
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 4 items, roads: 9 items, radius=\"4072c00000000000\"",
+      "ns": [
+       6601,
+       6564
+      ],
+      "ratio": 0.9867,
+      "low": 0.968,
+      "slower": false,
+      "bytes": [
+       496,
+       472
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 6 items, roads: 10 items, radius=\"41cdcd6500000000\"",
+      "ns": [
+       11236,
+       10642
+      ],
+      "ratio": 0.95,
+      "low": 0.941,
+      "slower": false,
+      "bytes": [
+       552,
+       528
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 8 items, roads: 1 items, radius=\"41cdcd6500000000\"",
+      "ns": [
+       3921,
+       2582
+      ],
+      "ratio": 0.6575,
+      "low": 0.6531,
+      "slower": false,
+      "bytes": [
+       528,
+       504
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 6 items, roads: 15 items, radius=\"4072c00000000000\"",
+      "ns": [
+       15178,
+       14678
+      ],
+      "ratio": 0.9644,
+      "low": 0.9589,
+      "slower": false,
+      "bytes": [
+       528,
+       504
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 6 items, roads: 18 items, radius=\"41cdcd6500000000\"",
+      "ns": [
+       21251,
+       21036
+      ],
+      "ratio": 0.9907,
+      "low": 0.9741,
+      "slower": false,
+      "bytes": [
+       552,
+       528
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 10 items, roads: 4 items, radius=\"4072c00000000000\"",
+      "ns": [
+       8058,
+       7700
+      ],
+      "ratio": 0.9574,
+      "low": 0.9475,
+      "slower": false,
+      "bytes": [
+       592,
+       568
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 12 items, roads: 5 items, radius=\"4072c00000000000\"",
+      "ns": [
+       11755,
+       11387
+      ],
+      "ratio": 0.965,
+      "low": 0.947,
+      "slower": false,
+      "bytes": [
+       616,
+       592
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 12 items, roads: 6 items, radius=\"4097700000000000\"",
+      "ns": [
+       14075,
+       12978
+      ],
+      "ratio": 0.936,
+      "low": 0.9081,
+      "slower": false,
+      "bytes": [
+       616,
+       592
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 10 items, roads: 15 items, radius=\"41cdcd6500000000\"",
+      "ns": [
+       26218,
+       26751
+      ],
+      "ratio": 1.0235,
+      "low": 1.0098,
+      "slower": false,
+      "bytes": [
+       616,
+       592
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 10 items, roads: 20 items, radius=\"41cdcd6500000000\"",
+      "ns": [
+       33945,
+       33124
+      ],
+      "ratio": 0.9662,
+      "low": 0.9568,
+      "slower": false,
+      "bytes": [
+       616,
+       592
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 12 items, roads: 14 items, radius=\"4097700000000000\"",
+      "ns": [
+       29823,
+       28134
+      ],
+      "ratio": 0.9457,
+      "low": 0.9331,
+      "slower": false,
+      "bytes": [
+       616,
+       592
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 50 items, roads: 250 items, radius=\"4097700000000000\"",
+      "ns": [
+       2022516,
+       1943123
+      ],
+      "ratio": 0.9612,
+      "low": 0.9503,
+      "slower": false,
+      "bytes": [
+       904,
+       880
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 0 items, roads: 0 items, radius=\"4097700000000000\"",
+      "ns": [
+       88,
+       87
+      ],
+      "ratio": 0.9939,
+      "low": 0.989,
+      "slower": false,
+      "bytes": [
+       224,
+       224
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 1 items, roads: 1 items, radius=\"4097700000000000\"",
+      "ns": [
+       506,
+       393
+      ],
+      "ratio": 0.7759,
+      "low": 0.7718,
+      "slower": false,
+      "bytes": [
+       440,
+       416
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 2 items, roads: 2 items, radius=\"4097700000000000\"",
+      "ns": [
+       1062,
+       993
+      ],
+      "ratio": 0.9445,
+      "low": 0.926,
+      "slower": false,
+      "bytes": [
+       496,
+       472
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 4 items, roads: 4 items, radius=\"4097700000000000\"",
+      "ns": [
+       3219,
+       3086
+      ],
+      "ratio": 0.9548,
+      "low": 0.9481,
+      "slower": false,
+      "bytes": [
+       496,
+       472
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 8 items, roads: 8 items, radius=\"4097700000000000\"",
+      "ns": [
+       11472,
+       10912
+      ],
+      "ratio": 0.9515,
+      "low": 0.9433,
+      "slower": false,
+      "bytes": [
+       528,
+       504
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 16 items, roads: 16 items, radius=\"4097700000000000\"",
+      "ns": [
+       43918,
+       41752
+      ],
+      "ratio": 0.9552,
+      "low": 0.9387,
+      "slower": false,
+      "bytes": [
+       592,
+       568
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 32 items, roads: 32 items, radius=\"4097700000000000\"",
+      "ns": [
+       169944,
+       159952
+      ],
+      "ratio": 0.9327,
+      "low": 0.9243,
+      "slower": false,
+      "bytes": [
+       744,
+       720
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 50 items, roads: 1 items, radius=\"4097700000000000\"",
+      "ns": [
+       16107,
+       15672
+      ],
+      "ratio": 0.9729,
+      "low": 0.958,
+      "slower": false,
+      "bytes": [
+       880,
+       856
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 1 items, roads: 250 items, radius=\"4097700000000000\"",
+      "ns": [
+       39424,
+       37538
+      ],
+      "ratio": 0.9608,
+      "low": 0.9496,
+      "slower": false,
+      "bytes": [
+       488,
+       464
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 0 items, roads: 0 items, radius=\"4072c00000000000\"",
+      "ns": [
+       154,
+       235
+      ],
+      "ratio": 1.6715,
+      "low": 0.4987,
+      "slower": false,
+      "bytes": [
+       224,
+       224
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 1 items, roads: 1 items, radius=\"4072c00000000000\"",
+      "ns": [
+       418,
+       409
+      ],
+      "ratio": 0.9779,
+      "low": 0.96,
+      "slower": false,
+      "bytes": [
+       440,
+       416
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 2 items, roads: 2 items, radius=\"4072c00000000000\"",
+      "ns": [
+       1222,
+       1211
+      ],
+      "ratio": 0.9961,
+      "low": 0.9895,
+      "slower": false,
+      "bytes": [
+       496,
+       472
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 4 items, roads: 4 items, radius=\"4072c00000000000\"",
+      "ns": [
+       3242,
+       3107
+      ],
+      "ratio": 0.962,
+      "low": 0.9518,
+      "slower": false,
+      "bytes": [
+       496,
+       472
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 6 items, roads: 8 items, radius=\"4072c00000000000\"",
+      "ns": [
+       8801,
+       8437
+      ],
+      "ratio": 0.9635,
+      "low": 0.9463,
+      "slower": false,
+      "bytes": [
+       528,
+       504
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 6 items, roads: 16 items, radius=\"4072c00000000000\"",
+      "ns": [
+       16017,
+       15401
+      ],
+      "ratio": 0.9609,
+      "low": 0.9495,
+      "slower": false,
+      "bytes": [
+       528,
+       504
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 6 items, roads: 18 items, radius=\"4072c00000000000\"",
+      "ns": [
+       17792,
+       17015
+      ],
+      "ratio": 0.9622,
+      "low": 0.9491,
+      "slower": false,
+      "bytes": [
+       528,
+       504
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 6 items, roads: 1 items, radius=\"4072c00000000000\"",
+      "ns": [
+       2035,
+       1934
+      ],
+      "ratio": 0.9612,
+      "low": 0.9409,
+      "slower": false,
+      "bytes": [
+       528,
+       504
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 1 items, roads: 18 items, radius=\"4072c00000000000\"",
+      "ns": [
+       3185,
+       3057
+      ],
+      "ratio": 0.9666,
+      "low": 0.9489,
+      "slower": false,
+      "bytes": [
+       464,
+       440
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 200 items, roads: 1000 items, radius=\"4097700000000000\"",
+      "ns": [
+       32135710,
+       31652793
+      ],
+      "ratio": 0.993,
+      "low": 0.9735,
+      "slower": false,
+      "bytes": [
+       2088,
+       2064
+      ],
+      "hungrier": false
+     }
+    ]
+   },
+   "check_seconds": 15.81
+  },
+  {
+   "number": 2,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 16.81,
+   "file": "02-rewrite.py",
+   "at": "2026-12-23T16:04:58+00:00",
+   "ok": false,
+   "stage": "timing",
+   "message": "0.99 times as fast (95% range 0.98 to 1.03); the low end must reach 1.01",
+   "timing": {
+    "old_ms": 4.30234,
+    "new_ms": 4.29437,
+    "speedup": 0.989,
+    "low": 0.985,
+    "high": 1.026,
+    "rounds": 21,
+    "faster": false
+   },
+   "fronts": null,
+   "check_seconds": 0.99
+  },
+  {
+   "number": 3,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 15.71,
+   "file": "03-rewrite.py",
+   "at": "2026-12-23T16:05:17+00:00",
+   "ok": false,
+   "stage": "timing",
+   "message": "0.99 times as fast (95% range 0.98 to 1.02); the low end must reach 1.01",
+   "timing": {
+    "old_ms": 3.9685,
+    "new_ms": 3.99746,
+    "speedup": 0.991,
+    "low": 0.983,
+    "high": 1.016,
+    "rounds": 21,
+    "faster": false
+   },
+   "fronts": null,
+   "check_seconds": 0.96
+  },
+  {
+   "number": 4,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 16.75,
+   "file": "04-rewrite.py",
+   "at": "2026-12-23T16:05:34+00:00",
+   "ok": false,
+   "stage": "timing",
+   "message": "1.02 times as fast (95% range 1.00 to 1.03); the low end must reach 1.01",
+   "timing": {
+    "old_ms": 4.0747,
+    "new_ms": 3.9859,
+    "speedup": 1.025,
+    "low": 1.003,
+    "high": 1.027,
+    "rounds": 21,
+    "faster": false
+   },
+   "fronts": null,
+   "check_seconds": 0.99
+  }
+ ],
+ "scout": {
+  "ms": 4.25545,
+  "tests": 27
+ },
+ "rewrite": 1,
+ "why": "no rewrite attempts left"
+}

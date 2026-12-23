@@ -1,0 +1,93 @@
+{
+ "target": "route_chunks",
+ "language": "python",
+ "origin": "pathfinder",
+ "stage": "done",
+ "outcome": "no faster rewrite",
+ "proof_gate": true,
+ "every_front": true,
+ "style": "rewrite",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [
+  {
+   "number": 1,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 28.17,
+   "file": "01-rewrite.py",
+   "at": "2026-12-23T16:22:18+00:00",
+   "ok": false,
+   "stage": "form",
+   "message": "the rewrite must define route_chunks exactly once",
+   "timing": null,
+   "fronts": null,
+   "check_seconds": 0.0
+  },
+  {
+   "number": 2,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 26.7,
+   "file": "02-rewrite.py",
+   "at": "2026-12-23T16:22:48+00:00",
+   "ok": false,
+   "stage": "timing",
+   "message": "0.99 times as fast (95% range 0.98 to 1.03); the low end must reach 1.01",
+   "timing": {
+    "old_ms": 9.71822,
+    "new_ms": 9.76157,
+    "speedup": 0.993,
+    "low": 0.978,
+    "high": 1.028,
+    "rounds": 21,
+    "faster": false
+   },
+   "fronts": null,
+   "check_seconds": 1.1
+  },
+  {
+   "number": 3,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 22.94,
+   "file": "03-rewrite.py",
+   "at": "2026-12-23T16:23:15+00:00",
+   "ok": false,
+   "stage": "timing",
+   "message": "0.99 times as fast (95% range 0.90 to 1.07); the low end must reach 1.01",
+   "timing": {
+    "old_ms": 14.89761,
+    "new_ms": 16.3778,
+    "speedup": 0.988,
+    "low": 0.897,
+    "high": 1.075,
+    "rounds": 21,
+    "faster": false
+   },
+   "fronts": null,
+   "check_seconds": 1.53
+  },
+  {
+   "number": 4,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 48.32,
+   "file": "04-rewrite.py",
+   "at": "2026-12-23T16:24:08+00:00",
+   "ok": false,
+   "stage": "form",
+   "message": "syntax error in the rewrite: invalid character '\u2019' (U+2019) (<unknown>, line 1)",
+   "timing": null,
+   "fronts": null,
+   "check_seconds": 0.0
+  }
+ ],
+ "scout": {
+  "ms": 10.04954,
+  "tests": 26
+ },
+ "why": "the rewrite attempts ran out"
+}

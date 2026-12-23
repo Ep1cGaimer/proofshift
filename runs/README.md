@@ -7,6 +7,10 @@ Files here are as the crew wrote them. They are never edited by hand.
 - `first-tirion/`: the first run with Tirion as the model, on two functions, in under two minutes. It speeds up `latency_summary` and finds nothing faster for `score_by_road`.
 - `plug-2026-12-23/`: pull the plug, with Tirion as the model. The crew was killed with `kill -9` at 11:07:05 UTC and started again ten seconds later; `events.jsonl` shows both
   processes. No finished step ran twice, and both functions ended up proven. The demo video shows this run.
+- `night-2026-12-23/`: **the unattended run**, with Tirion as the model: 6 hours 5 minutes, from 11:08:49 to 17:14:25 UTC, 17 passes, 529 answers judged. Read `MORNING.md` first;
+  `night.jsonl` has the time of every pass. 7 of the 11 functions got faster. Passes 7 to 11 got no answers because Tirion's usage limit was reached; the crew
+  waited and tried again until answers came back. Nobody touched the run. The fixer below ran on the same computer in the last part of it, at the lowest priority.
+- `debt-2026-12-23/`: the crew for SonarQube issues, on two real issues of this repository, with Tirion as the model. `events.jsonl` has every try and SonarQube's answer.
 - `replay-2026-12-21/`: a full run through Omega with no model. It plays back the answers of `ab/careful-1` through the real checks. It was killed
   after 25 seconds on purpose and started again; `events.jsonl` shows both processes. **It is not an unattended six-hour run.**
 - `fleet-2026-12-22/`: the ten C++ and Java functions through Omega, with no model. It plays back `bench/fleet/answers`, which Claude wrote while it built the adapters.

@@ -1,3 +1,5 @@
+<img src="docs/logo.png" alt="" width="96">
+
 # Night Lemma
 
 An overnight crew that speeds up slow functions, and keeps a change only when Lean has checked a proof that it gives the same result on every input.
@@ -159,8 +161,11 @@ starts with a warning that the patch must not be merged yet. An OK gate is for t
 ## State of things
 
 - Works, with tests: the four adapters, the theorem, the gate with two kernels, timing, the crew with kill and resume, the reports.
-- Run with Tirion as the model: a first try and a run that was killed on purpose and started again. See [runs/README.md](runs/README.md).
-- **Not run yet:** `crew/debt.mjs` on real SonarQube issues (its tests use stand-ins).
+- Run with Tirion as the model: a first try, a run that was killed on purpose and started again, and an unattended run of 6 hours 5 minutes on 23 December. In that one,
+  7 of the 11 functions got faster, every change with a proof. For about two of those hours Tirion's usage limit left the crew without answers; it waited and went on
+  by itself. Start with [its morning report](runs/night-2026-12-23/MORNING.md); [runs/README.md](runs/README.md) describes every run.
+- `crew/debt.mjs` ran on two real SonarQube issues. [One fix](https://github.com/Ep1cGaimer/proofshift/pull/1) passed the gate, and a person merged it.
+  [The other](https://github.com/Ep1cGaimer/proofshift/pull/2) was refused three times by the gate, so the crew left it for a person. It is still open.
 - The C++ and Java rewrites and proofs were written by the same session that built the adapters. No model has yet been let loose on those two languages.
 - Only Linux on x86-64 was tried. The other systems in `scripts/setup.sh` are untested.
 
@@ -171,7 +176,8 @@ starts with a warning that the patch must not be merged yet. An OK gate is for t
   reading SonarQube's gate and issues, and the crew that fixes SonarQube issues (`crew/debt.mjs`). [docs/PROMPTS.md](docs/PROMPTS.md) has the prompts.
 - **Claude** (Anthropic) wrote most of the earlier code, the tests and these documents, C++ and Java support included, and played the model in all A/B tests. On
   23 December it wrote Tirion's task prompts, reviewed and merged its commits, and started the runs.
-- **ElevenLabs** made the voice in the demo video.
+- **ElevenLabs** made the voice and the music in the demo video.
+- **Codex** (OpenAI) drew the logo and the icons in the demo video. It wrote no code.
 
 ## License
 

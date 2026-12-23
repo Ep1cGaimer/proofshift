@@ -1,0 +1,7 @@
+{
+ "ran": false,
+ "issues_total": 0,
+ "issues": [],
+ "issues_message": "0 open issues",
+ "message": "no gate was read: project is unknown or private (HTTP 404)"
+}

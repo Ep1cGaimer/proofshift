@@ -1,0 +1,93 @@
+{
+ "target": "score_by_road",
+ "language": "python",
+ "origin": "added",
+ "stage": "done",
+ "outcome": "no faster rewrite",
+ "proof_gate": true,
+ "every_front": true,
+ "style": "rewrite",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [
+  {
+   "number": 1,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 17.35,
+   "file": "01-rewrite.py",
+   "at": "2026-12-23T11:35:07+00:00",
+   "ok": false,
+   "stage": "form",
+   "message": "the rewrite must define score_by_road exactly once",
+   "timing": null,
+   "fronts": null,
+   "check_seconds": 0.0
+  },
+  {
+   "number": 2,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 18.8,
+   "file": "02-rewrite.py",
+   "at": "2026-12-23T11:35:28+00:00",
+   "ok": false,
+   "stage": "timing",
+   "message": "1.02 times as fast (95% range 0.99 to 1.05); the low end must reach 1.01",
+   "timing": {
+    "old_ms": 6.85683,
+    "new_ms": 6.71162,
+    "speedup": 1.02,
+    "low": 0.987,
+    "high": 1.047,
+    "rounds": 21,
+    "faster": false
+   },
+   "fronts": null,
+   "check_seconds": 1.24
+  },
+  {
+   "number": 3,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 20.01,
+   "file": "03-rewrite.py",
+   "at": "2026-12-23T11:35:51+00:00",
+   "ok": false,
+   "stage": "timing",
+   "message": "0.99 times as fast (95% range 0.98 to 0.99); the low end must reach 1.01",
+   "timing": {
+    "old_ms": 6.8097,
+    "new_ms": 6.88359,
+    "speedup": 0.986,
+    "low": 0.977,
+    "high": 0.993,
+    "rounds": 21,
+    "faster": false
+   },
+   "fronts": null,
+   "check_seconds": 1.24
+  },
+  {
+   "number": 4,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 23.09,
+   "file": "04-rewrite.py",
+   "at": "2026-12-23T11:36:15+00:00",
+   "ok": false,
+   "stage": "form",
+   "message": "syntax error in the rewrite: invalid character '\u2019' (U+2019) (<unknown>, line 1)",
+   "timing": null,
+   "fronts": null,
+   "check_seconds": 0.0
+  }
+ ],
+ "scout": {
+  "ms": 6.49557,
+  "tests": 27
+ },
+ "why": "the rewrite attempts ran out"
+}

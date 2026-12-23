@@ -1,0 +1,182 @@
+--- a/backend/routing.py
++++ b/backend/routing.py
+@@ -23,34 +23,43 @@
+     points = polyline.decode(encoded)
+     pieces: list[Piece] = []
+     ordinal = 0
+-    for start, end in zip(points, points[1:], strict=False):
++    for edge_index in range(len(points) - 1):
++        start = points[edge_index]
++        end = points[edge_index + 1]
+         subdivisions = max(1, math.ceil(distance_meters(start, end) / target_meters))
++        ratio_end = 0 / subdivisions
++        latitude_delta = end[0] - start[0]
++        longitude_delta = end[1] - start[1]
++        first = (
++            start[0] + latitude_delta * ratio_end,
++            start[1] + longitude_delta * ratio_end,
++        )
++        first_text = f"{first[0]:.6f},{first[1]:.6f}"
++        first_wkt = f"{first[1]} {first[0]}"
+         for index in range(subdivisions):
+-            ratio_start = index / subdivisions
+             ratio_end = (index + 1) / subdivisions
+-            first = (
+-                start[0] + (end[0] - start[0]) * ratio_start,
+-                start[1] + (end[1] - start[1]) * ratio_start,
+-            )
+             second = (
+-                start[0] + (end[0] - start[0]) * ratio_end,
+-                start[1] + (end[1] - start[1]) * ratio_end,
++                start[0] + latitude_delta * ratio_end,
++                start[1] + longitude_delta * ratio_end,
+             )
+             route_points = [first, second]
+-            wkt = f"SRID=4326;LINESTRING({first[1]} {first[0]},{second[1]} {second[0]})"
+-            canonical = sorted(
+-                (f"{first[0]:.6f},{first[1]:.6f}", f"{second[0]:.6f},{second[1]:.6f}")
+-            )
++            second_text = f"{second[0]:.6f},{second[1]:.6f}"
++            second_wkt = f"{second[1]} {second[0]}"
+             pieces.append(
+                 {
+                     "ordinal": ordinal,
+                     "points": route_points,
+-                    "wkt": wkt,
++                    "wkt": f"SRID=4326;LINESTRING({first_wkt},{second_wkt})",
+                     "encoded_polyline": polyline.encode(route_points, 5),
+-                    "segment_hash": hashlib.sha256("|".join(canonical).encode()).hexdigest(),
++                    "segment_hash": hashlib.sha256(
++                        "|".join(sorted((first_text, second_text))).encode()
++                    ).hexdigest(),
+                 }
+             )
+             ordinal += 1
++            first = second
++            first_text = second_text
++            first_wkt = second_wkt
+     return pieces
+ 
+ 
+@@ -79,18 +88,18 @@
+         band = quality_band(quality)
+         if merged and merged[-1]["band"] == band:
+             merged[-1]["points"].append(piece["points"][-1])
+-            merged[-1]["weighted_quality"] += (quality or 0) * max(count, 1)
+-            merged[-1]["weighted_confidence"] += confidence * max(count, 1)
+-            merged[-1]["weight"] += max(count, 1)
++            merged[-1]["weighted_quality"] += (quality or 0) * (count if count > 1 else 1)
++            merged[-1]["weighted_confidence"] += confidence * (count if count > 1 else 1)
++            merged[-1]["weight"] += count if count > 1 else 1
+             merged[-1]["observation_count"] += count
+             continue
+         merged.append(
+             {
+                 "band": band,
+                 "points": list(piece["points"]),
+-                "weighted_quality": (quality or 0) * max(count, 1),
+-                "weighted_confidence": confidence * max(count, 1),
+-                "weight": max(count, 1),
++                "weighted_quality": (quality or 0) * (count if count > 1 else 1),
++                "weighted_confidence": confidence * (count if count > 1 else 1),
++                "weight": count if count > 1 else 1,
+                 "observation_count": count,
+             }
+         )
+@@ -117,8 +126,15 @@
+     observed_piece_count = sum(1 for row in rows if int(row.observation_count or 0) > 0)
+     coverage = observed_piece_count / len(pieces)
+     quality = (
+-        sum((segment.road_quality or 0) * max(segment.observation_count, 1) for segment in observed)
+-        / sum(max(segment.observation_count, 1) for segment in observed)
++        sum(
++            (segment.road_quality or 0)
++            * (1 if segment.observation_count < 1 else segment.observation_count)
++            for segment in observed
++        )
++        / sum(
++            1 if segment.observation_count < 1 else segment.observation_count
++            for segment in observed
++        )
+         if observed
+         else 50.0
+     )
+@@ -129,10 +145,10 @@
+     points = polyline.decode(encoded)
+     chunks: list[Chunk] = []
+     for index, start in enumerate(range(0, len(points) - 1, edges_per_chunk)):
+-        chunk = points[start : min(start + edges_per_chunk + 1, len(points))]
++        chunk = points[start : start + edges_per_chunk + 1]
+         if len(chunk) < 2:
+             continue
+-        wkt_points = ",".join(f"{longitude} {latitude}" for latitude, longitude in chunk)
++        wkt_points = ",".join([f"{longitude} {latitude}" for latitude, longitude in chunk])
+         chunks.append({
+             "segment_hash": hashlib.sha256(f"demo:{name}:{index}".encode()).hexdigest(),
+             "encoded_polyline": polyline.encode(chunk, 5),
+@@ -147,4 +163,9 @@
+ 
+ 
+ def latency_summary(durations: list[float]) -> tuple[float, float]:
+-    return (percentile(durations, 0.95), percentile(durations, 0.99))
++    values = sorted(durations)
++    last = len(durations) - 1
++    return (
++        values[min(last, round(last * 0.95))],
++        values[min(last, round(last * 0.99))],
++    )
+--- a/backend/offline_db.py
++++ b/backend/offline_db.py
+@@ -74,15 +74,24 @@
+ 
+ 
+ def match_roads(pieces: list[Piece], roads: list[Road], radius: float) -> list[str]:
+-    """Follows the lateral join in OSM_SEGMENT_QUALITY_SQL: nearest road within the radius."""
+     matched: list[str] = []
+     for piece in pieces:
+         best_id = ""
+         best_distance = radius
+-        for road in roads:
+-            distance = distance_meters((road.latitude, road.longitude), piece_center(piece))
+-            if distance < best_distance:
+-                best_distance = distance
+-                best_id = road.segment_id
++        if roads:
++            center_latitude, center_longitude = piece_center(piece)
++            latitude_scale = 111320
++            for road in roads:
++                mean_latitude = math.radians(
++                    (road.latitude + center_latitude) / 2
++                )
++                longitude_scale = latitude_scale * math.cos(mean_latitude)
++                distance = math.hypot(
++                    (center_latitude - road.latitude) * latitude_scale,
++                    (center_longitude - road.longitude) * longitude_scale,
++                )
++                if distance < best_distance:
++                    best_distance = distance
++                    best_id = road.segment_id
+         matched.append(best_id)
+     return matched
+--- a/mobile/src/features.ts
++++ b/mobile/src/features.ts
+@@ -41,7 +41,16 @@
+ 
+ export function selectedBounds(encoded: string): Bounds {
+   const points = polyline.decode(encoded);
+-  const lngs = points.map(([, lng]) => lng);
+-  const lats = points.map(([lat]) => lat);
+-  return [Math.min(...lngs), Math.min(...lats), Math.max(...lngs), Math.max(...lats)];
++  const lngs = points.map((point) => point[1]);
++  const minLng = Math.min(...lngs);
++  let minLat = Infinity;
++  let maxLat = -Infinity;
++
++  for (let i = 0; i < points.length; i++) {
++    const lat = points[i][0];
++    minLat = Math.min(minLat, lat);
++    maxLat = Math.max(maxLat, lat);
++  }
++
++  return [minLng, minLat, Math.max(...lngs), maxLat];
+ }

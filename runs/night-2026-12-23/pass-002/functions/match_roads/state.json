@@ -1,0 +1,93 @@
+{
+ "target": "match_roads",
+ "language": "python",
+ "origin": "added",
+ "stage": "done",
+ "outcome": "no faster rewrite",
+ "proof_gate": true,
+ "every_front": true,
+ "style": "rewrite",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [
+  {
+   "number": 1,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 22.04,
+   "file": "01-rewrite.py",
+   "at": "2026-12-23T11:36:10+00:00",
+   "ok": false,
+   "stage": "form",
+   "message": "the rewrite must define match_roads exactly once",
+   "timing": null,
+   "fronts": null,
+   "check_seconds": 0.0
+  },
+  {
+   "number": 2,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 30.4,
+   "file": "02-rewrite.py",
+   "at": "2026-12-23T11:36:43+00:00",
+   "ok": false,
+   "stage": "timing",
+   "message": "1.04 times as fast (95% range 0.99 to 1.06); the low end must reach 1.01",
+   "timing": {
+    "old_ms": 8.77388,
+    "new_ms": 8.60012,
+    "speedup": 1.043,
+    "low": 0.993,
+    "high": 1.063,
+    "rounds": 21,
+    "faster": false
+   },
+   "fronts": null,
+   "check_seconds": 1.07
+  },
+  {
+   "number": 3,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 36.33,
+   "file": "03-rewrite.py",
+   "at": "2026-12-23T11:37:22+00:00",
+   "ok": false,
+   "stage": "form",
+   "message": "the rewrite must define match_roads exactly once",
+   "timing": null,
+   "fronts": null,
+   "check_seconds": 0.0
+  },
+  {
+   "number": 4,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 25.72,
+   "file": "04-rewrite.py",
+   "at": "2026-12-23T11:37:50+00:00",
+   "ok": false,
+   "stage": "timing",
+   "message": "0.95 times as fast (95% range 0.94 to 0.96); the low end must reach 1.01",
+   "timing": {
+    "old_ms": 8.69876,
+    "new_ms": 9.18813,
+    "speedup": 0.95,
+    "low": 0.935,
+    "high": 0.964,
+    "rounds": 21,
+    "faster": false
+   },
+   "fronts": null,
+   "check_seconds": 1.1
+  }
+ ],
+ "scout": {
+  "ms": 8.03717,
+  "tests": 27
+ },
+ "why": "the rewrite attempts ran out"
+}

@@ -1,0 +1,1093 @@
+{
+ "target": "summarize_quality",
+ "language": "python",
+ "origin": "pathfinder",
+ "stage": "done",
+ "outcome": "no faster rewrite",
+ "proof_gate": true,
+ "every_front": true,
+ "style": "rewrite",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [
+  {
+   "number": 1,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 22.58,
+   "file": "01-rewrite.py",
+   "at": "2026-12-23T11:51:06+00:00",
+   "ok": false,
+   "stage": "form",
+   "message": "syntax error in the rewrite: invalid character '\u2019' (U+2019) (<unknown>, line 1)",
+   "timing": null,
+   "fronts": null,
+   "check_seconds": 0.0
+  },
+  {
+   "number": 2,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 24.13,
+   "file": "02-rewrite.py",
+   "at": "2026-12-23T11:51:32+00:00",
+   "ok": false,
+   "stage": "fronts",
+   "message": "MORE MEMORY at 1 of 32 tested inputs. A call may not need more at its peak than before, at any size. The worst:\n  pieces: 1200 items, rows: 1200 items, quality_segments: 480 items: 3,940 bytes became 3,944",
+   "timing": {
+    "old_ms": 0.05067,
+    "new_ms": 0.04686,
+    "speedup": 1.048,
+    "low": 1.032,
+    "high": 1.083,
+    "rounds": 21,
+    "faster": true
+   },
+   "fronts": {
+    "ok": false,
+    "slower": 0,
+    "hungrier": 1,
+    "tested": 32,
+    "lasting": [
+     32,
+     32
+    ],
+    "code": [
+     9802,
+     9546
+    ],
+    "stays": "",
+    "points": [
+     {
+      "what": "pieces: 2 items, rows: 2 items, quality_segments: 1 items",
+      "ns": [
+       1098,
+       995
+      ],
+      "ratio": 0.9019,
+      "low": 0.8965,
+      "slower": false,
+      "bytes": [
+       744,
+       744
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 2 items, rows: 2 items, quality_segments: 3 items",
+      "ns": [
+       1266,
+       1155
+      ],
+      "ratio": 0.9143,
+      "low": 0.9074,
+      "slower": false,
+      "bytes": [
+       744,
+       744
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 4 items, rows: 4 items, quality_segments: 2 items",
+      "ns": [
+       807,
+       635
+      ],
+      "ratio": 0.7916,
+      "low": 0.7839,
+      "slower": false,
+      "bytes": [
+       648,
+       600
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 2 items, rows: 2 items, quality_segments: 8 items",
+      "ns": [
+       1881,
+       1714
+      ],
+      "ratio": 0.9359,
+      "low": 0.9269,
+      "slower": false,
+      "bytes": [
+       776,
+       776
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 4 items, rows: 4 items, quality_segments: 8 items",
+      "ns": [
+       1488,
+       1391
+      ],
+      "ratio": 0.9296,
+      "low": 0.9248,
+      "slower": false,
+      "bytes": [
+       744,
+       744
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 4 items, rows: 4 items, quality_segments: 7 items",
+      "ns": [
+       1765,
+       1656
+      ],
+      "ratio": 0.9331,
+      "low": 0.9194,
+      "slower": false,
+      "bytes": [
+       776,
+       776
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 6 items, rows: 6 items, quality_segments: 3 items",
+      "ns": [
+       1465,
+       1321
+      ],
+      "ratio": 0.9048,
+      "low": 0.8997,
+      "slower": false,
+      "bytes": [
+       744,
+       744
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 6 items, rows: 6 items, quality_segments: 5 items",
+      "ns": [
+       1516,
+       1399
+      ],
+      "ratio": 0.9164,
+      "low": 0.8967,
+      "slower": false,
+      "bytes": [
+       744,
+       744
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 6 items, rows: 6 items, quality_segments: 9 items",
+      "ns": [
+       1886,
+       1732
+      ],
+      "ratio": 0.9254,
+      "low": 0.9133,
+      "slower": false,
+      "bytes": [
+       776,
+       776
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 8 items, rows: 8 items, quality_segments: 8 items",
+      "ns": [
+       1811,
+       1662
+      ],
+      "ratio": 0.9181,
+      "low": 0.9018,
+      "slower": false,
+      "bytes": [
+       776,
+       776
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 8 items, rows: 8 items, quality_segments: 8 items",
+      "ns": [
+       1947,
+       1817
+      ],
+      "ratio": 0.9354,
+      "low": 0.9293,
+      "slower": false,
+      "bytes": [
+       776,
+       776
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 10 items, rows: 10 items, quality_segments: 6 items",
+      "ns": [
+       2884,
+       2680
+      ],
+      "ratio": 0.9134,
+      "low": 0.9083,
+      "slower": false,
+      "bytes": [
+       744,
+       744
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 12 items, rows: 12 items, quality_segments: 2 items",
+      "ns": [
+       1834,
+       1665
+      ],
+      "ratio": 0.9161,
+      "low": 0.8972,
+      "slower": false,
+      "bytes": [
+       744,
+       744
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 12 items, rows: 12 items, quality_segments: 3 items",
+      "ns": [
+       1690,
+       1517
+      ],
+      "ratio": 0.8973,
+      "low": 0.8751,
+      "slower": false,
+      "bytes": [
+       744,
+       744
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 300 items, rows: 300 items, quality_segments: 120 items",
+      "ns": [
+       25950,
+       23916
+      ],
+      "ratio": 0.9292,
+      "low": 0.9148,
+      "slower": false,
+      "bytes": [
+       1576,
+       1576
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 1 items, rows: 1 items, quality_segments: 1 items",
+      "ns": [
+       1069,
+       951
+      ],
+      "ratio": 0.8961,
+      "low": 0.8906,
+      "slower": false,
+      "bytes": [
+       744,
+       744
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 2 items, rows: 2 items, quality_segments: 2 items",
+      "ns": [
+       1199,
+       1080
+      ],
+      "ratio": 0.9019,
+      "low": 0.8775,
+      "slower": false,
+      "bytes": [
+       744,
+       744
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 4 items, rows: 4 items, quality_segments: 4 items",
+      "ns": [
+       1478,
+       1370
+      ],
+      "ratio": 0.9135,
+      "low": 0.9029,
+      "slower": false,
+      "bytes": [
+       744,
+       744
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 8 items, rows: 8 items, quality_segments: 8 items",
+      "ns": [
+       1967,
+       1803
+      ],
+      "ratio": 0.9213,
+      "low": 0.9136,
+      "slower": false,
+      "bytes": [
+       776,
+       776
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 16 items, rows: 16 items, quality_segments: 16 items",
+      "ns": [
+       3048,
+       2839
+      ],
+      "ratio": 0.9387,
+      "low": 0.9332,
+      "slower": false,
+      "bytes": [
+       840,
+       840
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 32 items, rows: 32 items, quality_segments: 32 items",
+      "ns": [
+       5162,
+       4843
+      ],
+      "ratio": 0.9377,
+      "low": 0.9169,
+      "slower": false,
+      "bytes": [
+       968,
+       968
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 300 items, rows: 1 items, quality_segments: 1 items",
+      "ns": [
+       1091,
+       979
+      ],
+      "ratio": 0.8978,
+      "low": 0.8904,
+      "slower": false,
+      "bytes": [
+       744,
+       744
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 1 items, rows: 300 items, quality_segments: 1 items",
+      "ns": [
+       15877,
+       14390
+      ],
+      "ratio": 0.9167,
+      "low": 0.9032,
+      "slower": false,
+      "bytes": [
+       744,
+       744
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 1 items, rows: 1 items, quality_segments: 120 items",
+      "ns": [
+       10674,
+       10464
+      ],
+      "ratio": 0.9812,
+      "low": 0.9658,
+      "slower": false,
+      "bytes": [
+       1576,
+       1576
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 1 items, rows: 1 items, quality_segments: 1 items",
+      "ns": [
+       1096,
+       985
+      ],
+      "ratio": 0.8979,
+      "low": 0.8845,
+      "slower": false,
+      "bytes": [
+       744,
+       744
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 2 items, rows: 2 items, quality_segments: 2 items",
+      "ns": [
+       1226,
+       1100
+      ],
+      "ratio": 0.9024,
+      "low": 0.8935,
+      "slower": false,
+      "bytes": [
+       744,
+       744
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 4 items, rows: 4 items, quality_segments: 4 items",
+      "ns": [
+       1432,
+       1346
+      ],
+      "ratio": 0.9254,
+      "low": 0.9165,
+      "slower": false,
+      "bytes": [
+       744,
+       744
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 6 items, rows: 6 items, quality_segments: 4 items",
+      "ns": [
+       1689,
+       1510
+      ],
+      "ratio": 0.9155,
+      "low": 0.8893,
+      "slower": false,
+      "bytes": [
+       744,
+       744
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 6 items, rows: 1 items, quality_segments: 1 items",
+      "ns": [
+       1132,
+       994
+      ],
+      "ratio": 0.8938,
+      "low": 0.8726,
+      "slower": false,
+      "bytes": [
+       744,
+       744
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 1 items, rows: 6 items, quality_segments: 1 items",
+      "ns": [
+       1351,
+       1208
+      ],
+      "ratio": 0.9019,
+      "low": 0.8893,
+      "slower": false,
+      "bytes": [
+       744,
+       744
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 1 items, rows: 1 items, quality_segments: 4 items",
+      "ns": [
+       1269,
+       1157
+      ],
+      "ratio": 0.9152,
+      "low": 0.9089,
+      "slower": false,
+      "bytes": [
+       744,
+       744
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 1200 items, rows: 1200 items, quality_segments: 480 items",
+      "ns": [
+       98488,
+       98352
+      ],
+      "ratio": 0.9941,
+      "low": 0.9813,
+      "slower": false,
+      "bytes": [
+       3940,
+       3944
+      ],
+      "hungrier": true
+     }
+    ]
+   },
+   "check_seconds": 6.59
+  },
+  {
+   "number": 3,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 27.81,
+   "file": "03-rewrite.py",
+   "at": "2026-12-23T11:52:10+00:00",
+   "ok": false,
+   "stage": "translation",
+   "message": "line 121: expected int, got float [coverage / len(pieces)]",
+   "timing": {
+    "old_ms": 0.04778,
+    "new_ms": 0.0459,
+    "speedup": 1.042,
+    "low": 1.021,
+    "high": 1.062,
+    "rounds": 21,
+    "faster": true
+   },
+   "fronts": {
+    "ok": true,
+    "slower": 0,
+    "hungrier": 0,
+    "tested": 32,
+    "lasting": [
+     32,
+     32
+    ],
+    "code": [
+     9802,
+     9546
+    ],
+    "stays": "",
+    "points": [
+     {
+      "what": "pieces: 2 items, rows: 2 items, quality_segments: 1 items",
+      "ns": [
+       1034,
+       943
+      ],
+      "ratio": 0.909,
+      "low": 0.906,
+      "slower": false,
+      "bytes": [
+       744,
+       744
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 2 items, rows: 2 items, quality_segments: 3 items",
+      "ns": [
+       1251,
+       1159
+      ],
+      "ratio": 0.9269,
+      "low": 0.9191,
+      "slower": false,
+      "bytes": [
+       744,
+       744
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 4 items, rows: 4 items, quality_segments: 2 items",
+      "ns": [
+       776,
+       614
+      ],
+      "ratio": 0.7961,
+      "low": 0.789,
+      "slower": false,
+      "bytes": [
+       648,
+       600
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 2 items, rows: 2 items, quality_segments: 8 items",
+      "ns": [
+       1677,
+       1561
+      ],
+      "ratio": 0.9378,
+      "low": 0.9338,
+      "slower": false,
+      "bytes": [
+       776,
+       776
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 4 items, rows: 4 items, quality_segments: 8 items",
+      "ns": [
+       1492,
+       1388
+      ],
+      "ratio": 0.9325,
+      "low": 0.924,
+      "slower": false,
+      "bytes": [
+       744,
+       744
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 4 items, rows: 4 items, quality_segments: 7 items",
+      "ns": [
+       1708,
+       1553
+      ],
+      "ratio": 0.9157,
+      "low": 0.9109,
+      "slower": false,
+      "bytes": [
+       776,
+       776
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 6 items, rows: 6 items, quality_segments: 3 items",
+      "ns": [
+       1474,
+       1322
+      ],
+      "ratio": 0.8976,
+      "low": 0.8903,
+      "slower": false,
+      "bytes": [
+       744,
+       744
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 6 items, rows: 6 items, quality_segments: 5 items",
+      "ns": [
+       1435,
+       1323
+      ],
+      "ratio": 0.9219,
+      "low": 0.9174,
+      "slower": false,
+      "bytes": [
+       744,
+       744
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 6 items, rows: 6 items, quality_segments: 9 items",
+      "ns": [
+       1733,
+       1572
+      ],
+      "ratio": 0.9151,
+      "low": 0.9122,
+      "slower": false,
+      "bytes": [
+       776,
+       776
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 8 items, rows: 8 items, quality_segments: 8 items",
+      "ns": [
+       1789,
+       1636
+      ],
+      "ratio": 0.9165,
+      "low": 0.9086,
+      "slower": false,
+      "bytes": [
+       776,
+       776
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 8 items, rows: 8 items, quality_segments: 8 items",
+      "ns": [
+       1900,
+       1757
+      ],
+      "ratio": 0.9212,
+      "low": 0.9156,
+      "slower": false,
+      "bytes": [
+       776,
+       776
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 10 items, rows: 10 items, quality_segments: 6 items",
+      "ns": [
+       1760,
+       1580
+      ],
+      "ratio": 0.8995,
+      "low": 0.8918,
+      "slower": false,
+      "bytes": [
+       744,
+       744
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 12 items, rows: 12 items, quality_segments: 2 items",
+      "ns": [
+       1642,
+       1471
+      ],
+      "ratio": 0.8929,
+      "low": 0.8881,
+      "slower": false,
+      "bytes": [
+       744,
+       744
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 12 items, rows: 12 items, quality_segments: 3 items",
+      "ns": [
+       1677,
+       1487
+      ],
+      "ratio": 0.891,
+      "low": 0.8867,
+      "slower": false,
+      "bytes": [
+       744,
+       744
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 300 items, rows: 300 items, quality_segments: 120 items",
+      "ns": [
+       24970,
+       22394
+      ],
+      "ratio": 0.8978,
+      "low": 0.888,
+      "slower": false,
+      "bytes": [
+       1576,
+       1576
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 1 items, rows: 1 items, quality_segments: 1 items",
+      "ns": [
+       1019,
+       926
+      ],
+      "ratio": 0.9099,
+      "low": 0.9047,
+      "slower": false,
+      "bytes": [
+       744,
+       744
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 2 items, rows: 2 items, quality_segments: 2 items",
+      "ns": [
+       1201,
+       1088
+      ],
+      "ratio": 0.9086,
+      "low": 0.9027,
+      "slower": false,
+      "bytes": [
+       744,
+       744
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 4 items, rows: 4 items, quality_segments: 4 items",
+      "ns": [
+       1487,
+       1328
+      ],
+      "ratio": 0.9011,
+      "low": 0.8942,
+      "slower": false,
+      "bytes": [
+       744,
+       744
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 8 items, rows: 8 items, quality_segments: 8 items",
+      "ns": [
+       2576,
+       2274
+      ],
+      "ratio": 0.9016,
+      "low": 0.871,
+      "slower": false,
+      "bytes": [
+       776,
+       776
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 16 items, rows: 16 items, quality_segments: 16 items",
+      "ns": [
+       4131,
+       3797
+      ],
+      "ratio": 0.9205,
+      "low": 0.8969,
+      "slower": false,
+      "bytes": [
+       840,
+       840
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 32 items, rows: 32 items, quality_segments: 32 items",
+      "ns": [
+       6246,
+       5709
+      ],
+      "ratio": 0.9034,
+      "low": 0.8686,
+      "slower": false,
+      "bytes": [
+       968,
+       968
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 300 items, rows: 1 items, quality_segments: 1 items",
+      "ns": [
+       1346,
+       1173
+      ],
+      "ratio": 0.8993,
+      "low": 0.864,
+      "slower": false,
+      "bytes": [
+       744,
+       744
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 1 items, rows: 300 items, quality_segments: 1 items",
+      "ns": [
+       16863,
+       14665
+      ],
+      "ratio": 0.8617,
+      "low": 0.8383,
+      "slower": false,
+      "bytes": [
+       744,
+       744
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 1 items, rows: 1 items, quality_segments: 120 items",
+      "ns": [
+       9952,
+       9874
+      ],
+      "ratio": 0.9844,
+      "low": 0.9754,
+      "slower": false,
+      "bytes": [
+       1576,
+       1576
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 1 items, rows: 1 items, quality_segments: 1 items",
+      "ns": [
+       986,
+       904
+      ],
+      "ratio": 0.9152,
+      "low": 0.9116,
+      "slower": false,
+      "bytes": [
+       744,
+       744
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 2 items, rows: 2 items, quality_segments: 2 items",
+      "ns": [
+       1155,
+       1044
+      ],
+      "ratio": 0.9089,
+      "low": 0.9041,
+      "slower": false,
+      "bytes": [
+       744,
+       744
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 4 items, rows: 4 items, quality_segments: 4 items",
+      "ns": [
+       1339,
+       1238
+      ],
+      "ratio": 0.9194,
+      "low": 0.9152,
+      "slower": false,
+      "bytes": [
+       744,
+       744
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 6 items, rows: 6 items, quality_segments: 4 items",
+      "ns": [
+       1426,
+       1288
+      ],
+      "ratio": 0.9093,
+      "low": 0.9039,
+      "slower": false,
+      "bytes": [
+       744,
+       744
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 6 items, rows: 1 items, quality_segments: 1 items",
+      "ns": [
+       1019,
+       925
+      ],
+      "ratio": 0.9073,
+      "low": 0.9009,
+      "slower": false,
+      "bytes": [
+       744,
+       744
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 1 items, rows: 6 items, quality_segments: 1 items",
+      "ns": [
+       1324,
+       1175
+      ],
+      "ratio": 0.8867,
+      "low": 0.8746,
+      "slower": false,
+      "bytes": [
+       744,
+       744
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 1 items, rows: 1 items, quality_segments: 4 items",
+      "ns": [
+       1196,
+       1098
+      ],
+      "ratio": 0.9211,
+      "low": 0.9163,
+      "slower": false,
+      "bytes": [
+       744,
+       744
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 1200 items, rows: 1200 items, quality_segments: 480 items",
+      "ns": [
+       96055,
+       93234
+      ],
+      "ratio": 0.9675,
+      "low": 0.9581,
+      "slower": false,
+      "bytes": [
+       3940,
+       3912
+      ],
+      "hungrier": false
+     }
+    ]
+   },
+   "check_seconds": 5.79
+  },
+  {
+   "number": 4,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 13.91,
+   "file": "04-rewrite.py",
+   "at": "2026-12-23T11:52:32+00:00",
+   "ok": false,
+   "stage": "timing",
+   "message": "0.95 times as fast (95% range 0.80 to 1.07); the low end must reach 1.01",
+   "timing": {
+    "old_ms": 0.05254,
+    "new_ms": 0.05569,
+    "speedup": 0.947,
+    "low": 0.797,
+    "high": 1.068,
+    "rounds": 21,
+    "faster": false
+   },
+   "fronts": null,
+   "check_seconds": 0.6
+  }
+ ],
+ "scout": {
+  "ms": 0.04622,
+  "tests": 27
+ },
+ "why": "the rewrite attempts ran out"
+}

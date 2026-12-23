@@ -1,0 +1,621 @@
+{
+ "target": "route_pieces",
+ "language": "python",
+ "origin": "pathfinder",
+ "stage": "done",
+ "outcome": "no faster rewrite",
+ "proof_gate": true,
+ "every_front": true,
+ "style": "rewrite",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [
+  {
+   "number": 1,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 22.71,
+   "file": "01-rewrite.py",
+   "at": "2026-12-23T12:09:26+00:00",
+   "ok": false,
+   "stage": "timing",
+   "message": "1.00 times as fast (95% range 0.95 to 1.15); the low end must reach 1.01",
+   "timing": {
+    "old_ms": 17.6858,
+    "new_ms": 17.64748,
+    "speedup": 1.004,
+    "low": 0.949,
+    "high": 1.15,
+    "rounds": 21,
+    "faster": false
+   },
+   "fronts": null,
+   "check_seconds": 1.34
+  },
+  {
+   "number": 2,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 27.96,
+   "file": "02-rewrite.py",
+   "at": "2026-12-23T12:09:58+00:00",
+   "ok": false,
+   "stage": "timing",
+   "message": "1.03 times as fast (95% range 1.00 to 1.11); the low end must reach 1.01",
+   "timing": {
+    "old_ms": 13.4916,
+    "new_ms": 13.13182,
+    "speedup": 1.032,
+    "low": 0.998,
+    "high": 1.113,
+    "rounds": 21,
+    "faster": false
+   },
+   "fronts": null,
+   "check_seconds": 1.56
+  },
+  {
+   "number": 3,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 22.48,
+   "file": "03-rewrite.py",
+   "at": "2026-12-23T12:10:25+00:00",
+   "ok": false,
+   "stage": "translation",
+   "message": "line 42: expected float, got str [f'{second[0]:.6f},{second[1]:.6f}']",
+   "timing": {
+    "old_ms": 12.94953,
+    "new_ms": 12.27546,
+    "speedup": 1.061,
+    "low": 1.028,
+    "high": 1.146,
+    "rounds": 21,
+    "faster": true
+   },
+   "fronts": {
+    "ok": true,
+    "slower": 0,
+    "hungrier": 0,
+    "tested": 16,
+    "lasting": [
+     32,
+     32
+    ],
+    "code": [
+     9802,
+     9810
+    ],
+    "stays": "",
+    "points": [
+     {
+      "what": "encoded=\"\", target_meters=\"4052c00000000000\"",
+      "ns": [
+       470,
+       471
+      ],
+      "ratio": 1.0148,
+      "low": 0.9947,
+      "slower": false,
+      "bytes": [
+       792,
+       792
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"krp|@u{kyB{D_DiCtDk@fD\", target_meters=\"403e000000000000\"",
+      "ns": [
+       84546,
+       78566
+      ],
+      "ratio": 0.9418,
+      "low": 0.9189,
+      "slower": false,
+      "bytes": [
+       11178,
+       11026
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"m|f|@islyBmI`@aDl@yBTkAx@}..., target_meters=\"4052c00000000000\"",
+      "ns": [
+       55209,
+       53427
+      ],
+      "ratio": 0.9712,
+      "low": 0.9636,
+      "slower": false,
+      "bytes": [
+       8453,
+       8301
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"aba|@kjbyBkAuES{JKw@PmBtCy..., target_meters=\"403e000000000000\"",
+      "ns": [
+       218508,
+       203736
+      ],
+      "ratio": 0.9373,
+      "low": 0.9237,
+      "slower": false,
+      "bytes": [
+       26472,
+       26320
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"q`o|@ktdyBt@pEvIzAhGpAhDdE..., target_meters=\"403e000000000000\"",
+      "ns": [
+       342475,
+       322931
+      ],
+      "ratio": 0.9444,
+      "low": 0.9339,
+      "slower": false,
+      "bytes": [
+       41483,
+       41331
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"igb|@aweyBDjEpFhApBbEhEzFv..., target_meters=\"4052c00000000000\"",
+      "ns": [
+       168432,
+       158381
+      ],
+      "ratio": 0.9489,
+      "low": 0.9258,
+      "slower": false,
+      "bytes": [
+       20666,
+       20514
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"iso|@_cdyBjBM~EhC|A|ArEhEz..., target_meters=\"403e000000000000\"",
+      "ns": [
+       389838,
+       362959
+      ],
+      "ratio": 0.9266,
+      "low": 0.9048,
+      "slower": false,
+      "bytes": [
+       46189,
+       46037
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"wyp|@}ghyBlAsAZ}GoAgEdDeCF..., target_meters=\"4052c00000000000\"",
+      "ns": [
+       215702,
+       209495
+      ],
+      "ratio": 0.9709,
+      "low": 0.9517,
+      "slower": false,
+      "bytes": [
+       27407,
+       27255
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"_nn|@quiyBqDgBgDeBuE}BcGEo..., target_meters=\"4052c00000000000\"",
+      "ns": [
+       232058,
+       221723
+      ],
+      "ratio": 0.961,
+      "low": 0.9368,
+      "slower": false,
+      "bytes": [
+       28858,
+       28706
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"akr|@mqbyBfDcDbFaDpHgBhAuC..., target_meters=\"4069000000000000\"",
+      "ns": [
+       133571,
+       130132
+      ],
+      "ratio": 0.9942,
+      "low": 0.9808,
+      "slower": false,
+      "bytes": [
+       17730,
+       17578
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"ena|@crbyBkBbHO|EyCv@mCnH_..., target_meters=\"4052c00000000000\"",
+      "ns": [
+       347899,
+       326044
+      ],
+      "ratio": 0.9457,
+      "low": 0.9219,
+      "slower": false,
+      "bytes": [
+       41063,
+       40911
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"}es|@wmgyBMnAs@jFuBbGmExIQ..., target_meters=\"4069000000000000\"",
+      "ns": [
+       175324,
+       171726
+      ],
+      "ratio": 0.9833,
+      "low": 0.9635,
+      "slower": false,
+      "bytes": [
+       22367,
+       22215
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"}`o|@ayayBT|FRpCbChJ`DnAdF..., target_meters=\"4069000000000000\"",
+      "ns": [
+       188255,
+       185008
+      ],
+      "ratio": 0.9834,
+      "low": 0.9596,
+      "slower": false,
+      "bytes": [
+       23930,
+       23778
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"cab|@y{jyBFtGHzJGhK}@zFmEh..., target_meters=\"4069000000000000\"",
+      "ns": [
+       194849,
+       190175
+      ],
+      "ratio": 0.9735,
+      "low": 0.9503,
+      "slower": false,
+      "bytes": [
+       25416,
+       25264
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"geo|@i{fyBn@oFxJuCfGqGdBwE..., target_meters=\"403e000000000000\"",
+      "ns": [
+       891653,
+       818987
+      ],
+      "ratio": 0.9214,
+      "low": 0.8931,
+      "slower": false,
+      "bytes": [
+       100335,
+       100183
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"{wa|@wheyBtAwFhA{GPwAtAmD?..., target_meters=\"4044000000000000\"",
+      "ns": [
+       6368675,
+       6037114
+      ],
+      "ratio": 0.9416,
+      "low": 0.9191,
+      "slower": false,
+      "bytes": [
+       708572,
+       708420
+      ],
+      "hungrier": false
+     }
+    ]
+   },
+   "check_seconds": 6.76
+  },
+  {
+   "number": 4,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 22.54,
+   "file": "04-rewrite.py",
+   "at": "2026-12-23T12:10:56+00:00",
+   "ok": false,
+   "stage": "translation",
+   "message": "line 54: can't combine str and str [canonical <= wkt]",
+   "timing": {
+    "old_ms": 20.36251,
+    "new_ms": 14.08836,
+    "speedup": 1.41,
+    "low": 1.385,
+    "high": 1.458,
+    "rounds": 21,
+    "faster": true
+   },
+   "fronts": {
+    "ok": true,
+    "slower": 0,
+    "hungrier": 0,
+    "tested": 16,
+    "lasting": [
+     32,
+     32
+    ],
+    "code": [
+     9802,
+     9802
+    ],
+    "stays": "",
+    "points": [
+     {
+      "what": "encoded=\"\", target_meters=\"4052c00000000000\"",
+      "ns": [
+       450,
+       446
+      ],
+      "ratio": 1.0057,
+      "low": 0.9988,
+      "slower": false,
+      "bytes": [
+       792,
+       792
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"krp|@u{kyB{D_DiCtDk@fD\", target_meters=\"403e000000000000\"",
+      "ns": [
+       82706,
+       77598
+      ],
+      "ratio": 0.9402,
+      "low": 0.9272,
+      "slower": false,
+      "bytes": [
+       11178,
+       11050
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"m|f|@islyBmI`@aDl@yBTkAx@}..., target_meters=\"4052c00000000000\"",
+      "ns": [
+       55308,
+       53160
+      ],
+      "ratio": 0.965,
+      "low": 0.9539,
+      "slower": false,
+      "bytes": [
+       8453,
+       8325
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"aba|@kjbyBkAuES{JKw@PmBtCy..., target_meters=\"403e000000000000\"",
+      "ns": [
+       214766,
+       198214
+      ],
+      "ratio": 0.934,
+      "low": 0.9137,
+      "slower": false,
+      "bytes": [
+       26472,
+       26344
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"q`o|@ktdyBt@pEvIzAhGpAhDdE..., target_meters=\"403e000000000000\"",
+      "ns": [
+       337689,
+       313421
+      ],
+      "ratio": 0.9305,
+      "low": 0.9134,
+      "slower": false,
+      "bytes": [
+       41483,
+       41355
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"igb|@aweyBDjEpFhApBbEhEzFv..., target_meters=\"4052c00000000000\"",
+      "ns": [
+       160348,
+       151534
+      ],
+      "ratio": 0.948,
+      "low": 0.9298,
+      "slower": false,
+      "bytes": [
+       20666,
+       20538
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"iso|@_cdyBjBM~EhC|A|ArEhEz..., target_meters=\"403e000000000000\"",
+      "ns": [
+       379559,
+       355497
+      ],
+      "ratio": 0.9291,
+      "low": 0.9132,
+      "slower": false,
+      "bytes": [
+       46189,
+       46061
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"wyp|@}ghyBlAsAZ}GoAgEdDeCF..., target_meters=\"4052c00000000000\"",
+      "ns": [
+       213762,
+       205079
+      ],
+      "ratio": 0.9633,
+      "low": 0.9465,
+      "slower": false,
+      "bytes": [
+       27407,
+       27279
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"_nn|@quiyBqDgBgDeBuE}BcGEo..., target_meters=\"4052c00000000000\"",
+      "ns": [
+       227212,
+       215956
+      ],
+      "ratio": 0.9566,
+      "low": 0.9381,
+      "slower": false,
+      "bytes": [
+       28858,
+       28730
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"akr|@mqbyBfDcDbFaDpHgBhAuC..., target_meters=\"4069000000000000\"",
+      "ns": [
+       127035,
+       124186
+      ],
+      "ratio": 0.9776,
+      "low": 0.9575,
+      "slower": false,
+      "bytes": [
+       17730,
+       17602
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"ena|@crbyBkBbHO|EyCv@mCnH_..., target_meters=\"4052c00000000000\"",
+      "ns": [
+       337555,
+       323006
+      ],
+      "ratio": 0.9568,
+      "low": 0.9352,
+      "slower": false,
+      "bytes": [
+       41063,
+       40935
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"}es|@wmgyBMnAs@jFuBbGmExIQ..., target_meters=\"4069000000000000\"",
+      "ns": [
+       172419,
+       167691
+      ],
+      "ratio": 0.9765,
+      "low": 0.9513,
+      "slower": false,
+      "bytes": [
+       22367,
+       22239
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"}`o|@ayayBT|FRpCbChJ`DnAdF..., target_meters=\"4069000000000000\"",
+      "ns": [
+       185424,
+       180537
+      ],
+      "ratio": 0.9768,
+      "low": 0.9491,
+      "slower": false,
+      "bytes": [
+       23930,
+       23802
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"cab|@y{jyBFtGHzJGhK}@zFmEh..., target_meters=\"4069000000000000\"",
+      "ns": [
+       190856,
+       189425
+      ],
+      "ratio": 0.9778,
+      "low": 0.9609,
+      "slower": false,
+      "bytes": [
+       25416,
+       25288
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"geo|@i{fyBn@oFxJuCfGqGdBwE..., target_meters=\"403e000000000000\"",
+      "ns": [
+       875045,
+       808375
+      ],
+      "ratio": 0.9255,
+      "low": 0.9135,
+      "slower": false,
+      "bytes": [
+       100335,
+       100207
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"{wa|@wheyBtAwFhA{GPwAtAmD?..., target_meters=\"4044000000000000\"",
+      "ns": [
+       6175863,
+       5813372
+      ],
+      "ratio": 0.9402,
+      "low": 0.9252,
+      "slower": false,
+      "bytes": [
+       708572,
+       708444
+      ],
+      "hungrier": false
+     }
+    ]
+   },
+   "check_seconds": 5.96
+  }
+ ],
+ "scout": {
+  "ms": 12.73846,
+  "tests": 26
+ },
+ "why": "the rewrite attempts ran out"
+}

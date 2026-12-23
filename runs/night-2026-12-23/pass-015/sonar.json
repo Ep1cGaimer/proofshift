@@ -1,0 +1,79 @@
+{
+ "ran": true,
+ "issues_total": 86,
+ "issues": [
+  {
+   "rule": "jssecurity:S8707",
+   "severity": "MAJOR",
+   "file": "crew/debt.mjs",
+   "line": 21,
+   "message": "Path Traversal via faulty LLM-supplied CLI arguments"
+  },
+  {
+   "rule": "jssecurity:S8707",
+   "severity": "MAJOR",
+   "file": "crew/debt.mjs",
+   "line": 29,
+   "message": "Path Traversal via faulty LLM-supplied CLI arguments"
+  },
+  {
+   "rule": "jssecurity:S8707",
+   "severity": "MAJOR",
+   "file": "crew/debt.mjs",
+   "line": 60,
+   "message": "Path Traversal via faulty LLM-supplied CLI arguments"
+  },
+  {
+   "rule": "jssecurity:S8689",
+   "severity": "CRITICAL",
+   "file": "crew/debt.mjs",
+   "line": 61,
+   "message": "Sensitive Data Disclosure via logs"
+  },
+  {
+   "rule": "jssecurity:S8701",
+   "severity": "MAJOR",
+   "file": "crew/debt.mjs",
+   "line": 66,
+   "message": "Command Injection via faulty LLM-supplied CLI arguments"
+  },
+  {
+   "rule": "jssecurity:S8705",
+   "severity": "MAJOR",
+   "file": "crew/debt.mjs",
+   "line": 66,
+   "message": "Command Argument Injection via faulty LLM-supplied CLI arguments"
+  },
+  {
+   "rule": "jssecurity:S8707",
+   "severity": "MAJOR",
+   "file": "crew/debt.mjs",
+   "line": 67,
+   "message": "Path Traversal via faulty LLM-supplied CLI arguments"
+  },
+  {
+   "rule": "jssecurity:S8707",
+   "severity": "MAJOR",
+   "file": "crew/debt.mjs",
+   "line": 110,
+   "message": "Path Traversal via faulty LLM-supplied CLI arguments"
+  },
+  {
+   "rule": "jssecurity:S8707",
+   "severity": "MAJOR",
+   "file": "crew/debt.mjs",
+   "line": 115,
+   "message": "Path Traversal via faulty LLM-supplied CLI arguments"
+  },
+  {
+   "rule": "pythonsecurity:S8707",
+   "severity": "MAJOR",
+   "file": "src/nightlemma/debt.py",
+   "line": 31,
+   "message": "Path Traversal via faulty LLM-supplied CLI arguments in debt.Crew()"
+  }
+ ],
+ "issues_message": "86 open issues",
+ "status": "OK",
+ "message": "quality gate OK on the last analysis of Ep1cGaimer_proofshift"
+}

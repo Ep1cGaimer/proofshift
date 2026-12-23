@@ -1,0 +1,7 @@
+{
+ "number": 5,
+ "kind": "rewrite",
+ "text": "def match_roads(pieces: list[Piece], roads: list[Road], radius: float) -> list[str]:\n    matched: list[str] = []\n    for piece in pieces:\n        best_id = \"\"\n        best_distance = radius\n        if roads:\n            center_latitude, center_longitude = piece_center(piece)\n            for road in roads:\n                latitude_scale = 111320\n                mean_latitude = math.radians(\n                    (road.latitude + center_latitude) / 2\n                )\n                longitude_scale = latitude_scale * math.cos(mean_latitude)\n                distance = math.hypot(\n                    (center_latitude - road.latitude) * latitude_scale,\n                    (center_longitude - road.longitude) * longitude_scale,\n                )\n                if distance < best_distance:\n                    best_distance = distance\n                    best_id = road.segment_id\n        matched.append(best_id)\n    return matched",
+ "by": "tirion",
+ "seconds": 20.3
+}

@@ -1,0 +1,101 @@
+{
+ "target": "latency_summary",
+ "language": "python",
+ "origin": "pathfinder",
+ "stage": "done",
+ "outcome": "no faster rewrite",
+ "proof_gate": true,
+ "every_front": true,
+ "style": "rewrite",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [
+  {
+   "number": 1,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 19.17,
+   "file": "01-rewrite.py",
+   "at": "2026-12-23T16:24:31+00:00",
+   "ok": false,
+   "stage": "timing",
+   "message": "1.02 times as fast (95% range 1.00 to 1.04); the low end must reach 1.01",
+   "timing": {
+    "old_ms": 0.01716,
+    "new_ms": 0.01689,
+    "speedup": 1.025,
+    "low": 1.004,
+    "high": 1.044,
+    "rounds": 21,
+    "faster": false
+   },
+   "fronts": null,
+   "check_seconds": 0.81
+  },
+  {
+   "number": 2,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 31.6,
+   "file": "02-rewrite.py",
+   "at": "2026-12-23T16:25:06+00:00",
+   "ok": false,
+   "stage": "timing",
+   "message": "1.06 times as fast (95% range 0.70 to 1.28); the low end must reach 1.01",
+   "timing": {
+    "old_ms": 0.03351,
+    "new_ms": 0.03653,
+    "speedup": 1.062,
+    "low": 0.703,
+    "high": 1.28,
+    "rounds": 21,
+    "faster": false
+   },
+   "fronts": null,
+   "check_seconds": 1.66
+  },
+  {
+   "number": 3,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 30.25,
+   "file": "03-rewrite.py",
+   "at": "2026-12-23T16:25:42+00:00",
+   "ok": false,
+   "stage": "timing",
+   "message": "0.97 times as fast (95% range 0.95 to 1.05); the low end must reach 1.01",
+   "timing": {
+    "old_ms": 0.02528,
+    "new_ms": 0.02427,
+    "speedup": 0.973,
+    "low": 0.949,
+    "high": 1.049,
+    "rounds": 21,
+    "faster": false
+   },
+   "fronts": null,
+   "check_seconds": 1.12
+  },
+  {
+   "number": 4,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 25.62,
+   "file": "04-rewrite.py",
+   "at": "2026-12-23T16:26:11+00:00",
+   "ok": false,
+   "stage": "form",
+   "message": "the rewrite must define latency_summary exactly once",
+   "timing": null,
+   "fronts": null,
+   "check_seconds": 0.0
+  }
+ ],
+ "scout": {
+  "ms": 0.01816,
+  "tests": 27
+ },
+ "why": "the rewrite attempts ran out"
+}

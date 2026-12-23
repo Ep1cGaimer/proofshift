@@ -1,0 +1,1282 @@
+{
+ "target": "routeFeatures",
+ "language": "typescript",
+ "origin": "pathfinder",
+ "stage": "done",
+ "outcome": "no faster rewrite",
+ "proof_gate": true,
+ "every_front": true,
+ "style": "rewrite",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [
+  {
+   "number": 1,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 19.73,
+   "file": "01-rewrite.ts",
+   "at": "2026-12-23T11:38:14+00:00",
+   "ok": false,
+   "stage": "timing",
+   "message": "1.07 times as fast (95% range 1.01 to 1.08); the low end must reach 1.01",
+   "timing": {
+    "old_ms": 0.23625,
+    "new_ms": 0.22665,
+    "speedup": 1.07,
+    "low": 1.006,
+    "high": 1.084,
+    "rounds": 21,
+    "faster": false
+   },
+   "fronts": null,
+   "check_seconds": 2.0
+  },
+  {
+   "number": 2,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 19.88,
+   "file": "02-rewrite.ts",
+   "at": "2026-12-23T11:38:38+00:00",
+   "ok": false,
+   "stage": "translation",
+   "message": "line 36: expected int, got float [routeCount]",
+   "timing": {
+    "old_ms": 0.18631,
+    "new_ms": 0.16733,
+    "speedup": 1.111,
+    "low": 1.098,
+    "high": 1.155,
+    "rounds": 21,
+    "faster": true
+   },
+   "fronts": {
+    "ok": true,
+    "slower": 0,
+    "hungrier": 0,
+    "tested": 25,
+    "lasting": [
+     0,
+     0
+    ],
+    "code": [
+     0,
+     0
+    ],
+    "stays": "",
+    "points": [
+     {
+      "what": "routes: 0 items, selectedId=null",
+      "ns": [
+       27,
+       9
+      ],
+      "ratio": 0.3395,
+      "low": 0.3351,
+      "slower": false,
+      "bytes": [
+       128,
+       32
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "routes: 1 items, selectedId=[\"route-0\"]",
+      "ns": [
+       441,
+       272
+      ],
+      "ratio": 0.6036,
+      "low": 0.5911,
+      "slower": false,
+      "bytes": [
+       3624,
+       3280
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "routes: 2 items, selectedId=null",
+      "ns": [
+       794,
+       534
+      ],
+      "ratio": 0.682,
+      "low": 0.661,
+      "slower": false,
+      "bytes": [
+       6969,
+       6377
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "routes: 1 items, selectedId=[\"route-0\"]",
+      "ns": [
+       502,
+       318
+      ],
+      "ratio": 0.6335,
+      "low": 0.6127,
+      "slower": false,
+      "bytes": [
+       4017,
+       3753
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "routes: 3 items, selectedId=[\"route-1\"]",
+      "ns": [
+       1155,
+       831
+      ],
+      "ratio": 0.7201,
+      "low": 0.6804,
+      "slower": false,
+      "bytes": [
+       10313,
+       9473
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "routes: 3 items, selectedId=[\"route-1\"]",
+      "ns": [
+       1099,
+       786
+      ],
+      "ratio": 0.7255,
+      "low": 0.7049,
+      "slower": false,
+      "bytes": [
+       10313,
+       9473
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "routes: 4 items, selectedId=[\"route-0\"]",
+      "ns": [
+       1480,
+       1077
+      ],
+      "ratio": 0.7279,
+      "low": 0.7032,
+      "slower": false,
+      "bytes": [
+       13658,
+       12572
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "routes: 3 items, selectedId=[\"route-1\"]",
+      "ns": [
+       707,
+       478
+      ],
+      "ratio": 0.6732,
+      "low": 0.6657,
+      "slower": false,
+      "bytes": [
+       6112,
+       5537
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "routes: 3 items, selectedId=[\"route-2\"]",
+      "ns": [
+       1272,
+       944
+      ],
+      "ratio": 0.748,
+      "low": 0.7266,
+      "slower": false,
+      "bytes": [
+       11489,
+       10890
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "routes: 3 items, selectedId=[\"route-2\"]",
+      "ns": [
+       2529,
+       1909
+      ],
+      "ratio": 0.7366,
+      "low": 0.7139,
+      "slower": false,
+      "bytes": [
+       22243,
+       21594
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "routes: 4 items, selectedId=[\"route-3\"]",
+      "ns": [
+       2563,
+       1905
+      ],
+      "ratio": 0.7449,
+      "low": 0.7111,
+      "slower": false,
+      "bytes": [
+       22394,
+       21594
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "routes: 3 items, selectedId=[\"route-0\"]",
+      "ns": [
+       3078,
+       2391
+      ],
+      "ratio": 0.7668,
+      "low": 0.7373,
+      "slower": false,
+      "bytes": [
+       27619,
+       26948
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "routes: 4 items, selectedId=[\"route-2\"]",
+      "ns": [
+       3263,
+       2567
+      ],
+      "ratio": 0.7698,
+      "low": 0.7502,
+      "slower": false,
+      "bytes": [
+       29564,
+       28735
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "routes: 4 items, selectedId=[\"route-2\"]",
+      "ns": [
+       3490,
+       2646
+      ],
+      "ratio": 0.7684,
+      "low": 0.7353,
+      "slower": false,
+      "bytes": [
+       29564,
+       28735
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "routes: 4 items, selectedId=[\"route-3\"]",
+      "ns": [
+       4127,
+       3324
+      ],
+      "ratio": 0.7917,
+      "low": 0.7611,
+      "slower": false,
+      "bytes": [
+       37094,
+       36229
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "routes: 6 items, selectedId=[\"route-1\"]",
+      "ns": [
+       77671,
+       69592
+      ],
+      "ratio": 0.8782,
+      "low": 0.83,
+      "slower": false,
+      "bytes": [
+       657759,
+       653838
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "routes: 0 items, selectedId=[\"route-1\"]",
+      "ns": [
+       30,
+       12
+      ],
+      "ratio": 0.4032,
+      "low": 0.3993,
+      "slower": false,
+      "bytes": [
+       128,
+       32
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "routes: 1 items, selectedId=[\"route-1\"]",
+      "ns": [
+       11736,
+       10295
+      ],
+      "ratio": 0.8683,
+      "low": 0.8288,
+      "slower": false,
+      "bytes": [
+       109000,
+       108276
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "routes: 2 items, selectedId=[\"route-1\"]",
+      "ns": [
+       23870,
+       20896
+      ],
+      "ratio": 0.8892,
+      "low": 0.8754,
+      "slower": false,
+      "bytes": [
+       217829,
+       216454
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "routes: 4 items, selectedId=[\"route-1\"]",
+      "ns": [
+       48985,
+       44735
+      ],
+      "ratio": 0.9142,
+      "low": 0.8729,
+      "slower": false,
+      "bytes": [
+       437915,
+       435294
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "routes: 0 items, selectedId=[\"route-2\"]",
+      "ns": [
+       30,
+       12
+      ],
+      "ratio": 0.4067,
+      "low": 0.4043,
+      "slower": false,
+      "bytes": [
+       128,
+       32
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "routes: 1 items, selectedId=[\"route-2\"]",
+      "ns": [
+       317,
+       165
+      ],
+      "ratio": 0.5202,
+      "low": 0.5063,
+      "slower": false,
+      "bytes": [
+       2224,
+       1968
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "routes: 2 items, selectedId=[\"route-2\"]",
+      "ns": [
+       522,
+       326
+      ],
+      "ratio": 0.6322,
+      "low": 0.6146,
+      "slower": false,
+      "bytes": [
+       4169,
+       3753
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "routes: 3 items, selectedId=[\"route-2\"]",
+      "ns": [
+       691,
+       466
+      ],
+      "ratio": 0.6825,
+      "low": 0.6536,
+      "slower": false,
+      "bytes": [
+       6112,
+       5537
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "routes: 24 items, selectedId=[\"route-1\"]",
+      "ns": [
+       308690,
+       277826
+      ],
+      "ratio": 0.8952,
+      "low": 0.8541,
+      "slower": false,
+      "bytes": [
+       2628957,
+       2613499
+      ],
+      "hungrier": false
+     }
+    ]
+   },
+   "check_seconds": 11.96
+  },
+  {
+   "number": 3,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 21.35,
+   "file": "03-rewrite.ts",
+   "at": "2026-12-23T11:39:13+00:00",
+   "ok": false,
+   "stage": "translation",
+   "message": "line 36: this operator is not supported [i in routes]",
+   "timing": {
+    "old_ms": 0.18703,
+    "new_ms": 0.17158,
+    "speedup": 1.09,
+    "low": 1.072,
+    "high": 1.129,
+    "rounds": 21,
+    "faster": true
+   },
+   "fronts": {
+    "ok": true,
+    "slower": 0,
+    "hungrier": 0,
+    "tested": 25,
+    "lasting": [
+     0,
+     0
+    ],
+    "code": [
+     0,
+     0
+    ],
+    "stays": "",
+    "points": [
+     {
+      "what": "routes: 0 items, selectedId=null",
+      "ns": [
+       27,
+       9
+      ],
+      "ratio": 0.3307,
+      "low": 0.3269,
+      "slower": false,
+      "bytes": [
+       128,
+       32
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "routes: 1 items, selectedId=[\"route-0\"]",
+      "ns": [
+       410,
+       251
+      ],
+      "ratio": 0.6124,
+      "low": 0.6036,
+      "slower": false,
+      "bytes": [
+       3624,
+       3280
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "routes: 2 items, selectedId=null",
+      "ns": [
+       740,
+       516
+      ],
+      "ratio": 0.6976,
+      "low": 0.6756,
+      "slower": false,
+      "bytes": [
+       6969,
+       6377
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "routes: 1 items, selectedId=[\"route-0\"]",
+      "ns": [
+       466,
+       303
+      ],
+      "ratio": 0.6494,
+      "low": 0.6407,
+      "slower": false,
+      "bytes": [
+       4017,
+       3753
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "routes: 3 items, selectedId=[\"route-1\"]",
+      "ns": [
+       1050,
+       758
+      ],
+      "ratio": 0.7372,
+      "low": 0.7173,
+      "slower": false,
+      "bytes": [
+       10313,
+       9473
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "routes: 3 items, selectedId=[\"route-1\"]",
+      "ns": [
+       1082,
+       791
+      ],
+      "ratio": 0.7407,
+      "low": 0.7218,
+      "slower": false,
+      "bytes": [
+       10313,
+       9473
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "routes: 4 items, selectedId=[\"route-0\"]",
+      "ns": [
+       1428,
+       1062
+      ],
+      "ratio": 0.7414,
+      "low": 0.7181,
+      "slower": false,
+      "bytes": [
+       13658,
+       12572
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "routes: 3 items, selectedId=[\"route-1\"]",
+      "ns": [
+       683,
+       463
+      ],
+      "ratio": 0.6796,
+      "low": 0.6716,
+      "slower": false,
+      "bytes": [
+       6112,
+       5537
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "routes: 3 items, selectedId=[\"route-2\"]",
+      "ns": [
+       1252,
+       927
+      ],
+      "ratio": 0.7585,
+      "low": 0.7393,
+      "slower": false,
+      "bytes": [
+       11489,
+       10890
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "routes: 3 items, selectedId=[\"route-2\"]",
+      "ns": [
+       2423,
+       1832
+      ],
+      "ratio": 0.7567,
+      "low": 0.7337,
+      "slower": false,
+      "bytes": [
+       22243,
+       21594
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "routes: 4 items, selectedId=[\"route-3\"]",
+      "ns": [
+       2618,
+       1955
+      ],
+      "ratio": 0.7505,
+      "low": 0.7319,
+      "slower": false,
+      "bytes": [
+       22394,
+       21594
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "routes: 3 items, selectedId=[\"route-0\"]",
+      "ns": [
+       3176,
+       2519
+      ],
+      "ratio": 0.7804,
+      "low": 0.7449,
+      "slower": false,
+      "bytes": [
+       27619,
+       26948
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "routes: 4 items, selectedId=[\"route-2\"]",
+      "ns": [
+       3294,
+       2615
+      ],
+      "ratio": 0.7879,
+      "low": 0.7531,
+      "slower": false,
+      "bytes": [
+       29564,
+       28735
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "routes: 4 items, selectedId=[\"route-2\"]",
+      "ns": [
+       3268,
+       2633
+      ],
+      "ratio": 0.8063,
+      "low": 0.7738,
+      "slower": false,
+      "bytes": [
+       29564,
+       28735
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "routes: 4 items, selectedId=[\"route-3\"]",
+      "ns": [
+       4235,
+       3467
+      ],
+      "ratio": 0.8263,
+      "low": 0.7826,
+      "slower": false,
+      "bytes": [
+       37094,
+       36229
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "routes: 6 items, selectedId=[\"route-1\"]",
+      "ns": [
+       74876,
+       68509
+      ],
+      "ratio": 0.9256,
+      "low": 0.905,
+      "slower": false,
+      "bytes": [
+       657759,
+       653838
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "routes: 0 items, selectedId=[\"route-1\"]",
+      "ns": [
+       30,
+       12
+      ],
+      "ratio": 0.402,
+      "low": 0.3983,
+      "slower": false,
+      "bytes": [
+       128,
+       32
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "routes: 1 items, selectedId=[\"route-1\"]",
+      "ns": [
+       10986,
+       9917
+      ],
+      "ratio": 0.899,
+      "low": 0.8784,
+      "slower": false,
+      "bytes": [
+       109000,
+       108276
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "routes: 2 items, selectedId=[\"route-1\"]",
+      "ns": [
+       22875,
+       20890
+      ],
+      "ratio": 0.9003,
+      "low": 0.8724,
+      "slower": false,
+      "bytes": [
+       217829,
+       216454
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "routes: 4 items, selectedId=[\"route-1\"]",
+      "ns": [
+       51638,
+       45845
+      ],
+      "ratio": 0.9191,
+      "low": 0.8826,
+      "slower": false,
+      "bytes": [
+       437915,
+       435294
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "routes: 0 items, selectedId=[\"route-2\"]",
+      "ns": [
+       31,
+       12
+      ],
+      "ratio": 0.4064,
+      "low": 0.4009,
+      "slower": false,
+      "bytes": [
+       128,
+       32
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "routes: 1 items, selectedId=[\"route-2\"]",
+      "ns": [
+       334,
+       173
+      ],
+      "ratio": 0.5257,
+      "low": 0.5095,
+      "slower": false,
+      "bytes": [
+       2224,
+       1968
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "routes: 2 items, selectedId=[\"route-2\"]",
+      "ns": [
+       514,
+       317
+      ],
+      "ratio": 0.6183,
+      "low": 0.6078,
+      "slower": false,
+      "bytes": [
+       4168,
+       3753
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "routes: 3 items, selectedId=[\"route-2\"]",
+      "ns": [
+       707,
+       476
+      ],
+      "ratio": 0.6748,
+      "low": 0.6585,
+      "slower": false,
+      "bytes": [
+       6112,
+       5537
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "routes: 24 items, selectedId=[\"route-1\"]",
+      "ns": [
+       336243,
+       312031
+      ],
+      "ratio": 0.8985,
+      "low": 0.8655,
+      "slower": false,
+      "bytes": [
+       2628957,
+       2613499
+      ],
+      "hungrier": false
+     }
+    ]
+   },
+   "check_seconds": 11.54
+  },
+  {
+   "number": 4,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 25.7,
+   "file": "04-rewrite.ts",
+   "at": "2026-12-23T11:39:52+00:00",
+   "ok": false,
+   "stage": "translation",
+   "message": "line 40: this statement is not supported; use =, +=, ++, push or Map.set on a local variable [segments.forEach((segment) => { result.push(feature(segment, route.id, width)); ]",
+   "timing": {
+    "old_ms": 0.19072,
+    "new_ms": 0.17769,
+    "speedup": 1.103,
+    "low": 1.082,
+    "high": 1.148,
+    "rounds": 21,
+    "faster": true
+   },
+   "fronts": {
+    "ok": true,
+    "slower": 0,
+    "hungrier": 0,
+    "tested": 25,
+    "lasting": [
+     0,
+     0
+    ],
+    "code": [
+     0,
+     0
+    ],
+    "stays": "",
+    "points": [
+     {
+      "what": "routes: 0 items, selectedId=null",
+      "ns": [
+       28,
+       13
+      ],
+      "ratio": 0.4478,
+      "low": 0.4445,
+      "slower": false,
+      "bytes": [
+       128,
+       136
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "routes: 1 items, selectedId=[\"route-0\"]",
+      "ns": [
+       463,
+       276
+      ],
+      "ratio": 0.6134,
+      "low": 0.6034,
+      "slower": false,
+      "bytes": [
+       3624,
+       3433
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "routes: 2 items, selectedId=null",
+      "ns": [
+       733,
+       526
+      ],
+      "ratio": 0.7162,
+      "low": 0.7035,
+      "slower": false,
+      "bytes": [
+       6969,
+       6577
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "routes: 1 items, selectedId=[\"route-0\"]",
+      "ns": [
+       487,
+       316
+      ],
+      "ratio": 0.6342,
+      "low": 0.6085,
+      "slower": false,
+      "bytes": [
+       4017,
+       3961
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "routes: 3 items, selectedId=[\"route-1\"]",
+      "ns": [
+       1140,
+       823
+      ],
+      "ratio": 0.7461,
+      "low": 0.7282,
+      "slower": false,
+      "bytes": [
+       10313,
+       9721
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "routes: 3 items, selectedId=[\"route-1\"]",
+      "ns": [
+       1140,
+       850
+      ],
+      "ratio": 0.7524,
+      "low": 0.7233,
+      "slower": false,
+      "bytes": [
+       10313,
+       9721
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "routes: 4 items, selectedId=[\"route-0\"]",
+      "ns": [
+       1389,
+       1033
+      ],
+      "ratio": 0.7471,
+      "low": 0.7311,
+      "slower": false,
+      "bytes": [
+       13658,
+       12865
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "routes: 3 items, selectedId=[\"route-1\"]",
+      "ns": [
+       701,
+       503
+      ],
+      "ratio": 0.7065,
+      "low": 0.6916,
+      "slower": false,
+      "bytes": [
+       6112,
+       5953
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "routes: 3 items, selectedId=[\"route-2\"]",
+      "ns": [
+       1264,
+       960
+      ],
+      "ratio": 0.7666,
+      "low": 0.7405,
+      "slower": false,
+      "bytes": [
+       11489,
+       11306
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "routes: 3 items, selectedId=[\"route-2\"]",
+      "ns": [
+       2456,
+       1904
+      ],
+      "ratio": 0.7787,
+      "low": 0.7368,
+      "slower": false,
+      "bytes": [
+       22243,
+       22011
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "routes: 4 items, selectedId=[\"route-3\"]",
+      "ns": [
+       2607,
+       2050
+      ],
+      "ratio": 0.7707,
+      "low": 0.7391,
+      "slower": false,
+      "bytes": [
+       22394,
+       22115
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "routes: 3 items, selectedId=[\"route-0\"]",
+      "ns": [
+       3154,
+       2474
+      ],
+      "ratio": 0.7953,
+      "low": 0.7505,
+      "slower": false,
+      "bytes": [
+       27619,
+       27365
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "routes: 4 items, selectedId=[\"route-2\"]",
+      "ns": [
+       3261,
+       2707
+      ],
+      "ratio": 0.8242,
+      "low": 0.7961,
+      "slower": false,
+      "bytes": [
+       29564,
+       29252
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "routes: 4 items, selectedId=[\"route-2\"]",
+      "ns": [
+       3389,
+       2680
+      ],
+      "ratio": 0.7961,
+      "low": 0.7368,
+      "slower": false,
+      "bytes": [
+       29564,
+       29252
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "routes: 4 items, selectedId=[\"route-3\"]",
+      "ns": [
+       4222,
+       3479
+      ],
+      "ratio": 0.8304,
+      "low": 0.7784,
+      "slower": false,
+      "bytes": [
+       37094,
+       36750
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "routes: 6 items, selectedId=[\"route-1\"]",
+      "ns": [
+       76762,
+       68891
+      ],
+      "ratio": 0.8966,
+      "low": 0.8625,
+      "slower": false,
+      "bytes": [
+       657759,
+       654688
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "routes: 0 items, selectedId=[\"route-1\"]",
+      "ns": [
+       30,
+       15
+      ],
+      "ratio": 0.4969,
+      "low": 0.4876,
+      "slower": false,
+      "bytes": [
+       128,
+       136
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "routes: 1 items, selectedId=[\"route-1\"]",
+      "ns": [
+       12131,
+       10995
+      ],
+      "ratio": 0.9264,
+      "low": 0.8582,
+      "slower": false,
+      "bytes": [
+       109000,
+       108476
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "routes: 2 items, selectedId=[\"route-1\"]",
+      "ns": [
+       24992,
+       22152
+      ],
+      "ratio": 0.8952,
+      "low": 0.8688,
+      "slower": false,
+      "bytes": [
+       217829,
+       216769
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "routes: 4 items, selectedId=[\"route-1\"]",
+      "ns": [
+       49580,
+       45771
+      ],
+      "ratio": 0.9484,
+      "low": 0.888,
+      "slower": false,
+      "bytes": [
+       437915,
+       435815
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "routes: 0 items, selectedId=[\"route-2\"]",
+      "ns": [
+       31,
+       15
+      ],
+      "ratio": 0.4767,
+      "low": 0.4704,
+      "slower": false,
+      "bytes": [
+       128,
+       136
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "routes: 1 items, selectedId=[\"route-2\"]",
+      "ns": [
+       329,
+       172
+      ],
+      "ratio": 0.5186,
+      "low": 0.5026,
+      "slower": false,
+      "bytes": [
+       2224,
+       2176
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "routes: 2 items, selectedId=[\"route-2\"]",
+      "ns": [
+       524,
+       333
+      ],
+      "ratio": 0.639,
+      "low": 0.6163,
+      "slower": false,
+      "bytes": [
+       4168,
+       4065
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "routes: 3 items, selectedId=[\"route-2\"]",
+      "ns": [
+       725,
+       502
+      ],
+      "ratio": 0.6947,
+      "low": 0.6664,
+      "slower": false,
+      "bytes": [
+       6112,
+       5953
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "routes: 24 items, selectedId=[\"route-1\"]",
+      "ns": [
+       313535,
+       275183
+      ],
+      "ratio": 0.8943,
+      "low": 0.8431,
+      "slower": false,
+      "bytes": [
+       2628957,
+       2616216
+      ],
+      "hungrier": false
+     }
+    ]
+   },
+   "check_seconds": 11.95
+  }
+ ],
+ "scout": {
+  "ms": 0.20775,
+  "tests": 27
+ },
+ "why": "the rewrite attempts ran out"
+}

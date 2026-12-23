@@ -1,0 +1,87 @@
+{
+ "target": "route_chunks",
+ "language": "python",
+ "origin": "pathfinder",
+ "stage": "done",
+ "outcome": "stopped",
+ "proof_gate": true,
+ "every_front": true,
+ "style": "rewrite",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [
+  {
+   "number": 1,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 24.56,
+   "file": "01-rewrite.py",
+   "at": "2026-12-23T12:51:31+00:00",
+   "ok": false,
+   "stage": "timing",
+   "message": "0.98 times as fast (95% range 0.96 to 1.00); the low end must reach 1.01",
+   "timing": {
+    "old_ms": 10.53157,
+    "new_ms": 10.69615,
+    "speedup": 0.98,
+    "low": 0.958,
+    "high": 1.005,
+    "rounds": 21,
+    "faster": false
+   },
+   "fronts": null,
+   "check_seconds": 1.26
+  },
+  {
+   "number": 2,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 39.92,
+   "file": "02-rewrite.py",
+   "at": "2026-12-23T12:52:15+00:00",
+   "ok": false,
+   "stage": "timing",
+   "message": "0.99 times as fast (95% range 0.97 to 1.01); the low end must reach 1.01",
+   "timing": {
+    "old_ms": 10.49869,
+    "new_ms": 10.60979,
+    "speedup": 0.986,
+    "low": 0.97,
+    "high": 1.015,
+    "rounds": 21,
+    "faster": false
+   },
+   "fronts": null,
+   "check_seconds": 1.21
+  },
+  {
+   "number": 3,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 64.15,
+   "file": "03-rewrite.py",
+   "at": "2026-12-23T12:53:25+00:00",
+   "ok": false,
+   "stage": "timing",
+   "message": "1.02 times as fast (95% range 1.00 to 1.03); the low end must reach 1.01",
+   "timing": {
+    "old_ms": 11.75703,
+    "new_ms": 11.9316,
+    "speedup": 1.023,
+    "low": 1.003,
+    "high": 1.029,
+    "rounds": 21,
+    "faster": false
+   },
+   "fronts": null,
+   "check_seconds": 1.35
+  }
+ ],
+ "scout": {
+  "ms": 10.13659,
+  "tests": 26
+ },
+ "why": "tirion stopped: {'status': 'failed'}"
+}

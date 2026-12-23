@@ -1,0 +1,921 @@
+{
+ "target": "nearbyFeatures",
+ "language": "typescript",
+ "origin": "pathfinder",
+ "stage": "done",
+ "outcome": "no faster rewrite",
+ "proof_gate": true,
+ "every_front": true,
+ "style": "rewrite",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [
+  {
+   "number": 1,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 25.76,
+   "file": "01-rewrite.ts",
+   "at": "2026-12-23T16:28:43+00:00",
+   "ok": false,
+   "stage": "timing",
+   "message": "1.00 times as fast (95% range 0.93 to 1.06); the low end must reach 1.01",
+   "timing": {
+    "old_ms": 0.27427,
+    "new_ms": 0.28208,
+    "speedup": 1.003,
+    "low": 0.93,
+    "high": 1.058,
+    "rounds": 21,
+    "faster": false
+   },
+   "fronts": null,
+   "check_seconds": 2.12
+  },
+  {
+   "number": 2,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 20.97,
+   "file": "02-rewrite.ts",
+   "at": "2026-12-23T16:29:06+00:00",
+   "ok": false,
+   "stage": "translation",
+   "message": "line 48: changing part of a value in place is not supported; build a new one [point[0] = point[1]]",
+   "timing": {
+    "old_ms": 0.46966,
+    "new_ms": 0.24308,
+    "speedup": 1.784,
+    "low": 1.605,
+    "high": 1.993,
+    "rounds": 21,
+    "faster": true
+   },
+   "fronts": {
+    "ok": true,
+    "slower": 0,
+    "hungrier": 0,
+    "tested": 26,
+    "lasting": [
+     0,
+     0
+    ],
+    "code": [
+     0,
+     0
+    ],
+    "stays": "",
+    "points": [
+     {
+      "what": "nearbySegments: 0 items",
+      "ns": [
+       12,
+       12
+      ],
+      "ratio": 1.0049,
+      "low": 0.9467,
+      "slower": false,
+      "bytes": [
+       88,
+       88
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "nearbySegments: 2 items",
+      "ns": [
+       752,
+       426
+      ],
+      "ratio": 0.5751,
+      "low": 0.5302,
+      "slower": false,
+      "bytes": [
+       4265,
+       1656
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "nearbySegments: 2 items",
+      "ns": [
+       717,
+       433
+      ],
+      "ratio": 0.5978,
+      "low": 0.5548,
+      "slower": false,
+      "bytes": [
+       4265,
+       1656
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "nearbySegments: 2 items",
+      "ns": [
+       783,
+       433
+      ],
+      "ratio": 0.5463,
+      "low": 0.4667,
+      "slower": false,
+      "bytes": [
+       4265,
+       1656
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "nearbySegments: 3 items",
+      "ns": [
+       771,
+       524
+      ],
+      "ratio": 0.6251,
+      "low": 0.5708,
+      "slower": false,
+      "bytes": [
+       6345,
+       2432
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "nearbySegments: 4 items",
+      "ns": [
+       1464,
+       826
+      ],
+      "ratio": 0.5728,
+      "low": 0.4926,
+      "slower": false,
+      "bytes": [
+       8427,
+       3208
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "nearbySegments: 5 items",
+      "ns": [
+       2448,
+       1221
+      ],
+      "ratio": 0.519,
+      "low": 0.4915,
+      "slower": false,
+      "bytes": [
+       10506,
+       3985
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "nearbySegments: 6 items",
+      "ns": [
+       1118,
+       597
+      ],
+      "ratio": 0.5658,
+      "low": 0.5285,
+      "slower": false,
+      "bytes": [
+       12586,
+       4761
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "nearbySegments: 7 items",
+      "ns": [
+       1176,
+       674
+      ],
+      "ratio": 0.5871,
+      "low": 0.5673,
+      "slower": false,
+      "bytes": [
+       14670,
+       5536
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "nearbySegments: 8 items",
+      "ns": [
+       3733,
+       1616
+      ],
+      "ratio": 0.4654,
+      "low": 0.4191,
+      "slower": false,
+      "bytes": [
+       16749,
+       6313
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "nearbySegments: 9 items",
+      "ns": [
+       1902,
+       969
+      ],
+      "ratio": 0.5138,
+      "low": 0.4908,
+      "slower": false,
+      "bytes": [
+       18826,
+       7089
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "nearbySegments: 9 items",
+      "ns": [
+       1997,
+       1088
+      ],
+      "ratio": 0.5895,
+      "low": 0.5632,
+      "slower": false,
+      "bytes": [
+       18826,
+       7089
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "nearbySegments: 11 items",
+      "ns": [
+       5294,
+       2610
+      ],
+      "ratio": 0.5071,
+      "low": 0.4435,
+      "slower": false,
+      "bytes": [
+       22990,
+       8641
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "nearbySegments: 11 items",
+      "ns": [
+       4877,
+       2424
+      ],
+      "ratio": 0.5199,
+      "low": 0.4651,
+      "slower": false,
+      "bytes": [
+       22990,
+       8641
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "nearbySegments: 12 items",
+      "ns": [
+       3659,
+       2078
+      ],
+      "ratio": 0.5772,
+      "low": 0.5288,
+      "slower": false,
+      "bytes": [
+       25075,
+       9417
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "nearbySegments: 300 items",
+      "ns": [
+       237390,
+       126002
+      ],
+      "ratio": 0.5561,
+      "low": 0.4835,
+      "slower": false,
+      "bytes": [
+       1085191,
+       348155
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "nearbySegments: 1 items",
+      "ns": [
+       755,
+       371
+      ],
+      "ratio": 0.4846,
+      "low": 0.4532,
+      "slower": false,
+      "bytes": [
+       3721,
+       1264
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "nearbySegments: 2 items",
+      "ns": [
+       1377,
+       728
+      ],
+      "ratio": 0.53,
+      "low": 0.4881,
+      "slower": false,
+      "bytes": [
+       7337,
+       2424
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "nearbySegments: 4 items",
+      "ns": [
+       1441,
+       744
+      ],
+      "ratio": 0.5246,
+      "low": 0.4815,
+      "slower": false,
+      "bytes": [
+       14572,
+       4745
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "nearbySegments: 8 items",
+      "ns": [
+       3832,
+       1773
+      ],
+      "ratio": 0.4532,
+      "low": 0.4054,
+      "slower": false,
+      "bytes": [
+       29037,
+       9385
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "nearbySegments: 16 items",
+      "ns": [
+       7895,
+       3476
+      ],
+      "ratio": 0.5027,
+      "low": 0.4567,
+      "slower": false,
+      "bytes": [
+       57971,
+       18666
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "nearbySegments: 32 items",
+      "ns": [
+       23627,
+       12053
+      ],
+      "ratio": 0.5227,
+      "low": 0.4693,
+      "slower": false,
+      "bytes": [
+       115854,
+       37229
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "nearbySegments: 1 items",
+      "ns": [
+       449,
+       246
+      ],
+      "ratio": 0.5487,
+      "low": 0.5119,
+      "slower": false,
+      "bytes": [
+       2184,
+       880
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "nearbySegments: 2 items",
+      "ns": [
+       656,
+       405
+      ],
+      "ratio": 0.6129,
+      "low": 0.5523,
+      "slower": false,
+      "bytes": [
+       4265,
+       1656
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "nearbySegments: 4 items",
+      "ns": [
+       1549,
+       903
+      ],
+      "ratio": 0.5746,
+      "low": 0.5479,
+      "slower": false,
+      "bytes": [
+       8427,
+       3208
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "nearbySegments: 1200 items",
+      "ns": [
+       847844,
+       506394
+      ],
+      "ratio": 0.5699,
+      "low": 0.5151,
+      "slower": false,
+      "bytes": [
+       4340496,
+       1392282
+      ],
+      "hungrier": false
+     }
+    ]
+   },
+   "check_seconds": 16.22
+  },
+  {
+   "number": 3,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 17.23,
+   "file": "03-rewrite.ts",
+   "at": "2026-12-23T16:29:43+00:00",
+   "ok": false,
+   "stage": "timing",
+   "message": "1.12 times as fast (95% range 1.00 to 1.24); the low end must reach 1.01",
+   "timing": {
+    "old_ms": 0.44378,
+    "new_ms": 0.36029,
+    "speedup": 1.118,
+    "low": 1.001,
+    "high": 1.238,
+    "rounds": 21,
+    "faster": false
+   },
+   "fronts": null,
+   "check_seconds": 2.16
+  },
+  {
+   "number": 4,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 19.98,
+   "file": "04-rewrite.ts",
+   "at": "2026-12-23T16:30:08+00:00",
+   "ok": false,
+   "stage": "translation",
+   "message": "line 36: changing part of a value in place is not supported; build a new one [point[0] = point[1]]",
+   "timing": {
+    "old_ms": 0.23074,
+    "new_ms": 0.13559,
+    "speedup": 1.692,
+    "low": 1.504,
+    "high": 1.768,
+    "rounds": 21,
+    "faster": true
+   },
+   "fronts": {
+    "ok": true,
+    "slower": 0,
+    "hungrier": 0,
+    "tested": 26,
+    "lasting": [
+     0,
+     0
+    ],
+    "code": [
+     0,
+     0
+    ],
+    "stays": "",
+    "points": [
+     {
+      "what": "nearbySegments: 0 items",
+      "ns": [
+       22,
+       23
+      ],
+      "ratio": 1.0167,
+      "low": 0.9748,
+      "slower": false,
+      "bytes": [
+       88,
+       88
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "nearbySegments: 2 items",
+      "ns": [
+       625,
+       392
+      ],
+      "ratio": 0.6254,
+      "low": 0.5979,
+      "slower": false,
+      "bytes": [
+       4265,
+       1656
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "nearbySegments: 2 items",
+      "ns": [
+       634,
+       384
+      ],
+      "ratio": 0.6071,
+      "low": 0.5688,
+      "slower": false,
+      "bytes": [
+       4265,
+       1656
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "nearbySegments: 2 items",
+      "ns": [
+       622,
+       387
+      ],
+      "ratio": 0.634,
+      "low": 0.6069,
+      "slower": false,
+      "bytes": [
+       4265,
+       1656
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "nearbySegments: 3 items",
+      "ns": [
+       745,
+       476
+      ],
+      "ratio": 0.616,
+      "low": 0.585,
+      "slower": false,
+      "bytes": [
+       6345,
+       2432
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "nearbySegments: 4 items",
+      "ns": [
+       987,
+       540
+      ],
+      "ratio": 0.5938,
+      "low": 0.5201,
+      "slower": false,
+      "bytes": [
+       8427,
+       3208
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "nearbySegments: 5 items",
+      "ns": [
+       860,
+       495
+      ],
+      "ratio": 0.5812,
+      "low": 0.5416,
+      "slower": false,
+      "bytes": [
+       10506,
+       3985
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "nearbySegments: 6 items",
+      "ns": [
+       1507,
+       894
+      ],
+      "ratio": 0.6068,
+      "low": 0.5598,
+      "slower": false,
+      "bytes": [
+       12586,
+       4761
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "nearbySegments: 7 items",
+      "ns": [
+       1840,
+       1098
+      ],
+      "ratio": 0.5709,
+      "low": 0.5062,
+      "slower": false,
+      "bytes": [
+       14670,
+       5537
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "nearbySegments: 8 items",
+      "ns": [
+       1409,
+       803
+      ],
+      "ratio": 0.6023,
+      "low": 0.548,
+      "slower": false,
+      "bytes": [
+       16749,
+       6313
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "nearbySegments: 9 items",
+      "ns": [
+       2060,
+       1082
+      ],
+      "ratio": 0.5793,
+      "low": 0.5213,
+      "slower": false,
+      "bytes": [
+       18826,
+       7089
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "nearbySegments: 9 items",
+      "ns": [
+       2458,
+       1403
+      ],
+      "ratio": 0.5761,
+      "low": 0.5276,
+      "slower": false,
+      "bytes": [
+       18826,
+       7089
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "nearbySegments: 11 items",
+      "ns": [
+       3431,
+       2093
+      ],
+      "ratio": 0.6189,
+      "low": 0.561,
+      "slower": false,
+      "bytes": [
+       22990,
+       8641
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "nearbySegments: 11 items",
+      "ns": [
+       1924,
+       1069
+      ],
+      "ratio": 0.5688,
+      "low": 0.553,
+      "slower": false,
+      "bytes": [
+       22990,
+       8641
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "nearbySegments: 12 items",
+      "ns": [
+       3817,
+       2262
+      ],
+      "ratio": 0.599,
+      "low": 0.5654,
+      "slower": false,
+      "bytes": [
+       25075,
+       9418
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "nearbySegments: 300 items",
+      "ns": [
+       177791,
+       110461
+      ],
+      "ratio": 0.6291,
+      "low": 0.5477,
+      "slower": false,
+      "bytes": [
+       1085191,
+       348159
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "nearbySegments: 1 items",
+      "ns": [
+       610,
+       344
+      ],
+      "ratio": 0.5999,
+      "low": 0.5544,
+      "slower": false,
+      "bytes": [
+       3721,
+       1264
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "nearbySegments: 2 items",
+      "ns": [
+       1115,
+       669
+      ],
+      "ratio": 0.5952,
+      "low": 0.5779,
+      "slower": false,
+      "bytes": [
+       7337,
+       2424
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "nearbySegments: 4 items",
+      "ns": [
+       2200,
+       1255
+      ],
+      "ratio": 0.5693,
+      "low": 0.5444,
+      "slower": false,
+      "bytes": [
+       14572,
+       4745
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "nearbySegments: 8 items",
+      "ns": [
+       4953,
+       2709
+      ],
+      "ratio": 0.552,
+      "low": 0.5232,
+      "slower": false,
+      "bytes": [
+       29037,
+       9385
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "nearbySegments: 16 items",
+      "ns": [
+       9480,
+       5223
+      ],
+      "ratio": 0.5666,
+      "low": 0.5425,
+      "slower": false,
+      "bytes": [
+       57971,
+       18668
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "nearbySegments: 32 items",
+      "ns": [
+       18510,
+       10527
+      ],
+      "ratio": 0.5696,
+      "low": 0.5439,
+      "slower": false,
+      "bytes": [
+       115854,
+       37229
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "nearbySegments: 1 items",
+      "ns": [
+       311,
+       191
+      ],
+      "ratio": 0.6052,
+      "low": 0.5685,
+      "slower": false,
+      "bytes": [
+       2184,
+       880
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "nearbySegments: 2 items",
+      "ns": [
+       526,
+       324
+      ],
+      "ratio": 0.6233,
+      "low": 0.5708,
+      "slower": false,
+      "bytes": [
+       4265,
+       1656
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "nearbySegments: 4 items",
+      "ns": [
+       1219,
+       751
+      ],
+      "ratio": 0.6089,
+      "low": 0.5676,
+      "slower": false,
+      "bytes": [
+       8427,
+       3208
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "nearbySegments: 1200 items",
+      "ns": [
+       611055,
+       321931
+      ],
+      "ratio": 0.5723,
+      "low": 0.5388,
+      "slower": false,
+      "bytes": [
+       4340496,
+       1392283
+      ],
+      "hungrier": false
+     }
+    ]
+   },
+   "check_seconds": 13.69
+  }
+ ],
+ "scout": {
+  "ms": 0.26306,
+  "tests": 26
+ },
+ "why": "the rewrite attempts ran out"
+}

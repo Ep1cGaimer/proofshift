@@ -1,0 +1,93 @@
+{
+ "target": "selectedBounds",
+ "language": "typescript",
+ "origin": "pathfinder",
+ "stage": "done",
+ "outcome": "no faster rewrite",
+ "proof_gate": true,
+ "every_front": true,
+ "style": "rewrite",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [
+  {
+   "number": 1,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 28.33,
+   "file": "01-rewrite.ts",
+   "at": "2026-12-23T16:30:55+00:00",
+   "ok": false,
+   "stage": "form",
+   "message": "the rewrite must define selectedBounds exactly once",
+   "timing": null,
+   "fronts": null,
+   "check_seconds": 0.45
+  },
+  {
+   "number": 2,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 23.21,
+   "file": "02-rewrite.ts",
+   "at": "2026-12-23T16:31:22+00:00",
+   "ok": false,
+   "stage": "timing",
+   "message": "0.80 times as fast (95% range 0.56 to 0.98); the low end must reach 1.01",
+   "timing": {
+    "old_ms": 0.24599,
+    "new_ms": 0.31921,
+    "speedup": 0.804,
+    "low": 0.558,
+    "high": 0.985,
+    "rounds": 21,
+    "faster": false
+   },
+   "fronts": null,
+   "check_seconds": 2.35
+  },
+  {
+   "number": 3,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 42.78,
+   "file": "03-rewrite.ts",
+   "at": "2026-12-23T16:32:14+00:00",
+   "ok": false,
+   "stage": "form",
+   "message": "the rewrite must define selectedBounds exactly once",
+   "timing": null,
+   "fronts": null,
+   "check_seconds": 0.36
+  },
+  {
+   "number": 4,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 32.39,
+   "file": "04-rewrite.ts",
+   "at": "2026-12-23T16:32:50+00:00",
+   "ok": false,
+   "stage": "timing",
+   "message": "0.82 times as fast (95% range 0.78 to 0.91); the low end must reach 1.01",
+   "timing": {
+    "old_ms": 0.1046,
+    "new_ms": 0.12529,
+    "speedup": 0.817,
+    "low": 0.781,
+    "high": 0.914,
+    "rounds": 21,
+    "faster": false
+   },
+   "fronts": null,
+   "check_seconds": 1.71
+  }
+ ],
+ "scout": {
+  "ms": 0.11128,
+  "tests": 26
+ },
+ "why": "the rewrite attempts ran out"
+}

@@ -1,0 +1,7 @@
+{
+ "number": 5,
+ "kind": "rewrite",
+ "text": "export function routeFeatures(routes: RouteOption[], selectedId: string | undefined): LineFeature[] {\n  return routes.flatMap((route) => {\n    const active = route.id === selectedId;\n    const segments: RoadQualitySegment[] = route.quality_segments.length\n      ? route.quality_segments\n      : [{\n          encoded_polyline: route.encoded_polyline,\n          road_quality: null,\n          observation_count: 0,\n          confidence: 0,\n          status: \"unknown\",\n        }];\n    return segments.map((segment) =>\n      feature(segment, route.id, active ? 7 : 4)\n    );\n  });\n}",
+ "by": "tirion",
+ "seconds": 16.11
+}

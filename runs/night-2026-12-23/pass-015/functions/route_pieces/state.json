@@ -1,0 +1,696 @@
+{
+ "target": "route_pieces",
+ "language": "python",
+ "origin": "pathfinder",
+ "stage": "done",
+ "outcome": "proven",
+ "proof_gate": true,
+ "every_front": true,
+ "style": "rewrite",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [
+  {
+   "number": 1,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 24.64,
+   "file": "01-rewrite.py",
+   "at": "2026-12-23T16:17:25+00:00",
+   "ok": false,
+   "stage": "timing",
+   "message": "1.00 times as fast (95% range 0.95 to 1.09); the low end must reach 1.01",
+   "timing": {
+    "old_ms": 15.04822,
+    "new_ms": 14.74906,
+    "speedup": 0.997,
+    "low": 0.948,
+    "high": 1.088,
+    "rounds": 21,
+    "faster": false
+   },
+   "fronts": null,
+   "check_seconds": 1.23
+  },
+  {
+   "number": 2,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 20.66,
+   "file": "02-rewrite.py",
+   "at": "2026-12-23T16:17:47+00:00",
+   "ok": false,
+   "stage": "timing",
+   "message": "0.99 times as fast (95% range 0.94 to 1.07); the low end must reach 1.01",
+   "timing": {
+    "old_ms": 12.60424,
+    "new_ms": 12.73879,
+    "speedup": 0.988,
+    "low": 0.938,
+    "high": 1.071,
+    "rounds": 21,
+    "faster": false
+   },
+   "fronts": null,
+   "check_seconds": 1.51
+  },
+  {
+   "number": 3,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 27.98,
+   "file": "03-rewrite.py",
+   "at": "2026-12-23T16:18:20+00:00",
+   "ok": false,
+   "stage": "translation",
+   "message": "line 57: can't combine str and str [second_text < first_text]",
+   "timing": {
+    "old_ms": 11.18536,
+    "new_ms": 10.0788,
+    "speedup": 1.116,
+    "low": 1.073,
+    "high": 1.134,
+    "rounds": 21,
+    "faster": true
+   },
+   "fronts": {
+    "ok": true,
+    "slower": 0,
+    "hungrier": 0,
+    "tested": 16,
+    "lasting": [
+     32,
+     32
+    ],
+    "code": [
+     9730,
+     9662
+    ],
+    "stays": "",
+    "points": [
+     {
+      "what": "encoded=\"\", target_meters=\"4052c00000000000\"",
+      "ns": [
+       405,
+       231
+      ],
+      "ratio": 0.57,
+      "low": 0.5656,
+      "slower": false,
+      "bytes": [
+       792,
+       368
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"krp|@u{kyB{D_DiCtDk@fD\", target_meters=\"403e000000000000\"",
+      "ns": [
+       72186,
+       65594
+      ],
+      "ratio": 0.9061,
+      "low": 0.8944,
+      "slower": false,
+      "bytes": [
+       11050,
+       10903
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"m|f|@islyBmI`@aDl@yBTkAx@}..., target_meters=\"4052c00000000000\"",
+      "ns": [
+       51668,
+       47816
+      ],
+      "ratio": 0.9327,
+      "low": 0.9227,
+      "slower": false,
+      "bytes": [
+       8325,
+       8172
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"aba|@kjbyBkAuES{JKw@PmBtCy..., target_meters=\"403e000000000000\"",
+      "ns": [
+       191100,
+       171128
+      ],
+      "ratio": 0.8972,
+      "low": 0.8833,
+      "slower": false,
+      "bytes": [
+       26344,
+       26155
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"q`o|@ktdyBt@pEvIzAhGpAhDdE..., target_meters=\"403e000000000000\"",
+      "ns": [
+       308868,
+       269934
+      ],
+      "ratio": 0.8857,
+      "low": 0.8715,
+      "slower": false,
+      "bytes": [
+       41355,
+       41161
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"igb|@aweyBDjEpFhApBbEhEzFv..., target_meters=\"4052c00000000000\"",
+      "ns": [
+       146831,
+       137625
+      ],
+      "ratio": 0.9307,
+      "low": 0.9109,
+      "slower": false,
+      "bytes": [
+       20538,
+       20335
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"iso|@_cdyBjBM~EhC|A|ArEhEz..., target_meters=\"403e000000000000\"",
+      "ns": [
+       347567,
+       312646
+      ],
+      "ratio": 0.9001,
+      "low": 0.89,
+      "slower": false,
+      "bytes": [
+       46061,
+       45852
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"wyp|@}ghyBlAsAZ}GoAgEdDeCF..., target_meters=\"4052c00000000000\"",
+      "ns": [
+       204143,
+       187660
+      ],
+      "ratio": 0.9236,
+      "low": 0.9064,
+      "slower": false,
+      "bytes": [
+       27279,
+       27047
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"_nn|@quiyBqDgBgDeBuE}BcGEo..., target_meters=\"4052c00000000000\"",
+      "ns": [
+       211270,
+       195302
+      ],
+      "ratio": 0.9345,
+      "low": 0.9143,
+      "slower": false,
+      "bytes": [
+       28730,
+       28479
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"akr|@mqbyBfDcDbFaDpHgBhAuC..., target_meters=\"4069000000000000\"",
+      "ns": [
+       118934,
+       116352
+      ],
+      "ratio": 0.9786,
+      "low": 0.9626,
+      "slower": false,
+      "bytes": [
+       17602,
+       17326
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"ena|@crbyBkBbHO|EyCv@mCnH_..., target_meters=\"4052c00000000000\"",
+      "ns": [
+       311046,
+       283021
+      ],
+      "ratio": 0.9137,
+      "low": 0.9,
+      "slower": false,
+      "bytes": [
+       40935,
+       40637
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"}es|@wmgyBMnAs@jFuBbGmExIQ..., target_meters=\"4069000000000000\"",
+      "ns": [
+       155741,
+       150782
+      ],
+      "ratio": 0.9769,
+      "low": 0.9599,
+      "slower": false,
+      "bytes": [
+       22239,
+       21930
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"}`o|@ayayBT|FRpCbChJ`DnAdF..., target_meters=\"4069000000000000\"",
+      "ns": [
+       166520,
+       162482
+      ],
+      "ratio": 0.9773,
+      "low": 0.9583,
+      "slower": false,
+      "bytes": [
+       23802,
+       23485
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"cab|@y{jyBFtGHzJGhK}@zFmEh..., target_meters=\"4069000000000000\"",
+      "ns": [
+       173116,
+       168117
+      ],
+      "ratio": 0.9652,
+      "low": 0.9566,
+      "slower": false,
+      "bytes": [
+       25288,
+       24964
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"geo|@i{fyBn@oFxJuCfGqGdBwE..., target_meters=\"403e000000000000\"",
+      "ns": [
+       795355,
+       695974
+      ],
+      "ratio": 0.8943,
+      "low": 0.8679,
+      "slower": false,
+      "bytes": [
+       100207,
+       99893
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"{wa|@wheyBtAwFhA{GPwAtAmD?..., target_meters=\"4044000000000000\"",
+      "ns": [
+       5499332,
+       4973919
+      ],
+      "ratio": 0.9044,
+      "low": 0.8807,
+      "slower": false,
+      "bytes": [
+       708444,
+       706316
+      ],
+      "hungrier": false
+     }
+    ]
+   },
+   "check_seconds": 5.81
+  },
+  {
+   "number": 4,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 19.87,
+   "file": "04-rewrite.py",
+   "at": "2026-12-23T16:18:49+00:00",
+   "ok": true,
+   "stage": "translation",
+   "message": "real code, shared form and Lean agree",
+   "timing": {
+    "old_ms": 11.08331,
+    "new_ms": 10.2282,
+    "speedup": 1.086,
+    "low": 1.076,
+    "high": 1.099,
+    "rounds": 21,
+    "faster": true
+   },
+   "fronts": {
+    "ok": true,
+    "slower": 0,
+    "hungrier": 0,
+    "tested": 16,
+    "lasting": [
+     32,
+     32
+    ],
+    "code": [
+     9730,
+     9678
+    ],
+    "stays": "",
+    "points": [
+     {
+      "what": "encoded=\"\", target_meters=\"4052c00000000000\"",
+      "ns": [
+       424,
+       230
+      ],
+      "ratio": 0.5536,
+      "low": 0.5232,
+      "slower": false,
+      "bytes": [
+       792,
+       368
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"krp|@u{kyB{D_DiCtDk@fD\", target_meters=\"403e000000000000\"",
+      "ns": [
+       72606,
+       66850
+      ],
+      "ratio": 0.9192,
+      "low": 0.907,
+      "slower": false,
+      "bytes": [
+       11050,
+       10903
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"m|f|@islyBmI`@aDl@yBTkAx@}..., target_meters=\"4052c00000000000\"",
+      "ns": [
+       51699,
+       49210
+      ],
+      "ratio": 0.9487,
+      "low": 0.94,
+      "slower": false,
+      "bytes": [
+       8325,
+       8172
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"aba|@kjbyBkAuES{JKw@PmBtCy..., target_meters=\"403e000000000000\"",
+      "ns": [
+       189780,
+       174505
+      ],
+      "ratio": 0.9138,
+      "low": 0.899,
+      "slower": false,
+      "bytes": [
+       26344,
+       26155
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"q`o|@ktdyBt@pEvIzAhGpAhDdE..., target_meters=\"403e000000000000\"",
+      "ns": [
+       319724,
+       282674
+      ],
+      "ratio": 0.8868,
+      "low": 0.875,
+      "slower": false,
+      "bytes": [
+       41355,
+       41161
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"igb|@aweyBDjEpFhApBbEhEzFv..., target_meters=\"4052c00000000000\"",
+      "ns": [
+       145361,
+       137186
+      ],
+      "ratio": 0.9506,
+      "low": 0.9366,
+      "slower": false,
+      "bytes": [
+       20538,
+       20335
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"iso|@_cdyBjBM~EhC|A|ArEhEz..., target_meters=\"403e000000000000\"",
+      "ns": [
+       347045,
+       317190
+      ],
+      "ratio": 0.9226,
+      "low": 0.9074,
+      "slower": false,
+      "bytes": [
+       46061,
+       45852
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"wyp|@}ghyBlAsAZ}GoAgEdDeCF..., target_meters=\"4052c00000000000\"",
+      "ns": [
+       194630,
+       186254
+      ],
+      "ratio": 0.9557,
+      "low": 0.9486,
+      "slower": false,
+      "bytes": [
+       27279,
+       27047
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"_nn|@quiyBqDgBgDeBuE}BcGEo..., target_meters=\"4052c00000000000\"",
+      "ns": [
+       199900,
+       190578
+      ],
+      "ratio": 0.9525,
+      "low": 0.9455,
+      "slower": false,
+      "bytes": [
+       28730,
+       28479
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"akr|@mqbyBfDcDbFaDpHgBhAuC..., target_meters=\"4069000000000000\"",
+      "ns": [
+       117140,
+       115072
+      ],
+      "ratio": 1.002,
+      "low": 0.9891,
+      "slower": false,
+      "bytes": [
+       17602,
+       17326
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"ena|@crbyBkBbHO|EyCv@mCnH_..., target_meters=\"4052c00000000000\"",
+      "ns": [
+       305586,
+       286398
+      ],
+      "ratio": 0.9425,
+      "low": 0.93,
+      "slower": false,
+      "bytes": [
+       40935,
+       40637
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"}es|@wmgyBMnAs@jFuBbGmExIQ..., target_meters=\"4069000000000000\"",
+      "ns": [
+       154907,
+       153609
+      ],
+      "ratio": 0.9947,
+      "low": 0.9838,
+      "slower": false,
+      "bytes": [
+       22239,
+       21930
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"}`o|@ayayBT|FRpCbChJ`DnAdF..., target_meters=\"4069000000000000\"",
+      "ns": [
+       162486,
+       161224
+      ],
+      "ratio": 0.994,
+      "low": 0.9717,
+      "slower": false,
+      "bytes": [
+       23802,
+       23485
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"cab|@y{jyBFtGHzJGhK}@zFmEh..., target_meters=\"4069000000000000\"",
+      "ns": [
+       178486,
+       175136
+      ],
+      "ratio": 0.993,
+      "low": 0.9771,
+      "slower": false,
+      "bytes": [
+       25288,
+       24964
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"geo|@i{fyBn@oFxJuCfGqGdBwE..., target_meters=\"403e000000000000\"",
+      "ns": [
+       780009,
+       719056
+      ],
+      "ratio": 0.9171,
+      "low": 0.9073,
+      "slower": false,
+      "bytes": [
+       100207,
+       99893
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"{wa|@wheyBtAwFhA{GPwAtAmD?..., target_meters=\"4044000000000000\"",
+      "ns": [
+       5473069,
+       5132498
+      ],
+      "ratio": 0.9277,
+      "low": 0.9173,
+      "slower": false,
+      "bytes": [
+       708444,
+       706316
+      ],
+      "hungrier": false
+     }
+    ]
+   },
+   "check_seconds": 12.13
+  },
+  {
+   "number": 5,
+   "kind": "proof",
+   "by": "tirion",
+   "answer_seconds": 72.83,
+   "file": "05-proof.lean",
+   "at": "2026-12-23T16:20:22+00:00",
+   "ok": false,
+   "stage": "proof",
+   "message": "Proof.lean:44:46: error: unsolved goals\nA S : Type\nxs : List A\nf : S \u2192 A \u00d7 A \u2192 Res S\ns : S\nys : List A\n\u22a2 List.drop (min 1 ys.length) ys = ys.tail\nProof.lean:49:8: error: Application type mismatch: The argument\n  List.range (ys.length - 1)\nhas type\n  List Nat\nbut is expected to have type\n  List Int\nin the application\n  List.map (fun n => n) (List.range (ys.length - 1))\nProof.lean:49:65: error: unsolved goals\nA S : Type\nxs : List A\nf : S \u2192 A \u00d7 A \u2192 Res S\ns : S\nslice : \u2200 (ys : List A), pySlice ys (some 1) none = List.drop 1 ys\nys : List A\nh : (\u2191ys.length - 1).toNat = ys.length - 1\n\u22a2 List.map (fun k => \u2191k) (List.range (ys.length - 1)) = sorry ()\nProof.lean:57:10: error: unsolved goals\ncase cons.nil\nA S : Type\nf : S \u2192 A \u00d7 A \u2192 Res S\nslice : \u2200 (ys : List A), pySlice ys (some 1) none = List.drop 1 ys\nrange : \u2200 (ys : List A), pyRange 0 (len ys - 1) = List.map (fun n => n) sorry\na : A\ns : S\nih :\n  \u2200 (s : S),\n    List.foldlM\n        (fun s i => do\n          let a \u2190 pyGet [] i\n          let b \u2190 pyGet [] (i + 1)\n          f s (a, b))\n        s sorry =\n      List.foldlM f s ([].zip (List.drop 1 []))\n\u22a2 List.foldlM\n      (fun s i => do\n        let a_1 \u2190 pyGet [a] i\n        let b \u2190 pyGet [a] (i + 1)\n        f s (a_1, b))\n      s (sorry ()) =\n    Except.ok s\nProof.lean:93:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  List.foldlM\n    (fun s i => do\n      let a \u2190 pyGet ?xs i\n      let b \u2190 pyGet ?xs (i + 1)\n      ?f s (a, b))\n    ?s (pyRange 0 (len ?xs - 1))\nin the target expression\n  (have points := points;\n    have pieces := [];\n    have ordinal := 0;\n    do\n    let st'3 \u2190\n      List.foldlM\n          (fun st'2 edge_index =>\n            have pieces := st'2.fst;\n            have ordinal := st'2.snd;\n            do\n            let u'4 \u2190 pyGet points edge_index\n            have start : F \u00d7 F := u'4\n            let u'5 \u2190 pyGet points (edge_index + 1)\n            have end_ : F \u00d7 F := u'5\n            let u'6 \u2190 Shared.distance_meters E start end_\n            let u'7 \u2190 pyDiv u'6 target_meters\n            let u'8 \u2190 Flt.toInt \"math.ceil\" [u'7]\n            have subdivisions : Int := max 1 u'8\n            let u'9 \u2190 pyIntDiv 0 subdivisions\n            have ratio_end : F := u'9\n            have latitude_delta : F := Flt.sub end_.fst start.fst\n            have longitude_delta : F := Flt.sub end_.snd start.snd\n            have first : F \u00d7 F :=\n              (Flt.add start.fst (Flt.mul latitude_delta ratio_end),\n                Flt.add start.snd (Flt.mul longitude_delta ratio_end))\n            have first_text : String := Flt.fmt \"py:.6f\" first.fst ++ (\",\" ++ Flt.fmt \"py:.6f\" first.snd)\n            have first_wkt : String := Flt.fmt \"py:\" first.snd ++ (\" \" ++ Flt.fmt \"py:\" first.fst)\n            let st'11 \u2190\n              List.foldlM\n                  (fun st'10 index =>\n                    have ratio_end := st'10.fst;\n                    have pieces := st'10.snd.fst;\n                    have ordinal := st'10.snd.snd.fst;\n                    have first := st'10.snd.snd.snd.fst;\n                    have first_text := st'10.snd.snd.snd.snd.fst;\n                    have first_wkt := st'10.snd.snd.snd.snd.snd;\n                    do\n                    let u'12 \u2190 pyIntDiv (index + 1) subdivisions\n                    have ratio_end : F := u'12\n                    have second : F \u00d7 F :=\n                      (Flt.add start.fst (Flt.mul latitude_delta ratio_end),\n                        Flt.add start.snd (Flt.mul longitude_delta ratio_end))\n                    have route_points : List (F \u00d7 F) := [first, second]\n                    have second_text : String := Flt.fmt \"py:.6f\" second.fst ++ (\",\" ++ Flt.fmt \"py:.6f\" second.snd)\n                    have second_wkt : String := Flt.fmt \"py:\" second.snd ++ (\" \" ++ Flt.fmt \"py:\" second.fst)\n                    let u'13 \u2190 E.polyline_encode route_points\n                    have pieces : List (Piece F) :=\n                      pieces ++\n                        [{ ordinal := ordinal, points := route_points,\n                            wkt := \"SRID=4326;LINESTRING(\" ++ (first_wkt ++ (\",\" ++ (second_wkt ++ \")\"))),\n                            encoded_polyline := u'13,\n                            segment_hash :=\n                              E.sha256_hex\n                                (\"|\".intercalate\n                                  (sortedStr [(first_text, second_text).fst, (first_text, second_text).snd])) }]\n                    have ordinal : Int := ordinal + 1\n                    have first : F \u00d7 F := second\n                    have first_text : String := second_text\n                    have first_wkt : String := second_wkt\n                    pure (ratio_end, pieces, ordinal, first, first_text, first_wkt))\n                  (ratio_end, pieces, ordinal, first, first_text, first_wkt) (pyRange 0 subdivisions)\n            have ratio_end : F := st'11.fst\n            have pieces : List (Piece F) := st'11.snd.fst\n            have ordinal : Int := st'11.snd.snd.fst\n            have first : F \u00d7 F := st'11.snd.snd.snd.fst\n            have first_text : String := st'11.snd.snd.snd.snd.fst\n            have first_wkt : String := st'11.snd.snd.snd.snd.snd\n            pure (pieces, ordinal))\n          (pieces, ordinal) (pyRange 0 (len points - 1))\n    have pieces : List (Piece F) := st'3.fst\n    have ordinal : Int := st'3.snd\n    pure pieces) =\n    have points := points;\n    have pieces := [];\n    have ordinal := 0;\n    do\n    let st'3 \u2190\n      List.foldlM\n          (fun st'2 item'1 =>\n            have pieces := st'2.fst;\n            have ordinal := st'2.snd;\n            have tup'2 := item'1;\n            have start := tup'2.fst;\n            have end_ := tup'2.snd;\n            do\n            let u'4 \u2190 Shared.distance_meters E start end_\n            let u'5 \u2190 pyDiv u'4 target_meters\n            let u'6 \u2190 Flt.toInt \"math.ceil\" [u'5]\n            have subdivisions : Int := max 1 u'6\n            let u'7 \u2190 pyIntDiv 0 subdivisions\n            have ratio_end : F := u'7\n            have first : F \u00d7 F :=\n              (Flt.add start.fst (Flt.mul (Flt.sub end_.fst start.fst) ratio_end),\n                Flt.add start.snd (Flt.mul (Flt.sub end_.snd start.snd) ratio_end))\n            have first_text : String := Flt.fmt \"py:.6f\" first.fst ++ (\",\" ++ Flt.fmt \"py:.6f\" first.snd)\n            let st'9 \u2190\n              List.foldlM\n                  (fun st'8 index =>\n                    have ratio_end := st'8.fst;\n                    have pieces := st'8.snd.fst;\n                    have ordinal := st'8.snd.snd.fst;\n                    have first := st'8.snd.snd.snd.fst;\n                    have first_text := st'8.snd.snd.snd.snd;\n                    do\n                    let u'10 \u2190 pyIntDiv (index + 1) subdivisions\n                    have ratio_end : F := u'10\n                    have second : F \u00d7 F :=\n                      (Flt.add start.fst (Flt.mul (Flt.sub end_.fst start.fst) ratio_end),\n                        Flt.add start.snd (Flt.mul (Flt.sub end_.snd start.snd) ratio_end))\n                    have route_points : List (F \u00d7 F) := [first, second]\n                    have second_text : String := Flt.fmt \"py:.6f\" second.fst ++ (\",\" ++ Flt.fmt \"py:.6f\" second.snd)\n                    let u'11 \u2190 E.polyline_encode route_points\n                    have pieces : List (Piece F) :=\n                      pieces ++\n                        [{ ordinal := ordinal, points := route_points,\n                            wkt :=\n                              \"SRID=4326;LINESTRING(\" ++\n                                (Flt.fmt \"py:\" first.snd ++\n                                  (\" \" ++\n                                    (Flt.fmt \"py:\" first.fst ++\n                                      (\",\" ++\n                                        (Flt.fmt \"py:\" second.snd ++ (\" \" ++ (Flt.fmt \"py:\" second.fst ++ \")\"))))))),\n                            encoded_polyline := u'11,\n                            segment_hash :=\n                              E.sha256_hex\n                                (\"|\".intercalate\n                                  (sortedStr [(first_text, second_text).fst, (first_text, second_text).snd])) }]\n                    have ordinal : Int := ordinal + 1\n                    have first : F \u00d7 F := second\n                    have first_text : String := second_text\n                    pure (ratio_end, pieces, ordinal, first, first_text))\n                  (ratio_end, pieces, ordinal, first, first_text) (pyRange 0 subdivisions)\n            have ratio_end : F := st'9.fst\n            have pieces : List (Piece F) := st'9.snd.fst\n            have ordinal : Int := st'9.snd.snd.fst\n            have first : F \u00d7 F := st'9.snd.snd.snd.fst\n            have first_text : String := st'9.snd.snd.snd.snd\n            pure (pieces, ordinal))\n          (pieces, ordinal) (points.zip (pySlice points (some 1) none))\n    have pieces : List (Piece F) := st'3.fst\n    have ordinal : Int := st'3.snd\n    pure pieces\n\nF : Type\ninst : Flt F\nE : Ext F\nencoded : String\ntarget_meters : F\npoints : List (F \u00d7 F)\na\u271d : E.polyline_decode encoded = Except.ok points\n\u22a2 (have points := points;\n    have pieces := [];\n    have ordinal := 0;\n    do\n    let st'3 \u2190\n      List.foldlM\n          (fun st'2 edge_index =>\n            have pieces := st'2.fst;\n            have ordinal := st'2.snd;\n            do\n            let u'4 \u2190 pyGet points edge_index\n            have start : F \u00d7 F := u'4\n            let u'5 \u2190 pyGet points (edge_index + 1)\n            have end_ : F \u00d7 F := u'5\n            let u'6 \u2190 Shared.distance_meters E start end_\n            let u'7 \u2190 pyDiv u'6 target_meters\n            let u'8 \u2190 Flt.toInt \"math.ceil\" [u'7]\n            have subdivisions : Int := max 1 u'8\n            let u'9 \u2190 pyIntDiv 0 subdivisions\n            have ratio_end : F := u'9\n            have latitude_delta : F := Flt.sub end_.fst start.fst\n            have longitude_delta : F := Flt.sub end_.snd start.snd\n            have first : F \u00d7 F :=\n              (Flt.add start.fst (Flt.mul latitude_delta ratio_end),\n                Flt.add start.snd (Flt.mul longitude_delta ratio_end))\n            have first_text : String := Flt.fmt \"py:.6f\" first.fst ++ (\",\" ++ Flt.fmt \"py:.6f\" first.snd)\n            have first_wkt : String := Flt.fmt \"py:\" first.snd ++ (\" \" ++ Flt.fmt \"py:\" first.fst)\n            let st'11 \u2190\n              List.foldlM\n                  (fun st'10 index =>\n                    have ratio_end := st'10.fst;\n                    have pieces := st'10.snd.fst;\n                    have ordinal := st'10.snd.snd.fst;\n                    have first := st'10.snd.snd.snd.fst;\n                    have first_text := st'10.snd.snd.snd.snd.fst;\n                    have first_wkt := st'10.snd.snd.snd.snd.snd;\n                    do\n                    let u'12 \u2190 pyIntDiv (index + 1) subdivisions\n                    have ratio_end : F := u'12\n                    have second : F \u00d7 F :=\n                      (Flt.add start.fst (Flt.mul latitude_delta ratio_end),\n                        Flt.add start.snd (Flt.mul longitude_delta ratio_end))\n                    have route_points : List (F \u00d7 F) := [first, second]\n                    have second_text : String := Flt.fmt \"py:.6f\" second.fst ++ (\",\" ++ Flt.fmt \"py:.6f\" second.snd)\n                    have second_wkt : String := Flt.fmt \"py:\" second.snd ++ (\" \" ++ Flt.fmt \"py:\" second.fst)\n                    let u'13 \u2190 E.polyline_encode route_points\n                    have pieces : List (Piece F) :=\n                      pieces ++\n                        [{ ordinal := ordinal, points := route_points,\n                            wkt := \"SRID=4326;LINESTRING(\" ++ (first_wkt ++ (\",\" ++ (second_wkt ++ \")\"))),\n                            encoded_polyline := u'13,\n                            segment_hash :=\n                              E.sha256_hex\n                                (\"|\".intercalate\n                                  (sortedStr [(first_text, second_text).fst, (first_text, second_text).snd])) }]\n                    have \n... (cut)",
+   "axioms": [],
+   "second_kernel": false,
+   "check_seconds": 0.48
+  },
+  {
+   "number": 6,
+   "kind": "proof",
+   "by": "tirion",
+   "answer_seconds": 54.51,
+   "file": "06-proof.lean",
+   "at": "2026-12-23T16:21:20+00:00",
+   "ok": false,
+   "stage": "proof",
+   "message": "Proof.lean:64:6: error: Tactic `apply` failed: could not unify the conclusion of `@bind_congr_right`\n  ?x >>= ?f = ?x >>= ?g\nwith the goal\n  (do\n      let s' \u2190\n        do\n          let b \u2190 pyGet (a :: b :: bs) (\u21910 + 1)\n          f s (a, b)\n      List.foldlM\n          (fun s x => do\n            let a_1 \u2190\n              match (a :: b :: bs)[x.succ]? with\n                | some x => Except.ok x\n                | none => Except.error Err.index\n            let b \u2190 pyGet (a :: b :: bs) (\u2191x.succ + 1)\n            f s (a_1, b))\n          s' (List.range bs.length)) =\n    do\n    let s' \u2190 f s (a, b)\n    List.foldlM f s' ((b :: bs).zip bs)\nProof.lean:166:2: error: Type mismatch\n  simulate_fold\n    (fun s =>\n      (s.fst, s.snd.fst, s.snd.snd.fst, s.snd.snd.snd.fst, s.snd.snd.snd.snd,\n        Flt.fmt \"py:\" s.snd.snd.snd.fst.snd ++ (\" \" ++ Flt.fmt \"py:\" s.snd.snd.snd.fst.fst)))\n    ?m.583 ?m.584 ?m.585 ?m.586 ?m.589 ?m.590\nhas type\n  @bind Res Except.instMonad.toBind (F \u00d7 List (Piece F) \u00d7 Int \u00d7 (F \u00d7 F) \u00d7 String \u00d7 String) ?m.502\n      (List.foldlM ?m.588\n        (Prod.fst ?m.584, (Prod.snd ?m.584).fst, (Prod.snd ?m.584).snd.fst, (Prod.snd ?m.584).snd.snd.fst,\n          (Prod.snd ?m.584).snd.snd.snd,\n          Flt.fmt \"py:\" (Prod.snd ?m.584).snd.snd.fst.snd ++ (\" \" ++ Flt.fmt \"py:\" (Prod.snd ?m.584).snd.snd.fst.fst))\n        ?m.583)\n      ?m.586 =\n    List.foldlM ?m.587 ?m.584 ?m.583 >>= ?m.585\nbut is expected to have type\n  (@bind Res Except.instMonad.toBind (F \u00d7 List (Piece F) \u00d7 Int \u00d7 (F \u00d7 F) \u00d7 String \u00d7 String) (List (Piece F) \u00d7 Int)\n      (List.foldlM\n        (fun s index => do\n          let ratio \u2190 pyIntDiv (index + 1) (max 1 ceiling)\n          let text \u2190\n            E.polyline_encode\n                [s.snd.snd.snd.fst,\n                  (Flt.add edge.fst.fst (Flt.mul (Flt.sub edge.snd.fst edge.fst.fst) ratio),\n                    Flt.add edge.fst.snd (Flt.mul (Flt.sub edge.snd.snd edge.fst.snd) ratio))]\n          Except.ok\n              (ratio,\n                s.snd.fst ++\n                  [{ ordinal := s.snd.snd.fst,\n                      points :=\n                        [s.snd.snd.snd.fst,\n                          (Flt.add edge.fst.fst (Flt.mul (Flt.sub edge.snd.fst edge.fst.fst) ratio),\n                            Flt.add edge.fst.snd (Flt.mul (Flt.sub edge.snd.snd edge.fst.snd) ratio))],\n                      wkt :=\n                        \"SRID=4326;LINESTRING(\" ++\n                          (s.snd.snd.snd.snd.snd ++\n                            (\",\" ++\n                              (Flt.fmt \"py:\"\n                                    (Flt.add edge.fst.snd (Flt.mul (Flt.sub edge.snd.snd edge.fst.snd) ratio)) ++\n                                  (\" \" ++\n                                    Flt.fmt \"py:\"\n                                      (Flt.add edge.fst.fst (Flt.mul (Flt.sub edge.snd.fst edge.fst.fst) ratio))) ++\n                                \")\"))),\n                      encoded_polyline := text,\n                      segment_hash :=\n                        E.sha256_hex\n                          (\"|\".intercalate\n                            (sortedStr\n                              [s.snd.snd.snd.snd.fst,\n                                Flt.fmt \"py:.6f\"\n                                    (Flt.add edge.fst.fst (Flt.mul (Flt.sub edge.snd.fst edge.fst.fst) ratio)) ++\n                                  (\",\" ++\n                                    Flt.fmt \"py:.6f\"\n                                      (Flt.add edge.fst.snd (Flt.mul (Flt.sub edge.snd.snd edge.fst.snd) ratio)))])) }],\n                s.snd.snd.fst + 1,\n                (Flt.add edge.fst.fst (Flt.mul (Flt.sub edge.snd.fst edge.fst.fst) ratio),\n                  Flt.add edge.fst.snd (Flt.mul (Flt.sub edge.snd.snd edge.fst.snd) ratio)),\n                Flt.fmt \"py:.6f\" (Flt.add edge.fst.fst (Flt.mul (Flt.sub edge.snd.fst edge.fst.fst) ratio)) ++\n                  (\",\" ++ Flt.fmt \"py:.6f\" (Flt.add edge.fst.snd (Flt.mul (Flt.sub edge.snd.snd edge.fst.snd) ratio))),\n                Flt.fmt \"py:\" (Flt.add edge.fst.snd (Flt.mul (Flt.sub edge.snd.snd edge.fst.snd) ratio)) ++\n                  (\" \" ++ Flt.fmt \"py:\" (Flt.add edge.fst.fst (Flt.mul (Flt.sub edge.snd.fst edge.fst.fst) ratio)))))\n        (initialRatio, state.fst, state.snd,\n          (Flt.add edge.fst.fst (Flt.mul (Flt.sub edge.snd.fst edge.fst.fst) initialRatio),\n            Flt.add edge.fst.snd (Flt.mul (Flt.sub edge.snd.snd edge.fst.snd) initialRatio)),\n          Flt.fmt \"py:.6f\" (Flt.add edge.fst.fst (Flt.mul (Flt.sub edge.snd.fst edge.fst.fst) initialRatio)) ++\n            (\",\" ++ Flt.fmt \"py:.6f\" (Flt.add edge.fst.snd (Flt.mul (Flt.sub edge.snd.snd edge.fst.snd) initialRatio))),\n          Flt.fmt \"py:\" (Flt.add edge.fst.snd (Flt.mul (Flt.sub edge.snd.snd edge.fst.snd) initialRatio)) ++\n            (\" \" ++ Flt.fmt \"py:\" (Flt.add edge.fst.fst (Flt.mul (Flt.sub edge.snd.fst edge.fst.fst) initialRatio))))\n        (pyRange 0 (max 1 ceiling)))\n      fun result => Except.ok (result.snd.fst, result.snd.snd.fst)) =\n    do\n    let st'9 \u2190\n      List.foldlM\n          (fun st'8 index => do\n            let u'10 \u2190 pyIntDiv (index + 1) (max 1 ceiling)\n            let u'11 \u2190\n              E.polyline_encode\n                  [st'8.snd.snd.snd.fst,\n                    (Flt.add edge.fst.fst (Flt.mul (Flt.sub edge.snd.fst edge.fst.fst) u'10),\n                      Flt.add edge.fst.snd (Flt.mul (Flt.sub edge.snd.snd edge.fst.snd) u'10))]\n            Except.ok\n                (u'10,\n                  st'8.snd.fst ++\n                    [{ ordinal := st'8.snd.snd.fst,\n                        points :=\n                          [st'8.snd.snd.snd.fst,\n                            (Flt.add edge.fst.fst (Flt.mul (Flt.sub edge.snd.fst edge.fst.fst) u'10),\n                              Flt.add edge.fst.snd (Flt.mul (Flt.sub edge.snd.snd edge.fst.snd) u'10))],\n                        wkt :=\n                          \"SRID=4326;LINESTRING(\" ++\n                            (Flt.fmt \"py:\" st'8.snd.snd.snd.fst.snd ++\n                              (\" \" ++\n                                (Flt.fmt \"py:\" st'8.snd.snd.snd.fst.fst ++\n                                  (\",\" ++\n                                    (Flt.fmt \"py:\"\n                                        (Flt.add edge.fst.snd (Flt.mul (Flt.sub edge.snd.snd edge.fst.snd) u'10)) ++\n                                      (\" \" ++\n                                        (Flt.fmt \"py:\"\n                                            (Flt.add edge.fst.fst (Flt.mul (Flt.sub edge.snd.fst edge.fst.fst) u'10)) ++\n                                          \")\"))))))),\n                        encoded_polyline := u'11,\n                        segment_hash :=\n                          E.sha256_hex\n                            (\"|\".intercalate\n                              (sortedStr\n                                [st'8.snd.snd.snd.snd,\n                                  Flt.fmt \"py:.6f\"\n                                      (Flt.add edge.fst.fst (Flt.mul (Flt.sub edge.snd.fst edge.fst.fst) u'10)) ++\n                                    (\",\" ++\n                                      Flt.fmt \"py:.6f\"\n                                        (Flt.add edge.fst.snd\n                                          (Flt.mul (Flt.sub edge.snd.snd edge.fst.snd) u'10)))])) }],\n                  st'8.snd.snd.fst + 1,\n                  (Flt.add edge.fst.fst (Flt.mul (Flt.sub edge.snd.fst edge.fst.fst) u'10),\n                    Flt.add edge.fst.snd (Flt.mul (Flt.sub edge.snd.snd edge.fst.snd) u'10)),\n                  Flt.fmt \"py:.6f\" (Flt.add edge.fst.fst (Flt.mul (Flt.sub edge.snd.fst edge.fst.fst) u'10)) ++\n                    (\",\" ++\n                      Flt.fmt \"py:.6f\" (Flt.add edge.fst.snd (Flt.mul (Flt.sub edge.snd.snd edge.fst.snd) u'10)))))\n          (initialRatio, state.fst, state.snd,\n            (Flt.add edge.fst.fst (Flt.mul (Flt.sub edge.snd.fst edge.fst.fst) initialRatio),\n              Flt.add edge.fst.snd (Flt.mul (Flt.sub edge.snd.snd edge.fst.snd) initialRatio)),\n            Flt.fmt \"py:.6f\" (Flt.add edge.fst.fst (Flt.mul (Flt.sub edge.snd.fst edge.fst.fst) initialRatio)) ++\n              (\",\" ++\n                Flt.fmt \"py:.6f\" (Flt.add edge.fst.snd (Flt.mul (Flt.sub edge.snd.snd edge.fst.snd) initialRatio))))\n          (pyRange 0 (max 1 ceiling))\n    Except.ok (st'9.snd.fst, st'9.snd.snd.fst)",
+   "axioms": [],
+   "second_kernel": false,
+   "check_seconds": 0.66
+  },
+  {
+   "number": 7,
+   "kind": "proof",
+   "by": "tirion",
+   "answer_seconds": 57.7,
+   "file": "07-proof.lean",
+   "at": "2026-12-23T16:22:24+00:00",
+   "ok": false,
+   "stage": "proof",
+   "message": "Proof.lean:73:18: error(lean.unknownIdentifier): Unknown constant `Nat.cast_succ`\nProof.lean:73:6: error: Type mismatch: After simplification, term\n  ih t\n has type\n  List.foldlM\n      (fun s x => do\n        let a \u2190 pyGet (b :: bs) \u2191x\n        let b \u2190 pyGet bs \u2191x\n        f s (a, b))\n      t (List.range bs.length) =\n    List.foldlM f t ((b :: bs).zip (List.drop 1 (b :: bs)))\nbut is expected to have type\n  List.foldlM\n      (fun s x => do\n        let a \u2190 pyGet (a :: b :: bs) \u2191x.succ\n        let b \u2190 pyGet (b :: bs) \u2191x.succ\n        f s (a, b))\n      t (List.range bs.length) =\n    List.foldlM f t ((b :: bs).zip bs)",
+   "axioms": [],
+   "second_kernel": false,
+   "check_seconds": 0.75
+  },
+  {
+   "number": 8,
+   "kind": "proof",
+   "by": "tirion",
+   "answer_seconds": 58.55,
+   "file": "08-proof.lean",
+   "at": "2026-12-23T16:23:29+00:00",
+   "ok": false,
+   "stage": "proof",
+   "message": "Proof.lean:75:6: error: Type mismatch: After simplification, term\n  ih t\n has type\n  List.foldlM\n      (fun s x => do\n        let a \u2190 pyGet (b :: bs) \u2191x\n        let b \u2190 pyGet bs \u2191x\n        f s (a, b))\n      t (List.range bs.length) =\n    List.foldlM f t ((b :: bs).zip bs)\nbut is expected to have type\n  List.foldlM\n      (fun s x => do\n        let a_1 \u2190 pyGet (b :: bs) \u2191x\n        let b \u2190 pyGet (a :: b :: bs) (\u2191x + 1 + 1)\n        f s (a_1, b))\n      t (List.range bs.length) =\n    List.foldlM f t ((b :: bs).zip bs)",
+   "axioms": [],
+   "second_kernel": false,
+   "check_seconds": 1.08
+  },
+  {
+   "number": 9,
+   "kind": "proof",
+   "by": "tirion",
+   "answer_seconds": 66.16,
+   "file": "09-proof.lean",
+   "at": "2026-12-23T16:24:43+00:00",
+   "ok": true,
+   "stage": "proven",
+   "message": "",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "second_kernel": true,
+   "check_seconds": 2.98
+  }
+ ],
+ "scout": {
+  "ms": 13.65817,
+  "tests": 26
+ },
+ "rewrite": 4,
+ "why": ""
+}

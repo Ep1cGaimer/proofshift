@@ -1,0 +1,7 @@
+{
+ "number": 5,
+ "kind": "rewrite",
+ "text": "def latency_summary(durations: list[float]) -> tuple[float, float]:\n    values = sorted(durations)\n    last = len(durations) - 1\n    return (\n        values[min(last, round(last * 0.95))],\n        values[min(last, round(last * 0.99))],\n    )",
+ "by": "tirion",
+ "seconds": 18.09
+}

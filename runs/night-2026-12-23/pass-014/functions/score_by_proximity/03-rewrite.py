@@ -1,0 +1,39 @@
+def _proximity_distance(latitude: float, longitude: float, center: tuple[float, float]) -> float:
+    mean_latitude = math.radians((latitude + center[0]) / 2)
+    longitude_scale = 111_320 * math.cos(mean_latitude)
+    return math.hypot(
+        (center[0] - latitude) * 111_320,
+        (center[1] - longitude) * longitude_scale,
+    )
+
+
+def score_by_proximity(pieces: list[Piece], reports: list[Report], radius: float) -> list[ScoreRow]:
+    """Follows SEGMENT_QUALITY_SQL: weight every report within the radius of each piece."""
+    rows: list[ScoreRow] = []
+    for piece in pieces:
+        center = piece_center(piece)
+        quality_sum = 0.0
+        confidence_sum = 0.0
+        weight_sum = 0.0
+        count = 0
+        for report in reports:
+            distance = _proximity_distance(report.latitude, report.longitude, center)
+            if distance <= radius:
+                weight = (
+                    report.confidence
+                    * math.exp(-distance / radius)
+                    * math.exp(-report.age_seconds / 15552000.0)
+                )
+                quality_sum += report.road_quality * weight
+                confidence_sum += report.confidence * weight
+                weight_sum += weight
+                count += 1
+        rows.append(
+            ScoreRow(
+                piece["ordinal"],
+                quality_sum / weight_sum if weight_sum != 0 else None,
+                count,
+                confidence_sum / weight_sum if weight_sum != 0 else None,
+            )
+        )
+    return rows

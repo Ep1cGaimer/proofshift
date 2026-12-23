@@ -1,0 +1,109 @@
+{
+ "target": "match_roads",
+ "language": "python",
+ "origin": "added",
+ "stage": "done",
+ "outcome": "no faster rewrite",
+ "proof_gate": true,
+ "every_front": true,
+ "style": "rewrite",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [
+  {
+   "number": 1,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 26.02,
+   "file": "01-rewrite.py",
+   "at": "2026-12-23T17:05:01+00:00",
+   "ok": false,
+   "stage": "timing",
+   "message": "0.79 times as fast (95% range 0.59 to 0.96); the low end must reach 1.01",
+   "timing": {
+    "old_ms": 12.50266,
+    "new_ms": 15.95802,
+    "speedup": 0.787,
+    "low": 0.59,
+    "high": 0.956,
+    "rounds": 21,
+    "faster": false
+   },
+   "fronts": null,
+   "check_seconds": 1.78
+  },
+  {
+   "number": 2,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 81.15,
+   "file": "02-rewrite.py",
+   "at": "2026-12-23T17:06:31+00:00",
+   "ok": false,
+   "stage": "timing",
+   "message": "1.00 times as fast (95% range 0.94 to 1.22); the low end must reach 1.01",
+   "timing": {
+    "old_ms": 16.44106,
+    "new_ms": 16.39627,
+    "speedup": 1.005,
+    "low": 0.939,
+    "high": 1.218,
+    "rounds": 21,
+    "faster": false
+   },
+   "fronts": null,
+   "check_seconds": 5.47
+  },
+  {
+   "number": 3,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 62.75,
+   "file": "03-rewrite.py",
+   "at": "2026-12-23T17:07:45+00:00",
+   "ok": false,
+   "stage": "timing",
+   "message": "1.00 times as fast (95% range 0.91 to 1.23); the low end must reach 1.01",
+   "timing": {
+    "old_ms": 5.75313,
+    "new_ms": 6.03456,
+    "speedup": 1.005,
+    "low": 0.909,
+    "high": 1.231,
+    "rounds": 21,
+    "faster": false
+   },
+   "fronts": null,
+   "check_seconds": 2.9
+  },
+  {
+   "number": 4,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 53.9,
+   "file": "04-rewrite.py",
+   "at": "2026-12-23T17:08:46+00:00",
+   "ok": false,
+   "stage": "timing",
+   "message": "1.03 times as fast (95% range 0.93 to 1.14); the low end must reach 1.01",
+   "timing": {
+    "old_ms": 6.4962,
+    "new_ms": 6.55127,
+    "speedup": 1.033,
+    "low": 0.933,
+    "high": 1.137,
+    "rounds": 21,
+    "faster": false
+   },
+   "fronts": null,
+   "check_seconds": 1.81
+  }
+ ],
+ "scout": {
+  "ms": 7.89025,
+  "tests": 27
+ },
+ "why": "the rewrite attempts ran out"
+}

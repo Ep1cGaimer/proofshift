@@ -1,0 +1,466 @@
+{
+ "target": "route_pieces",
+ "language": "python",
+ "origin": "pathfinder",
+ "stage": "done",
+ "outcome": "proven",
+ "proof_gate": true,
+ "every_front": true,
+ "style": "rewrite",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [
+  {
+   "number": 1,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 32.38,
+   "file": "01-rewrite.py",
+   "at": "2026-12-23T11:49:33+00:00",
+   "ok": false,
+   "stage": "timing",
+   "message": "1.02 times as fast (95% range 0.99 to 1.03); the low end must reach 1.01",
+   "timing": {
+    "old_ms": 12.53557,
+    "new_ms": 12.33274,
+    "speedup": 1.019,
+    "low": 0.992,
+    "high": 1.029,
+    "rounds": 21,
+    "faster": false
+   },
+   "fronts": null,
+   "check_seconds": 1.46
+  },
+  {
+   "number": 2,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 23.3,
+   "file": "02-rewrite.py",
+   "at": "2026-12-23T11:49:58+00:00",
+   "ok": true,
+   "stage": "translation",
+   "message": "real code, shared form and Lean agree",
+   "timing": {
+    "old_ms": 13.65229,
+    "new_ms": 13.45047,
+    "speedup": 1.02,
+    "low": 1.017,
+    "high": 1.036,
+    "rounds": 21,
+    "faster": true
+   },
+   "fronts": {
+    "ok": true,
+    "slower": 0,
+    "hungrier": 0,
+    "tested": 16,
+    "lasting": [
+     32,
+     32
+    ],
+    "code": [
+     9802,
+     9802
+    ],
+    "stays": "",
+    "points": [
+     {
+      "what": "encoded=\"\", target_meters=\"4052c00000000000\"",
+      "ns": [
+       464,
+       463
+      ],
+      "ratio": 0.9977,
+      "low": 0.9938,
+      "slower": false,
+      "bytes": [
+       792,
+       792
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"krp|@u{kyB{D_DiCtDk@fD\", target_meters=\"403e000000000000\"",
+      "ns": [
+       86218,
+       84687
+      ],
+      "ratio": 0.9842,
+      "low": 0.9728,
+      "slower": false,
+      "bytes": [
+       12346,
+       11178
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"m|f|@islyBmI`@aDl@yBTkAx@}..., target_meters=\"4052c00000000000\"",
+      "ns": [
+       61074,
+       60137
+      ],
+      "ratio": 0.9798,
+      "low": 0.9591,
+      "slower": false,
+      "bytes": [
+       8893,
+       8453
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"aba|@kjbyBkAuES{JKw@PmBtCy..., target_meters=\"403e000000000000\"",
+      "ns": [
+       229144,
+       224051
+      ],
+      "ratio": 0.985,
+      "low": 0.9748,
+      "slower": false,
+      "bytes": [
+       29408,
+       26472
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"q`o|@ktdyBt@pEvIzAhGpAhDdE..., target_meters=\"403e000000000000\"",
+      "ns": [
+       371791,
+       367247
+      ],
+      "ratio": 0.9832,
+      "low": 0.9698,
+      "slower": false,
+      "bytes": [
+       46499,
+       41483
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"igb|@aweyBDjEpFhApBbEhEzFv..., target_meters=\"4052c00000000000\"",
+      "ns": [
+       169614,
+       167156
+      ],
+      "ratio": 0.9847,
+      "low": 0.9728,
+      "slower": false,
+      "bytes": [
+       22250,
+       20666
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"iso|@_cdyBjBM~EhC|A|ArEhEz..., target_meters=\"403e000000000000\"",
+      "ns": [
+       404789,
+       398007
+      ],
+      "ratio": 0.9858,
+      "low": 0.9677,
+      "slower": false,
+      "bytes": [
+       51621,
+       46189
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"wyp|@}ghyBlAsAZ}GoAgEdDeCF..., target_meters=\"4052c00000000000\"",
+      "ns": [
+       213544,
+       208882
+      ],
+      "ratio": 0.9826,
+      "low": 0.9652,
+      "slower": false,
+      "bytes": [
+       29407,
+       27407
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"_nn|@quiyBqDgBgDeBuE}BcGEo..., target_meters=\"4052c00000000000\"",
+      "ns": [
+       225734,
+       222342
+      ],
+      "ratio": 0.9862,
+      "low": 0.9647,
+      "slower": false,
+      "bytes": [
+       30962,
+       28858
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"akr|@mqbyBfDcDbFaDpHgBhAuC..., target_meters=\"4069000000000000\"",
+      "ns": [
+       120735,
+       121682
+      ],
+      "ratio": 1.0045,
+      "low": 0.9872,
+      "slower": false,
+      "bytes": [
+       17754,
+       17730
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"ena|@crbyBkBbHO|EyCv@mCnH_..., target_meters=\"4052c00000000000\"",
+      "ns": [
+       325983,
+       319604
+      ],
+      "ratio": 0.9803,
+      "low": 0.968,
+      "slower": false,
+      "bytes": [
+       44415,
+       41063
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"}es|@wmgyBMnAs@jFuBbGmExIQ..., target_meters=\"4069000000000000\"",
+      "ns": [
+       164624,
+       164525
+      ],
+      "ratio": 0.9954,
+      "low": 0.9738,
+      "slower": false,
+      "bytes": [
+       22599,
+       22367
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"}`o|@ayayBT|FRpCbChJ`DnAdF..., target_meters=\"4069000000000000\"",
+      "ns": [
+       174037,
+       172939
+      ],
+      "ratio": 0.9901,
+      "low": 0.977,
+      "slower": false,
+      "bytes": [
+       24266,
+       23930
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"cab|@y{jyBFtGHzJGhK}@zFmEh..., target_meters=\"4069000000000000\"",
+      "ns": [
+       182304,
+       182082
+      ],
+      "ratio": 1.0025,
+      "low": 0.9839,
+      "slower": false,
+      "bytes": [
+       25856,
+       25416
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"geo|@i{fyBn@oFxJuCfGqGdBwE..., target_meters=\"403e000000000000\"",
+      "ns": [
+       860167,
+       844899
+      ],
+      "ratio": 0.9796,
+      "low": 0.971,
+      "slower": false,
+      "bytes": [
+       112943,
+       100335
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"{wa|@wheyBtAwFhA{GPwAtAmD?..., target_meters=\"4044000000000000\"",
+      "ns": [
+       6102003,
+       6114337
+      ],
+      "ratio": 0.991,
+      "low": 0.9689,
+      "slower": false,
+      "bytes": [
+       785140,
+       708572
+      ],
+      "hungrier": false
+     }
+    ]
+   },
+   "check_seconds": 14.59
+  },
+  {
+   "number": 3,
+   "kind": "proof",
+   "by": "tirion",
+   "answer_seconds": 46.76,
+   "file": "03-proof.lean",
+   "at": "2026-12-23T11:51:04+00:00",
+   "ok": false,
+   "stage": "proof",
+   "message": "Proof.lean:5:0: error: unexpected identifier; expected command\nProof.lean:72:3: error: unexpected token '\u22a2'; expected term",
+   "axioms": [],
+   "second_kernel": false,
+   "check_seconds": 0.27
+  },
+  {
+   "number": 4,
+   "kind": "proof",
+   "by": "tirion",
+   "answer_seconds": 37.78,
+   "file": "04-proof.lean",
+   "at": "2026-12-23T11:51:47+00:00",
+   "ok": false,
+   "stage": "proof",
+   "message": "Proof.lean:66:2: error: Tactic `apply` failed: could not unify the conclusion of `@foldlM_congr`\n  List.foldlM ?f ?s ?xs = List.foldlM ?g ?s ?xs\nwith the goal\n  (have points := points;\n    have pieces := [];\n    have ordinal := 0;\n    do\n    let st'3 \u2190\n      List.foldlM\n          (fun st'2 item'1 =>\n            have pieces := st'2.fst;\n            have ordinal := st'2.snd;\n            have tup'2 := item'1;\n            have start := tup'2.fst;\n            have end_ := tup'2.snd;\n            do\n            let u'4 \u2190 Shared.distance_meters E start end_\n            let u'5 \u2190 pyDiv u'4 target_meters\n            let u'6 \u2190 Flt.toInt \"math.ceil\" [u'5]\n            have subdivisions : Int := max 1 u'6\n            let u'7 \u2190 pyIntDiv 0 subdivisions\n            have ratio_end : F := u'7\n            have first : F \u00d7 F :=\n              (Flt.add start.fst (Flt.mul (Flt.sub end_.fst start.fst) ratio_end),\n                Flt.add start.snd (Flt.mul (Flt.sub end_.snd start.snd) ratio_end))\n            let st'9 \u2190\n              List.foldlM\n                  (fun st'8 index =>\n                    have ratio_end := st'8.fst;\n                    have pieces := st'8.snd.fst;\n                    have ordinal := st'8.snd.snd.fst;\n                    have first := st'8.snd.snd.snd;\n                    do\n                    let u'10 \u2190 pyIntDiv (index + 1) subdivisions\n                    have ratio_end : F := u'10\n                    have second : F \u00d7 F :=\n                      (Flt.add start.fst (Flt.mul (Flt.sub end_.fst start.fst) ratio_end),\n                        Flt.add start.snd (Flt.mul (Flt.sub end_.snd start.snd) ratio_end))\n                    have route_points : List (F \u00d7 F) := [first, second]\n                    have wkt : String :=\n                      \"SRID=4326;LINESTRING(\" ++\n                        (Flt.fmt \"py:\" first.snd ++\n                          (\" \" ++\n                            (Flt.fmt \"py:\" first.fst ++\n                              (\",\" ++ (Flt.fmt \"py:\" second.snd ++ (\" \" ++ (Flt.fmt \"py:\" second.fst ++ \")\")))))))\n                    have canonical : List String :=\n                      sortedStr\n                        [(Flt.fmt \"py:.6f\" first.fst ++ (\",\" ++ Flt.fmt \"py:.6f\" first.snd),\n                              Flt.fmt \"py:.6f\" second.fst ++ (\",\" ++ Flt.fmt \"py:.6f\" second.snd)).fst,\n                          (Flt.fmt \"py:.6f\" first.fst ++ (\",\" ++ Flt.fmt \"py:.6f\" first.snd),\n                              Flt.fmt \"py:.6f\" second.fst ++ (\",\" ++ Flt.fmt \"py:.6f\" second.snd)).snd]\n                    let u'11 \u2190 E.polyline_encode route_points\n                    have pieces : List (Piece F) :=\n                      pieces ++\n                        [{ ordinal := ordinal, points := route_points, wkt := wkt, encoded_polyline := u'11,\n                            segment_hash := E.sha256_hex (\"|\".intercalate canonical) }]\n                    have ordinal : Int := ordinal + 1\n                    have first : F \u00d7 F := second\n                    pure (ratio_end, pieces, ordinal, first))\n                  (ratio_end, pieces, ordinal, first) (pyRange 0 subdivisions)\n            have ratio_end : F := st'9.fst\n            have pieces : List (Piece F) := st'9.snd.fst\n            have ordinal : Int := st'9.snd.snd.fst\n            have first : F \u00d7 F := st'9.snd.snd.snd\n            pure (pieces, ordinal))\n          (pieces, ordinal) (points.zip (pySlice points (some 1) none))\n    have pieces : List (Piece F) := st'3.fst\n    have ordinal : Int := st'3.snd\n    pure pieces) =\n    have points := points;\n    have pieces := [];\n    have ordinal := 0;\n    do\n    let st'3 \u2190\n      List.foldlM\n          (fun st'2 item'1 =>\n            have pieces := st'2.fst;\n            have ordinal := st'2.snd;\n            have tup'2 := item'1;\n            have start := tup'2.fst;\n            have end_ := tup'2.snd;\n            do\n            let u'4 \u2190 Shared.distance_meters E start end_\n            let u'5 \u2190 pyDiv u'4 target_meters\n            let u'6 \u2190 Flt.toInt \"math.ceil\" [u'5]\n            have subdivisions : Int := max 1 u'6\n            let st'8 \u2190\n              List.foldlM\n                  (fun st'7 index =>\n                    have pieces := st'7.fst;\n                    have ordinal := st'7.snd;\n                    do\n                    let u'9 \u2190 pyIntDiv index subdivisions\n                    have ratio_start : F := u'9\n                    let u'10 \u2190 pyIntDiv (index + 1) subdivisions\n                    have ratio_end : F := u'10\n                    have first : F \u00d7 F :=\n                      (Flt.add start.fst (Flt.mul (Flt.sub end_.fst start.fst) ratio_start),\n                        Flt.add start.snd (Flt.mul (Flt.sub end_.snd start.snd) ratio_start))\n                    have second : F \u00d7 F :=\n                      (Flt.add start.fst (Flt.mul (Flt.sub end_.fst start.fst) ratio_end),\n                        Flt.add start.snd (Flt.mul (Flt.sub end_.snd start.snd) ratio_end))\n                    have route_points : List (F \u00d7 F) := [first, second]\n                    have wkt : String :=\n                      \"SRID=4326;LINESTRING(\" ++\n                        (Flt.fmt \"py:\" first.snd ++\n                          (\" \" ++\n                            (Flt.fmt \"py:\" first.fst ++\n                              (\",\" ++ (Flt.fmt \"py:\" second.snd ++ (\" \" ++ (Flt.fmt \"py:\" second.fst ++ \")\")))))))\n                    have canonical : List String :=\n                      sortedStr\n                        [(Flt.fmt \"py:.6f\" first.fst ++ (\",\" ++ Flt.fmt \"py:.6f\" first.snd),\n                              Flt.fmt \"py:.6f\" second.fst ++ (\",\" ++ Flt.fmt \"py:.6f\" second.snd)).fst,\n                          (Flt.fmt \"py:.6f\" first.fst ++ (\",\" ++ Flt.fmt \"py:.6f\" first.snd),\n                              Flt.fmt \"py:.6f\" second.fst ++ (\",\" ++ Flt.fmt \"py:.6f\" second.snd)).snd]\n                    let u'11 \u2190 E.polyline_encode route_points\n                    have pieces : List (Piece F) :=\n                      pieces ++\n                        [{ ordinal := ordinal, points := route_points, wkt := wkt, encoded_polyline := u'11,\n                            segment_hash := E.sha256_hex (\"|\".intercalate canonical) }]\n                    have ordinal : Int := ordinal + 1\n                    pure (pieces, ordinal))\n                  (pieces, ordinal) (pyRange 0 subdivisions)\n            have pieces : List (Piece F) := st'8.fst\n            have ordinal : Int := st'8.snd\n            pure (pieces, ordinal))\n          (pieces, ordinal) (points.zip (pySlice points (some 1) none))\n    have pieces : List (Piece F) := st'3.fst\n    have ordinal : Int := st'3.snd\n    pure pieces",
+   "axioms": [],
+   "second_kernel": false,
+   "check_seconds": 0.34
+  },
+  {
+   "number": 5,
+   "kind": "proof",
+   "by": "tirion",
+   "answer_seconds": 35.36,
+   "file": "05-proof.lean",
+   "at": "2026-12-23T11:52:25+00:00",
+   "ok": false,
+   "stage": "proof",
+   "message": "Proof.lean:70:2: error: `dsimp` made no progress",
+   "axioms": [],
+   "second_kernel": false,
+   "check_seconds": 0.18
+  },
+  {
+   "number": 6,
+   "kind": "proof",
+   "by": "tirion",
+   "answer_seconds": 32.85,
+   "file": "06-proof.lean",
+   "at": "2026-12-23T11:53:01+00:00",
+   "ok": false,
+   "stage": "proof",
+   "message": "Proof.lean:78:12: error(lean.unknownIdentifier): Unknown identifier `le_max_left`\nProof.lean:81:22: error(lean.unknownIdentifier): Unknown identifier `sub_zero`\nProof.lean:81:32: error(lean.unknownIdentifier): Unknown identifier `zero_add`\nProof.lean:60:33: error: unsolved goals\nF : Type\ninst : Flt F\nE : Ext F\nencoded : String\ntarget_meters : F\npoints : List (F \u00d7 F)\na\u271d\u2074 : E.polyline_decode encoded = Except.ok points\ns : List (Piece F) \u00d7 Int\nedge : (F \u00d7 F) \u00d7 F \u00d7 F\na\u271d\u00b3 : edge \u2208 points.zip (pySlice points (some 1) none)\ndistance : F\na\u271d\u00b2 : Shared.distance_meters E edge.fst edge.snd = Except.ok distance\nquotient : F\na\u271d\u00b9 : pyDiv distance target_meters = Except.ok quotient\nceiling : Int\na\u271d : Flt.toInt \"math.ceil\" [quotient] = Except.ok ceiling\nhn : max 1 ceiling \u2260 0\n\u22a2 (do\n      let st'9 \u2190\n        List.foldlM\n            (fun st'8 index => do\n              let u'11 \u2190\n                E.polyline_encode\n                    [st'8.snd.snd.snd,\n                      (Flt.add edge.fst.fst\n                          (Flt.mul (Flt.sub edge.snd.fst edge.fst.fst) (Flt.intDiv (index + 1) (max 1 ceiling))),\n                        Flt.add edge.fst.snd\n                          (Flt.mul (Flt.sub edge.snd.snd edge.fst.snd) (Flt.intDiv (index + 1) (max 1 ceiling))))]\n              pure\n                  (Flt.intDiv (index + 1) (max 1 ceiling),\n                    st'8.snd.fst ++\n                      [{ ordinal := st'8.snd.snd.fst,\n                          points :=\n                            [st'8.snd.snd.snd,\n                              (Flt.add edge.fst.fst\n                                  (Flt.mul (Flt.sub edge.snd.fst edge.fst.fst)\n                                    (Flt.intDiv (index + 1) (max 1 ceiling))),\n                                Flt.add edge.fst.snd\n                                  (Flt.mul (Flt.sub edge.snd.snd edge.fst.snd)\n                                    (Flt.intDiv (index + 1) (max 1 ceiling))))],\n                          wkt :=\n                            \"SRID=4326;LINESTRING(\" ++\n                              (Flt.fmt \"py:\" st'8.snd.snd.snd.snd ++\n                                (\" \" ++\n                                  (Flt.fmt \"py:\" st'8.snd.snd.snd.fst ++\n                                    (\",\" ++\n                                      (Flt.fmt \"py:\"\n                                          (Flt.add edge.fst.snd\n                                            (Flt.mul (Flt.sub edge.snd.snd edge.fst.snd)\n                                              (Flt.intDiv (index + 1) (max 1 ceiling)))) ++\n                                        (\" \" ++\n                                          (Flt.fmt \"py:\"\n                                              (Flt.add edge.fst.fst\n                                                (Flt.mul (Flt.sub edge.snd.fst edge.fst.fst)\n                                                  (Flt.intDiv (index + 1) (max 1 ceiling)))) ++\n                                            \")\"))))))),\n                          encoded_polyline := u'11,\n                          segment_hash :=\n                            E.sha256_hex\n                              (\"|\".intercalate\n                                (sortedStr\n                                  [Flt.fmt \"py:.6f\" st'8.snd.snd.snd.fst ++\n                                      (\",\" ++ Flt.fmt \"py:.6f\" st'8.snd.snd.snd.snd),\n                                    Flt.fmt \"py:.6f\"\n                                        (Flt.add edge.fst.fst\n                                          (Flt.mul (Flt.sub edge.snd.fst edge.fst.fst)\n                                            (Flt.intDiv (index + 1) (max 1 ceiling)))) ++\n                                      (\",\" ++\n                                        Flt.fmt \"py:.6f\"\n                                          (Flt.add edge.fst.snd\n                                            (Flt.mul (Flt.sub edge.snd.snd edge.fst.snd)\n                                              (Flt.intDiv (index + 1) (max 1 ceiling)))))])) }],\n                    st'8.snd.snd.fst + 1,\n                    Flt.add edge.fst.fst\n                      (Flt.mul (Flt.sub edge.snd.fst edge.fst.fst) (Flt.intDiv (index + 1) (max 1 ceiling))),\n                    Flt.add edge.fst.snd\n                      (Flt.mul (Flt.sub edge.snd.snd edge.fst.snd) (Flt.intDiv (index + 1) (max 1 ceiling)))))\n            (Flt.intDiv 0 (max 1 ceiling), s.fst, s.snd,\n              Flt.add edge.fst.fst (Flt.mul (Flt.sub edge.snd.fst edge.fst.fst) (Flt.intDiv 0 (max 1 ceiling))),\n              Flt.add edge.fst.snd (Flt.mul (Flt.sub edge.snd.snd edge.fst.snd) (Flt.intDiv 0 (max 1 ceiling))))\n            (List.map (fun k => 0 + \u2191k) (List.range (max 1 ceiling - 0).toNat))\n      pure (st'9.snd.fst, st'9.snd.snd.fst)) =\n    do\n    let st'8 \u2190\n      List.foldlM\n          (fun st'7 index => do\n            let u'11 \u2190\n              E.polyline_encode\n                  [(Flt.add edge.fst.fst\n                        (Flt.mul (Flt.sub edge.snd.fst edge.fst.fst) (Flt.intDiv index (max 1 ceiling))),\n                      Flt.add edge.fst.snd\n                        (Flt.mul (Flt.sub edge.snd.snd edge.fst.snd) (Flt.intDiv index (max 1 ceiling)))),\n                    (Flt.add edge.fst.fst\n                        (Flt.mul (Flt.sub edge.snd.fst edge.fst.fst) (Flt.intDiv (index + 1) (max 1 ceiling))),\n                      Flt.add edge.fst.snd\n                        (Flt.mul (Flt.sub edge.snd.snd edge.fst.snd) (Flt.intDiv (index + 1) (max 1 ceiling))))]\n            pure\n                (st'7.fst ++\n                    [{ ordinal := st'7.snd,\n                        points :=\n                          [(Flt.add edge.fst.fst\n                                (Flt.mul (Flt.sub edge.snd.fst edge.fst.fst) (Flt.intDiv index (max 1 ceiling))),\n                              Flt.add edge.fst.snd\n                                (Flt.mul (Flt.sub edge.snd.snd edge.fst.snd) (Flt.intDiv index (max 1 ceiling)))),\n                            (Flt.add edge.fst.fst\n                                (Flt.mul (Flt.sub edge.snd.fst edge.fst.fst) (Flt.intDiv (index + 1) (max 1 ceiling))),\n                              Flt.add edge.fst.snd\n                                (Flt.mul (Flt.sub edge.snd.snd edge.fst.snd)\n                                  (Flt.intDiv (index + 1) (max 1 ceiling))))],\n                        wkt :=\n                          \"SRID=4326;LINESTRING(\" ++\n                            (Flt.fmt \"py:\"\n                                (Flt.add edge.fst.snd\n                                  (Flt.mul (Flt.sub edge.snd.snd edge.fst.snd) (Flt.intDiv index (max 1 ceiling)))) ++\n                              (\" \" ++\n                                (Flt.fmt \"py:\"\n                                    (Flt.add edge.fst.fst\n                                      (Flt.mul (Flt.sub edge.snd.fst edge.fst.fst)\n                                        (Flt.intDiv index (max 1 ceiling)))) ++\n                                  (\",\" ++\n                                    (Flt.fmt \"py:\"\n                                        (Flt.add edge.fst.snd\n                                          (Flt.mul (Flt.sub edge.snd.snd edge.fst.snd)\n                                            (Flt.intDiv (index + 1) (max 1 ceiling)))) ++\n                                      (\" \" ++\n                                        (Flt.fmt \"py:\"\n                                            (Flt.add edge.fst.fst\n                                              (Flt.mul (Flt.sub edge.snd.fst edge.fst.fst)\n                                                (Flt.intDiv (index + 1) (max 1 ceiling)))) ++\n                                          \")\"))))))),\n                        encoded_polyline := u'11,\n                        segment_hash :=\n                          E.sha256_hex\n                            (\"|\".intercalate\n                              (sortedStr\n                                [Flt.fmt \"py:.6f\"\n                                      (Flt.add edge.fst.fst\n                                        (Flt.mul (Flt.sub edge.snd.fst edge.fst.fst)\n                                          (Flt.intDiv index (max 1 ceiling)))) ++\n                                    (\",\" ++\n                                      Flt.fmt \"py:.6f\"\n                                        (Flt.add edge.fst.snd\n                                          (Flt.mul (Flt.sub edge.snd.snd edge.fst.snd)\n                                            (Flt.intDiv index (max 1 ceiling))))),\n                                  Flt.fmt \"py:.6f\"\n                                      (Flt.add edge.fst.fst\n                                        (Flt.mul (Flt.sub edge.snd.fst edge.fst.fst)\n                                          (Flt.intDiv (index + 1) (max 1 ceiling)))) ++\n                                    (\",\" ++\n                                      Flt.fmt \"py:.6f\"\n                                        (Flt.add edge.fst.snd\n                                          (Flt.mul (Flt.sub edge.snd.snd edge.fst.snd)\n                                            (Flt.intDiv (index + 1) (max 1 ceiling)))))])) }],\n                  st'7.snd + 1))\n          (s.fst, s.snd) (List.map (fun k => 0 + \u2191k) (List.range (max 1 ceiling - 0).toNat))\n    pure (st'8.fst, st'8.snd)",
+   "axioms": [],
+   "second_kernel": false,
+   "check_seconds": 0.23
+  },
+  {
+   "number": 7,
+   "kind": "proof",
+   "by": "tirion",
+   "answer_seconds": 38.94,
+   "file": "07-proof.lean",
+   "at": "2026-12-23T11:53:42+00:00",
+   "ok": false,
+   "stage": "proof",
+   "message": "Proof.lean:70:2: error: `dsimp` made no progress",
+   "axioms": [],
+   "second_kernel": false,
+   "check_seconds": 0.17
+  },
+  {
+   "number": 8,
+   "kind": "proof",
+   "by": "tirion",
+   "answer_seconds": 33.09,
+   "file": "08-proof.lean",
+   "at": "2026-12-23T11:54:18+00:00",
+   "ok": false,
+   "stage": "proof",
+   "message": "Proof.lean:81:5: error: typeclass instance problem is stuck\n  Flt (?m.163 i s)",
+   "axioms": [],
+   "second_kernel": false,
+   "check_seconds": 0.19
+  },
+  {
+   "number": 9,
+   "kind": "proof",
+   "by": "tirion",
+   "answer_seconds": 33.68,
+   "file": "09-proof.lean",
+   "at": "2026-12-23T11:54:54+00:00",
+   "ok": false,
+   "stage": "proof",
+   "message": "Proof.lean:70:2: error: `dsimp` made no progress",
+   "axioms": [],
+   "second_kernel": false,
+   "check_seconds": 0.17
+  },
+  {
+   "number": 10,
+   "kind": "proof",
+   "by": "tirion",
+   "answer_seconds": 34.04,
+   "file": "10-proof.lean",
+   "at": "2026-12-23T11:55:31+00:00",
+   "ok": false,
+   "stage": "proof",
+   "message": "Proof.lean:94:4: error: `simp` made no progress",
+   "axioms": [],
+   "second_kernel": false,
+   "check_seconds": 0.25
+  },
+  {
+   "number": 11,
+   "kind": "proof",
+   "by": "tirion",
+   "answer_seconds": 34.81,
+   "file": "11-proof.lean",
+   "at": "2026-12-23T11:56:08+00:00",
+   "ok": false,
+   "stage": "proof",
+   "message": "Proof.lean:95:4: error: Tactic `apply` failed: could not unify the conclusion of `@bind_congr_right`\n  ?x >>= ?f = ?x >>= ?g\nwith the goal\n  (do\n      let u'11 \u2190\n        E.polyline_encode\n            [(Flt.add edge.fst.fst (Flt.mul (Flt.sub edge.snd.fst edge.fst.fst) (Flt.intDiv (\u2191i) (max 1 ceiling))),\n                Flt.add edge.fst.snd (Flt.mul (Flt.sub edge.snd.snd edge.fst.snd) (Flt.intDiv (\u2191i) (max 1 ceiling)))),\n              (Flt.add edge.fst.fst (Flt.mul (Flt.sub edge.snd.fst edge.fst.fst) (Flt.intDiv (\u2191i + 1) (max 1 ceiling))),\n                Flt.add edge.fst.snd\n                  (Flt.mul (Flt.sub edge.snd.snd edge.fst.snd) (Flt.intDiv (\u2191i + 1) (max 1 ceiling))))]\n      Except.ok\n          (Flt.intDiv (\u2191i + 1) (max 1 ceiling),\n            t.fst ++\n              [{ ordinal := t.snd,\n                  points :=\n                    [(Flt.add edge.fst.fst\n                          (Flt.mul (Flt.sub edge.snd.fst edge.fst.fst) (Flt.intDiv (\u2191i) (max 1 ceiling))),\n                        Flt.add edge.fst.snd\n                          (Flt.mul (Flt.sub edge.snd.snd edge.fst.snd) (Flt.intDiv (\u2191i) (max 1 ceiling)))),\n                      (Flt.add edge.fst.fst\n                          (Flt.mul (Flt.sub edge.snd.fst edge.fst.fst) (Flt.intDiv (\u2191i + 1) (max 1 ceiling))),\n                        Flt.add edge.fst.snd\n                          (Flt.mul (Flt.sub edge.snd.snd edge.fst.snd) (Flt.intDiv (\u2191i + 1) (max 1 ceiling))))],\n                  wkt :=\n                    \"SRID=4326;LINESTRING(\" ++\n                      (Flt.fmt \"py:\"\n                          (Flt.add edge.fst.snd\n                            (Flt.mul (Flt.sub edge.snd.snd edge.fst.snd) (Flt.intDiv (\u2191i) (max 1 ceiling)))) ++\n                        (\" \" ++\n                          (Flt.fmt \"py:\"\n                              (Flt.add edge.fst.fst\n                                (Flt.mul (Flt.sub edge.snd.fst edge.fst.fst) (Flt.intDiv (\u2191i) (max 1 ceiling)))) ++\n                            (\",\" ++\n                              (Flt.fmt \"py:\"\n                                  (Flt.add edge.fst.snd\n                                    (Flt.mul (Flt.sub edge.snd.snd edge.fst.snd)\n                                      (Flt.intDiv (\u2191i + 1) (max 1 ceiling)))) ++\n                                (\" \" ++\n                                  (Flt.fmt \"py:\"\n                                      (Flt.add edge.fst.fst\n                                        (Flt.mul (Flt.sub edge.snd.fst edge.fst.fst)\n                                          (Flt.intDiv (\u2191i + 1) (max 1 ceiling)))) ++\n                                    \")\"))))))),\n                  encoded_polyline := u'11,\n                  segment_hash :=\n                    E.sha256_hex\n                      (\"|\".intercalate\n                        (sortedStr\n                          [Flt.fmt \"py:.6f\"\n                                (Flt.add edge.fst.fst\n                                  (Flt.mul (Flt.sub edge.snd.fst edge.fst.fst) (Flt.intDiv (\u2191i) (max 1 ceiling)))) ++\n                              (\",\" ++\n                                Flt.fmt \"py:.6f\"\n                                  (Flt.add edge.fst.snd\n                                    (Flt.mul (Flt.sub edge.snd.snd edge.fst.snd) (Flt.intDiv (\u2191i) (max 1 ceiling))))),\n                            Flt.fmt \"py:.6f\"\n                                (Flt.add edge.fst.fst\n                                  (Flt.mul (Flt.sub edge.snd.fst edge.fst.fst)\n                                    (Flt.intDiv (\u2191i + 1) (max 1 ceiling)))) ++\n                              (\",\" ++\n                                Flt.fmt \"py:.6f\"\n                                  (Flt.add edge.fst.snd\n                                    (Flt.mul (Flt.sub edge.snd.snd edge.fst.snd)\n                                      (Flt.intDiv (\u2191i + 1) (max 1 ceiling)))))])) }],\n            t.snd + 1,\n            Flt.add edge.fst.fst (Flt.mul (Flt.sub edge.snd.fst edge.fst.fst) (Flt.intDiv (\u2191i + 1) (max 1 ceiling))),\n            Flt.add edge.fst.snd (Flt.mul (Flt.sub edge.snd.snd edge.fst.snd) (Flt.intDiv (\u2191i + 1) (max 1 ceiling))))) =\n    do\n    let u \u2190\n      do\n        let u'11 \u2190\n          E.polyline_encode\n              [(Flt.add edge.fst.fst (Flt.mul (Flt.sub edge.snd.fst edge.fst.fst) (Flt.intDiv (\u2191i) (max 1 ceiling))),\n                  Flt.add edge.fst.snd (Flt.mul (Flt.sub edge.snd.snd edge.fst.snd) (Flt.intDiv (\u2191i) (max 1 ceiling)))),\n                (Flt.add edge.fst.fst\n                    (Flt.mul (Flt.sub edge.snd.fst edge.fst.fst) (Flt.intDiv (\u2191i + 1) (max 1 ceiling))),\n                  Flt.add edge.fst.snd\n                    (Flt.mul (Flt.sub edge.snd.snd edge.fst.snd) (Flt.intDiv (\u2191i + 1) (max 1 ceiling))))]\n        Except.ok\n            (t.fst ++\n                [{ ordinal := t.snd,\n                    points :=\n                      [(Flt.add edge.fst.fst\n                            (Flt.mul (Flt.sub edge.snd.fst edge.fst.fst) (Flt.intDiv (\u2191i) (max 1 ceiling))),\n                          Flt.add edge.fst.snd\n                            (Flt.mul (Flt.sub edge.snd.snd edge.fst.snd) (Flt.intDiv (\u2191i) (max 1 ceiling)))),\n                        (Flt.add edge.fst.fst\n                            (Flt.mul (Flt.sub edge.snd.fst edge.fst.fst) (Flt.intDiv (\u2191i + 1) (max 1 ceiling))),\n                          Flt.add edge.fst.snd\n                            (Flt.mul (Flt.sub edge.snd.snd edge.fst.snd) (Flt.intDiv (\u2191i + 1) (max 1 ceiling))))],\n                    wkt :=\n                      \"SRID=4326;LINESTRING(\" ++\n                        (Flt.fmt \"py:\"\n                            (Flt.add edge.fst.snd\n                              (Flt.mul (Flt.sub edge.snd.snd edge.fst.snd) (Flt.intDiv (\u2191i) (max 1 ceiling)))) ++\n                          (\" \" ++\n                            (Flt.fmt \"py:\"\n                                (Flt.add edge.fst.fst\n                                  (Flt.mul (Flt.sub edge.snd.fst edge.fst.fst) (Flt.intDiv (\u2191i) (max 1 ceiling)))) ++\n                              (\",\" ++\n                                (Flt.fmt \"py:\"\n                                    (Flt.add edge.fst.snd\n                                      (Flt.mul (Flt.sub edge.snd.snd edge.fst.snd)\n                                        (Flt.intDiv (\u2191i + 1) (max 1 ceiling)))) ++\n                                  (\" \" ++\n                                    (Flt.fmt \"py:\"\n                                        (Flt.add edge.fst.fst\n                                          (Flt.mul (Flt.sub edge.snd.fst edge.fst.fst)\n                                            (Flt.intDiv (\u2191i + 1) (max 1 ceiling)))) ++\n                                      \")\"))))))),\n                    encoded_polyline := u'11,\n                    segment_hash :=\n                      E.sha256_hex\n                        (\"|\".intercalate\n                          (sortedStr\n                            [Flt.fmt \"py:.6f\"\n                                  (Flt.add edge.fst.fst\n                                    (Flt.mul (Flt.sub edge.snd.fst edge.fst.fst) (Flt.intDiv (\u2191i) (max 1 ceiling)))) ++\n                                (\",\" ++\n                                  Flt.fmt \"py:.6f\"\n                                    (Flt.add edge.fst.snd\n                                      (Flt.mul (Flt.sub edge.snd.snd edge.fst.snd) (Flt.intDiv (\u2191i) (max 1 ceiling))))),\n                              Flt.fmt \"py:.6f\"\n                                  (Flt.add edge.fst.fst\n                                    (Flt.mul (Flt.sub edge.snd.fst edge.fst.fst)\n                                      (Flt.intDiv (\u2191i + 1) (max 1 ceiling)))) ++\n                                (\",\" ++\n                                  Flt.fmt \"py:.6f\"\n                                    (Flt.add edge.fst.snd\n                                      (Flt.mul (Flt.sub edge.snd.snd edge.fst.snd)\n                                        (Flt.intDiv (\u2191i + 1) (max 1 ceiling)))))])) }],\n              t.snd + 1)\n    Except.ok\n        (Flt.intDiv (\u2191i + 1) (max 1 ceiling), u.fst, u.snd,\n          Flt.add edge.fst.fst (Flt.mul (Flt.sub edge.snd.fst edge.fst.fst) (Flt.intDiv (\u2191i + 1) (max 1 ceiling))),\n          Flt.add edge.fst.snd (Flt.mul (Flt.sub edge.snd.snd edge.fst.snd) (Flt.intDiv (\u2191i + 1) (max 1 ceiling))))",
+   "axioms": [],
+   "second_kernel": false,
+   "check_seconds": 0.29
+  },
+  {
+   "number": 12,
+   "kind": "proof",
+   "by": "tirion",
+   "answer_seconds": 31.96,
+   "file": "12-proof.lean",
+   "at": "2026-12-23T11:56:43+00:00",
+   "ok": true,
+   "stage": "proven",
+   "message": "",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "second_kernel": true,
+   "check_seconds": 2.33
+  }
+ ],
+ "scout": {
+  "ms": 14.41718,
+  "tests": 26
+ },
+ "rewrite": 2,
+ "why": ""
+}

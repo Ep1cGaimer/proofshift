@@ -1,0 +1,1 @@
+I can’t honestly provide a function guaranteed to meet these constraints without the regression suite, timing grid, memory measurements, and Python version. In particular, replacing `sum` with a running float total can change results on Python 3.12+, and the previous timing result doesn’t establish another universally faster rewrite.

@@ -1,0 +1,49 @@
+--- a/backend/routing.py
++++ b/backend/routing.py
+@@ -25,13 +25,13 @@
+     ordinal = 0
+     for start, end in zip(points, points[1:], strict=False):
+         subdivisions = max(1, math.ceil(distance_meters(start, end) / target_meters))
++        ratio_end = 0 / subdivisions
++        first = (
++            start[0] + (end[0] - start[0]) * ratio_end,
++            start[1] + (end[1] - start[1]) * ratio_end,
++        )
+         for index in range(subdivisions):
+-            ratio_start = index / subdivisions
+             ratio_end = (index + 1) / subdivisions
+-            first = (
+-                start[0] + (end[0] - start[0]) * ratio_start,
+-                start[1] + (end[1] - start[1]) * ratio_start,
+-            )
+             second = (
+                 start[0] + (end[0] - start[0]) * ratio_end,
+                 start[1] + (end[1] - start[1]) * ratio_end,
+@@ -51,6 +51,7 @@
+                 }
+             )
+             ordinal += 1
++            first = second
+     return pieces
+ 
+ 
+--- a/backend/offline_db.py
++++ b/backend/offline_db.py
+@@ -79,10 +79,12 @@
+     for piece in pieces:
+         best_id = ""
+         best_distance = radius
+-        for road in roads:
+-            distance = distance_meters((road.latitude, road.longitude), piece_center(piece))
+-            if distance < best_distance:
+-                best_distance = distance
+-                best_id = road.segment_id
++        if roads:
++            center = piece_center(piece)
++            for road in roads:
++                distance = distance_meters((road.latitude, road.longitude), center)
++                if distance < best_distance:
++                    best_distance = distance
++                    best_id = road.segment_id
+         matched.append(best_id)
+     return matched

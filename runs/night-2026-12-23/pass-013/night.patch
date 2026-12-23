@@ -1,0 +1,37 @@
+--- a/backend/routing.py
++++ b/backend/routing.py
+@@ -157,7 +157,8 @@
+ 
+ def latency_summary(durations: list[float]) -> tuple[float, float]:
+     values = sorted(durations)
++    last = len(durations) - 1
+     return (
+-        values[min(len(durations) - 1, round((len(durations) - 1) * 0.95))],
+-        values[min(len(durations) - 1, round((len(durations) - 1) * 0.99))],
++        values[min(last, round(last * 0.95))],
++        values[min(last, round(last * 0.99))],
+     )
+--- a/backend/offline_db.py
++++ b/backend/offline_db.py
+@@ -79,16 +79,16 @@
+         best_id = ""
+         best_distance = radius
+         if roads:
+-            center = piece_center(piece)
++            center_latitude, center_longitude = piece_center(piece)
+             for road in roads:
+-                latitude_scale = 111_320
++                latitude_scale = 111320
+                 mean_latitude = math.radians(
+-                    (road.latitude + center[0]) / 2
++                    (road.latitude + center_latitude) / 2
+                 )
+                 longitude_scale = latitude_scale * math.cos(mean_latitude)
+                 distance = math.hypot(
+-                    (center[0] - road.latitude) * latitude_scale,
+-                    (center[1] - road.longitude) * longitude_scale,
++                    (center_latitude - road.latitude) * latitude_scale,
++                    (center_longitude - road.longitude) * longitude_scale,
+                 )
+                 if distance < best_distance:
+                     best_distance = distance

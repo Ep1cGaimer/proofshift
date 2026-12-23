@@ -1,0 +1,1131 @@
+{
+ "target": "score_by_proximity",
+ "language": "python",
+ "origin": "added",
+ "stage": "done",
+ "outcome": "no faster rewrite",
+ "proof_gate": true,
+ "every_front": true,
+ "style": "rewrite",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [
+  {
+   "number": 1,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 23.19,
+   "file": "01-rewrite.py",
+   "at": "2026-12-23T12:36:54+00:00",
+   "ok": false,
+   "stage": "timing",
+   "message": "0.98 times as fast (95% range 0.96 to 1.00); the low end must reach 1.01",
+   "timing": {
+    "old_ms": 7.59581,
+    "new_ms": 7.60126,
+    "speedup": 0.976,
+    "low": 0.962,
+    "high": 1.002,
+    "rounds": 21,
+    "faster": false
+   },
+   "fronts": null,
+   "check_seconds": 1.34
+  },
+  {
+   "number": 2,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 26.45,
+   "file": "02-rewrite.py",
+   "at": "2026-12-23T12:37:24+00:00",
+   "ok": false,
+   "stage": "timing",
+   "message": "1.02 times as fast (95% range 0.97 to 1.06); the low end must reach 1.01",
+   "timing": {
+    "old_ms": 7.49848,
+    "new_ms": 7.34132,
+    "speedup": 1.021,
+    "low": 0.97,
+    "high": 1.058,
+    "rounds": 21,
+    "faster": false
+   },
+   "fronts": null,
+   "check_seconds": 1.08
+  },
+  {
+   "number": 3,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 36.52,
+   "file": "03-rewrite.py",
+   "at": "2026-12-23T12:38:05+00:00",
+   "ok": false,
+   "stage": "translation",
+   "message": "line 32: expected tuple[float, float], got float [math.hypot((center[0] - distance[0]) * 111320, (center[1] - distance[1]) * (1113]",
+   "timing": {
+    "old_ms": 7.05072,
+    "new_ms": 6.80213,
+    "speedup": 1.065,
+    "low": 1.033,
+    "high": 1.08,
+    "rounds": 21,
+    "faster": true
+   },
+   "fronts": {
+    "ok": true,
+    "slower": 0,
+    "hungrier": 0,
+    "tested": 33,
+    "lasting": [
+     32,
+     32
+    ],
+    "code": [
+     4229,
+     4469
+    ],
+    "stays": "",
+    "points": [
+     {
+      "what": "pieces: 0 items, reports: 0 items, radius=\"404e000000000000\"",
+      "ns": [
+       95,
+       93
+      ],
+      "ratio": 0.9908,
+      "low": 0.9848,
+      "slower": false,
+      "bytes": [
+       224,
+       224
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 2 items, reports: 7 items, radius=\"4039000000000000\"",
+      "ns": [
+       4712,
+       4418
+      ],
+      "ratio": 0.932,
+      "low": 0.9178,
+      "slower": false,
+      "bytes": [
+       1000,
+       952
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 2 items, reports: 17 items, radius=\"4039000000000000\"",
+      "ns": [
+       9297,
+       8487
+      ],
+      "ratio": 0.914,
+      "low": 0.9058,
+      "slower": false,
+      "bytes": [
+       1144,
+       1096
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 8 items, reports: 8 items, radius=\"404e000000000000\"",
+      "ns": [
+       21931,
+       20075
+      ],
+      "ratio": 0.9179,
+      "low": 0.9044,
+      "slower": false,
+      "bytes": [
+       1848,
+       1848
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 8 items, reports: 8 items, radius=\"405e000000000000\"",
+      "ns": [
+       22330,
+       20773
+      ],
+      "ratio": 0.9311,
+      "low": 0.9221,
+      "slower": false,
+      "bytes": [
+       1992,
+       1944
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 2 items, reports: 23 items, radius=\"405e000000000000\"",
+      "ns": [
+       14799,
+       13426
+      ],
+      "ratio": 0.9122,
+      "low": 0.8947,
+      "slower": false,
+      "bytes": [
+       1144,
+       1096
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 2 items, reports: 25 items, radius=\"404e000000000000\"",
+      "ns": [
+       13968,
+       12724
+      ],
+      "ratio": 0.9059,
+      "low": 0.888,
+      "slower": false,
+      "bytes": [
+       1144,
+       1096
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 6 items, reports: 20 items, radius=\"4039000000000000\"",
+      "ns": [
+       31601,
+       28643
+      ],
+      "ratio": 0.9156,
+      "low": 0.8943,
+      "slower": false,
+      "bytes": [
+       1416,
+       1368
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 8 items, reports: 23 items, radius=\"404e000000000000\"",
+      "ns": [
+       49621,
+       44159
+      ],
+      "ratio": 0.9039,
+      "low": 0.889,
+      "slower": false,
+      "bytes": [
+       1896,
+       1896
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 10 items, reports: 24 items, radius=\"404e000000000000\"",
+      "ns": [
+       61580,
+       55518
+      ],
+      "ratio": 0.9071,
+      "low": 0.899,
+      "slower": false,
+      "bytes": [
+       2296,
+       2296
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 8 items, reports: 29 items, radius=\"405e000000000000\"",
+      "ns": [
+       63700,
+       58315
+      ],
+      "ratio": 0.9091,
+      "low": 0.894,
+      "slower": false,
+      "bytes": [
+       2040,
+       1992
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 8 items, reports: 36 items, radius=\"4039000000000000\"",
+      "ns": [
+       71156,
+       65139
+      ],
+      "ratio": 0.9176,
+      "low": 0.9051,
+      "slower": false,
+      "bytes": [
+       1800,
+       1752
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 6 items, reports: 40 items, radius=\"404e000000000000\"",
+      "ns": [
+       59915,
+       54838
+      ],
+      "ratio": 0.9133,
+      "low": 0.9041,
+      "slower": false,
+      "bytes": [
+       1704,
+       1704
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 10 items, reports: 37 items, radius=\"405e000000000000\"",
+      "ns": [
+       103495,
+       92271
+      ],
+      "ratio": 0.898,
+      "low": 0.884,
+      "slower": false,
+      "bytes": [
+       2392,
+       2344
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 12 items, reports: 39 items, radius=\"405e000000000000\"",
+      "ns": [
+       117620,
+       106945
+      ],
+      "ratio": 0.9135,
+      "low": 0.8986,
+      "slower": false,
+      "bytes": [
+       2584,
+       2536
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 50 items, reports: 300 items, radius=\"405e000000000000\"",
+      "ns": [
+       3432178,
+       3103584
+      ],
+      "ratio": 0.9027,
+      "low": 0.8945,
+      "slower": false,
+      "bytes": [
+       8440,
+       8392
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 0 items, reports: 0 items, radius=\"405e000000000000\"",
+      "ns": [
+       100,
+       98
+      ],
+      "ratio": 0.9744,
+      "low": 0.9661,
+      "slower": false,
+      "bytes": [
+       224,
+       224
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 1 items, reports: 1 items, radius=\"405e000000000000\"",
+      "ns": [
+       1087,
+       1067
+      ],
+      "ratio": 0.9796,
+      "low": 0.9753,
+      "slower": false,
+      "bytes": [
+       848,
+       824
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 2 items, reports: 2 items, radius=\"405e000000000000\"",
+      "ns": [
+       2625,
+       2464
+      ],
+      "ratio": 0.9473,
+      "low": 0.9382,
+      "slower": false,
+      "bytes": [
+       1000,
+       952
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 4 items, reports: 4 items, radius=\"405e000000000000\"",
+      "ns": [
+       7260,
+       6673
+      ],
+      "ratio": 0.9438,
+      "low": 0.9071,
+      "slower": false,
+      "bytes": [
+       1192,
+       1144
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 8 items, reports: 8 items, radius=\"405e000000000000\"",
+      "ns": [
+       21326,
+       20129
+      ],
+      "ratio": 0.9301,
+      "low": 0.9134,
+      "slower": false,
+      "bytes": [
+       1608,
+       1560
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 16 items, reports: 16 items, radius=\"405e000000000000\"",
+      "ns": [
+       73646,
+       67830
+      ],
+      "ratio": 0.9179,
+      "low": 0.8865,
+      "slower": false,
+      "bytes": [
+       2728,
+       2680
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 32 items, reports: 32 items, radius=\"405e000000000000\"",
+      "ns": [
+       271762,
+       245158
+      ],
+      "ratio": 0.9159,
+      "low": 0.8964,
+      "slower": false,
+      "bytes": [
+       5304,
+       5304
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 50 items, reports: 1 items, radius=\"405e000000000000\"",
+      "ns": [
+       53611,
+       51118
+      ],
+      "ratio": 0.9611,
+      "low": 0.9328,
+      "slower": false,
+      "bytes": [
+       6184,
+       6184
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 1 items, reports: 300 items, radius=\"405e000000000000\"",
+      "ns": [
+       69351,
+       64818
+      ],
+      "ratio": 0.913,
+      "low": 0.8983,
+      "slower": false,
+      "bytes": [
+       968,
+       920
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 1 items, reports: 1 items, radius=\"405e000000000000\"",
+      "ns": [
+       1172,
+       1131
+      ],
+      "ratio": 0.967,
+      "low": 0.9482,
+      "slower": false,
+      "bytes": [
+       848,
+       824
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 2 items, reports: 2 items, radius=\"405e000000000000\"",
+      "ns": [
+       2797,
+       2664
+      ],
+      "ratio": 0.961,
+      "low": 0.9414,
+      "slower": false,
+      "bytes": [
+       1096,
+       1048
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 4 items, reports: 4 items, radius=\"405e000000000000\"",
+      "ns": [
+       7860,
+       7339
+      ],
+      "ratio": 0.9395,
+      "low": 0.9181,
+      "slower": false,
+      "bytes": [
+       1384,
+       1336
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 8 items, reports: 8 items, radius=\"405e000000000000\"",
+      "ns": [
+       23281,
+       21286
+      ],
+      "ratio": 0.9099,
+      "low": 0.8937,
+      "slower": false,
+      "bytes": [
+       1992,
+       1992
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 12 items, reports: 14 items, radius=\"405e000000000000\"",
+      "ns": [
+       53063,
+       49338
+      ],
+      "ratio": 0.9291,
+      "low": 0.9204,
+      "slower": false,
+      "bytes": [
+       2680,
+       2632
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 12 items, reports: 1 items, radius=\"405e000000000000\"",
+      "ns": [
+       13250,
+       12938
+      ],
+      "ratio": 0.9763,
+      "low": 0.9598,
+      "slower": false,
+      "bytes": [
+       2296,
+       2296
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 1 items, reports: 14 items, radius=\"405e000000000000\"",
+      "ns": [
+       4507,
+       4130
+      ],
+      "ratio": 0.9208,
+      "low": 0.9064,
+      "slower": false,
+      "bytes": [
+       968,
+       920
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 200 items, reports: 1200 items, radius=\"405e000000000000\"",
+      "ns": [
+       60382581,
+       54956165
+      ],
+      "ratio": 0.9295,
+      "low": 0.8398,
+      "slower": false,
+      "bytes": [
+       31224,
+       31176
+      ],
+      "hungrier": false
+     }
+    ]
+   },
+   "check_seconds": 13.79
+  },
+  {
+   "number": 4,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 27.69,
+   "file": "04-rewrite.py",
+   "at": "2026-12-23T12:38:51+00:00",
+   "ok": false,
+   "stage": "fronts",
+   "message": "MORE MEMORY at 31 of 33 tested inputs. A call may not need more at its peak than before, at any size. The worst:\n  pieces: 8 items, reports: 8 items, radius=\"404e000000000000\": 1,848 bytes became 1,904\n  pieces: 8 items, reports: 23 items, radius=\"404e000000000000\": 1,896 bytes became 1,952\n  pieces: 10 items, reports: 24 items, radius=\"404e000000000000\": 2,296 bytes became 2,352\n  pieces: 6 items, reports: 40 items, radius=\"404e000000000000\": 1,704 bytes became 1,760\n  pieces: 32 items, reports: 32 items, radius=\"405e000000000000\": 5,304 bytes became 5,360",
+   "timing": {
+    "old_ms": 6.77148,
+    "new_ms": 6.26192,
+    "speedup": 1.082,
+    "low": 1.068,
+    "high": 1.094,
+    "rounds": 21,
+    "faster": true
+   },
+   "fronts": {
+    "ok": false,
+    "slower": 0,
+    "hungrier": 31,
+    "tested": 33,
+    "lasting": [
+     32,
+     32
+    ],
+    "code": [
+     4229,
+     4469
+    ],
+    "stays": "",
+    "points": [
+     {
+      "what": "pieces: 0 items, reports: 0 items, radius=\"404e000000000000\"",
+      "ns": [
+       94,
+       93
+      ],
+      "ratio": 1.0002,
+      "low": 0.9972,
+      "slower": false,
+      "bytes": [
+       224,
+       224
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 2 items, reports: 7 items, radius=\"4039000000000000\"",
+      "ns": [
+       4550,
+       4368
+      ],
+      "ratio": 0.9733,
+      "low": 0.9653,
+      "slower": false,
+      "bytes": [
+       1000,
+       1008
+      ],
+      "hungrier": true
+     },
+     {
+      "what": "pieces: 2 items, reports: 17 items, radius=\"4039000000000000\"",
+      "ns": [
+       9072,
+       8644
+      ],
+      "ratio": 0.9539,
+      "low": 0.9495,
+      "slower": false,
+      "bytes": [
+       1144,
+       1152
+      ],
+      "hungrier": true
+     },
+     {
+      "what": "pieces: 8 items, reports: 8 items, radius=\"404e000000000000\"",
+      "ns": [
+       20729,
+       19588
+      ],
+      "ratio": 0.9591,
+      "low": 0.9544,
+      "slower": false,
+      "bytes": [
+       1848,
+       1904
+      ],
+      "hungrier": true
+     },
+     {
+      "what": "pieces: 8 items, reports: 8 items, radius=\"405e000000000000\"",
+      "ns": [
+       21527,
+       20754
+      ],
+      "ratio": 0.9659,
+      "low": 0.9548,
+      "slower": false,
+      "bytes": [
+       1992,
+       2000
+      ],
+      "hungrier": true
+     },
+     {
+      "what": "pieces: 2 items, reports: 23 items, radius=\"405e000000000000\"",
+      "ns": [
+       14148,
+       13698
+      ],
+      "ratio": 0.9651,
+      "low": 0.9519,
+      "slower": false,
+      "bytes": [
+       1144,
+       1152
+      ],
+      "hungrier": true
+     },
+     {
+      "what": "pieces: 2 items, reports: 25 items, radius=\"404e000000000000\"",
+      "ns": [
+       13216,
+       13142
+      ],
+      "ratio": 0.9914,
+      "low": 0.9682,
+      "slower": false,
+      "bytes": [
+       1144,
+       1152
+      ],
+      "hungrier": true
+     },
+     {
+      "what": "pieces: 6 items, reports: 20 items, radius=\"4039000000000000\"",
+      "ns": [
+       29032,
+       27477
+      ],
+      "ratio": 0.9509,
+      "low": 0.947,
+      "slower": false,
+      "bytes": [
+       1416,
+       1424
+      ],
+      "hungrier": true
+     },
+     {
+      "what": "pieces: 8 items, reports: 23 items, radius=\"404e000000000000\"",
+      "ns": [
+       45562,
+       42995
+      ],
+      "ratio": 0.9475,
+      "low": 0.9417,
+      "slower": false,
+      "bytes": [
+       1896,
+       1952
+      ],
+      "hungrier": true
+     },
+     {
+      "what": "pieces: 10 items, reports: 24 items, radius=\"404e000000000000\"",
+      "ns": [
+       58910,
+       55596
+      ],
+      "ratio": 0.945,
+      "low": 0.9298,
+      "slower": false,
+      "bytes": [
+       2296,
+       2352
+      ],
+      "hungrier": true
+     },
+     {
+      "what": "pieces: 8 items, reports: 29 items, radius=\"405e000000000000\"",
+      "ns": [
+       61787,
+       58545
+      ],
+      "ratio": 0.9507,
+      "low": 0.945,
+      "slower": false,
+      "bytes": [
+       2040,
+       2048
+      ],
+      "hungrier": true
+     },
+     {
+      "what": "pieces: 8 items, reports: 36 items, radius=\"4039000000000000\"",
+      "ns": [
+       89199,
+       80555
+      ],
+      "ratio": 0.933,
+      "low": 0.9112,
+      "slower": false,
+      "bytes": [
+       1800,
+       1808
+      ],
+      "hungrier": true
+     },
+     {
+      "what": "pieces: 6 items, reports: 40 items, radius=\"404e000000000000\"",
+      "ns": [
+       58206,
+       54747
+      ],
+      "ratio": 0.9434,
+      "low": 0.9319,
+      "slower": false,
+      "bytes": [
+       1704,
+       1760
+      ],
+      "hungrier": true
+     },
+     {
+      "what": "pieces: 10 items, reports: 37 items, radius=\"405e000000000000\"",
+      "ns": [
+       98265,
+       93481
+      ],
+      "ratio": 0.9566,
+      "low": 0.9478,
+      "slower": false,
+      "bytes": [
+       2392,
+       2400
+      ],
+      "hungrier": true
+     },
+     {
+      "what": "pieces: 12 items, reports: 39 items, radius=\"405e000000000000\"",
+      "ns": [
+       116150,
+       108735
+      ],
+      "ratio": 0.9487,
+      "low": 0.9443,
+      "slower": false,
+      "bytes": [
+       2584,
+       2592
+      ],
+      "hungrier": true
+     },
+     {
+      "what": "pieces: 50 items, reports: 300 items, radius=\"405e000000000000\"",
+      "ns": [
+       3372414,
+       3154419
+      ],
+      "ratio": 0.9359,
+      "low": 0.9217,
+      "slower": false,
+      "bytes": [
+       8440,
+       8448
+      ],
+      "hungrier": true
+     },
+     {
+      "what": "pieces: 0 items, reports: 0 items, radius=\"405e000000000000\"",
+      "ns": [
+       93,
+       94
+      ],
+      "ratio": 1.0054,
+      "low": 0.9996,
+      "slower": false,
+      "bytes": [
+       224,
+       224
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "pieces: 1 items, reports: 1 items, radius=\"405e000000000000\"",
+      "ns": [
+       1083,
+       1070
+      ],
+      "ratio": 0.9851,
+      "low": 0.9602,
+      "slower": false,
+      "bytes": [
+       848,
+       880
+      ],
+      "hungrier": true
+     },
+     {
+      "what": "pieces: 2 items, reports: 2 items, radius=\"405e000000000000\"",
+      "ns": [
+       2477,
+       2409
+      ],
+      "ratio": 0.9742,
+      "low": 0.9533,
+      "slower": false,
+      "bytes": [
+       1000,
+       1008
+      ],
+      "hungrier": true
+     },
+     {
+      "what": "pieces: 4 items, reports: 4 items, radius=\"405e000000000000\"",
+      "ns": [
+       6629,
+       6288
+      ],
+      "ratio": 0.954,
+      "low": 0.9394,
+      "slower": false,
+      "bytes": [
+       1192,
+       1200
+      ],
+      "hungrier": true
+     },
+     {
+      "what": "pieces: 8 items, reports: 8 items, radius=\"405e000000000000\"",
+      "ns": [
+       19607,
+       18846
+      ],
+      "ratio": 0.9591,
+      "low": 0.9543,
+      "slower": false,
+      "bytes": [
+       1608,
+       1616
+      ],
+      "hungrier": true
+     },
+     {
+      "what": "pieces: 16 items, reports: 16 items, radius=\"405e000000000000\"",
+      "ns": [
+       67790,
+       62939
+      ],
+      "ratio": 0.9371,
+      "low": 0.9241,
+      "slower": false,
+      "bytes": [
+       2728,
+       2736
+      ],
+      "hungrier": true
+     },
+     {
+      "what": "pieces: 32 items, reports: 32 items, radius=\"405e000000000000\"",
+      "ns": [
+       248796,
+       239498
+      ],
+      "ratio": 0.9577,
+      "low": 0.9464,
+      "slower": false,
+      "bytes": [
+       5304,
+       5360
+      ],
+      "hungrier": true
+     },
+     {
+      "what": "pieces: 50 items, reports: 1 items, radius=\"405e000000000000\"",
+      "ns": [
+       49928,
+       48903
+      ],
+      "ratio": 0.9812,
+      "low": 0.9651,
+      "slower": false,
+      "bytes": [
+       6184,
+       6240
+      ],
+      "hungrier": true
+     },
+     {
+      "what": "pieces: 1 items, reports: 300 items, radius=\"405e000000000000\"",
+      "ns": [
+       64438,
+       60075
+      ],
+      "ratio": 0.9341,
+      "low": 0.9177,
+      "slower": false,
+      "bytes": [
+       968,
+       976
+      ],
+      "hungrier": true
+     },
+     {
+      "what": "pieces: 1 items, reports: 1 items, radius=\"405e000000000000\"",
+      "ns": [
+       1085,
+       1087
+      ],
+      "ratio": 0.9947,
+      "low": 0.9898,
+      "slower": false,
+      "bytes": [
+       848,
+       880
+      ],
+      "hungrier": true
+     },
+     {
+      "what": "pieces: 2 items, reports: 2 items, radius=\"405e000000000000\"",
+      "ns": [
+       3108,
+       2957
+      ],
+      "ratio": 0.9729,
+      "low": 0.9369,
+      "slower": false,
+      "bytes": [
+       1096,
+       1104
+      ],
+      "hungrier": true
+     },
+     {
+      "what": "pieces: 4 items, reports: 4 items, radius=\"405e000000000000\"",
+      "ns": [
+       7338,
+       7147
+      ],
+      "ratio": 0.9698,
+      "low": 0.961,
+      "slower": false,
+      "bytes": [
+       1384,
+       1392
+      ],
+      "hungrier": true
+     },
+     {
+      "what": "pieces: 8 items, reports: 8 items, radius=\"405e000000000000\"",
+      "ns": [
+       23246,
+       22492
+      ],
+      "ratio": 0.9696,
+      "low": 0.944,
+      "slower": false,
+      "bytes": [
+       1992,
+       2048
+      ],
+      "hungrier": true
+     },
+     {
+      "what": "pieces: 12 items, reports: 14 items, radius=\"405e000000000000\"",
+      "ns": [
+       52894,
+       50193
+      ],
+      "ratio": 0.9501,
+      "low": 0.9386,
+      "slower": false,
+      "bytes": [
+       2680,
+       2688
+      ],
+      "hungrier": true
+     },
+     {
+      "what": "pieces: 12 items, reports: 1 items, radius=\"405e000000000000\"",
+      "ns": [
+       12560,
+       12527
+      ],
+      "ratio": 0.9973,
+      "low": 0.9809,
+      "slower": false,
+      "bytes": [
+       2296,
+       2352
+      ],
+      "hungrier": true
+     },
+     {
+      "what": "pieces: 1 items, reports: 14 items, radius=\"405e000000000000\"",
+      "ns": [
+       4042,
+       3984
+      ],
+      "ratio": 0.9878,
+      "low": 0.9634,
+      "slower": false,
+      "bytes": [
+       968,
+       976
+      ],
+      "hungrier": true
+     },
+     {
+      "what": "pieces: 200 items, reports: 1200 items, radius=\"405e000000000000\"",
+      "ns": [
+       51921312,
+       48486304
+      ],
+      "ratio": 0.9333,
+      "low": 0.9239,
+      "slower": false,
+      "bytes": [
+       31224,
+       31232
+      ],
+      "hungrier": true
+     }
+    ]
+   },
+   "check_seconds": 13.46
+  }
+ ],
+ "scout": {
+  "ms": 6.78059,
+  "tests": 27
+ },
+ "why": "the rewrite attempts ran out"
+}

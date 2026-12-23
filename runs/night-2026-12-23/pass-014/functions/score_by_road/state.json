@@ -1,0 +1,101 @@
+{
+ "target": "score_by_road",
+ "language": "python",
+ "origin": "added",
+ "stage": "done",
+ "outcome": "no faster rewrite",
+ "proof_gate": true,
+ "every_front": true,
+ "style": "rewrite",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [
+  {
+   "number": 1,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 19.64,
+   "file": "01-rewrite.py",
+   "at": "2026-12-23T16:03:46+00:00",
+   "ok": false,
+   "stage": "timing",
+   "message": "1.00 times as fast (95% range 0.98 to 1.01); the low end must reach 1.01",
+   "timing": {
+    "old_ms": 6.75637,
+    "new_ms": 6.70004,
+    "speedup": 0.998,
+    "low": 0.981,
+    "high": 1.015,
+    "rounds": 21,
+    "faster": false
+   },
+   "fronts": null,
+   "check_seconds": 1.26
+  },
+  {
+   "number": 2,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 30.95,
+   "file": "02-rewrite.py",
+   "at": "2026-12-23T16:04:21+00:00",
+   "ok": false,
+   "stage": "timing",
+   "message": "1.00 times as fast (95% range 0.99 to 1.01); the low end must reach 1.01",
+   "timing": {
+    "old_ms": 6.462,
+    "new_ms": 6.4339,
+    "speedup": 1.0,
+    "low": 0.988,
+    "high": 1.008,
+    "rounds": 21,
+    "faster": false
+   },
+   "fronts": null,
+   "check_seconds": 1.17
+  },
+  {
+   "number": 3,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 38.19,
+   "file": "03-rewrite.py",
+   "at": "2026-12-23T16:05:02+00:00",
+   "ok": false,
+   "stage": "timing",
+   "message": "0.98 times as fast (95% range 0.96 to 1.01); the low end must reach 1.01",
+   "timing": {
+    "old_ms": 6.51147,
+    "new_ms": 6.65078,
+    "speedup": 0.979,
+    "low": 0.963,
+    "high": 1.007,
+    "rounds": 21,
+    "faster": false
+   },
+   "fronts": null,
+   "check_seconds": 1.2
+  },
+  {
+   "number": 4,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 26.42,
+   "file": "04-rewrite.py",
+   "at": "2026-12-23T16:05:32+00:00",
+   "ok": false,
+   "stage": "form",
+   "message": "syntax error in the rewrite: invalid character '\u2019' (U+2019) (<unknown>, line 1)",
+   "timing": null,
+   "fronts": null,
+   "check_seconds": 0.0
+  }
+ ],
+ "scout": {
+  "ms": 7.03261,
+  "tests": 27
+ },
+ "why": "the rewrite attempts ran out"
+}

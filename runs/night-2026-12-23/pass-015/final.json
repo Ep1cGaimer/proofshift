@@ -1,0 +1,20 @@
+{
+ "kept": [
+  "route_pieces",
+  "match_roads"
+ ],
+ "tests_on_final_code": {
+  "route_pieces": true,
+  "merge_segments": true,
+  "summarize_quality": true,
+  "route_chunks": true,
+  "latency_summary": true,
+  "score_by_proximity": true,
+  "score_by_road": true,
+  "match_roads": true,
+  "nearbyFeatures": true,
+  "routeFeatures": true,
+  "selectedBounds": true
+ },
+ "all_pass": true
+}

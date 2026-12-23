@@ -1,0 +1,86 @@
+lemma fold_append {α σ : Type} (f : σ → α → Res σ)
+    (xs ys : List α) (s : σ) :
+    List.foldlM f s (xs ++ ys) =
+      (List.foldlM f s xs >>= fun t => List.foldlM f t ys) := by
+  induction xs generalizing s with
+  | nil => rfl
+  | cons x xs ih =>
+    rw [List.cons_append, foldlM_cons, foldlM_cons]
+    cases f s x with
+    | error e => rfl
+    | ok t => exact ih t
+
+lemma cached_range {σ τ : Type}
+    (f : σ → Int → Res σ) (g : τ → Int → Res τ)
+    (lift : Nat → σ → τ)
+    (step : ∀ i s,
+      g (lift i s) (i : Int) =
+        (f s (i : Int) >>= fun t => .ok (lift (i + 1) t)))
+    (n : Nat) (s : σ) :
+    List.foldlM g (lift 0 s)
+        ((List.range n).map (fun i : Nat => (i : Int))) =
+      (List.foldlM f s
+          ((List.range n).map (fun i : Nat => (i : Int))) >>=
+        fun t => .ok (lift n t)) := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    simp only [List.range_succ, List.map_append, List.map_cons,
+      List.map_nil, fold_append]
+    rw [ih]
+    cases List.foldlM f s
+        ((List.range n).map (fun i : Nat => (i : Int))) with
+    | error e => rfl
+    | ok t =>
+      simp only [ok_bind, foldlM_cons, foldlM_nil, bind_ok_right]
+      exact step n t
+
+theorem main : Prog.Statement := by
+  intro F inst E encoded target_meters
+  unfold New.route_pieces Old.route_pieces
+  apply bind_congr_right
+  intro points _
+  congr 1
+  apply foldlM_congr
+  intro s edge _
+  dsimp only
+  apply bind_congr_right
+  intro distance _
+  apply bind_congr_right
+  intro quotient _
+  apply bind_congr_right
+  intro ceiling _
+  have hn : max (1 : Int) ceiling ≠ 0 := by
+    have := le_max_left (1 : Int) ceiling
+    omega
+  simp only [pyIntDiv, if_neg hn, ok_bind]
+  simp only [pyRange, sub_zero, zero_add]
+  let lift (i : Nat) (s : List (Piece F) × Int) :=
+    (Flt.intDiv (i : Int) (max (1 : Int) ceiling),
+      s.1, s.2,
+      (Flt.add edge.1.1
+          (Flt.mul (Flt.sub edge.2.1 edge.1.1)
+            (Flt.intDiv (i : Int) (max (1 : Int) ceiling))),
+       Flt.add edge.1.2
+          (Flt.mul (Flt.sub edge.2.2 edge.1.2)
+            (Flt.intDiv (i : Int) (max (1 : Int) ceiling)))))
+  match goal with
+  | ⊢ (List.foldlM ?g ?initial ?indices >>= ?finish) =
+      (List.foldlM ?f ?oldInitial ?indices >>= ?oldFinish) =>
+    have hstep : ∀ i t,
+        g (lift i t) (i : Int) =
+          (f t (i : Int) >>= fun u => .ok (lift (i + 1) u)) := by
+      intro i t
+      dsimp [lift]
+      simp only [Nat.cast_add, Nat.cast_one]
+      apply bind_congr_right
+      intro encodedPiece _
+      rfl
+    have h := cached_range f g lift hstep
+      (max (1 : Int) ceiling).toNat oldInitial
+    change
+      (List.foldlM g (lift 0 oldInitial) indices >>= finish) = _
+    rw [h]
+    cases List.foldlM f oldInitial indices with
+    | error e => rfl
+    | ok t => rfl

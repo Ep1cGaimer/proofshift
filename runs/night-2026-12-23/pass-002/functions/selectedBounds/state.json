@@ -1,0 +1,652 @@
+{
+ "target": "selectedBounds",
+ "language": "typescript",
+ "origin": "pathfinder",
+ "stage": "done",
+ "outcome": "proven",
+ "proof_gate": true,
+ "every_front": true,
+ "style": "rewrite",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [
+  {
+   "number": 1,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 29.02,
+   "file": "01-rewrite.ts",
+   "at": "2026-12-23T11:38:50+00:00",
+   "ok": false,
+   "stage": "translation",
+   "message": "line 48: changing part of a value in place is not supported; build a new one [lats[i] = points[i][0]]",
+   "timing": {
+    "old_ms": 0.13859,
+    "new_ms": 0.1133,
+    "speedup": 1.257,
+    "low": 1.155,
+    "high": 1.456,
+    "rounds": 21,
+    "faster": true
+   },
+   "fronts": {
+    "ok": true,
+    "slower": 0,
+    "hungrier": 0,
+    "tested": 16,
+    "lasting": [
+     0,
+     0
+    ],
+    "code": [
+     0,
+     0
+    ],
+    "stays": "",
+    "points": [
+     {
+      "what": "encoded=\"\"",
+      "ns": [
+       39,
+       26
+      ],
+      "ratio": 0.6704,
+      "low": 0.6657,
+      "slower": false,
+      "bytes": [
+       240,
+       176
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"uup|@amlyBxETvFn@zDlAlCfD\"",
+      "ns": [
+       274,
+       223
+      ],
+      "ratio": 0.8297,
+      "low": 0.7981,
+      "slower": false,
+      "bytes": [
+       1480,
+       1144
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"ujr|@uugyBiBuBi@uDqGe@gEmD...",
+      "ns": [
+       334,
+       270
+      ],
+      "ratio": 0.8364,
+      "low": 0.7801,
+      "slower": false,
+      "bytes": [
+       1864,
+       1432
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"yvh|@}sayBlFo@jBkC`G{Cb@qK...",
+      "ns": [
+       529,
+       455
+      ],
+      "ratio": 0.8662,
+      "low": 0.8311,
+      "slower": false,
+      "bytes": [
+       3208,
+       2440
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"sgf|@mlkyBbArEhBbGrBzDxDvF...",
+      "ns": [
+       719,
+       621
+      ],
+      "ratio": 0.8756,
+      "low": 0.8359,
+      "slower": false,
+      "bytes": [
+       4720,
+       3664
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"kno|@e~cyBbBy@`KoBtFw@|B[b...",
+      "ns": [
+       710,
+       625
+      ],
+      "ratio": 0.8875,
+      "low": 0.8562,
+      "slower": false,
+      "bytes": [
+       4913,
+       3809
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"ock|@mscyB?`BeAxDqAnJa@nBL...",
+      "ns": [
+       798,
+       680
+      ],
+      "ratio": 0.8856,
+      "low": 0.8346,
+      "slower": false,
+      "bytes": [
+       5489,
+       4241
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"mjg|@}rgyBn@|CvIXvI}@bHoCh...",
+      "ns": [
+       752,
+       683
+      ],
+      "ratio": 0.902,
+      "low": 0.8901,
+      "slower": false,
+      "bytes": [
+       5489,
+       4241
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"s`n|@{vjyBqDsDcGf@cBp@qA`C...",
+      "ns": [
+       796,
+       698
+      ],
+      "ratio": 0.8843,
+      "low": 0.8533,
+      "slower": false,
+      "bytes": [
+       5681,
+       4385
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"ykp|@_rnyBa@lKd@fBxA~CyA|A...",
+      "ns": [
+       980,
+       873
+      ],
+      "ratio": 0.8919,
+      "low": 0.8769,
+      "slower": false,
+      "bytes": [
+       7028,
+       5393
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"yxg|@_viyB`DuEdD}Cb@kDw@gE...",
+      "ns": [
+       1096,
+       985
+      ],
+      "ratio": 0.9016,
+      "low": 0.8811,
+      "slower": false,
+      "bytes": [
+       7411,
+       5681
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"oin|@{`byB{IoAeGwAsHh@mA|E...",
+      "ns": [
+       1288,
+       1203
+      ],
+      "ratio": 0.9152,
+      "low": 0.8915,
+      "slower": false,
+      "bytes": [
+       9138,
+       6977
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"afk|@mtlyB}Iu@gA}BgAyBkDkC...",
+      "ns": [
+       1453,
+       1317
+      ],
+      "ratio": 0.8932,
+      "low": 0.8765,
+      "slower": false,
+      "bytes": [
+       10579,
+       8225
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"o{i|@qktyBRiBtAuE`AwHTcGl@...",
+      "ns": [
+       1538,
+       1384
+      ],
+      "ratio": 0.9011,
+      "low": 0.8637,
+      "slower": false,
+      "bytes": [
+       10967,
+       8514
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"m{d|@aqpyBRiEN{GHoALmBmBuC...",
+      "ns": [
+       1823,
+       1621
+      ],
+      "ratio": 0.8795,
+      "low": 0.8501,
+      "slower": false,
+      "bytes": [
+       12886,
+       9956
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"yqe|@yvjyBsFk@_@}CeDMqCY_K...",
+      "ns": [
+       55260,
+       48640
+      ],
+      "ratio": 0.8768,
+      "low": 0.8454,
+      "slower": false,
+      "bytes": [
+       334932,
+       261935
+      ],
+      "hungrier": false
+     }
+    ]
+   },
+   "check_seconds": 9.03
+  },
+  {
+   "number": 2,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 27.8,
+   "file": "02-rewrite.ts",
+   "at": "2026-12-23T11:39:29+00:00",
+   "ok": true,
+   "stage": "translation",
+   "message": "real code, shared form and Lean agree",
+   "timing": {
+    "old_ms": 0.12729,
+    "new_ms": 0.09316,
+    "speedup": 1.381,
+    "low": 1.331,
+    "high": 1.423,
+    "rounds": 21,
+    "faster": true
+   },
+   "fronts": {
+    "ok": true,
+    "slower": 0,
+    "hungrier": 0,
+    "tested": 16,
+    "lasting": [
+     0,
+     0
+    ],
+    "code": [
+     0,
+     0
+    ],
+    "stays": "",
+    "points": [
+     {
+      "what": "encoded=\"\"",
+      "ns": [
+       40,
+       27
+      ],
+      "ratio": 0.6825,
+      "low": 0.6647,
+      "slower": false,
+      "bytes": [
+       240,
+       176
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"uup|@amlyBxETvFn@zDlAlCfD\"",
+      "ns": [
+       269,
+       179
+      ],
+      "ratio": 0.67,
+      "low": 0.663,
+      "slower": false,
+      "bytes": [
+       1480,
+       1032
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"ujr|@uugyBiBuBi@uDqGe@gEmD...",
+      "ns": [
+       332,
+       214
+      ],
+      "ratio": 0.6455,
+      "low": 0.6357,
+      "slower": false,
+      "bytes": [
+       1864,
+       1288
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"yvh|@}sayBlFo@jBkC`G{Cb@qK...",
+      "ns": [
+       525,
+       354
+      ],
+      "ratio": 0.6757,
+      "low": 0.6535,
+      "slower": false,
+      "bytes": [
+       3208,
+       2184
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"sgf|@mlkyBbArEhBbGrBzDxDvF...",
+      "ns": [
+       716,
+       499
+      ],
+      "ratio": 0.712,
+      "low": 0.6857,
+      "slower": false,
+      "bytes": [
+       4720,
+       3313
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"kno|@e~cyBbBy@`KoBtFw@|B[b...",
+      "ns": [
+       709,
+       497
+      ],
+      "ratio": 0.7225,
+      "low": 0.6958,
+      "slower": false,
+      "bytes": [
+       4913,
+       3441
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"ock|@mscyB?`BeAxDqAnJa@nBL...",
+      "ns": [
+       783,
+       541
+      ],
+      "ratio": 0.7059,
+      "low": 0.6719,
+      "slower": false,
+      "bytes": [
+       5489,
+       3825
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"mjg|@}rgyBn@|CvIXvI}@bHoCh...",
+      "ns": [
+       790,
+       551
+      ],
+      "ratio": 0.7111,
+      "low": 0.6941,
+      "slower": false,
+      "bytes": [
+       5489,
+       3825
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"s`n|@{vjyBqDsDcGf@cBp@qA`C...",
+      "ns": [
+       886,
+       607
+      ],
+      "ratio": 0.7072,
+      "low": 0.6379,
+      "slower": false,
+      "bytes": [
+       5681,
+       3953
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"ykp|@_rnyBa@lKd@fBxA~CyA|A...",
+      "ns": [
+       1021,
+       721
+      ],
+      "ratio": 0.7255,
+      "low": 0.6927,
+      "slower": false,
+      "bytes": [
+       7028,
+       4849
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"yxg|@_viyB`DuEdD}Cb@kDw@gE...",
+      "ns": [
+       1025,
+       742
+      ],
+      "ratio": 0.73,
+      "low": 0.7041,
+      "slower": false,
+      "bytes": [
+       7411,
+       5104
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"oin|@{`byB{IoAeGwAsHh@mA|E...",
+      "ns": [
+       1305,
+       913
+      ],
+      "ratio": 0.7098,
+      "low": 0.6776,
+      "slower": false,
+      "bytes": [
+       9138,
+       6257
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"afk|@mtlyB}Iu@gA}BgAyBkDkC...",
+      "ns": [
+       1540,
+       1106
+      ],
+      "ratio": 0.7023,
+      "low": 0.6781,
+      "slower": false,
+      "bytes": [
+       10579,
+       7443
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"o{i|@qktyBRiBtAuE`AwHTcGl@...",
+      "ns": [
+       1587,
+       1083
+      ],
+      "ratio": 0.7005,
+      "low": 0.6658,
+      "slower": false,
+      "bytes": [
+       10967,
+       7699
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"m{d|@aqpyBRiEN{GHoALmBmBuC...",
+      "ns": [
+       1869,
+       1413
+      ],
+      "ratio": 0.7256,
+      "low": 0.7076,
+      "slower": false,
+      "bytes": [
+       12886,
+       8979
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "encoded=\"yqe|@yvjyBsFk@_@}CeDMqCY_K...",
+      "ns": [
+       56858,
+       41869
+      ],
+      "ratio": 0.7362,
+      "low": 0.7189,
+      "slower": false,
+      "bytes": [
+       334932,
+       238125
+      ],
+      "hungrier": false
+     }
+    ]
+   },
+   "check_seconds": 9.66
+  },
+  {
+   "number": 3,
+   "kind": "proof",
+   "by": "tirion",
+   "answer_seconds": 42.83,
+   "file": "03-proof.lean",
+   "at": "2026-12-23T11:40:25+00:00",
+   "ok": false,
+   "stage": "proof",
+   "message": "Proof.lean:5:0: error: unexpected identifier; expected command\nProof.lean:51:8: error(lean.unknownIdentifier): Unknown identifier `indexed_fold`",
+   "axioms": [],
+   "second_kernel": false,
+   "check_seconds": 0.13
+  },
+  {
+   "number": 4,
+   "kind": "proof",
+   "by": "tirion",
+   "answer_seconds": 25.51,
+   "file": "04-proof.lean",
+   "at": "2026-12-23T11:40:53+00:00",
+   "ok": false,
+   "stage": "proof",
+   "message": "Proof.lean:51:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  List.foldlM\n    (fun st i => do\n      let x \u2190 jsGet ?xs i\n      pure (?f st x))\n    ?s (pyRange 0 (len ?xs))\nin the target expression\n  (do\n      let st'3 \u2190\n        List.foldlM\n            (fun st'2 i => do\n              let u'4 \u2190 jsGet points i\n              Except.ok (JsNum.min2 st'2.fst u'4.fst, JsNum.max2 st'2.snd u'4.fst))\n            (Flt.lit 9218868437227405312, Flt.lit 18442240474082181120) (pyRange 0 (len points))\n      Except.ok\n          (jsMin (List.map (fun point => point.snd) points), st'3.fst, jsMax (List.map (fun point => point.snd) points),\n            st'3.snd)) =\n    Except.ok\n      (jsMin (List.map (fun point => point.snd) points), jsMin (List.map (fun point => point.fst) points),\n        jsMax (List.map (fun point => point.snd) points), jsMax (List.map (fun point => point.fst) points))\n\ncase left\nF : Type\ninst\u271d\u00b2 : Flt F\ninst\u271d\u00b9 : JsNum F\ninst\u271d : JsLaws F\nE : Ext F\nencoded : String\npoints : List (F \u00d7 F)\na\u271d : thrown (E.polyline_decode encoded) = Except.ok points\n\u22a2 (do\n      let st'3 \u2190\n        List.foldlM\n            (fun st'2 i => do\n              let u'4 \u2190 jsGet points i\n              Except.ok (JsNum.min2 st'2.fst u'4.fst, JsNum.max2 st'2.snd u'4.fst))\n            (Flt.lit 9218868437227405312, Flt.lit 18442240474082181120) (pyRange 0 (len points))\n      Except.ok\n          (jsMin (List.map (fun point => point.snd) points), st'3.fst, jsMax (List.map (fun point => point.snd) points),\n            st'3.snd)) =\n    Except.ok\n      (jsMin (List.map (fun point => point.snd) points), jsMin (List.map (fun point => point.fst) points),\n        jsMax (List.map (fun point => point.snd) points), jsMax (List.map (fun point => point.fst) points))",
+   "axioms": [],
+   "second_kernel": false,
+   "check_seconds": 0.2
+  },
+  {
+   "number": 5,
+   "kind": "proof",
+   "by": "tirion",
+   "answer_seconds": 25.91,
+   "file": "05-proof.lean",
+   "at": "2026-12-23T11:41:19+00:00",
+   "ok": false,
+   "stage": "proof",
+   "message": "Proof.lean:51:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  List.foldlM\n    (fun st i => do\n      let x \u2190 jsGet points i\n      pure (JsNum.min2 st.fst x.fst, JsNum.max2 st.snd x.fst))\n    (Flt.lit 9218868437227405312, Flt.lit 18442240474082181120) (pyRange 0 (len points))\nin the target expression\n  (do\n      let st'3 \u2190\n        List.foldlM\n            (fun st'2 i => do\n              let u'4 \u2190 jsGet points i\n              Except.ok (JsNum.min2 st'2.fst u'4.fst, JsNum.max2 st'2.snd u'4.fst))\n            (Flt.lit 9218868437227405312, Flt.lit 18442240474082181120) (pyRange 0 (len points))\n      Except.ok\n          (jsMin (List.map (fun point => point.snd) points), st'3.fst, jsMax (List.map (fun point => point.snd) points),\n            st'3.snd)) =\n    Except.ok\n      (jsMin (List.map (fun point => point.snd) points), jsMin (List.map (fun point => point.fst) points),\n        jsMax (List.map (fun point => point.snd) points), jsMax (List.map (fun point => point.fst) points))\n\ncase left\nF : Type\ninst\u271d\u00b2 : Flt F\ninst\u271d\u00b9 : JsNum F\ninst\u271d : JsLaws F\nE : Ext F\nencoded : String\npoints : List (F \u00d7 F)\na\u271d : thrown (E.polyline_decode encoded) = Except.ok points\n\u22a2 (do\n      let st'3 \u2190\n        List.foldlM\n            (fun st'2 i => do\n              let u'4 \u2190 jsGet points i\n              Except.ok (JsNum.min2 st'2.fst u'4.fst, JsNum.max2 st'2.snd u'4.fst))\n            (Flt.lit 9218868437227405312, Flt.lit 18442240474082181120) (pyRange 0 (len points))\n      Except.ok\n          (jsMin (List.map (fun point => point.snd) points), st'3.fst, jsMax (List.map (fun point => point.snd) points),\n            st'3.snd)) =\n    Except.ok\n      (jsMin (List.map (fun point => point.snd) points), jsMin (List.map (fun point => point.fst) points),\n        jsMax (List.map (fun point => point.snd) points), jsMax (List.map (fun point => point.fst) points))",
+   "axioms": [],
+   "second_kernel": false,
+   "check_seconds": 0.21
+  },
+  {
+   "number": 6,
+   "kind": "proof",
+   "by": "tirion",
+   "answer_seconds": 24.1,
+   "file": "06-proof.lean",
+   "at": "2026-12-23T11:41:46+00:00",
+   "ok": false,
+   "stage": "proof",
+   "message": "Proof.lean:47:2: error: unsolved goals\ncase left\nF : Type\ninst\u271d\u00b2 : Flt F\ninst\u271d\u00b9 : JsNum F\ninst\u271d : JsLaws F\nE : Ext F\nencoded : String\npoints : List (F \u00d7 F)\na\u271d : thrown (E.polyline_decode encoded) = Except.ok points\n\u22a2 (List.foldl (fun st p => (JsNum.min2 st.fst p.fst, JsNum.max2 st.snd p.fst))\n          (Flt.lit 9218868437227405312, Flt.lit 18442240474082181120) points).fst =\n      List.foldl (fun s x => JsNum.min2 s x.fst) (Flt.lit 9218868437227405312) points \u2227\n    (List.foldl (fun st p => (JsNum.min2 st.fst p.fst, JsNum.max2 st.snd p.fst))\n          (Flt.lit 9218868437227405312, Flt.lit 18442240474082181120) points).snd =\n      List.foldl (fun s x => JsNum.max2 s x.fst) (Flt.lit 18442240474082181120) points",
+   "axioms": [],
+   "second_kernel": false,
+   "check_seconds": 0.19
+  },
+  {
+   "number": 7,
+   "kind": "proof",
+   "by": "tirion",
+   "answer_seconds": 25.81,
+   "file": "07-proof.lean",
+   "at": "2026-12-23T11:42:14+00:00",
+   "ok": true,
+   "stage": "proven",
+   "message": "",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "second_kernel": true,
+   "check_seconds": 0.93
+  }
+ ],
+ "scout": {
+  "ms": 0.17734,
+  "tests": 26
+ },
+ "rewrite": 2,
+ "why": ""
+}

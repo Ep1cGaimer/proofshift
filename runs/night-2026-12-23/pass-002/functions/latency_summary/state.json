@@ -1,0 +1,546 @@
+{
+ "target": "latency_summary",
+ "language": "python",
+ "origin": "pathfinder",
+ "stage": "done",
+ "outcome": "not proven",
+ "proof_gate": true,
+ "every_front": true,
+ "style": "rewrite",
+ "limits": {
+  "rewrite": 4,
+  "proof": 12
+ },
+ "attempts": [
+  {
+   "number": 1,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 17.94,
+   "file": "01-rewrite.py",
+   "at": "2026-12-23T11:33:22+00:00",
+   "ok": false,
+   "stage": "timing",
+   "message": "1.03 times as fast (95% range 1.00 to 1.05); the low end must reach 1.01",
+   "timing": {
+    "old_ms": 0.02012,
+    "new_ms": 0.01979,
+    "speedup": 1.027,
+    "low": 1.001,
+    "high": 1.048,
+    "rounds": 21,
+    "faster": false
+   },
+   "fronts": null,
+   "check_seconds": 0.7
+  },
+  {
+   "number": 2,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 18.81,
+   "file": "02-rewrite.py",
+   "at": "2026-12-23T11:33:44+00:00",
+   "ok": true,
+   "stage": "translation",
+   "message": "real code, shared form and Lean agree",
+   "timing": {
+    "old_ms": 0.01783,
+    "new_ms": 0.01723,
+    "speedup": 1.039,
+    "low": 1.017,
+    "high": 1.07,
+    "rounds": 21,
+    "faster": true
+   },
+   "fronts": {
+    "ok": true,
+    "slower": 0,
+    "hungrier": 0,
+    "tested": 28,
+    "lasting": [
+     32,
+     32
+    ],
+    "code": [
+     10050,
+     9938
+    ],
+    "stays": "",
+    "points": [
+     {
+      "what": "durations: 2 items",
+      "ns": [
+       394,
+       242
+      ],
+      "ratio": 0.6161,
+      "low": 0.6098,
+      "slower": false,
+      "bytes": [
+       272,
+       272
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "durations: 7 items",
+      "ns": [
+       437,
+       281
+      ],
+      "ratio": 0.6394,
+      "low": 0.6306,
+      "slower": false,
+      "bytes": [
+       320,
+       320
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "durations: 14 items",
+      "ns": [
+       508,
+       352
+      ],
+      "ratio": 0.7025,
+      "low": 0.6883,
+      "slower": false,
+      "bytes": [
+       368,
+       368
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "durations: 15 items",
+      "ns": [
+       503,
+       354
+      ],
+      "ratio": 0.7079,
+      "low": 0.6994,
+      "slower": false,
+      "bytes": [
+       384,
+       384
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "durations: 20 items",
+      "ns": [
+       575,
+       421
+      ],
+      "ratio": 0.7359,
+      "low": 0.724,
+      "slower": false,
+      "bytes": [
+       416,
+       416
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "durations: 26 items",
+      "ns": [
+       630,
+       483
+      ],
+      "ratio": 0.7703,
+      "low": 0.7659,
+      "slower": false,
+      "bytes": [
+       464,
+       464
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "durations: 30 items",
+      "ns": [
+       683,
+       523
+      ],
+      "ratio": 0.7778,
+      "low": 0.7602,
+      "slower": false,
+      "bytes": [
+       496,
+       496
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "durations: 32 items",
+      "ns": [
+       700,
+       541
+      ],
+      "ratio": 0.7874,
+      "low": 0.7728,
+      "slower": false,
+      "bytes": [
+       512,
+       512
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "durations: 35 items",
+      "ns": [
+       729,
+       581
+      ],
+      "ratio": 0.7986,
+      "low": 0.7892,
+      "slower": false,
+      "bytes": [
+       544,
+       544
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "durations: 49 items",
+      "ns": [
+       923,
+       769
+      ],
+      "ratio": 0.835,
+      "low": 0.8294,
+      "slower": false,
+      "bytes": [
+       656,
+       656
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "durations: 54 items",
+      "ns": [
+       1043,
+       879
+      ],
+      "ratio": 0.8483,
+      "low": 0.8371,
+      "slower": false,
+      "bytes": [
+       688,
+       688
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "durations: 62 items",
+      "ns": [
+       1142,
+       985
+      ],
+      "ratio": 0.8635,
+      "low": 0.848,
+      "slower": false,
+      "bytes": [
+       752,
+       752
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "durations: 68 items",
+      "ns": [
+       1442,
+       1209
+      ],
+      "ratio": 0.8669,
+      "low": 0.8452,
+      "slower": false,
+      "bytes": [
+       800,
+       800
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "durations: 74 items",
+      "ns": [
+       1505,
+       1293
+      ],
+      "ratio": 0.8652,
+      "low": 0.8588,
+      "slower": false,
+      "bytes": [
+       848,
+       848
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "durations: 400 items",
+      "ns": [
+       8947,
+       8568
+      ],
+      "ratio": 0.9578,
+      "low": 0.9365,
+      "slower": false,
+      "bytes": [
+       3520,
+       3520
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "durations: 1 items",
+      "ns": [
+       402,
+       243
+      ],
+      "ratio": 0.6132,
+      "low": 0.6013,
+      "slower": false,
+      "bytes": [
+       272,
+       272
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "durations: 2 items",
+      "ns": [
+       407,
+       251
+      ],
+      "ratio": 0.6168,
+      "low": 0.6143,
+      "slower": false,
+      "bytes": [
+       272,
+       272
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "durations: 4 items",
+      "ns": [
+       422,
+       259
+      ],
+      "ratio": 0.6206,
+      "low": 0.6137,
+      "slower": false,
+      "bytes": [
+       288,
+       288
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "durations: 8 items",
+      "ns": [
+       444,
+       290
+      ],
+      "ratio": 0.6514,
+      "low": 0.647,
+      "slower": false,
+      "bytes": [
+       320,
+       320
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "durations: 16 items",
+      "ns": [
+       512,
+       365
+      ],
+      "ratio": 0.7126,
+      "low": 0.7078,
+      "slower": false,
+      "bytes": [
+       384,
+       384
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "durations: 32 items",
+      "ns": [
+       697,
+       547
+      ],
+      "ratio": 0.7862,
+      "low": 0.7731,
+      "slower": false,
+      "bytes": [
+       512,
+       512
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "durations: 1 items",
+      "ns": [
+       386,
+       238
+      ],
+      "ratio": 0.6159,
+      "low": 0.6064,
+      "slower": false,
+      "bytes": [
+       272,
+       272
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "durations: 2 items",
+      "ns": [
+       408,
+       248
+      ],
+      "ratio": 0.6112,
+      "low": 0.6022,
+      "slower": false,
+      "bytes": [
+       272,
+       272
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "durations: 4 items",
+      "ns": [
+       401,
+       249
+      ],
+      "ratio": 0.6215,
+      "low": 0.6186,
+      "slower": false,
+      "bytes": [
+       288,
+       288
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "durations: 8 items",
+      "ns": [
+       452,
+       291
+      ],
+      "ratio": 0.6495,
+      "low": 0.6409,
+      "slower": false,
+      "bytes": [
+       320,
+       320
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "durations: 16 items",
+      "ns": [
+       513,
+       370
+      ],
+      "ratio": 0.7147,
+      "low": 0.7118,
+      "slower": false,
+      "bytes": [
+       384,
+       384
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "durations: 30 items",
+      "ns": [
+       689,
+       533
+      ],
+      "ratio": 0.7799,
+      "low": 0.7756,
+      "slower": false,
+      "bytes": [
+       496,
+       496
+      ],
+      "hungrier": false
+     },
+     {
+      "what": "durations: 1600 items",
+      "ns": [
+       39466,
+       38893
+      ],
+      "ratio": 0.9893,
+      "low": 0.9745,
+      "slower": false,
+      "bytes": [
+       19416,
+       19416
+      ],
+      "hungrier": false
+     }
+    ]
+   },
+   "check_seconds": 4.49
+  },
+  {
+   "number": 3,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 18.17,
+   "file": "03-rewrite.py",
+   "at": "2026-12-23T11:34:09+00:00",
+   "ok": false,
+   "stage": "timing",
+   "message": "1.01 times as fast (95% range 0.99 to 1.03); the low end must reach 1.01",
+   "timing": {
+    "old_ms": 0.01725,
+    "new_ms": 0.01693,
+    "speedup": 1.012,
+    "low": 0.993,
+    "high": 1.031,
+    "rounds": 21,
+    "faster": false
+   },
+   "fronts": null,
+   "check_seconds": 0.86
+  },
+  {
+   "number": 4,
+   "kind": "rewrite",
+   "by": "tirion",
+   "answer_seconds": 16.07,
+   "file": "04-rewrite.py",
+   "at": "2026-12-23T11:34:26+00:00",
+   "ok": false,
+   "stage": "timing",
+   "message": "1.01 times as fast (95% range 0.98 to 1.03); the low end must reach 1.01",
+   "timing": {
+    "old_ms": 0.01784,
+    "new_ms": 0.01787,
+    "speedup": 1.007,
+    "low": 0.98,
+    "high": 1.026,
+    "rounds": 21,
+    "faster": false
+   },
+   "fronts": null,
+   "check_seconds": 0.71
+  }
+ ],
+ "scout": {
+  "ms": 0.01789,
+  "tests": 27
+ },
+ "rewrite": 2,
+ "why": "no rewrite attempts left"
+}
