@@ -46,6 +46,11 @@ def utc(value: str | None) -> str:
         return "missing (invalid time)"
 
 
+def duration(seconds: float) -> str:
+    minutes = int(seconds // 60)
+    return f"{minutes // 60} h {minutes % 60} min"
+
+
 def patch(run: Path, records: list[dict], finished: list[Path]) -> str | None:
     """Compare endpoints, never concatenate overlapping per-pass patches."""
     starts = [e for e in records if e.get("event") == "pass started"]
@@ -120,15 +125,33 @@ def write(run: Path) -> dict[str, str]:
     elapsed = "missing"
     if records and records[0].get("at") and records[-1].get("at"):
         try:
-            elapsed = f"{(instant(records[-1]['at']) - instant(records[0]['at'])).total_seconds():g} seconds"
+            elapsed = duration((instant(records[-1]['at']) - instant(records[0]['at'])).total_seconds())
         except ValueError:
             pass
+    waits = {"pace": 0.0, "model": 0.0}
+    for current, following in zip(records, records[1:]):
+        if current.get("event") != "waiting":
+            continue
+        kind = "pace" if current.get("why") == "pace" else "model"
+        try:
+            seconds = (instant(following.get("at", "")) - instant(current.get("at", ""))).total_seconds()
+            if seconds < 0:
+                raise ValueError("events out of order")
+            if waits[kind] is not None:
+                waits[kind] += seconds
+        except ValueError:
+            waits[kind] = None
+    waiting = {kind: duration(seconds) if seconds is not None else "missing" for kind, seconds in waits.items()}
+    answers = sum(len(state.get("attempts", [])) for states in by_target.values() for _, state, _ in states)
     latest = finished[-1] if finished else None
     sonar = load(latest / "sonar.json") if latest else None
     gate = sonar.get("status") if sonar and sonar.get("ran") is True else None
     permission = "OK: may merge as far as the last analysis's gate is concerned; night.patch itself was not scanned" if gate == "OK" else "not mergeable: gate failed" if gate else "unknown: gate not read (missing)"
     lines = ["# The whole night", "", f"{len(proven)} functions are faster than at the start of the night (proven, kept improvements).",
-             f"Crew worked: {elapsed} (first to last event in night.jsonl).", f"SonarQube: {permission}.", "", "## Needs you", ""]
+             f"Crew worked: {elapsed} (first to last event in night.jsonl; UTC: {utc(records[0].get('at') if records else None)} to {utc(records[-1].get('at') if records else None)}).",
+             f"Waiting: planned pauses {waiting['pace']}; waits for the model {waiting['model']} (recorded waits end at the next event).",
+             f"Model answers: {answers} (attempts recorded in state files).",
+             f"SonarQube: {permission}.", "", "## Needs you", ""]
     needs = []
     delta = patch(run, records, finished)
     (run / "night.patch").write_text(delta if delta is not None else "")
@@ -177,7 +200,7 @@ def write(run: Path) -> dict[str, str]:
     problems = []
     for e in records:
         name = e.get("event", "")
-        if name in ("waiting", "pass failed", "night resumed", "morning failed") or name == "pass started" and e.get("attempt", 1) > 1:
+        if (name == "waiting" and e.get("why") != "pace") or name in ("pass failed", "night resumed", "morning failed") or name == "pass started" and e.get("attempt", 1) > 1:
             problems.append([utc(e.get("at")), name, e.get("pass", "—"), e.get("why", "retrying checkpoints" if name == "pass started" else "")])
     if problems:
         table(lines, ["Time (UTC)", "Event", "Pass", "Details"], problems)

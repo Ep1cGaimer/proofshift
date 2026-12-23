@@ -37,9 +37,10 @@ function result(e) {
 function print(e, pass) {
   const date = new Date(e.at);
   const time = Number.isNaN(date.getTime()) ? "time missing" : date.toLocaleTimeString("en-GB", { hour12: false });
-  const elapsed = typeof e.ms === "number" ? `${(e.ms / 1000).toFixed(1)} s` : "—";
-  const text = [time, e.target ?? (e.pass ? `pass-${String(e.pass).padStart(3, "0")}` : pass || "night"),
-    e.step ?? "—", elapsed, result(e)].map(safe).join("  ");
+  const elapsed = typeof e.ms === "number" ? `${(e.ms / 1000).toFixed(1)} s` : "";
+  const target = e.target ?? (e.pass ? `pass-${String(e.pass).padStart(3, "0")}` : pass || "night");
+  const text = [safe(time), safe(target).padEnd(18), safe(e.step ?? "").padEnd(8),
+    safe(elapsed).padStart(8), safe(result(e))].join("  ");
   if (process.stdout.isTTY) {
     const colour = e.ok === false || e.event?.includes("failed") ? 31 : e.ok === true || e.outcome === "proven" ? 32 : 36;
     console.log(`\x1b[${colour}m${text}\x1b[0m`);

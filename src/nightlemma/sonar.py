@@ -46,6 +46,8 @@ def check(root: Path, opener: Any = urllib.request.urlopen) -> dict[str, Any]:
         result["message"] = f"no gate was read: {reason} (HTTP {error.code})"
     except (urllib.error.URLError, KeyError, ValueError, TypeError) as error:
         result["message"] = f"no gate was read: the server gave no gate ({type(error).__name__})"
+    if not result["ran"]:
+        return result
     try:
         data = read(f"issues/search?componentKeys={key}&resolved=false&ps=100")
         total = data["total"]

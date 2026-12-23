@@ -67,6 +67,25 @@ def test_without_a_token_nothing_unseen_is_claimed(repo, monkeypatch, code):
     assert "private" in value["message"] or "unknown" in value["message"]
 
 
+@pytest.mark.parametrize("failure", [404, {}, {"projectStatus": {"status": None}}])
+def test_unread_gate_does_not_query_or_claim_zero_issues(repo, failure):
+    seen = []
+
+    def opener(request, timeout):
+        seen.append(request.full_url)
+        if "issues/search" in request.full_url:
+            return answer({"total": 0, "issues": []})
+        if failure == 404:
+            raise urllib.error.HTTPError(request.full_url, 404, "unknown", None, None)
+        return answer(failure)
+
+    value = sonar.check(repo, opener)
+    assert len(seen) == 1
+    assert value["issues_total"] is None
+    assert value["issues"] == []
+    assert value["issues_message"] == "open issues were not read"
+
+
 @pytest.mark.parametrize("payload", [{}, {"projectStatus": {}}, {"projectStatus": {"status": None}}])
 def test_missing_gate_is_not_a_pass(repo, monkeypatch, payload):
     monkeypatch.delenv("SONAR_TOKEN", raising=False)
