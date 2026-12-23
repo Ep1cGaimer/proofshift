@@ -89,6 +89,8 @@ def report(project: Project, run: Path) -> str:
         lines += [f"Gate: {sonar['status']}. This gate is for the last analysis of the main branch, not for the patch.", ""]
     if sonar and sonar.get("issues_total") is not None:
         lines += [f"{sonar['issues_total']} open issues; showing up to ten from the last analysis, not the patch.", ""]
+        files = {Path(language["root"]) / name
+                 for language in project.config["languages"].values() for name in language["files"]}
         ranges = []
         for target in (final or {}).get("kept", [j.target for j in kept]):
             language = project.language(target)
@@ -105,8 +107,11 @@ def report(project: Project, run: Path) -> str:
 
         lines += ["| Rule | Severity | File | Line | Message | Changed function |", "| --- | --- | --- | --- | --- | --- |"]
         for issue in sonar.get("issues", [])[:10]:
+            issue_parts = Path(issue.get("file") or "").parts
+            matches = [file.as_posix() for file in files
+                       if file.parts and issue_parts[-len(file.parts):] == file.parts]
             changed = [target for file, first, last, target in ranges
-                       if issue.get("file") == file and isinstance(issue.get("line"), int) and first <= issue["line"] <= last]
+                       if matches == [file] and isinstance(issue.get("line"), int) and first <= issue["line"] <= last]
             cells = [issue.get(key) for key in ("rule", "severity", "file", "line", "message")]
             lines.append("| " + " | ".join(cell(value) for value in [*cells, ", ".join(changed) or "not in a changed function"]) + " |")
         lines += ["", "Function matches use the original source lines from the last analysis; the sample is not a complete issue list.", ""]

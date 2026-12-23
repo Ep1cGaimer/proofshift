@@ -6,7 +6,7 @@ import signal
 import subprocess
 import sys
 import time
-from datetime import datetime
+from datetime import datetime, timezone
 
 from conftest import ROOT
 
@@ -36,8 +36,9 @@ def wait_for(run, event):
         time.sleep(0.02)
 
 
-def seconds(at):
-    return datetime.fromisoformat(at.replace("Z", "+00:00")).timestamp()
+def milliseconds(at):
+    elapsed = datetime.fromisoformat(at.replace("Z", "+00:00")) - datetime(1970, 1, 1, tzinfo=timezone.utc)
+    return (elapsed.days * 86400 + elapsed.seconds) * 1000 + elapsed.microseconds // 1000
 
 
 def test_no_answers_waits_and_continues_with_pace(tmp_path):
@@ -50,14 +51,14 @@ def test_no_answers_waits_and_continues_with_pace(tmp_path):
     assert len(starts) >= 2
     assert len({e["project"] for e in starts}) == 1
     finished = [e for e in log if e["event"] == "pass finished"]
-    assert all(seconds(b["at"]) - seconds(a["at"]) >= 0.12 for a, b in zip(finished, starts[1:]))
-    assert all(seconds(b["at"]) - seconds(a["at"]) >= 3.5 for a, b in zip(starts, starts[1:]))
-    assert all(seconds(e["at"]) < seconds(log[0]["at"]) + 14.4 for e in starts)
+    assert all(milliseconds(b["at"]) - milliseconds(a["at"]) >= 120 for a, b in zip(finished, starts[1:]))
+    assert all(milliseconds(b["at"]) - milliseconds(a["at"]) >= 3500 for a, b in zip(starts, starts[1:]))
+    assert all(milliseconds(e["at"]) < milliseconds(log[0]["at"]) + 14400 for e in starts)
     for e in log:
-        seconds(e["at"])
+        milliseconds(e["at"])
         if e["event"] == "waiting":
             assert e["why"]
-            assert seconds(e["until"]) <= seconds(log[0]["at"]) + 14.4
+            assert milliseconds(e["until"]) <= milliseconds(log[0]["at"]) + 14400
         if e["event"] == "pass finished":
             assert e["kept"] == []
             assert e["stopped"][0]["target"] == "latency_summary"
@@ -106,7 +107,7 @@ def test_failed_pass_resumes_its_checkpoints(tmp_path):
     events = [e["event"] for e in log]
     assert events[:6] == ["night started", "pass started", "pass failed", "waiting", "pass started", "pass finished"]
     assert [e["pass"] for e in log if e["event"] == "pass started"] == [1, 1]
-    assert seconds(log[4]["at"]) - seconds(log[2]["at"]) >= 60
+    assert milliseconds(log[4]["at"]) - milliseconds(log[2]["at"]) >= 60000
     inner = [json.loads(line) for line in (tmp_path / "pass-001" / "events.jsonl").read_text().splitlines()]
     assert any(e.get("event") == "resumed" for e in inner)
     assert sum(e.get("step") == "scout" for e in inner) == 1

@@ -1,5 +1,6 @@
 import io
 import json
+import shutil
 import urllib.error
 from contextlib import closing
 from urllib.parse import parse_qs, urlparse
@@ -7,6 +8,7 @@ from urllib.parse import parse_qs, urlparse
 import pytest
 
 from nightlemma import result, sonar
+from nightlemma.project import Project
 
 
 @pytest.fixture
@@ -98,7 +100,12 @@ def test_issue_failure_does_not_erase_gate(repo, monkeypatch):
 
 
 @pytest.mark.parametrize("status", [None, "ERROR", "OK"])
-def test_report_gate_and_changed_function_issues(project, tmp_path, monkeypatch, status):
+@pytest.mark.parametrize("copied", [False, True])
+def test_report_gate_and_changed_function_issues(project, tmp_path, monkeypatch, status, copied):
+    if copied:
+        destination = tmp_path / "pass-001" / ".work" / "final"
+        shutil.copytree(project.root, destination)
+        project = Project(destination)
     target = "latency_summary"
     language = project.language(target)
     file = f"{language['root']}/{project.targets[target]['file']}"
@@ -108,8 +115,10 @@ def test_report_gate_and_changed_function_issues(project, tmp_path, monkeypatch,
     monkeypatch.setattr(result, "jobs", lambda project, run: [])
     (tmp_path / "final.json").write_text(json.dumps({"kept": [target], "all_pass": True}))
     value = {"ran": status is not None, "message": "gate read" if status else "no gate was read", "issues_total": 30,
-             "issues": [{"rule": "py|rule", "severity": "MAJOR\nlevel", "file": file, "line": line, "message": "bad|text\r\nnext"},
-                        {"rule": "other", "severity": "MINOR", "file": file, "line": 99999, "message": "elsewhere"}]}
+             "issues": [{"rule": "py|rule", "severity": "MAJOR\nlevel", "file": f"testbed/pathfinder/{file}", "line": line, "message": "bad|text\r\nnext"},
+                        {"rule": "other", "severity": "MINOR", "file": file, "line": 99999, "message": "elsewhere"},
+                        {"file": f"testbed/pathfinder/not-{file}", "line": line, "message": "partial path"},
+                        {"file": file, "line": line, "message": "exact path"}]}
     if status:
         value["status"] = status
     (tmp_path / "sonar.json").write_text(json.dumps(value))
@@ -119,6 +128,13 @@ def test_report_gate_and_changed_function_issues(project, tmp_path, monkeypatch,
     assert "30 open issues" in text
     assert f"bad\\|text<br>next | {target} |" in text
     assert "elsewhere | not in a changed function |" in text
+    assert "partial path | not in a changed function |" in text
+    assert f"exact path | {target} |" in text
+    ambiguous = Project(project.root)
+    # A second configured file is also a whole-part suffix, even if it is unchanged.
+    ambiguous.config["languages"]["suffix"] = {"root": ".", "files": [project.targets[target]["file"]]}
+    (tmp_path / "sonar.json").write_text(json.dumps(value))
+    assert "bad\\|text<br>next | not in a changed function |" in result.report(ambiguous, tmp_path)
     assert "py\\|rule" in text and "bad\\|text<br>next" in text
     assert "MAJOR<br>level" in text
     assert "elsewhere" in text
