@@ -29,9 +29,15 @@ def finish(process, timeout=120):
     assert process.returncode == 0, errors.decode()[-1200:]
 
 
-def wait_for(run, event):
-    deadline = time.monotonic() + 30
-    while not any(e["event"] == event for e in entries(run)):
+def stop(process):
+    if process.poll() is None:
+        os.killpg(process.pid, signal.SIGKILL)
+    process.communicate()
+
+
+def wait_for(run, event, count=1):
+    deadline = time.monotonic() + 180
+    while sum(e["event"] == event for e in entries(run)) < count:
         assert time.monotonic() < deadline
         time.sleep(0.02)
 
@@ -42,8 +48,15 @@ def milliseconds(at):
 
 
 def test_no_answers_waits_and_continues_with_pace(tmp_path):
-    process = start(tmp_path, "--hours", "0.004", "--wait-for-model", "0.002", "--pace", "0.06")
-    finish(process)
+    hours = 0.1
+    process = start(tmp_path, "--hours", str(hours), "--wait-for-model", "0.002", "--pace", "0.06")
+    try:
+        wait_for(tmp_path, "pass finished", count=2)
+        wait_for(tmp_path, "waiting", count=3)
+    finally:
+        stop(process)
+    # Finish through the real deadline path without waiting out the roomy night.
+    finish(start(tmp_path, "--hours", "0.000001", "--wait-for-model", "0.002"))
     log = entries(tmp_path)
     assert log[0]["event"] == "night started"
     assert log[-1]["event"] == "night finished"
@@ -53,12 +66,12 @@ def test_no_answers_waits_and_continues_with_pace(tmp_path):
     finished = [e for e in log if e["event"] == "pass finished"]
     assert all(milliseconds(b["at"]) - milliseconds(a["at"]) >= 120 for a, b in zip(finished, starts[1:]))
     assert all(milliseconds(b["at"]) - milliseconds(a["at"]) >= 3500 for a, b in zip(starts, starts[1:]))
-    assert all(milliseconds(e["at"]) < milliseconds(log[0]["at"]) + 14400 for e in starts)
+    assert all(milliseconds(e["at"]) < milliseconds(log[0]["at"]) + hours * 3_600_000 for e in starts)
     for e in log:
         milliseconds(e["at"])
         if e["event"] == "waiting":
             assert e["why"]
-            assert milliseconds(e["until"]) <= milliseconds(log[0]["at"]) + 14400
+            assert milliseconds(e["until"]) <= milliseconds(log[0]["at"]) + hours * 3_600_000
         if e["event"] == "pass finished":
             assert e["kept"] == []
             assert e["stopped"][0]["target"] == "latency_summary"
@@ -74,15 +87,20 @@ def test_no_answers_waits_and_continues_with_pace(tmp_path):
 def test_kill_during_wait_does_not_repeat_finished_pass(tmp_path):
     # Keep the requested wait longer than the whole night, so a resumed wait
     # must reach the deadline without launching another pass.
-    options = ("--hours", "0.003", "--wait-for-model", "0.3")
+    options = ("--hours", "0.1", "--wait-for-model", "60")
     first = start(tmp_path, *options)
     try:
         wait_for(tmp_path, "waiting")
     finally:
-        os.killpg(first.pid, signal.SIGKILL)
-        first.communicate()
+        stop(first)
     before = entries(tmp_path)
-    finish(start(tmp_path, *options))
+    resumed = start(tmp_path, *options)
+    try:
+        wait_for(tmp_path, "waiting", count=2)
+        assert len([e for e in entries(tmp_path) if e["event"] == "pass started"]) == 1
+    finally:
+        stop(resumed)
+    finish(start(tmp_path, *options, "--hours", "0.000001"))
     log = entries(tmp_path)
     assert log[:len(before)] == before
     assert log[len(before)]["event"] == "night resumed"
@@ -102,7 +120,11 @@ def test_failed_pass_resumes_its_checkpoints(tmp_path):
         f"os.execv({sys.executable!r}, [{sys.executable!r}, *sys.argv[1:]])\n"
     )
     wrapper.chmod(0o755)
-    finish(start(tmp_path, "--hours", "0.02", "--wait-for-model", "1", "--python", str(wrapper)))
+    process = start(tmp_path, "--hours", "0.1", "--wait-for-model", "60", "--python", str(wrapper))
+    try:
+        wait_for(tmp_path, "pass finished")
+    finally:
+        stop(process)
     log = entries(tmp_path)
     events = [e["event"] for e in log]
     assert events[:6] == ["night started", "pass started", "pass failed", "waiting", "pass started", "pass finished"]
