@@ -79,9 +79,18 @@ async function makeOracle(request) {
   const modules = names.map((n) => require(request.imports[n]));
   const specs = new Map(
     request.externs.map((s) => {
-      const params = s.args.map((_, i) => `arg${i + 1}`);
-      // The pattern comes from this project's own configuration file.
-      return [s.name, { s, f: new Function(...names, `return (${params.join(", ")}) => ${s.pattern.replace(/\$(\d)/g, "arg$1")}`)(...modules) }];
+      // Interpret imported method calls, never configuration as JavaScript source.
+      const call = /^\s*([\w$]+)\.([\w$]+)\(\s*((?:\$[1-9]|-?\d+(?:\.\d+)?)(?:\s*,\s*(?:\$[1-9]|-?\d+(?:\.\d+)?))*)?\s*\)\s*$/.exec(s.pattern);
+      if (!call || !names.includes(call[1]) || ["constructor", "__proto__", "prototype"].includes(call[2])) {
+        throw new Error("Unsupported external pattern: write import.method($1, $2) with optional numeric literals");
+      }
+      const tokens = call[3] ? call[3].split(/\s*,\s*/) : [];
+      if (tokens.some((token) => token.startsWith("$") && Number(token.slice(1)) > s.args.length)) {
+        throw new Error("Unsupported external pattern: use declared argument placeholders");
+      }
+      const module = modules[names.indexOf(call[1])];
+      const f = (...args) => module[call[2]](...tokens.map((token) => token.startsWith("$") ? args[Number(token.slice(1)) - 1] : Number(token)));
+      return [s.name, { s, f }];
     }),
   );
   return (name, wire) => {
